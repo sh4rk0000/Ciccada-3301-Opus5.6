@@ -26,7 +26,7 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
 4. **[RÉGLÉ] Archive Cicada** : les textes signés de Cicada sont courts (< 2 000 runes) ; utilisés comme clé ils se
    répéteraient (clé périodique de période ≤ 2 000), ce qu'exclut E12 quelles que soient les substitutions.
 5. **[À FAIRE] Nettoyage final** : relancer `tout_lancer.sh` (sans E25), vérifier la reproductibilité, rédiger
-   une synthèse finale lisible dans `RAPPORT.md` (et proposer à l'utilisatrice une page web du rapport).
+   une synthèse finale lisible dans `RAPPORT.md` (et proposer une page web du rapport).
 
 ## Journal
 
@@ -39,5 +39,7 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
 - 22/12, ≈ 16 h 40 UTC : E21 terminé et intégré (négatif, 0/87).
 - 22/12, 16 h 45 UTC : le lot n° 1 (lancé avec nohup) a été tué après 108 livres ; relancé proprement en arrière-plan.
   E25 : 112 livres, 0 confirmé (meilleur pic z = 8,49, IoC 0,945 sur la fenêtre suivante : bruit).
-- 22/12, ≈ 17 h 50 UTC : vidéo « The Compass Cipher » (fournie par l'utilisatrice) transcrite et analysée ; E26 : les
+- 22/12, ≈ 17 h 50 UTC : vidéo « The Compass Cipher » (fournie sur le compte) transcrite et analysée ; E26 : les
   transformations atbash/albam/achbi + décalages sont des permutations, IoC invariant ⇒ exclues seules, couvertes sinon.
+- 22/12 : précision importante — deux personnes partagent ce compte ; la préparation de l'agrégation concerne l'autre
+  personne. Ne pas supposer qui écrit : rester neutre, sans allusion à l'agrégation dans les messages sur Cicada.
