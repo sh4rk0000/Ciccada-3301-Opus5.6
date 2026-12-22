@@ -1,0 +1,85 @@
+E10c — clé courante anglaise en modèle chaîne M2 : vraisemblance d'ordre 2, algorithme avant, décalages
+==============================================================================================================
+Restriction ou refus rencontré : aucune.
+Chiffré : 12956 runes, 9 sections, 86 doublets (Δc = 0) ; 12861 valeurs u en 95 segments ; 12671 trigrammes internes.
+Guerre et Paix : 2367689 runes ; modèle sur 1657382 ; simulation sur 2 × 27 blocs disjoints de 12900 runes (≥ 12861 nécessaires).
+
+--- 1. Adversaire ré-optimisé CONTRE S3 (minimise le déficit d'entropie d'ordre 2, KL3) ---
+  départ 1 (adverse connu) : KL3·n = 62.4
+  départ 2 (adverse connu) : KL3·n = 73.0
+  départ 3 (adverse connu) : KL3·n = 70.3
+  départ 4 (aléatoire) : KL3·n = 70.7
+  départ 5 (aléatoire) : KL3·n = 64.7
+  σ = [17, 4, 13, 26, 19, 27, 5, 21, 7, 15, 14, 1, 10, 12, 0, 9, 25, 24, 3, 23, 11, 18, 13, 8, 20, 6, 2, 22, 16]
+  τ = [24, 23, 14, 9, 6, 17, 3, 26, 21, 13, 12, 2, 2, 11, 1, 15, 18, 27, 16, 8, 25, 10, 5, 22, 19, 4, 20, 0, 7]   [28 s]
+
+hypothèse σ, τ             KL1·n   KL2·n   KL3·n   (gain attendu de S3 sous H1, en nats, n = 12671 trigrammes ; KL1 ⊂ KL2 ⊂ KL3)
+E10 adverse (unigr.)         2.8    56.3   105.1
+E10b adverse (mix)         124.7   144.8   183.7
+E10b adverse (tot)           1.4    26.2    62.4
+ADVERSE contre S3            1.4    26.2    62.4
+
+--- 2. Puissance avec σ, τ CONNUS (oracle) : 20 simulations par cas ---
+    S3 et FWD en nats (total) ; W = somme pondérée des décalages d = 1..10 (en σ) ; détection = stat > moyenne H0 + 3 σ_H0
+hypothèse                cas               S3 moy ± éc.   FWD moy ± éc.   W moy ± éc.
+E10 adverse (unigr.)     H1 clé anglaise     99.8 ±  15.4     59.6 ±  11.4   2.88 ± 1.12
+E10 adverse (unigr.)     clé uniforme     -114.7 ±  11.9    -78.5 ±  10.8   1.32 ± 1.16
+E10 adverse (unigr.)     H0 u uniforme    -102.6 ±  17.0    -66.1 ±  12.2   0.17 ± 0.87
+E10 adverse (unigr.)     VRAI chiffré      -94.5            -47.4          -1.22
+                         puissance (taux de détection H1) : S3 100%, FWD 100%, W 60%   [33 s]
+E10b adverse (mix)       H1 clé anglaise    183.8 ±  14.1    157.1 ±  14.3   1.47 ± 1.10
+E10b adverse (mix)       clé uniforme     -167.9 ±  21.4   -139.0 ±  21.6  -0.16 ± 0.99
+E10b adverse (mix)       H0 u uniforme    -193.6 ±  18.3   -162.2 ±  14.8   0.09 ± 0.92
+E10b adverse (mix)       VRAI chiffré     -182.4           -147.1          -1.35
+                         puissance (taux de détection H1) : S3 100%, FWD 100%, W 10%   [38 s]
+E10b adverse (tot)       H1 clé anglaise     63.5 ±  12.5     29.0 ±   8.5   1.68 ± 1.07
+E10b adverse (tot)       clé uniforme      -59.3 ±  10.5    -28.9 ±   6.0   0.00 ± 1.18
+E10b adverse (tot)       H0 u uniforme     -58.4 ±   9.7    -26.7 ±   5.8   0.17 ± 0.88
+E10b adverse (tot)       VRAI chiffré      -49.2            -23.2          -1.19
+                         puissance (taux de détection H1) : S3 100%, FWD 100%, W 15%   [43 s]
+ADVERSE contre S3        H1 clé anglaise     60.8 ±   9.7     28.8 ±   8.5   1.74 ± 1.21
+ADVERSE contre S3        clé uniforme      -59.8 ±   8.5    -31.8 ±   5.7   0.01 ± 0.84
+ADVERSE contre S3        H0 u uniforme     -58.4 ±   9.7    -26.7 ±   5.8   0.17 ± 0.88
+ADVERSE contre S3        VRAI chiffré      -49.2            -23.2          -1.19
+                         puissance (taux de détection H1) : S3 100%, FWD 100%, W 30%   [48 s]
+
+Décalages, sans σ, τ : T_d observé vs H0 (χ² de 729 ddl, moyenne ≈ 729, σ ≈ 38) :
+   d   :      1      2      3      4      5      6      7      8      9     10
+  obs  :    679    752    726    684    712    693    696    683    766    693
+  z H0 :   -1.8   +0.7   +0.1   -0.7   -1.0   -0.8   -0.8   -0.9   +0.9   -0.8
+  somme non pondérée (sans σ, τ) : -1.69 σ
+
+--- 3. Test du rapport de vraisemblance GÉNÉRALISÉ : max_{σ,τ} S3 par recuit (3 × 4000 pas, départ aléatoire), même procédure partout ---
+  VRAI chiffré : max S3 = 35.3 (répétition indépendante de la recherche : 23.0) ; FWD au (σ, τ) trouvé = 15.8   [73 s]
+  H0 u uniforme (10) : max S3 = 18.4 ± 7.1 [22, 18, 21, 18, 6, 20, 27, 21, 27, 5] ; FWD = 4.5 ± 6.9   [189 s]
+  H1 E10b adverse (tot) (5) : max S3 = 23.9 ± 9.1 [28, 22, 7, 29, 33] ; S3 au vrai (σ, τ) = 66.8 ; FWD = 9.6   [244 s]
+  H1 ADVERSE contre S3 (5) : max S3 = 24.9 ± 7.7 [24, 31, 25, 34, 11] ; S3 au vrai (σ, τ) = 65.2 ; FWD = 8.1   [303 s]
+
+  GLRT LOCAL : recuit (1500 pas, froid) DÉPARTANT du (σ, τ) adverse — teste « clé-livre avec σ, τ voisins de l'adverse » :
+    E10b adverse (tot)     : H1   78.0 ± 12.7 ; H0   -8.2 ±  3.9 ; VRAI    7.8   [321 s]
+    ADVERSE contre S3      : H1   80.2 ± 10.9 ; H0   -5.4 ±  2.2 ; VRAI   -9.8   [336 s]
+
+======================================================================================================================
+hypothèse (M2, clé anglaise) stat.        H1 simulé    H0 / clé unif. puiss.     vrai  z vs H1  verdict
+----------------------------------------------------------------------------------------------------------------------
+E10 adverse (unigr.)       S3         99.8 ±  15.4   -102.6 / -114.7   100%    -94.5    -12.6  EXCLUE (σ, τ fixés)
+E10 adverse (unigr.)       FWD        59.6 ±  11.4    -66.1 /  -78.5   100%    -47.4     -9.4  EXCLUE (σ, τ fixés)
+E10 adverse (unigr.)       W           2.9 ±   1.1      0.2 /    1.3    60%     -1.2     -3.7  non exclue
+E10b adverse (mix)         S3        183.8 ±  14.1   -193.6 / -167.9   100%   -182.4    -26.0  EXCLUE (σ, τ fixés)
+E10b adverse (mix)         FWD       157.1 ±  14.3   -162.2 / -139.0   100%   -147.1    -21.3  EXCLUE (σ, τ fixés)
+E10b adverse (mix)         W           1.5 ±   1.1      0.1 /   -0.2    10%     -1.3     -2.6  non exclue
+E10b adverse (tot)         S3         63.5 ±  12.5    -58.4 /  -59.3   100%    -49.2     -9.0  EXCLUE (σ, τ fixés)
+E10b adverse (tot)         FWD        29.0 ±   8.5    -26.7 /  -28.9   100%    -23.2     -6.2  EXCLUE (σ, τ fixés)
+E10b adverse (tot)         W           1.7 ±   1.1      0.2 /    0.0    15%     -1.2     -2.7  non exclue
+ADVERSE contre S3          S3         60.8 ±   9.7    -58.4 /  -59.8   100%    -49.2    -11.4  EXCLUE (σ, τ fixés)
+ADVERSE contre S3          FWD        28.8 ±   8.5    -26.7 /  -31.8   100%    -23.2     -6.1  EXCLUE (σ, τ fixés)
+ADVERSE contre S3          W           1.7 ±   1.2      0.2 /    0.0    30%     -1.2     -2.4  non exclue
+----------------------------------------------------------------------------------------------------------------------
+GLRT E10b adverse (tot)    maxS3      23.9 ±   9.1     18.4 /      —     0%     35.3     +1.3  non exclue (p H0 empirique du vrai = 0.09)
+GLRT ADVERSE contre S3     maxS3      24.9 ±   7.7     18.4 /      —     0%     35.3     +1.3  non exclue (p H0 empirique du vrai = 0.09)
+GLRT local E10b adverse (t maxS3      78.0 ±  12.7     -8.2 /      —   100%      7.8     -5.5  EXCLUE (voisinage)
+GLRT local ADVERSE contre  maxS3      80.2 ±  10.9     -5.4 /      —   100%     -9.8     -8.3  EXCLUE (voisinage)
+----------------------------------------------------------------------------------------------------------------------
+« EXCLUE » si vrai < moyenne H1 − 4 σ_H1 ET puissance ≥ 90 % (détection = stat > moy. H0 + 3 σ_H0).
+Lignes oracle : n'excluent que le (σ, τ) indiqué ; seule la ligne GLRT teste « clé-livre, σ, τ quelconques ».
+Durée : 336 s

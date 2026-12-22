@@ -142,6 +142,14 @@ Hypothèse : une clé en langue naturelle n'est pas uniforme, et cela doit se vo
   reproduire, et non par les bigrammes. **En modèle chaîne, l'adversaire aplatit aussi les paires** : son
   meilleur point est à +1,9 à +2,6 σ de l'observé (seuil 4 σ), et la simulation le confirme. Une clé anglaise ou
   en chiffres décimaux n'est donc pas exclue ; il faudrait une statistique à plus longue portée (trigrammes).
+- **E10c (vraisemblance de Markov d'ordre 2 exacte, algorithme avant, test du rapport de vraisemblance généralisé)** :
+  avec σ, τ **connus**, la clé-livre est détectée à 100 % (signal ≈ 60 nats, 6 à 9 σ) ; chaque couple adverse
+  trouvé jusqu'ici, et son voisinage, est exclu à plus de 6 σ. Mais avec σ, τ **inconnus**, la recherche ne
+  retrouve qu'environ 25 nats sur les simulations, autant que sur le bruit (18 ± 7) : **puissance 0 %**.
+  Le signal de l'adversaire (≈ 60 nats) est plus petit que la taille de l'espace des hypothèses (≈ 190 nats).
+  **Conclusion : la clé-livre en chaîne n'est pas exclue par les statistiques d'ordre ≤ 3.** En théorie la
+  question est décidable (l'entropie de l'anglais laisse un déficit de l'ordre de 0,8 bit par rune), mais
+  l'exploiter revient à casser une clé courante avec σ, τ inconnus, ce qui n'a pas été tenté.
 
 ## 12. Clés périodiques de longue période — E12 (négatif)
 
@@ -182,7 +190,8 @@ fois sur 151, indépendamment du clair (E1-E3). Cela impose une clé **dépendan
 le saut de clé sur collision, la « lettre fantôme », une clé qui redémarre par mot, phrase, ligne, page ou chapitre.
 
 **Ce qui n'est PAS exclu** : une clé tirée d'un texte (livre) combinée en chaîne avec des substitutions
-choisies (E10, E10b), ou toute clé pseudo-aléatoire inconnue. Le livre est probablement indéchiffrable
+choisies (E10, E10b, E10c : décidable en théorie, mais seulement en cassant la clé), ou toute clé
+pseudo-aléatoire inconnue. Le livre est probablement indéchiffrable
 **sans la clé**.
 
 **Deux leviers pour la suite.**
