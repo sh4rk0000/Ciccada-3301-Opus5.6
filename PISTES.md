@@ -66,3 +66,7 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
   intact (1 658 livres, 9 échecs, 387 à vérifier, 0 confirmé). Journal texte : 274 octets nuls à la fin (retirer \0).
   Option si les plantages se répètent : balayer sur le processeur de cette machine (12 cœurs, numpy multiprocessus) ; le
   débit est limité par le téléchargement (~6 s/livre), qu'un calcul CPU parallèle suit sans peine (~2-3 s/livre).
+- 23/12, nuit : rapport GPU à 2 001 livres : 0 confirmé, 9 échecs, 480 à vérifier. Nouveaux pics des sections vérifiables
+  (Short Studies 8,29 ; The Creator 8,16 ; Maya Manuscripts 7,87) : IoC de vérification 0,93 à 1,00 = bruit. Nouveau
+  candidat p54-55 (Thoreau, Journal 02, z 7,71) : E27 → −1,745 contre −1,784 au hasard, illisible = bruit.
+  Débit ≈ 420 livres/h depuis la reprise ; limite de 20 h vers 18 h 35 le 23/12 (700 à 2 900 livres restants).
