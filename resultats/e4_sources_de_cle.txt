@@ -333,7 +333,7 @@ CONTRÔLE POSITIF — clair des 9 sections résolues chiffré au décalage t = 7
   atbash(c) ∓ k donne exactement les mêmes IoC que c ± k : oui
 
 CONTRÔLE POSITIF : RÉUSSI
-[97 s]
+[92 s]
 
 ====================================================================================================
 SEUIL DE BRUIT — max sur 2001 décalages de l'IoC avec 12 clés aléatoires par modèle
@@ -351,12 +351,12 @@ SEUIL DE BRUIT — max sur 2001 décalages de l'IoC avec 12 clés aléatoires pa
   (chaque case : médiane des max / max des max, sur les clés aléatoires)
   Pour les clés courtes (dérivées du clair résolu : 2979 runes ou 728 mots) la section est tronquée
   et le bruit est remesuré avec la même troncature et le même nombre de décalages.
-[130 s]
+[123 s]
 
 ====================================================================================================
 BALAYAGE DES PAGES NON RÉSOLUES
 ====================================================================================================
-[221 s]  1674 couples (clé, section, modèle) balayés
+[202 s]  1674 couples (clé, section, modèle) balayés
 
 Meilleur score par famille (classé par rapport IoC / max du bruit de la même section et du même modèle)
   famille                                      clé                        section  modèle     t     n    IoC  /bruit      z
@@ -420,4 +420,4 @@ Reproductibilité des candidats au-dessus du bruit (IoC de chaque moitié au mê
   phi_b10                    p3-7     M2B+   t= 1923  IoC total=1.041  moitié1=1.028  moitié2=1.048  (n/2=569)
   cumsum_prem_clair          p23-26   M2A+   t=  282  IoC total=1.041  moitié1=1.046  moitié2=1.020  (n/2=504)
 
-Durée totale : 221 s
+Durée totale : 202 s

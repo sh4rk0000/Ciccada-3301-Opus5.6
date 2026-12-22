@@ -34,13 +34,11 @@
   p40-53  chaîne : P=  40 z=+4.6   additif : P= 288 z=+6.7   (750 périodes)
   p54-55  chaîne : P=  13 z=+3.8   additif : P=  26 z=+2.7   (75 périodes)
 
-
-
 --- Contre-vérification des meilleurs candidats (400 permutations)
-  p3-7    additif  P= 244 : IoC colonnes = 1.165, z = +1.4, p empirique = 0.0948
-  p40-53  additif  P= 288 : IoC colonnes = 1.175, z = +4.0, p empirique = 0.0025
-  p33-39  chaîne   P= 189 : IoC colonnes = 1.080, z = +1.2, p empirique = 0.1347
-  p23-26  chaîne   P= 240 : IoC colonnes = 1.363, z = +2.9, p empirique = 0.0050
-  p8-14   additif  P= 240 : IoC colonnes = 1.148, z = +2.1, p empirique = 0.0249
-  p40-53  chaîne   P=  40 : IoC colonnes = 1.041, z = +2.4, p empirique = 0.0100
+  p3-7    additif  P= 244 : IoC colonnes = 1.165, z = +1.6, p empirique = 0.0574
+  p40-53  additif  P= 288 : IoC colonnes = 1.175, z = +3.8, p empirique = 0.0025
+  p33-39  chaîne   P= 189 : IoC colonnes = 1.080, z = +1.1, p empirique = 0.1496
+  p23-26  chaîne   P= 240 : IoC colonnes = 1.363, z = +2.8, p empirique = 0.0025
+  p8-14   additif  P= 240 : IoC colonnes = 1.148, z = +2.1, p empirique = 0.0224
+  p40-53  chaîne   P=  40 : IoC colonnes = 1.041, z = +2.4, p empirique = 0.0075
   (environ 7 000 périodes testées au total : un p de 1/400 est attendu par hasard une vingtaine de fois)

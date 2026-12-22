@@ -100,4 +100,4 @@ Contrôle + : chaîne, s=0 ssi p=ᛠ (E2)        EXCLU       (c) doublets liés 
 4a k uniforme 0..28                          compatible  —
 4b k uniforme 0..27                          compatible  —
 
-Temps total : 17 s
+Temps total : 16 s
