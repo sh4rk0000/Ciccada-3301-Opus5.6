@@ -1,0 +1,103 @@
+E10 — clé courante tirée d'un texte en langue naturelle
+==============================================================================
+Chiffré : 12956 runes ; IoC(c) = 1.000 ; χ²(c, 28 ddl) = 26.4 (p = 0.55)
+          Δc ≠ 0 dans les sections : 12861 valeurs ; χ²(Δc, 27 ddl) = 41.2 (p = 0.039)
+Guerre et Paix : 2367689 runes, IoC = 1.774 ; clair LP résolu : 2979 runes, IoC = 1.789
+Seuils d'exclusion (obs + 4·√(2·ddl)) : M1 56.3, M2 70.6
+
+--- Contrôles ---
+M1, clé anglaise, σ = τ = identité : E[χ²] = 672 ; simulé 684 ± 61
+M1, clé UNIFORME : E[χ²] = 28 ; simulé 28.0 ± 7.1
+M2, clé anglaise, σ = τ = x mod 28 : E[χ²] = 538 ; simulé 555 ± 44
+M2, clé UNIFORME sur Z/29 : E[χ²] ≈ 27 (+ biais du repli 29→28) ; simulé 38.5 ± 9.5
+
+--- M1 : clé anglaise (p : G&P) ---
+σ, τ aléatoires (200 tirages) : E[χ²] min 137, médiane 307, max 573
+σ, τ ADVERSES (recuit, 8 redémarrages + polissage) : E[χ²] = 28.5
+  σ = [26, 18, 15, 10, 0, 6, 4, 27, 11, 8, 1, 7, 2, 3, 16, 12, 17, 21, 28, 13, 23, 22, 20, 24, 19, 25, 9, 5, 14]
+  τ = [21, 8, 19, 15, 24, 18, 28, 26, 27, 22, 4, 6, 11, 0, 13, 16, 23, 10, 1, 2, 12, 17, 14, 7, 9, 5, 25, 20, 3]
+  énergie de Fourier hors t=0 : Σ|A|² = 0.774, Σ|B|² = 0.774, Σ|A|²|B|² = 0.00004 ; max_t |A|²|B|² = 0.00001
+  simulation réelle (30 paires de passages disjoints de G&P) : χ² = 33.7 ± 9.9
+
+--- M1 : clé anglaise (p : clair LP) ---
+σ, τ aléatoires (200 tirages) : E[χ²] min 142, médiane 309, max 605
+σ, τ ADVERSES (recuit, 8 redémarrages + polissage) : E[χ²] = 29.0
+  σ = [10, 26, 7, 20, 24, 9, 27, 8, 12, 21, 28, 3, 19, 22, 25, 11, 15, 16, 4, 23, 17, 1, 6, 13, 2, 5, 14, 18, 0]
+  τ = [15, 23, 26, 18, 19, 12, 8, 25, 5, 16, 6, 0, 3, 4, 2, 21, 22, 1, 20, 17, 14, 28, 13, 10, 24, 11, 9, 27, 7]
+  énergie de Fourier hors t=0 : Σ|A|² = 0.789, Σ|B|² = 0.774, Σ|A|²|B|² = 0.00008 ; max_t |A|²|B|² = 0.00002
+
+--- M2 : clé anglaise (p : G&P) ---
+σ, τ aléatoires (200 tirages) : E[χ²] min 150, médiane 306, max 724
+σ, τ ADVERSES (recuit, 8 redémarrages + polissage) : E[χ²] = 27.6
+  σ = [8, 24, 13, 22, 3, 18, 23, 5, 19, 10, 9, 21, 14, 4, 7, 15, 1, 12, 6, 11, 0, 26, 6, 20, 25, 16, 27, 17, 2]
+  τ = [14, 3, 4, 2, 24, 20, 26, 10, 11, 19, 22, 13, 8, 15, 18, 1, 27, 25, 9, 12, 7, 6, 0, 16, 17, 5, 23, 21, 8]
+  énergie de Fourier hors t=0 : Σ|A|² = 0.714, Σ|B|² = 0.713, Σ|A|²|B|² = 0.00004 ; max_t |A|²|B|² = 0.00000
+  simulation réelle (30 paires de passages disjoints de G&P) : χ² = 31.4 ± 9.2
+
+--- M2 : clé anglaise (p : clair LP) ---
+σ, τ aléatoires (200 tirages) : E[χ²] min 171, médiane 313, max 704
+σ, τ ADVERSES (recuit, 8 redémarrages + polissage) : E[χ²] = 28.2
+  σ = [2, 7, 11, 16, 20, 3, 10, 4, 25, 5, 1, 6, 21, 14, 19, 15, 0, 25, 24, 17, 8, 18, 27, 23, 9, 12, 22, 26, 13]
+  τ = [2, 15, 13, 17, 11, 20, 27, 6, 1, 0, 21, 22, 16, 10, 4, 18, 5, 26, 23, 9, 25, 14, 19, 12, 7, 10, 3, 8, 24]
+  énergie de Fourier hors t=0 : Σ|A|² = 0.750, Σ|B|² = 0.713, Σ|A|²|B|² = 0.00009 ; max_t |A|²|B|² = 0.00002
+
+--- M2 : clé anglaise, σ,τ quelconques ---
+σ, τ ADVERSES (recuit, 8 redémarrages + polissage) : E[χ²] = 32.8
+  σ = [0, 10, 2, 21, 6, 22, 13, 19, 10, 7, 5, 15, 15, 14, 15, 20, 16, 14, 27, 24, 4, 19, 11, 26, 13, 11, 0, 19, 13]
+  τ = [0, 3, 8, 20, 25, 7, 8, 2, 11, 1, 21, 3, 3, 9, 17, 18, 5, 3, 16, 7, 26, 8, 15, 24, 6, 15, 26, 17, 15]
+  énergie de Fourier hors t=0 : Σ|A|² = 0.937, Σ|B|² = 0.888, Σ|A|²|B|² = 0.00045 ; max_t |A|²|B|² = 0.00006
+  simulation réelle (30 paires de passages disjoints de G&P) : χ² = 39.8 ± 10.4
+
+--- M1 : clé = chiffres 0-9 uniformes ---
+σ, τ aléatoires (200 tirages) : E[χ²] min 360, médiane 681, max 1285
+σ, τ ADVERSES (recuit, 8 redémarrages + polissage) : E[χ²] = 47.3
+  σ = [4, 17, 13, 8, 14, 20, 28, 1, 15, 26, 19, 11, 0, 12, 21, 9, 27, 18, 25, 2, 24, 3, 5, 6, 7, 22, 23, 10, 16]
+  τ = [17, 10, 24, 3, 7, 0, 27, 14, 20, 23]
+  énergie de Fourier hors t=0 : Σ|A|² = 0.774, Σ|B|² = 1.900, Σ|A|²|B|² = 0.00149 ; max_t |A|²|B|² = 0.00015
+  simulation réelle (30 paires de passages disjoints de G&P) : χ² = 53.1 ± 10.6
+
+--- M2 : clé = chiffres 0-9 uniformes ---
+σ, τ aléatoires (200 tirages) : E[χ²] min 321, médiane 690, max 1392
+σ, τ ADVERSES (recuit, 8 redémarrages + polissage) : E[χ²] = 42.9
+  σ = [26, 11, 19, 5, 15, 13, 1, 0, 18, 9, 16, 6, 16, 8, 7, 27, 24, 2, 10, 14, 22, 25, 3, 21, 4, 17, 23, 20, 12]
+  τ = [24, 14, 4, 12, 21, 19, 1, 11, 3, 22]
+  énergie de Fourier hors t=0 : Σ|A|² = 0.715, Σ|B|² = 1.800, Σ|A|²|B|² = 0.00124 ; max_t |A|²|B|² = 0.00032
+  simulation réelle (30 paires de passages disjoints de G&P) : χ² = 48.1 ± 12.2
+
+--- Borne inférieure (Fourier) ---
+Pour m premier (M1, m = 29) : si la loi image a(·) est rationnelle et non uniforme, A(t) ≠ 0 pour tout t ≠ 0
+(les A(t), t = 1..28, sont des conjugués galoisiens dans Q(ζ29) ; Σ a_j ζ^j = 0 ⇒ a constant).
+Donc aucun σ, τ ne rend la convolution exactement uniforme ; mais la borne quantitative qui en découle
+(norme ≥ 1 pour les comptes entiers) est astronomiquement faible : seul le minimum numérique ci-dessus compte.
+Pour m = 28 (M2) cet argument tombe : A(t) peut s'annuler (ex. t = 14 si les masses paires = impaires).
+Énergie totale (invariante par σ) : Σ_t≠0 |A(t)|² = 29·Σp² − 1 = 0.774 pour l'anglais ; 1.900 pour 10 chiffres uniformes.
+Si cette énergie était répartie uniformément sur les 28 fréquences : Σ|A|²|B|² = 0.0214 → E[χ²] ≈ 305 ; l'adversaire gagne en concentrant A et B sur des fréquences disjointes.
+
+======================================================================================================================
+hypothèse                                                  mod.     E[χ²]  χ² simulé (moy ± éc.)  P(χ²≤obs)  verdict
+----------------------------------------------------------------------------------------------------------------------
+contrôle : clé anglaise, σ=τ=id                            M1       672.3         683.8 ±   60.6   0.00e+00  EXCLUE
+contrôle : clé uniforme                                    M1        28.0          28.0 ±    7.1   4.47e-01  non exclue
+contrôle : clé anglaise, σ=τ=x mod 28                      M2       538.2         554.6 ±   43.5   1.22e-66  EXCLUE
+contrôle : clé uniforme (Z/29 → mod 28)                    M2        38.0          38.5 ±    9.5   6.55e-01  non exclue
+clé anglaise (p : G&P) — aléatoire (médiane)               M1       307.4              —           9.24e-39  EXCLUE
+clé anglaise (p : G&P) — aléatoire (meilleur des 200)      M1       137.4              —           4.54e-13  EXCLUE
+clé anglaise (p : G&P) — ADVERSE                           M1        28.5          33.7 ±    9.9   4.21e-01  non exclue
+clé anglaise (p : clair LP) — aléatoire (médiane)          M1       309.0              —           5.20e-39  EXCLUE
+clé anglaise (p : clair LP) — aléatoire (meilleur des 200) M1       142.2              —           9.93e-14  EXCLUE
+clé anglaise (p : clair LP) — ADVERSE                      M1        29.0              —           3.98e-01  non exclue
+clé anglaise (p : G&P) — aléatoire (médiane)               M2       306.2              —           6.46e-31  EXCLUE
+clé anglaise (p : G&P) — aléatoire (meilleur des 200)      M2       150.2              —           2.73e-10  EXCLUE
+clé anglaise (p : G&P) — ADVERSE                           M2        27.6          31.4 ±    9.2   9.53e-01  non exclue
+clé anglaise (p : clair LP) — aléatoire (médiane)          M2       312.7              —           7.42e-32  EXCLUE
+clé anglaise (p : clair LP) — aléatoire (meilleur des 200) M2       171.1              —           9.09e-13  EXCLUE
+clé anglaise (p : clair LP) — ADVERSE                      M2        28.2              —           9.44e-01  non exclue
+clé anglaise, σ,τ quelconques — ADVERSE                    M2        32.8          39.8 ±   10.4   8.35e-01  non exclue
+clé = chiffres 0-9 uniformes — aléatoire (médiane)         M1       681.1              —           0.00e+00  EXCLUE
+clé = chiffres 0-9 uniformes — aléatoire (meilleur des 200) M1       360.1              —           2.35e-47  EXCLUE
+clé = chiffres 0-9 uniformes — ADVERSE                     M1        47.3          53.1 ±   10.6   1.92e-02  non exclue
+clé = chiffres 0-9 uniformes — aléatoire (médiane)         M2       690.0              —           1.29e-91  EXCLUE
+clé = chiffres 0-9 uniformes — aléatoire (meilleur des 200) M2       321.2              —           4.22e-33  EXCLUE
+clé = chiffres 0-9 uniformes — ADVERSE                     M2        42.9          48.1 ±   12.2   4.69e-01  non exclue
+----------------------------------------------------------------------------------------------------------------------
+Observé : χ²(c) = 26.4 (28 ddl), χ²(Δc) = 41.2 (27 ddl). Verdict « EXCLUE » si E[χ²] > seuil (M1 56, M2 71) et P(χ² ≤ obs) < 1e-4.
