@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 resultats/e25_balayage_gutenberg.txt
 resultats/e25_etat.json
+resultats/e25gpu_balayage.txt
+resultats/e25gpu_etat.json
