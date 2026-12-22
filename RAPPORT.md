@@ -99,6 +99,8 @@ derniers mots du livre** (avant le ⁜ final).
 - Pas de réutilisation de la clé dans le flux du livre au décalage qui aligne les deux occurrences
   (z = −2,2 sur c, +1,3 sur Δc ; une clé réutilisée sur de l'anglais donnerait un taux deux fois plus haut).
 - Aucune des 58 transformations simples (atbash, décalages) ne donne deux mots anglais.
+- Pas de clé qui redémarrerait à chaque unité : les deux occurrences sont à des rangs différents dans
+  leur phrase (9 contre 293), leur ligne (8 contre 2), leur page (28 contre 70) et leur chapitre (9 contre 293).
 - Sous le modèle en chaîne, la rune précédente diffère (ᚠ contre ᛉ) : le premier incrément diffère (23 contre 9)
   et les 5 suivants coïncident (17, 19, 16, 1, 21).
 Hypothèses ouvertes : signature volontaire (la fin du livre répète un début de chapitre), ou même clair
