@@ -59,3 +59,5 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
   (Thomas Browne, p23-26 ; IoC de vérification 1,10 = bruit). Top 5 de p54-55 (Faust 8,13 ; Ocean of Theosophy 7,83 ;
   Fables of Infidelity 7,82 ; Hume, Dialogues 7,73 ; Isis Unveiled 7,69) passés au filtre E27 (déchiffrement E22).
   Débit ≈ 550 livres/h : la limite de 20 h tombera vers 11 000 livres ; reprise de 3-4 h à faire approuver par la personne.
+  → E27 sur ces 5 candidats : score de déchiffrement −1,70 à −1,76, égal à celui d'un alignement aléatoire du même livre
+    (−1,68 à −1,78) ; aucun mot lisible : tous du bruit.
