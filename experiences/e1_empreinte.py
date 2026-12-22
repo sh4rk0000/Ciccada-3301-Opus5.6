@@ -60,3 +60,11 @@ print(f"{len(gaps)} écarts, moyenne {gaps.mean():.0f} (géométrique attendue {
 print(f"KS contre la loi géométrique : D = {ks.statistic:.3f}, p = {ks.pvalue:.3f}")
 print('Runes doublées :', ' '.join(f"{RUNES[k]}×{v}" for k, v in sorted(
     ((k, int(v)) for k, v in enumerate(np.bincount(allc[np.array(idx)], minlength=N)) if v), key=lambda t: -t[1])))
+
+print('\n== 4. Homogénéité du taux de doublets entre sections')
+obs_d = np.array([doublets(s.runes) for s in secs])
+obs_n = np.array([len(s) - 1 for s in secs])
+table = np.vstack([obs_d, obs_n - obs_d])
+chi2, pval, ddl, _ = st.chi2_contingency(table)
+print(f"χ² de contingence = {chi2:.2f} (ddl {ddl}), p = {pval:.3f}"
+      f"  → {'taux homogène : un même mécanisme à taux constant partout' if pval > 0.05 else 'taux hétérogène'}")

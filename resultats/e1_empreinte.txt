@@ -23,3 +23,6 @@ test binomial bilatéral p = 0.797
 85 écarts, moyenne 151 (géométrique attendue 151), min 6, max 712
 KS contre la loi géométrique : D = 0.077, p = 0.670
 Runes doublées : ᚫ×7 ᚹ×6 ᛉ×6 ᚷ×5 ᚠ×4 ᚦ×4 ᚩ×4 ᚾ×4 ᛄ×4 ᛖ×4 ᛟ×4 ᛋ×3 ᛚ×3 ᛠ×3 ᚢ×2 ᚱ×2 ᚻ×2 ᛁ×2 ᛇ×2 ᛏ×2 ᛗ×2 ᛝ×2 ᛞ×2 ᚣ×2 ᛡ×2 ᚳ×1 ᛈ×1 ᚪ×1
+
+== 4. Homogénéité du taux de doublets entre sections
+χ² de contingence = 6.23 (ddl 8), p = 0.621  → taux homogène : un même mécanisme à taux constant partout

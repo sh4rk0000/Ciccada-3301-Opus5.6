@@ -1,0 +1,45 @@
+Corpus de référence : 572155 mots anglais en runes ; clair LP résolu : 728 mots
+
+--- CONTRÔLE POSITIF (chaîne synthétique, L = ᛠ EA) : 64 doublets sur 11921 paires
+hypothèse                          E (attendu)  LLR forme LLR strict
+ᛠ EA                                      67.7      51.85       51.8
+ᚩ O                                      909.6      24.21     -708.1
+ᛁ I                                      713.2      20.41     -513.3
+ᚪ A                                      969.0      18.97     -795.8
+
+--- CONTRÔLE NÉGATIF (doublets placés au hasard) : 102 doublets sur 12947 paires
+hypothèse                          E (attendu)  LLR forme LLR strict
+ᚾ N                                      875.4     -24.84     -617.5
+ᚱ R                                      840.8     -28.95     -584.7
+ᛚ L                                      552.5     -30.06     -324.0
+ᛏ T                                      809.1     -32.25     -562.2
+
+--- LIBER PRIMUS — référence Guerre et Paix : 86 doublets sur 12947 paires
+hypothèse                          E (attendu)  LLR forme LLR strict
+ᛚ L                                      552.5     -17.57     -340.4
+ᚾ N                                      875.4     -21.15     -650.8
+ᚱ R                                      840.8     -24.84     -616.7
+ᛋ S                                      915.5     -27.89     -700.6
+ᛏ T                                      809.1     -29.46     -595.3
+ᛗ M                                      346.4     -33.20     -179.1
+ᚢ U                                      512.6     -52.18     -338.5
+ᚩ O                                      940.3     -55.67     -763.9
+lettre doublée (p_i = p_{i-1})           463.6     -57.48     -301.3
+ᛞ D                                      663.4     -60.04     -509.8
+
+--- LIBER PRIMUS — référence clair LP résolu : 86 doublets sur 12947 paires
+hypothèse                          E (attendu)  LLR forme LLR strict
+ᛇ EO                                       3.8     -53.83     -240.5
+ᛟ OE                                       3.8     -53.83     -240.5
+ᛖ E                                     1581.9     -69.16    -1539.7
+ᚾ N                                      809.0     -76.97     -683.6
+ᛋ S                                      870.4    -108.76     -772.3
+ᛚ L                                      487.8    -116.47     -390.5
+ᚩ O                                     1031.0    -124.93     -954.3
+ᛏ T                                      856.2    -135.17     -790.0
+ᚱ R                                      865.9    -136.85     -797.5
+ᚻ H                                      385.1    -138.31     -321.3
+
+Position dans le mot de la 2e rune du doublet (0 = début de mot, 7 = 7 et plus) :
+  observé : 0:23 1:12 2:21 3:7 4:8 5:6 6:5 7:4
+  attendu si indifférent : 0:19.2 1:18.7 2:15.7 3:10.9 4:7.5 5:5.4 6:3.7 7:4.9
