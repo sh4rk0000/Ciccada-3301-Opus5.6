@@ -219,6 +219,15 @@ Même test qu'E17 (indépendant de toute substitution τ sur la clé, donc il g�
 Témoins positifs : Liber AL au décalage 4 321 retrouvé (z = 11,0 et 9,3) ; décimales de π au décalage 777 (z = 15,9).
 Liber Primus : z max ≤ 6,2 partout ; le seul candidat (√2, p23-26) ne se reproduit pas (IoC 0,98). **Exclu.**
 
+## 19. Une clé par mot, par phrase ou par ligne ? — E19 (négatif)
+
+Si la lettre de clé restait constante sur une unité, deux runes d'une même unité coïncideraient avec la
+probabilité de l'anglais, quels que soient σ, τ et la clé (aucune hypothèse sur la suite des clés).
+- Témoins positifs (chaîne) : clé par mot z = +4,1 sur 2 979 runes (≈ +8,5 attendu à la taille du LP) ;
+  clé par phrase z = +37,2. Témoin négatif (clé par rune) : z = +0,4 et −1,3.
+- Liber Primus, modèle en chaîne : z = +0,2 (mot), +1,3 (phrase), −0,1 (ligne). **Exclu.** (En additif, les z
+  négatifs viennent de la rareté des doublets, comme dans le témoin négatif.)
+
 ## Bilan
 
 **Ce qui est établi.** Le chiffré des pages non résolues ne présente aucune structure : runes uniformes,
@@ -230,7 +239,7 @@ fois sur 151, indépendamment du clair (E1-E3). Cela impose une clé **dépendan
 **Ce qui est exclu** (chaque fois avec témoin positif) : les chiffres historiques de Cicada (206 variantes,
 plus les flux « page 56 » avec n'importe quel sous-ensemble d'interruptions),
 27 familles de clés mathématiques, les clés périodiques ≤ 2 000, les chiffres auto-synchronisants m ≤ 3,
-le saut de clé sur collision, la « lettre fantôme », une clé qui redémarre par mot, phrase, ligne, page ou chapitre,
+le saut de clé sur collision, la « lettre fantôme », une clé qui redémarre par mot, phrase, ligne, page ou chapitre, ou qui reste constante sur un mot, une phrase ou une ligne,
 les clés calculables sans secret à partir du texte (sommes cumulées, gématrie des mots).
 
 **Ce qui n'est PAS exclu** : une clé tirée d'un texte (livre) combinée en chaîne avec des substitutions

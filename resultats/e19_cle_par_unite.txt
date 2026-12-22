@@ -1,0 +1,22 @@
+
+--- CONTRÔLE POSITIF : chaîne, clé constante par mot
+  clé par mot    additif  paires     6784  coïncidences    160  attendu    235.8  z = -5.0
+  clé par mot    chaîne   paires     6766  coïncidences    307  attendu    243.9  z = +4.1
+
+--- CONTRÔLE POSITIF : chaîne, clé constante par phrase
+  clé par phrase additif  paires    62174  coïncidences   2053  attendu   2173.4  z = -2.6
+  clé par phrase chaîne   paires    62110  coïncidences   3977  attendu   2245.1  z = +37.2
+
+--- CONTRÔLE NÉGATIF : chaîne, clé par rune
+  clé par mot    additif  paires     6784  coïncidences    160  attendu    235.6  z = -5.0
+  clé par mot    chaîne   paires     6766  coïncidences    250  attendu    244.3  z = +0.4
+  clé par phrase additif  paires    62174  coïncidences   2065  attendu   2159.2  z = -2.1
+  clé par phrase chaîne   paires    62110  coïncidences   2183  attendu   2243.0  z = -1.3
+
+--- LIBER PRIMUS (9 sections non résolues)
+  clé par mot    additif  paires    30281  coïncidences    811  attendu   1046.3  z = -7.4
+  clé par mot    chaîne   paires    29868  coïncidences   1075  attendu   1070.1  z = +0.2
+  clé par phrase additif  paires   944862  coïncidences  32190  attendu  32647.7  z = -2.6
+  clé par phrase chaîne   paires   931405  coïncidences  33608  attendu  33371.1  z = +1.3
+  clé par ligne  additif  paires   136831  coïncidences   4358  attendu   4727.9  z = -5.5
+  clé par ligne  chaîne   paires   134842  coïncidences   4822  attendu   4831.2  z = -0.1

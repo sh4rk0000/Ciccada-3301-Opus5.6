@@ -15,7 +15,7 @@ python3 verifier_pages_resolues.py     # PORTE : les 9 sections résolues doiven
 
 - `lp/` : Gematria Primus, lecture des pages, chiffres des pages résolues, statistiques.
 - `verifier_pages_resolues.py` : reproduit rune pour rune les 9 sections résolues (réussi).
-- `experiences/` : vingt expériences (E1 à E18, plus E10b et E10c), chacune avec témoin positif ; sorties dans `resultats/`.
+- `experiences/` : vingt et une expériences (E1 à E19, plus E10b et E10c), chacune avec témoin positif ; sorties dans `resultats/`.
 - `lp/banc.py` : banc d'essai qui juge un déchiffrement candidat (modèle de langue, phrases à somme première,
   cohérence de la paire répétée ᛞᛄᚢ•ᛒᛖᛁ).
 - `tout_lancer.sh` : reproduit tous les résultats.
