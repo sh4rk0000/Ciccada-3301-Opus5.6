@@ -1,0 +1,26 @@
+
+--- PAGES RÉSOLUES — chiffré
+échelle  groupes premières obs  attendu      z p (excès)
+mot          731           124    142.9  -2.19    0.9840
+ligne        157            21     25.3  -1.01    0.8831
+phrase       102            29     15.1   3.91    0.0010
+page          22             3      2.6   0.23    0.5155
+
+--- PAGES RÉSOLUES — clair (fichiers solved_*)
+échelle  groupes premières obs  attendu      z p (excès)
+mot          727           135    144.2  -1.09    0.8791
+ligne        102            45     15.2   8.72    0.0010
+phrase       102            45     15.2   8.72    0.0010
+page           9             2      1.0   1.04    0.2767
+
+--- PAGES NON RÉSOLUES — chiffré
+échelle  groupes premières obs  attendu      z p (excès)
+mot         2928           619    615.0   0.20    0.4248
+ligne        594            76     82.9  -0.82    0.8141
+phrase       169            30     22.0   1.82    0.0515
+page          60             6      6.5  -0.21    0.6517
+
+--- Grappe de phrases à somme première (fenêtre de 8 phrases, toutes sections à la suite)
+  maximum observé : 6 sur 8 (à partir de la phrase 42, section p8-14) ; espérance des p_i dans cette fenêtre = 1.16
+  P(max ≥ 6) sous H0, balayage inclus = 0.0101
+  total : 30 phrases à somme première pour 21.8 attendues

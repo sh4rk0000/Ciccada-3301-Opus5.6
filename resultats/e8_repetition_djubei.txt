@@ -1,0 +1,16 @@
+Paires de mots consécutifs répétées (longueur totale ≥ 6) dans le vrai corpus :
+  ᛞᛄᚢ•ᛒᛖᛁ  (D-J-U • B-E-I) : p27-32 mot 5/326, p54-55 mot 64/66
+n-grammes répétées : n=5 → 6, n=6 → 1
+incréments internes s = Δc : [17, 19, 16, 1, 21] ; rune précédente : ᚠ (p27-32) contre ᛉ (p54-55), donc 1er incrément différent : 23 contre 9
+
+Monte-Carlo (2000 corpus simulés, même structure en mots, doublets rares) :
+  5-grammes répétées : 4.49 ± 2.21 en moyenne ; P(≥ 6) = 0.298
+  6-grammes répétées : 0.158 en moyenne ; P(≥ 1) = 0.143
+  B. paire de mots répétée (≥ 6 runes) : P = 0.0000
+  C. idem, avec une occurrence à ≤ 5 mots d’un bord de section : P = 0.0000
+
+(1) Réutilisation de clé au décalage 6395 (zone répétée exclue) :
+  c  : 0.0295 (hasard 0.0345 ± 0.0023, z = -2.17 ; clé réutilisée sur de l’anglais ≈ 0,066)
+  Δc : 0.0382 (hasard 0.0353 ± 0.0023, z = +1.26 ; clé réutilisée sur de l’anglais ≈ 0,066)
+(2) 58 transformations simples ; les deux mots au dictionnaire (2525 « mots » de 3 runes, très permissif) : [('direct', 19, 'P-U-L • W-H-F')]
+    sommes gématriques : ᛞᛄᚢ = 129 ; ᛒᛖᛁ = 159

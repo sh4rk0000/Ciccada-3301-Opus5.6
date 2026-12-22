@@ -88,9 +88,39 @@ c_i = σ_ctx(p_i), où ctx désigne les m runes chiffrées précédentes et σ u
 - Piège évité : sans correction, la rareté des doublets donne un faux z = 7,6 à m = 1 ; l'attendu corrigé l'annule.
 - Liber Primus : z = 0,1 ; −0,7 ; 0,1 ; 0,8. **Exclu pour m ≤ 3, quelle que soit la table.**
 
+## 8. La répétition ᛞᛄᚢ•ᛒᛖᛁ — E8 (anomalie réelle, inexpliquée)
+
+La paire de mots apparaît deux fois : mots 3-4 du corps de p27-32 (juste après le titre) et **les deux
+derniers mots du livre** (avant le ⁜ final).
+- Une 6-gramme répétée seule n'a rien d'exceptionnel (p = 0,14, Monte-Carlo de 2 000 corpus à la même
+  structure en mots et aux mêmes doublets rares).
+- Mais une paire de **mots entiers** répétée avec le même découpage : **0 sur 2 000 corpus simulés
+  (p < 0,0005)**, environ 0,005 après une correction généreuse pour la sélection a posteriori.
+- Pas de réutilisation de la clé dans le flux du livre au décalage qui aligne les deux occurrences
+  (z = −2,2 sur c, +1,3 sur Δc ; une clé réutilisée sur de l'anglais donnerait un taux deux fois plus haut).
+- Aucune des 58 transformations simples (atbash, décalages) ne donne deux mots anglais.
+- Sous le modèle en chaîne, la rune précédente diffère (ᚠ contre ᛉ) : le premier incrément diffère (23 contre 9)
+  et les 5 suivants coïncident (17, 19, 16, 1, 21).
+Hypothèses ouvertes : signature volontaire (la fin du livre répète un début de chapitre), ou même clair
+chiffré avec un état de clé localement identique. **C'est la meilleure piste de crib connue.**
+
+## 9. « Leurs nombres sont la direction » — E9
+
+Somme des nombres premiers des runes, par mot, ligne, phrase et page, comparée à un modèle nul qui
+permute les runes en gardant toute la structure.
+- **Clair des pages résolues : 45 phrases sur 102 ont une somme première, contre 15 attendues (z = 8,7).**
+  Cicada a construit ses phrases pour cela, surtout dans les passages courts et sentencieux :
+  avertissement 9/10, instruction 5/6, parabole 4/4 ; les koans narratifs, non.
+  **Conséquence pratique : c'est un critère de validation indépendant pour tout déchiffrement futur.**
+- Chiffré non résolu : rien aux échelles mot, ligne et page ; phrases 30 contre 21,8 (p = 0,05).
+  Une grappe en p8-14 (pages 12-14 : 6 phrases premières sur 8) donne p = 0,01 avec la fenêtre 8,
+  mais 0,02 à 0,55 selon la fenêtre : **non significatif** une fois les choix comptés.
+
 ## Bilan
 
 Le chiffré se comporte comme un **masque jetable** (aucune structure à aucun ordre) avec une seule
 anomalie : un mécanisme lié à la clé qui n'autorise un doublet qu'environ une fois sur 151, indépendamment
-du clair. Aucune source de clé publique testée ne convient. Le livre reste probablement indéchiffrable
+du clair. Aucune source de clé publique testée ne convient. Deux faits utiles pour la suite :
+la paire de mots répétée ᛞᛄᚢ•ᛒᛖᛁ (anomalie réelle) et les sommes de phrases premières dans le clair de Cicada
+(critère de validation). Le livre reste probablement indéchiffrable
 **sans la clé** ; s'il l'est, la clé est vraisemblablement un texte ou une donnée encore inconnus.
