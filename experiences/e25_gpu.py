@@ -11,6 +11,7 @@ Les fichiers d'état (resultats/e25gpu_etat.json) et le journal (resultats/e25gp
 Usage :
   python3 -m experiences.e25_gpu --test            # vérifie que GPU et CPU donnent les mêmes scores (rapide)
   python3 -m experiences.e25_gpu --lot 20000 --duree 36000 [--tout]
+Tri du journal par z (locale française : virgule décimale) : LC_ALL=C sort -t$'\t' -k3,3 -nr resultats/e25gpu_balayage.txt
 """
 import argparse
 import json
@@ -101,7 +102,7 @@ def main():
     ap.add_argument('--lot', type=int, default=20000)
     ap.add_argument('--duree', type=int, default=36000)
     ap.add_argument('--fenetre', type=int, default=800)
-    ap.add_argument('--bloc', type=int, default=8192, help='décalages par bloc (mémoire ≈ bloc × fenêtre × 12 octets)')
+    ap.add_argument('--bloc', type=int, default=2048, help='décalages par bloc (mémoire ≈ bloc × fenêtre × 12 octets)')
     ap.add_argument('--tout', action='store_true', help='après les livres prioritaires, tous les livres anglais')
     a = ap.parse_args()
     W = a.fenetre
@@ -111,7 +112,9 @@ def main():
         return
     t0 = time.time()
     state = json.load(open(STATE)) if os.path.exists(STATE) else {'faits': [], 'confirmes': []}
-    done = set(state['faits'])
+    state.setdefault('echecs', {})          # téléchargements ratés : réessayés (3 essais au plus)
+    state.setdefault('a_verifier', [])      # z > 6 sans fenêtre suivante disponible
+    done = set(state['faits']) | {int(g) for g, n in state['echecs'].items() if n >= 3}
     books = [(g, t) for _, g, t in catalog()]
     if a.tout:
         import csv
@@ -124,18 +127,25 @@ def main():
     secs = []
     for s in C.unsolved():
         c = np.asarray(s.runes)
-        v, valid, m = series(c[:W + 1], 'M2')
-        nxt = c[W:2 * W + 1]
-        secs.append((s.name, v, valid, m, nxt))
+        w = min(W, len(c) // 2)  # sections courtes (p0-2, p54-55) : moitié pour détecter, moitié pour vérifier
+        v, valid, m = series(c[:w + 1], 'M2')
+        nxt = c[w:2 * w + 1]
+        secs.append((s.name, v, valid, m, nxt, w))
 
     q = queue.Queue(maxsize=8)
 
     def producer():
-        for gid, title in todo:
-            if time.time() - t0 > a.duree:
-                break
-            q.put((gid, title, download(gid)))
-        q.put(None)
+        try:
+            for gid, title in todo:
+                if time.time() - t0 > a.duree:
+                    break
+                try:
+                    text = download(gid)
+                except Exception:  # une erreur réseau ne doit pas tout bloquer
+                    text = None
+                q.put((gid, title, text))
+        finally:
+            q.put(None)  # le consommateur s'arrête toujours
 
     threading.Thread(target=producer, daemon=True).start()
     with open(LOG, 'a', encoding='utf-8') as log:
@@ -144,30 +154,36 @@ def main():
             if item is None:
                 break
             gid, title, text = item
-            state['faits'].append(gid)
-            if text is None:
+            if text is None:  # échec : noté à part, réessayé au prochain lancement (3 essais au plus)
+                state['echecs'][str(gid)] = state['echecs'].get(str(gid), 0) + 1
+                log.write(f'{gid}\t0\t0.00\t{title}\tÉCHEC DE TÉLÉCHARGEMENT (essai {state["echecs"][str(gid)]})\n')
+                log.flush()
+                json.dump(state, open(STATE, 'w'))
                 continue
+            state['echecs'].pop(str(gid), None)
+            state['faits'].append(gid)
             key = np.array(text_to_indices(text))
             if key.size < 2 * W + 50:
                 continue
             key_t = torch.as_tensor(key, device=DEV)
             best, hits = [], []
-            for name, v, valid, m, nxt in secs:
+            for name, v, valid, m, nxt, w in secs:
                 z, o = zmax_t(scan_t(v, valid, m, key_t, a.bloc))
                 best.append(round(z, 2))
                 if z > 6:
                     g = None
                     if nxt.size >= 50:
                         v2, valid2, m2 = series(nxt, 'M2')
-                        g = ioc_at(v2, valid2, m2, key, o + W)
+                        g = ioc_at(v2, valid2, m2, key, o + w)
                     hits.append((name, o, round(z, 2), None if g is None else round(g, 3)))
+                    if g is None:
+                        state['a_verifier'].append([gid, title, name, o, round(z, 2)])
             conf = [h for h in hits if h[3] is not None and h[3] > 1.4]
             if conf:
                 state['confirmes'].append([gid, title, conf])
             log.write(f'{gid}\t{key.size}\t{max(best):.2f}\t{title}\t{hits}{"  <<< CONFIRMÉ" if conf else ""}\n')
             log.flush()
-            if len(state['faits']) % 20 == 0:
-                json.dump(state, open(STATE, 'w'))
+            json.dump(state, open(STATE, 'w'))  # après chaque livre : pas de doublon à la reprise
     json.dump(state, open(STATE, 'w'))
     print(f'fini : {len(state["faits"])} livres, confirmés : {state["confirmes"]} [{time.time() - t0:.0f} s]')
 
