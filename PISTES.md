@@ -61,3 +61,8 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
   Débit ≈ 550 livres/h : la limite de 20 h tombera vers 11 000 livres ; reprise de 3-4 h à faire approuver par la personne.
   → E27 sur ces 5 candidats : score de déchiffrement −1,70 à −1,76, égal à celui d'un alignement aléatoire du même livre
     (−1,68 à −1,78) ; aucun mot lisible : tous du bruit.
+- 22/12, 22 h 11 heure locale : l'ordinateur GPU s'est arrêté (plantage du pilote graphique, cause non établie : le
+  balayage n'utilise que ~0,2 s de GPU par livre, mais un jeu tourne aussi sur la carte). Reprise à 22 h 34, état JSON
+  intact (1 658 livres, 9 échecs, 387 à vérifier, 0 confirmé). Journal texte : 274 octets nuls à la fin (retirer \0).
+  Option si les plantages se répètent : balayer sur le processeur de cette machine (12 cœurs, numpy multiprocessus) ; le
+  débit est limité par le téléchargement (~6 s/livre), qu'un calcul CPU parallèle suit sans peine (~2-3 s/livre).
