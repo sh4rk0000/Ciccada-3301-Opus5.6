@@ -16,11 +16,12 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
    suivi d'une tentative de déchiffrement (méthode E22) avant toute annonce.
 2. **[À FAIRE] Intégrer E21** (clé en lettres latines) et **E24** (variantes d'alignement, agent) dans `RAPPORT.md`,
    puis les ajouter à `tout_lancer.sh` (E21 et E25 sont longues : les signaler comme optionnelles).
-3. **[À FAIRE] Clé-livre et paire ᛞᛄᚢ•ᛒᛖᛁ** : si un livre est la clé, les deux occurrences (p27-32 runes 28-33,
-   p54-55 runes 302-307) imposent que la clé transformée ait les mêmes 5 incréments aux deux endroits. Écrire un
-   filtre rapide pour les livres du balayage (positions où la condition est satisfaite) et le croiser avec E25.
-4. **[À FAIRE] Archive Cicada** (`/home/user/archive/cicada3301`, clone partiel) : récupérer d'autres textes signés
-   ou cités par Cicada (poèmes, chansons « Instar emergence », « 761 ») et les passer au test par regroupement.
+3. **[CONDITIONNEL] Clé-livre et paire ᛞᛄᚢ•ᛒᛖᛁ** : à n'utiliser que si un livre passe le test sur p27-32.
+   Même clair aux deux occurrences ⇒ mêmes lettres de clé : livre[o1+29..33] = livre[o2+303..307]. Une fois o1 trouvé
+   sur p27-32 (section entière, 1 433 runes : z ≈ 20 attendu), les o2 possibles sont les rares occurrences de ce
+   5-gramme : p54-55 se vérifie alors à décalages FIXÉS D'AVANCE, sans biais de sélection (contrairement à E20b).
+4. **[RÉGLÉ] Archive Cicada** : les textes signés de Cicada sont courts (< 2 000 runes) ; utilisés comme clé ils se
+   répéteraient (clé périodique de période ≤ 2 000), ce qu'exclut E12 quelles que soient les substitutions.
 5. **[À FAIRE] Nettoyage final** : relancer `tout_lancer.sh` (sans E25), vérifier la reproductibilité, rédiger
    une synthèse finale lisible dans `RAPPORT.md` (et proposer à l'utilisatrice une page web du rapport).
 
@@ -29,3 +30,5 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
 - 22/12, 16 h : mise en place. E20 (22 livres) négatif ; E20b : vérification par moitiés invalide (5/12 sur du bruit) ;
   E22 corrigé : candidats de p54-55 au niveau du bruit ; E23 : aucun générateur naturel pour 1/151 ;
   E25 testé sur 2 livres (occultisme) : rien. E21 et E24 tournent encore.
+- 22/12, 16 h 30 : tâche planifiée créée (réveil toutes les 3 h jusqu'au 29/12). Lot E25 n° 1 lancé (400 livres,
+  2 processus, 110 min). Tâches 3 et 4 réexaminées : 4 réglée par E12, 3 conditionnelle.
