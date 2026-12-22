@@ -1,0 +1,18 @@
+
+--- CONTRÔLE POSITIF : chaîne, clé remise à une valeur fixe au début de chaque mot
+  c selon la position dans le mot      χ² =    73.3 (ddl  84), p = 0.793
+  c selon la longueur du mot           χ² =    90.3 (ddl  84), p = 0.301
+  Δc selon la position dans le mot     χ² =  1717.8 (ddl  81), p = 6.25e-305
+  Δc : frontière de mot ou non         χ² =  1674.9 (ddl  27), p = 0
+
+--- CONTRÔLE NÉGATIF : chaîne à clé uniforme
+  c selon la position dans le mot      χ² =    82.5 (ddl  84), p = 0.524
+  c selon la longueur du mot           χ² =    55.1 (ddl  84), p = 0.994
+  Δc selon la position dans le mot     χ² =   107.7 (ddl  81), p = 0.0254
+  Δc : frontière de mot ou non         χ² =    40.4 (ddl  27), p = 0.0471
+
+--- LIBER PRIMUS (9 sections non résolues)
+  c selon la position dans le mot      χ² =    64.7 (ddl  84), p = 0.942
+  c selon la longueur du mot           χ² =    80.8 (ddl  84), p = 0.577
+  Δc selon la position dans le mot     χ² =   102.1 (ddl  84), p = 0.0877
+  Δc : frontière de mot ou non         χ² =    26.4 (ddl  28), p = 0.552

@@ -157,6 +157,14 @@ du vocabulaire** (Guerre et Paix + clair LP résolu, 6 609 mots), alors qu'aucun
 de sorte qu'un seul aurait été remarquable. (Le témoin positif sur les titres résolus valide la chaîne de traitement ;
 il n'est pas indépendant, car ces mots sont dans le vocabulaire.)
 
+## 14. Le chiffre ignore les mots — E14 (négatif)
+
+Lois de c et de Δc selon la position dans le mot, la longueur du mot et la frontière de mot (χ² de contingence).
+- Témoin positif (chaîne dont la clé est remise à une valeur fixe en début de mot) : p ≈ 10⁻³⁰⁵.
+- Liber Primus : p = 0,94 ; 0,58 ; 0,09 ; 0,55. **La clé ne redémarre pas et ne change pas de règle aux mots** ;
+  les séparateurs sont simplement recopiés. Les 29 runes sont uniformes (χ² p = 0,55) et ᚠ n'est pas en excès
+  (458 pour 447 attendues) : la convention des « interruptions » des pages résolues ne se voit pas ici.
+
 ## Bilan
 
 Le chiffré se comporte comme un **masque jetable** (aucune structure à aucun ordre) avec une seule
