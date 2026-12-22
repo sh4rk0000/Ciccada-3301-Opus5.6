@@ -1,0 +1,116 @@
+== 0. Contrôle : les séparateurs de mots sont conservés par le chiffre (pages résolues)
+  0_warning              45 mots chiffrés /   45 mots clairs → suites de longueurs identiques : True
+  0_welcome             124 mots chiffrés /  124 mots clairs → suites de longueurs identiques : True
+  0_wisdom               24 mots chiffrés /   24 mots clairs → suites de longueurs identiques : True
+  0_koan_1              206 mots chiffrés /  206 mots clairs → suites de longueurs identiques : True
+  0_loss_of_divinity    181 mots chiffrés /  181 mots clairs → suites de longueurs identiques : True
+  jpg107-167             85 mots chiffrés /   85 mots clairs → suites de longueurs identiques : True
+  jpg229                 18 mots chiffrés /   18 mots clairs → suites de longueurs identiques : True
+  p56_an_end             25 mots chiffrés /   25 mots clairs → suites de longueurs identiques : True
+  p57_parable            20 mots chiffrés /   20 mots clairs → suites de longueurs identiques : True
+  → 9/9 sections identiques : la longueur des mots chiffrés = longueur des mots clairs (sur les pages résolues, aucune insertion).
+
+== 1. Distributions des longueurs de mots (en %, classes 1..14, 15+)
+corpus                   mots   moy      1     2     3     4     5     6     7     8     9    10    11    12    13    14   15+
+chiffré non résolu       2896  4.47    2.9  15.5  24.9  17.7  10.9   8.8   7.5   5.4   2.7   1.8   1.1   0.6   0.1   0.1   0.0
+  p0-2                    158  4.61    3.2  17.7  22.8  12.7   8.2  11.4  10.8   5.7   3.8   2.5   1.3   0.0   0.0   0.0   0.0
+  p3-7                    255  4.49    3.1  12.5  26.7  19.2   8.2  12.5   7.1   4.3   2.4   2.0   0.8   1.2   0.0   0.0   0.0
+  p8-14                   383  4.51    2.9  14.6  25.1  19.1  10.4   9.1   6.8   4.2   3.7   1.0   1.8   0.8   0.3   0.3   0.0
+  p15-22                  437  4.35    4.1  16.9  23.8  17.2  11.2   8.5   7.3   6.4   1.1   1.4   0.9   0.9   0.2   0.0   0.0
+  p23-26                  224  4.56    2.2  14.7  23.7  18.8  10.3   8.5  10.3   5.4   3.1   2.7   0.0   0.0   0.0   0.4   0.0
+  p27-32                  326  4.40    3.7  15.6  25.5  17.5  12.3   7.1   7.4   4.0   2.8   1.8   1.5   0.9   0.0   0.0   0.0
+  p33-39                  378  4.44    2.4  16.4  25.4  15.9  13.0   8.2   6.9   5.0   3.4   2.1   0.8   0.5   0.0   0.0   0.0
+  p40-53                  669  4.50    1.9  15.1  25.4  19.1  10.9   7.9   7.0   6.3   2.7   1.6   1.2   0.4   0.1   0.1   0.0
+  p54-55                   66  4.67    3.0  16.7  21.2  13.6  13.6  12.1   4.5   9.1   0.0   3.0   1.5   0.0   1.5   0.0   0.0
+clair LP résolu           728  4.09    3.7  24.0  23.9  17.2   7.7   8.8   6.2   3.3   2.3   1.2   0.7   0.3   0.3   0.1   0.3
+Guerre et Paix         572155  4.14    3.7  22.7  23.6  15.4  10.1   8.8   6.2   4.4   2.5   1.3   0.6   0.3   0.2   0.1   0.0
+
+Guerre et Paix, 190 tranches de 3000 mots (variabilité naturelle d'un même texte) :
+  moyenne     : min 3.85  médiane 4.13  max 4.48  (σ = 0.118)
+  % 1 rune    : min 1.5  médiane 3.7  max 7.0
+  % 2 runes   : min 18.5  médiane 22.5  max 31.3
+  % 8+ runes  : min 5.6  médiane 9.3  max 15.3
+  chiffré     : moyenne 4.47, 1 rune 2.9 %, 2 runes 15.5 %, 8+ 11.8 %
+  clair LP    : moyenne 4.09, 1 rune 3.7 %, 2 runes 24.0 %, 8+ 8.5 %
+  tranches de G&P avec moyenne ≥ 4.47 : 1/190
+  écart du chiffré à la moyenne G&P : +2.8 σ_tranche (σ ramené à 2896 mots = 0.120)
+
+Hétérogénéité des longueurs entre les 9 sections non résolues : χ² = 45.9 (ddl 64), p = 0.958
+  même χ² pour 9 blocs consécutifs de G&P de mêmes tailles (200 tirages) : médiane 100.8, 95e centile 153.8 ; fraction ≥ chiffré : 1.00
+
+== 2. Ajustement des modèles sur la distribution du chiffré (2 896 mots, classes 1..15+)
+  (la meilleure tranche est choisie parmi 190 : sa p-valeur est optimiste — effet de sélection ; moyenne de cette tranche = 4.24)
+
+  r̂ obtenu en ajustant chaque tranche de G&P (texte non chiffré !) sur la base « clair LP » :
+    min 0.000  médiane 0.030  95e centile 0.054  max 0.083 ; r̂ du chiffré = 0.104 ; tranches avec r̂ ≥ chiffré : 0/190
+
+  Mots de 1 rune :
+    clair LP : 27/728 = 3.7 % ; runes : A×19, I×8
+    chiffré  : 83/2896 = 2.9 % ; G&P : 3.7 %
+    runes des mots d'une rune dans le chiffré : Y×5, M×5, I×5, T×5, P×5, EA×4, N×4, H×4, W×4, U×3, NG×3, TH×3, O×3, G×3, J×3, D×3, B×3, R×3, OE×3, S×2, A×2, L×2, F×1, IO×1, X×1, AE×1, E×1, EO×1
+    nombre de runes distinctes : 28 (attendu si clé ~uniforme sur 83 mots : 27.4)
+    attendu sous « clair LP tel quel (H_reg) » :  107.1
+    attendu sous « clair LP + ins. binomiale r » :   95.9
+    attendu sous « clair LP + ins. Poisson λ » :   70.4
+    attendu sous « clair LP + ins. doublet r=1/29 » :  107.1
+    attendu sous « clair LP + ins. interne r libre » :  107.1
+
+== Tableau des modèles (observé : chiffré non résolu, 2 896 mots)
+modèle                                     param log-vrais.       χ²  ddl p (χ² asympt.) p (bootstrap)
+clair LP tel quel (H_reg)                   —       -6258.5    232.8   13       2.36e-42         0.007
+clair LP + ins. binomiale r               0.1044    -6195.8     92.2   13       5.36e-14         0.007
+clair LP + ins. Poisson λ                 0.4209    -6171.3     52.7   13       1.03e-06         0.120
+clair LP + ins. doublet r=1/29            0.0345    -6231.9    169.3   14       9.39e-29         0.003
+clair LP + ins. interne r libre           0.1100    -6213.4    125.4   13       1.73e-20         0.003
+G&P global tel quel                         —       -6209.8    135.4   13       1.78e-22         0.010
+G&P global + ins. binomiale r             0.0758    -6180.6     75.6   13       7.44e-11         0.010
+G&P global + ins. Poisson λ               0.3412    -6159.4     37.7   12       1.73e-04         0.010
+G&P meilleure tranche #169 telle quelle     —       -6188.7     98.2   13       3.73e-15         0.003
+G&P tranche #169 + ins. binomiale         0.0561    -6168.8     51.0   13       2.01e-06         0.007
+  (p asymptotique : la base est traitée comme exacte ; p bootstrap : l'incertitude d'échantillonnage de la base est propagée — c'est la plus honnête pour la base « clair LP » de 728 mots. Résolution bootstrap ≈ 1/301.)
+
+== 3. Contrôles positif (r = 0,10) et négatif (r = 0)
+  source clair LP r vrai = 0.10 → r̂ moyen 0.095  (σ 0.014, min 0.068, max 0.127, 40 essais)
+  source clair LP r vrai = 0.00 → r̂ moyen 0.002  (σ 0.003, min 0.000, max 0.011, 40 essais)
+  source G&P      r vrai = 0.10 → r̂ moyen 0.086  (σ 0.019, min 0.045, max 0.117, 40 essais)
+  source G&P      r vrai = 0.00 → r̂ moyen 0.004  (σ 0.008, min 0.000, max 0.038, 40 essais)
+  contrôle de registre : tranche de G&P SANS insertion, base clair LP → r̂ médian 0.030 (le modèle « voit » des insertions qui n'existent pas dès que le registre change)
+
+== 4. Test croisé avec le déficit de doublets
+  doublets internes aux mots : 63 observés sur 10060 paires (attendu au hasard 346.9)
+  doublets dans le flux complet : 86 sur 12947 paires (attendu 446.4)
+  doublets « manquants » (flux complet) ≈ 360
+  runes « en trop » si la base est le clair LP (moyenne 4.09) : 12956 - 2896×4.09 ≈ 1105
+  → si chaque doublet évité coûtait une rune insérée, l'insertion expliquerait 360/1105 = 33 % de l'allongement ; allongement prédit = 0.124 rune/mot (observé 0.382).
+  prédiction « mots d'une rune » : anti-doublet interne → inchangés (3.7 % attendus) ; insertion générale r̂=0.104 → 3.3 % ; observé 2.9 %
+  prédiction « absence totale » : une insertion systématique anti-doublet laisserait 0 doublet ; il en reste 86 (19% du hasard) → au mieux mécanisme partiel/probabiliste.
+  taux de doublets internes par longueur de mot (chiffré) :
+    longueur 2- 3 :  11 doublets /  1888 paires = 0.0058 (hasard 0.0345)
+    longueur 4- 5 :  18 doublets /  2807 paires = 0.0064 (hasard 0.0345)
+    longueur 6- 7 :  15 doublets /  2576 paires = 0.0058 (hasard 0.0345)
+    longueur 8-30 :  19 doublets /  2789 paires = 0.0068 (hasard 0.0345)
+
+== 5. Répétitions de mots entiers dans le chiffré (même suite de runes, longueur ≥ 3)
+  Σp² des runes du chiffré = 0.03455 (1/29 = 0.03448)
+    ℓ  mots paires obs.   attendu   répétitions
+    3   720          17    10.678   G-I-TH @ p0-2:117, p33-39:298; EO-D-EO @ p3-7:23, p23-26:163; EA-R-EO @ p8-14:14, p23-26:183, p27-32:211; B-M-NG @ p8-14:73, p40-53:281; L-T-I @ p8-14:188, p40-53:430; IO-C-X @ p8-14:366, p15-22:391; S-E-O @ p15-22:118, p40-53:213; U-NG-O @ p15-22:119, p33-39:235; I-AE-OE @ p15-22:349, p33-39:257; IO-E-O @ p15-22:425, p23-26:30; D-J-U @ p27-32:5, p54-55:64; B-E-I @ p27-32:6, p54-55:65; U-G-EA @ p27-32:99, p27-32:198; O-OE-O @ p40-53:35, p40-53:210; Y-L-O @ p40-53:338, p40-53:609
+    4   513           0     0.187   
+    5   317           0     0.002   
+    6   256           0     0.000   
+    7   216           0     0.000   
+    8   156           0     0.000   
+    9    78           0     0.000   
+   10    52           0     0.000   
+   11    32           0     0.000   
+   12    18           0     0.000   
+   13     4           0     0.000   
+  total ℓ≥3 : 17 paires observées, 10.87 attendues (Poisson : p(X ≥ obs) = 0.051)
+  référence : le clair LP résolu (728 mots) contient 1214 paires de mots ≥ 3 runes identiques (langue naturelle) ; un chiffre à clé apériodique les détruit.
+
+== 5b. Répétitions de PAIRES de mots consécutifs (même runes, même découpage)
+  paires de mots consécutifs répétées : 1 ; attendu par hasard : 1.34e-02
+    « D-J-U • B-E-I » (6 runes) :
+       p27-32 mots 5-6, rune 28 de la section (longueur 1433)
+       p54-55 mots 64-65, rune 302 de la section (longueur 308)
+  → P(au moins une paire répétée | hasard) ≈ 0.013 toutes longueurs confondues ; pour le seul couple (3,3) : 183 paires, attendu 2.8e-05.
+     Suggestif (p ≈ 1 %, test a posteriori) : même clair + même portion de clé, ou bloc recopié ; piste à creuser, pas une preuve.
