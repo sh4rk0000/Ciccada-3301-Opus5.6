@@ -177,6 +177,16 @@ Lois de c et de Δc selon la position dans le mot, la longueur du mot et la fron
   les séparateurs sont simplement recopiés. Les 29 runes sont uniformes (χ² p = 0,55) et ᚠ n'est pas en excès
   (458 pour 447 attendues) : la convention des « interruptions » des pages résolues ne se voit pas ici.
 
+## 15. Flux « page 56 » avec interruptions inconnues — E15 (négatif)
+
+Sur les pages résolues, Cicada laisse passer un sous-ensemble de ᚠ sans consommer de clé ; le banc E11 ne
+testait que « aucune » ou « toutes ». Recherche exacte du meilleur sous-ensemble par programmation dynamique
+(Viterbi sur l'état « nombre d'interruptions prises », score bigrammes), pour 7 flux (q − 1 comme la page 56,
+q, q + 1, φ(n), n, n², Fibonacci), les deux sens, avec et sans atbash, décalages 0..199.
+- Témoin positif (clair LP chiffré façon page 56, 40 % des ᚠ en interruptions, décalage 37) : retrouvé au bon
+  décalage, score −1,29 (anglais) contre −2,78 pour le bruit.
+- Liber Primus : meilleur score par section entre −2,64 et −2,76, **niveau du bruit partout**.
+
 ## Bilan
 
 **Ce qui est établi.** Le chiffré des pages non résolues ne présente aucune structure : runes uniformes,
@@ -185,7 +195,8 @@ comporte comme un **masque jetable**, avec une seule anomalie : un doublet n'est
 fois sur 151, indépendamment du clair (E1-E3). Cela impose une clé **dépendante du chiffré** ; le modèle
 « en chaîne » c_i = c_{i−1} + s_i est le seul de ceux testés qui reproduit toute l'empreinte.
 
-**Ce qui est exclu** (chaque fois avec témoin positif) : les chiffres historiques de Cicada (206 variantes),
+**Ce qui est exclu** (chaque fois avec témoin positif) : les chiffres historiques de Cicada (206 variantes,
+plus les flux « page 56 » avec n'importe quel sous-ensemble d'interruptions),
 27 familles de clés mathématiques, les clés périodiques ≤ 2 000, les chiffres auto-synchronisants m ≤ 3,
 le saut de clé sur collision, la « lettre fantôme », une clé qui redémarre par mot, phrase, ligne, page ou chapitre.
 

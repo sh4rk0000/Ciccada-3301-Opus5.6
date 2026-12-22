@@ -1,0 +1,17 @@
+== Contrôle positif (clair LP résolu, flux q − 1, 40 % des ᚠ en interruptions, décalage 37)
+   q−1 (page 56) −        meilleur décalage  37 : score -1.288
+   q −                    meilleur décalage  77 : score -2.767
+   q +                    meilleur décalage  36 : score -2.777
+   q−1 (page 56) +        meilleur décalage 169 : score -2.781
+   bruit uniforme, même recherche : score max -2.804
+
+== Pages non résolues (score par rune ; anglais ≈ score du contrôle, bruit ≈ score du bruit)
+  p0-2    meilleur : q+1 −                    décalage  58 score -2.658   (2e : q − atbash -2.667)
+  p3-7    meilleur : q+1 − atbash             décalage 152 score -2.702   (2e : q − atbash -2.716)
+  p8-14   meilleur : φ(n) −                   décalage  74 score -2.723   (2e : q+1 + -2.724)
+  p15-22  meilleur : q−1 (page 56) +          décalage 123 score -2.718   (2e : q+1 − atbash -2.721)
+  p23-26  meilleur : q+1 + atbash             décalage 122 score -2.683   (2e : q−1 (page 56) + atbash -2.683)
+  p27-32  meilleur : q+1 − atbash             décalage 185 score -2.726   (2e : q+1 + atbash -2.730)
+  p33-39  meilleur : q + atbash               décalage 152 score -2.763   (2e : q−1 (page 56) − atbash -2.768)
+  p40-53  meilleur : q+1 −                    décalage 116 score -2.726   (2e : q − -2.736)
+  p54-55  meilleur : q+1 + atbash             décalage 133 score -2.636   (2e : φ(n) + atbash -2.640)
