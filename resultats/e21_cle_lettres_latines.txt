@@ -7,3 +7,115 @@ contrôle positif M2 : décalage 2222 (attendu 2222), z = 13.0
   p15-22  M1: z max 6.5 (Bible King James) | M2: z max 6.5 (Platon, La République)
   p23-26  M1: z max 6.4 (Platon, La République) | M2: z max 6.9 (Carus, Gospel of Buddha)
   p27-32  M1: z max 6.8 (Bible King James) | M2: z max 6.4 (Marc Aurèle, Meditations)
+  p33-39  M1: z max 6.8 (Thoreau, Walden) | M2: z max 7.0 (Platon, La République)
+  p40-53  M1: z max 7.1 (Whitman, Leaves of Grass) | M2: z max 6.2 (Kant, Critique of Pure Reason)
+  p54-55  M1: z max 6.6 (Machiavel, Le Prince) | M2: z max 6.6 (The Kybalion)
+
+== Vérification des 105 candidats z > 6
+  p0-2    M2 Whitman, Leaves of Grass               o=  238235 z=7.4 → suivant 1.069 (non reproduit)
+  p8-14   M1 Nietzsche, Zarathustra                 o=  419966 z=7.2 → suivant 0.930 (non reproduit)
+  p0-2    M1 Bible King James                       o= 3081089 z=7.1 → suivant 1.047 (non reproduit)
+  p40-53  M1 Whitman, Leaves of Grass               o=  486122 z=7.1 → suivant 0.974 (non reproduit)
+  p33-39  M2 Platon, La République                  o=  551417 z=7.0 → suivant 0.985 (non reproduit)
+  p3-7    M2 Bible King James                       o= 1582789 z=7.0 → suivant 0.967 (non reproduit)
+  p23-26  M2 Carus, Gospel of Buddha                o=  258759 z=6.9 → suivant 0.886 (non reproduit)
+  p27-32  M1 Bible King James                       o= 1743706 z=6.8 → suivant 0.973 (non reproduit)
+  p27-32  M1 Spinoza, Ethics                        o=  317507 z=6.8 → suivant 0.981 (non reproduit)
+  p33-39  M1 Thoreau, Walden                        o=  398548 z=6.8 → suivant 1.046 (non reproduit)
+  p0-2    M1 Thoreau, Walden                        o=   81553 z=6.7 → suivant 1.098 (non reproduit)
+  p3-7    M2 Boèce, Consolation of Philosophy       o=   51198 z=6.7 → suivant 1.019 (non reproduit)
+  p3-7    M1 Hesse, Siddhartha                      o=   18492 z=6.7 → suivant 0.941 (non reproduit)
+  p8-14   M1 Boèce, Consolation of Philosophy       o=  154940 z=6.7 → suivant 0.952 (non reproduit)
+  p3-7    M2 Hesse, Siddhartha                      o=   59601 z=6.6 → suivant 1.025 (non reproduit)
+  p54-55 M1 Machiavel, Le Prince o=125724 z=6.6 : section trop courte
+  p54-55 M1 Bible King James o=2519934 z=6.6 : section trop courte
+  p54-55 M2 The Kybalion o=115933 z=6.6 : section trop courte
+  p40-53  M1 Sun Tzu, Art of War                    o=   89777 z=6.5 → suivant 0.959 (non reproduit)
+  p15-22  M1 Bible King James                       o= 1851081 z=6.5 → suivant 0.984 (non reproduit)
+  p15-22  M2 Platon, La République                  o=  690540 z=6.5 → suivant 0.873 (non reproduit)
+  p15-22  M2 Spinoza, Ethics                        o=  219517 z=6.5 → suivant 1.008 (non reproduit)
+  p33-39  M1 Sun Tzu, Art of War                    o=   33737 z=6.5 → suivant 1.012 (non reproduit)
+  p40-53  M1 Upanishads (Paramananda)               o=    6020 z=6.5 → suivant 0.937 (non reproduit)
+  p15-22  M2 Blake, Marriage of Heaven and Hell     o=   10039 z=6.5 → suivant 0.994 (non reproduit)
+  p8-14   M1 The Mabinogion                         o=  364033 z=6.5 → suivant 0.912 (non reproduit)
+  p8-14   M2 Dante, Divine Comedy (Longfellow)      o=  453610 z=6.5 → suivant 0.954 (non reproduit)
+  p33-39  M2 Spinoza, Ethics                        o=   66765 z=6.5 → suivant 0.919 (non reproduit)
+  p0-2    M2 Nietzsche, Zarathustra                 o=  152179 z=6.4 → suivant 0.846 (non reproduit)
+  p3-7    M2 Whitman, Leaves of Grass               o=  334245 z=6.4 → suivant 0.961 (non reproduit)
+  p8-14   M2 Machiavel, Le Prince                   o=   55432 z=6.4 → suivant 1.024 (non reproduit)
+  p0-2    M2 The Mabinogion                         o=  335753 z=6.4 → suivant 0.895 (non reproduit)
+  p27-32  M2 Marc Aurèle, Meditations               o=  129766 z=6.4 → suivant 0.999 (non reproduit)
+  p54-55 M1 The Kybalion o=99416 z=6.4 : section trop courte
+  p15-22  M2 The Mabinogion                         o=  110577 z=6.4 → suivant 1.053 (non reproduit)
+  p54-55 M2 The Mabinogion o=279127 z=6.4 : section trop courte
+  p54-55 M2 Nietzsche, Zarathustra o=440079 z=6.4 : section trop courte
+  p23-26  M1 Platon, La République                  o=  287796 z=6.4 → suivant 0.939 (non reproduit)
+  p3-7    M2 Kant, Critique of Pure Reason          o=  240763 z=6.4 → suivant 1.068 (non reproduit)
+  p54-55 M2 Bible King James o=2241894 z=6.4 : section trop courte
+  p0-2    M1 Marc Aurèle, Meditations               o=  306706 z=6.4 → suivant 1.055 (non reproduit)
+  p3-7    M1 Thoreau, Walden                        o=  168491 z=6.4 → suivant 1.054 (non reproduit)
+  p33-39  M2 Kant, Critique of Pure Reason          o=  850410 z=6.4 → suivant 1.029 (non reproduit)
+  p54-55 M2 Kant, Critique of Pure Reason o=526159 z=6.4 : section trop courte
+  p8-14   M2 Thoreau, Walden                        o=   62578 z=6.3 → suivant 0.929 (non reproduit)
+  p3-7    M1 Kant, Critique of Pure Reason          o=  481857 z=6.3 → suivant 1.005 (non reproduit)
+  p33-39  M2 Carus, Gospel of Buddha                o=  227322 z=6.3 → suivant 1.027 (non reproduit)
+  p54-55 M1 Nietzsche, Zarathustra o=247068 z=6.3 : section trop courte
+  p23-26  M2 Bible King James                       o= 2026616 z=6.3 → suivant 1.066 (non reproduit)
+  p33-39  M2 Bible King James                       o= 2391116 z=6.3 → suivant 0.964 (non reproduit)
+  p27-32  M1 Emerson, Essays (recueil)              o=  375832 z=6.3 → suivant 1.080 (non reproduit)
+  p8-14   M2 Blake, Songs of Innocence and Experience o=   12665 z=6.3 → suivant 1.005 (non reproduit)
+  p23-26  M2 Thomas a Kempis, Imitation of Christ   o=  157127 z=6.3 → suivant 0.937 (non reproduit)
+  p54-55 M2 Boèce, Consolation of Philosophy o=40781 z=6.3 : section trop courte
+  p8-14   M2 Bible King James                       o= 2800226 z=6.2 → suivant 1.034 (non reproduit)
+  p54-55 M1 Marc Aurèle, Meditations o=123452 z=6.2 : section trop courte
+  p3-7    M1 Bible King James                       o= 2947565 z=6.2 → suivant 0.880 (non reproduit)
+  p27-32  M2 Bible King James                       o= 2985949 z=6.2 → suivant 0.932 (non reproduit)
+  p3-7    M2 Thoreau, Walden                        o=  406019 z=6.2 → suivant 1.157 (non reproduit)
+  p27-32  M1 Whitman, Leaves of Grass               o=   32142 z=6.2 → suivant 1.030 (non reproduit)
+  p15-22  M2 Nietzsche, Zarathustra                 o=   35658 z=6.2 → suivant 1.205 (non reproduit)
+  p54-55 M2 Milton, Paradise Lost o=169939 z=6.2 : section trop courte
+  p27-32  M1 Platon, La République                  o=  229526 z=6.2 → suivant 1.031 (non reproduit)
+  p8-14   M2 The Kybalion                           o=  149826 z=6.2 → suivant 1.042 (non reproduit)
+  p15-22  M2 The Kybalion                           o=   39009 z=6.2 → suivant 0.932 (non reproduit)
+  p15-22  M1 Platon, La République                  o=  150931 z=6.2 → suivant 0.918 (non reproduit)
+  p40-53  M2 Kant, Critique of Pure Reason          o=  788343 z=6.2 → suivant 1.066 (non reproduit)
+  p0-2    M1 Kant, Critique of Pure Reason          o=  127155 z=6.2 → suivant 1.025 (non reproduit)
+  p15-22  M2 Dante, Divine Comedy (Longfellow)      o=  151209 z=6.2 → suivant 1.033 (non reproduit)
+  p8-14   M1 Whitman, Leaves of Grass               o=  204155 z=6.2 → suivant 0.961 (non reproduit)
+  p3-7    M2 Sun Tzu, Art of War                    o=  196160 z=6.2 → suivant 1.092 (non reproduit)
+  p54-55 M1 Thomas a Kempis, Imitation of Christ o=32271 z=6.2 : section trop courte
+  p0-2    M1 Descartes, Discourse on Method         o=    2769 z=6.2 → suivant 1.018 (non reproduit)
+  p15-22  M1 Kant, Critique of Pure Reason          o=  940835 z=6.2 → suivant 1.023 (non reproduit)
+  p23-26  M1 Bible King James                       o=  386463 z=6.1 → suivant 1.138 (non reproduit)
+  p3-7    M1 Platon, La République                  o=  728736 z=6.1 → suivant 0.812 (non reproduit)
+  p33-39  M2 Sun Tzu, Art of War                    o=    7194 z=6.1 → suivant 0.988 (non reproduit)
+  p40-53  M1 Marc Aurèle, Meditations               o=  299325 z=6.1 → suivant 0.949 (non reproduit)
+  p15-22  M2 Bible King James                       o= 2715190 z=6.1 → suivant 0.895 (non reproduit)
+  p40-53  M1 Milton, Paradise Lost                  o=  308764 z=6.1 → suivant 1.040 (non reproduit)
+  p54-55 M2 Emerson, Nature o=27129 z=6.1 : section trop courte
+  p0-2    M1 Machiavel, Le Prince                   o=   38657 z=6.1 → suivant 1.012 (non reproduit)
+  p8-14   M1 Bible King James                       o= 1441813 z=6.1 → suivant 1.042 (non reproduit)
+  p0-2    M2 Bible King James                       o= 1929517 z=6.1 → suivant 0.934 (non reproduit)
+  p33-39  M1 Kant, Critique of Pure Reason          o=  495789 z=6.1 → suivant 1.062 (non reproduit)
+  p8-14   M1 Emerson, Essays (recueil)              o=  254337 z=6.1 → suivant 1.054 (non reproduit)
+  p0-2    M1 Milton, Paradise Lost                  o=   75670 z=6.1 → suivant 0.994 (non reproduit)
+  p27-32  M2 The Kybalion                           o=   59457 z=6.1 → suivant 1.020 (non reproduit)
+  p27-32  M2 The Mabinogion                         o=   80914 z=6.1 → suivant 0.909 (non reproduit)
+  p15-22  M2 Liber AL vel Legis                     o=    9452 z=6.1 → suivant 0.997 (non reproduit)
+  p54-55 M2 Dante, Divine Comedy (Longfellow) o=324179 z=6.1 : section trop courte
+  p8-14   M1 Marc Aurèle, Meditations               o=  131942 z=6.1 → suivant 0.933 (non reproduit)
+  p23-26  M1 Kant, Critique of Pure Reason          o=  780975 z=6.1 → suivant 0.950 (non reproduit)
+  p33-39  M1 Emerson, Essays (Self-Reliance)        o=  320155 z=6.1 → suivant 0.967 (non reproduit)
+  p8-14   M2 Whitman, Leaves of Grass               o=  186619 z=6.0 → suivant 1.078 (non reproduit)
+  p15-22  M2 Whitman, Leaves of Grass               o=   37900 z=6.0 → suivant 1.005 (non reproduit)
+  p54-55 M2 Thomas a Kempis, Imitation of Christ o=176180 z=6.0 : section trop courte
+  p0-2    M1 Bhagavad Gita (Arnold)                 o=   25085 z=6.0 → suivant 1.058 (non reproduit)
+  p27-32  M1 Thoreau, Walden                        o=  343341 z=6.0 → suivant 1.047 (non reproduit)
+  p33-39  M2 Thomas a Kempis, Imitation of Christ   o=  182379 z=6.0 → suivant 0.918 (non reproduit)
+  p54-55 M1 Carus, Gospel of Buddha o=275533 z=6.0 : section trop courte
+  p8-14   M2 Kant, Critique of Pure Reason          o=  981350 z=6.0 → suivant 0.940 (non reproduit)
+  p23-26  M2 Descartes, Discourse on Method         o=   19898 z=6.0 → suivant 0.996 (non reproduit)
+  p8-14   M1 Thoreau, Walden                        o=  304212 z=6.0 → suivant 0.855 (non reproduit)
+  p54-55 M1 Upanishads (Paramananda) o=14859 z=6.0 : section trop courte
+
+Confirmés : 0

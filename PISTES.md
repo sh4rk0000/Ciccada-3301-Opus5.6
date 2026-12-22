@@ -14,8 +14,8 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
    État : `resultats/e25_etat.json` (reprise automatique) ; journal ligne à ligne : `resultats/e25_balayage_gutenberg.txt`.
    Un livre « CONFIRMÉ » (IoC regroupé > 1,4 sur la fenêtre suivante) doit être revérifié sur toutes les sections et
    suivi d'une tentative de déchiffrement (méthode E22) avant toute annonce.
-2. **[À FAIRE] Intégrer E21** (clé en lettres latines ; E24 intégré le 22/12) dans `RAPPORT.md`,
-   puis les ajouter à `tout_lancer.sh` (E21 et E25 sont longues : les signaler comme optionnelles).
+2. **[FAIT] E21 et E24 intégrés** dans `RAPPORT.md` (22/12). Reste à les ajouter à `tout_lancer.sh` lors du nettoyage final
+   (E21 et E25 sont longues : les signaler comme optionnelles).
 3. **[CONDITIONNEL] Clé-livre et paire ᛞᛄᚢ•ᛒᛖᛁ** : à n'utiliser que si un livre passe le test sur p27-32.
    Même clair aux deux occurrences ⇒ mêmes lettres de clé : livre[o1+29..33] = livre[o2+303..307]. Une fois o1 trouvé
    sur p27-32 (section entière, 1 433 runes : z ≈ 20 attendu), les o2 possibles sont les rares occurrences de ce
@@ -33,3 +33,4 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
 - 22/12, 16 h 30 : tâche planifiée créée (réveil toutes les 3 h jusqu'au 29/12). Lot E25 n° 1 lancé (400 livres,
   2 processus, 110 min). Tâches 3 et 4 réexaminées : 4 réglée par E12, 3 conditionnelle.
 - 22/12, 17 h : E24 intégré (négatif, 0/72). E25 : 21 livres, 0 confirmé. E21 : 4 sections sur 9, bruit.
+- 22/12, 17 h 45 : E21 terminé et intégré (négatif, 0/87).

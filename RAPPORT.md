@@ -264,6 +264,14 @@ acrostiche (première lettre de chaque mot), somme gématrique par mot ; redéma
 - Liber Primus : z max ≤ 7,3 (niveau du bruit) ; **0 sur 72 candidats vérifiables reproduit** (IoC 0,86 à 1,30 sur la
   fenêtre suivante, contre ≈ 1,7) ; le décalage 0 ne ressort jamais (z ≤ 3,2).
 
+## 24. Clé-livre lue en lettres latines — E21 (négatif)
+
+Les tests E17, E18 et E20 translittéraient la clé en runes. Ici, la clé est la suite des lettres latines A..Z du livre
+(26 groupes, une lettre par rune chiffrée, sans fusion des digrammes), pour les 34 textes déjà réunis
+(11,7 millions de lettres), modèles additif et chaîne.
+- Témoins positifs (Liber AL au décalage 2 222, σ, τ aléatoires) : retrouvés au décalage exact, z = 11,3 et 13,0.
+- Liber Primus : z max ≤ 7,4 ; **0 sur 87 candidats vérifiables reproduit** (IoC 0,81 à 1,21 sur la fenêtre suivante).
+
 ## Bilan
 
 **Ce qui est établi.** Le chiffré des pages non résolues ne présente aucune structure : runes uniformes,
