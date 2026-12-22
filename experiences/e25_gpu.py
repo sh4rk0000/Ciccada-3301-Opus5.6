@@ -127,7 +127,9 @@ def main():
     secs = []
     for s in C.unsolved():
         c = np.asarray(s.runes)
-        w = min(W, len(c) // 2)  # sections courtes (p0-2, p54-55) : moitié pour détecter, moitié pour vérifier
+        w = min(W, len(c) // 2)  # section courte (p0-2) : moitié pour détecter, moitié pour vérifier
+        if w < 300:  # trop court pour détecter (p54-55 : 154 runes ne donnent z > 6 que 2 fois sur 40, mesuré
+            w = min(W, len(c) - 1)  # sur la RTX 5080) : toute la section, et les candidats vont dans « a_verifier »
         v, valid, m = series(c[:w + 1], 'M2')
         nxt = c[w:2 * w + 1]
         secs.append((s.name, v, valid, m, nxt, w))
