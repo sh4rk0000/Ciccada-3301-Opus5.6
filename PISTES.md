@@ -54,3 +54,8 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
   12 861 livres. Témoins avant lancement : 48/48 confirmés au bon décalage (8 sections longues), 6/6 dans a_verifier (p54-55).
   Débit limité par le miroir : 600 à 800 livres/h (16 à 21 h). À FAIRE ici : filtre pour la liste a_verifier de p54-55,
   qui se remplit de bruit (z 6,0 à 6,2 fréquents ; vrai alignement : z médian 7,7) → classer par z, tenter E22 sur les plus hauts.
+- 22/12, ≈ 20 h 50 heure locale : rapport GPU à 1 001 livres (1 h 49) : 0 confirmé, 6 échecs de téléchargement, 251 entrées
+  dans a_verifier (p54-55 : ≈ 25 % des livres dépassent z = 6 par hasard). Meilleurs z des sections vérifiables : 8,45
+  (Thomas Browne, p23-26 ; IoC de vérification 1,10 = bruit). Top 5 de p54-55 (Faust 8,13 ; Ocean of Theosophy 7,83 ;
+  Fables of Infidelity 7,82 ; Hume, Dialogues 7,73 ; Isis Unveiled 7,69) passés au filtre E27 (déchiffrement E22).
+  Débit ≈ 550 livres/h : la limite de 20 h tombera vers 11 000 livres ; reprise de 3-4 h à faire approuver par la personne.
