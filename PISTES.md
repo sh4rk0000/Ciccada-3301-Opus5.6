@@ -50,3 +50,7 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
 - 22/12, ≈ 18 h 15 UTC : test GPU réussi sur la RTX 5080 (scores identiques, z = 24, 11 à 19 M décalages/s). 5 défauts
   relevés par la session de l'ordinateur et corrigés (commits 5af7b5e, dc8702b). Calcul long en attente de l'accord de la
   personne. Balayage CPU arrêté (379 livres faits, 0 confirmé).
+- 22/12, 18 h 02 UTC (19 h 02 heure locale) : calcul long LANCÉ sur la RTX 5080 (accord direct de la personne), commit 7e0b662,
+  12 861 livres. Témoins avant lancement : 48/48 confirmés au bon décalage (8 sections longues), 6/6 dans a_verifier (p54-55).
+  Débit limité par le miroir : 600 à 800 livres/h (16 à 21 h). À FAIRE ici : filtre pour la liste a_verifier de p54-55,
+  qui se remplit de bruit (z 6,0 à 6,2 fréquents ; vrai alignement : z médian 7,7) → classer par z, tenter E22 sur les plus hauts.

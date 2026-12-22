@@ -156,6 +156,7 @@ def main():
             if item is None:
                 break
             gid, title, text = item
+            title = ' '.join(str(title).split())  # certains titres du catalogue contiennent des retours à la ligne
             if text is None:  # échec : noté à part, réessayé au prochain lancement (3 essais au plus)
                 state['echecs'][str(gid)] = state['echecs'].get(str(gid), 0) + 1
                 log.write(f'{gid}\t0\t0.00\t{title}\tÉCHEC DE TÉLÉCHARGEMENT (essai {state["echecs"][str(gid)]})\n')
