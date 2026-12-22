@@ -1,0 +1,19 @@
+== Étalonnage sur les pages résolues
+  vrai clair      LM = -0.825  phrases premières 23/57 (z = +5.8)  → CANDIDAT SÉRIEUX
+  chiffré brut    LM = -2.296  phrases premières 7/57 (z = -0.3)  → rejeté
+  bruit uniforme  LM = -2.309  phrases premières 11/57 (z = +1.3)  → rejeté
+
+== Batterie sur les 9 sections non résolues (ensemble)
+  206 hypothèses testées ; les 8 meilleures au modèle de langue :
+  atbash+décalage 4                             LM = -2.269  z premières = +1.1  ᛞᛄᚢ•ᛒᛖᛁ = 6/6  → rejeté
+  Vigenère ᚳᚪᛒᚪᛚ − atbash                       LM = -2.272  z premières = -0.6  ᛞᛄᚢ•ᛒᛖᛁ = 0/6  → rejeté
+  atbash+décalage 14                            LM = -2.274  z premières = +0.7  ᛞᛄᚢ•ᛒᛖᛁ = 6/6  → rejeté
+  décalage 16                                   LM = -2.276  z premières = +0.8  ᛞᛄᚢ•ᛒᛖᛁ = 6/6  → rejeté
+  Vigenère ᛈᚪᚱᚪᛒᛚᛖ − atbash                     LM = -2.276  z premières = -1.3  ᛞᛄᚢ•ᛒᛖᛁ = 0/6  → rejeté
+  atbash+décalage 8                             LM = -2.276  z premières = +2.2  ᛞᛄᚢ•ᛒᛖᛁ = 6/6  → rejeté
+  atbash+décalage 11                            LM = -2.276  z premières = -0.8  ᛞᛄᚢ•ᛒᛖᛁ = 6/6  → rejeté
+  atbash+décalage 12                            LM = -2.276  z premières = -1.7  ᛞᛄᚢ•ᛒᛖᛁ = 6/6  → rejeté
+  meilleur z de phrases premières : totient page 56 − décal. 2 interr. (z = +3.7)
+  verdicts : 0 non rejetés sur 206
+
+== Contre-vérification de « totient page 56 − décal. 2 interr. » : 36/169 phrases premières, z = +3.18 (2 000 permutations) ; maximum sur 206 candidats aléatoires : +3.13 ; LM = -2.305 (niveau du bruit) → faux positif dû aux tests multiples
