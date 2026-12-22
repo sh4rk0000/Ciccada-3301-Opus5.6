@@ -1,0 +1,30 @@
+contrôle positif (M2, Mabinogion au décalage 5555) : moitiés 1.46 / 1.57
+13 candidats de p54-55
+  M2 Bible King James                       o=  140905 z=7.1 → moitiés 1.87 / 1.39 (non reproduit)
+  M2 Platon, La République                  o=  538610 z=6.5 → moitiés 1.77 / 1.84 (CONFIRMÉ)
+  M1 Bible King James                       o= 1075576 z=6.2 → moitiés 1.62 / 1.71 (CONFIRMÉ)
+  M1 Nietzsche, Zarathustra                 o=  317944 z=6.1 → moitiés 1.22 / 2.19 (non reproduit)
+  M2 Marc Aurèle, Meditations               o=   92427 z=6.1 → moitiés 1.80 / 1.42 (CONFIRMÉ)
+  M1 Marc Aurèle, Meditations               o=   10042 z=6.0 → moitiés 1.25 / 1.68 (non reproduit)
+  M1 Boèce, Consolation of Philosophy       o=  124065 z=6.9 → moitiés 1.58 / 1.75 (CONFIRMÉ)
+  M1 Descartes, Discourse on Method         o=   32707 z=6.4 → moitiés 1.59 / 1.48 (CONFIRMÉ)
+  M2 Whitman, Leaves of Grass               o=  177911 z=6.4 → moitiés 1.33 / 2.16 (non reproduit)
+  M2 Thoreau, Walden                        o=  243627 z=6.2 → moitiés 1.47 / 1.45 (CONFIRMÉ)
+  M1 Dante, Divine Comedy (Longfellow)      o=   33613 z=6.1 → moitiés 1.58 / 1.41 (CONFIRMÉ)
+  M1 Sun Tzu, Art of War                    o=  104914 z=6.0 → moitiés 1.50 / 1.61 (CONFIRMÉ)
+  M2 Hesse, Siddhartha                      o=  143922 z=6.0 → moitiés 1.42 / 1.64 (CONFIRMÉ)
+
+== Contrôle de la procédure sur du bruit (6 chiffrés aléatoires de 308 runes, 1312439 décalages)
+  bruit #0 M1 : z max 5.9 → moitiés 1.62 / 1.70
+  bruit #0 M2 : z max 6.4 → moitiés 0.96 / 1.85
+  bruit #1 M1 : z max 5.7 → moitiés 1.22 / 1.78
+  bruit #1 M2 : z max 5.9 → moitiés 1.41 / 1.38
+  bruit #2 M1 : z max 6.1 → moitiés 1.36 / 1.55
+  bruit #2 M2 : z max 5.7 → moitiés 1.55 / 1.68
+  bruit #3 M1 : z max 6.1 → moitiés 1.31 / 1.58
+  bruit #3 M2 : z max 6.1 → moitiés 2.57 / 0.80
+  bruit #4 M1 : z max 6.6 → moitiés 1.73 / 1.67
+  bruit #4 M2 : z max 7.4 → moitiés 1.93 / 1.86
+  bruit #5 M1 : z max 6.1 → moitiés 1.92 / 1.25
+  bruit #5 M2 : z max 5.7 → moitiés 1.84 / 1.58
+  « confirmés » sur du bruit pur : 5 / 12 → le test par moitiés est biaisé par la sélection et ne vérifie rien pour p54-55.

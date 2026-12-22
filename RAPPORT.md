@@ -228,6 +228,33 @@ probabilité de l'anglais, quels que soient σ, τ et la clé (aucune hypothèse
 - Liber Primus, modèle en chaîne : z = +0,2 (mot), +1,3 (phrase), −0,1 (ligne). **Exclu.** (En additif, les z
   négatifs viennent de la rareté des doublets, comme dans le témoin négatif.)
 
+## 20. Bibliothèque élargie — E20, E20b (négatif ; limite pour p54-55)
+
+Test par regroupement sur 22 autres textes spirituels et philosophiques (Kybalion, Bhagavad-Gita, Dhammapada,
+Upanishads, Épictète, Gibran, Thoreau, Whitman, Milton, Dante, Hesse, Spinoza, Kant…), 5,1 millions de décalages.
+- **0 confirmé sur 49 candidats vérifiables** (fenêtre suivante).
+- p54-55 (308 runes) ne se vérifie pas par la fenêtre suivante ; un test par moitiés « confirme » 9 candidats
+  sur 13… mais aussi **5 sur 12 sur du bruit pur** (E20b) : il est biaisé par la sélection et ne vérifie rien.
+  Sur une section aussi courte, un z de 6 à 7,4 est atteint par le bruit.
+
+## 21. Déchiffrement réel de p54-55 aux alignements candidats — E22 (négatif, puissance modeste)
+
+Au bon alignement, on estime les 29 décalages de groupe (montée sur l'IoC fusionné) puis la substitution
+(injective, recuit simulé, modèle de trigrammes, frontières de mots connues).
+- Témoins (clé connue, σ, τ aléatoires, 308 runes) : score −1,58 (fragments lisibles, pas un texte) ;
+  surajustement sur un alignement aléatoire : −1,75 à −1,78.
+- 13 candidats de p54-55 : −1,70 à −1,79, **tous dans la zone du bruit**. (Une première version du solveur, non
+  injective, s'effondrait sur E, S, U : corrigée.)
+
+## 22. Quel générateur de clé donne un doublet sur 151 ? — E23 (agent Opus)
+
+58 générateurs « à la Cicada » : nombres premiers, φ(n), π(n), sommes de premiers, produits de valeurs
+gématriques, Fibonacci, chiffres, octets réduits mod 29…
+- Ils donnent tous un 0 avec probabilité ≈ 1/29 ou plus (φ(n) mod 29 ≈ 0,038 ; flux de la page 56 : 1/28),
+  ou presque jamais. Réduire mod 29 ne descend pas sous 1/57.
+- Seules des constructions **ad hoc** passent (événement de probabilité 1/151, ensemble de cardinal 1 + 28m,
+  produits de j premiers parmi m choisis après coup). **Aucun générateur simple et naturel n'explique les doublets.**
+
 ## Bilan
 
 **Ce qui est établi.** Le chiffré des pages non résolues ne présente aucune structure : runes uniformes,

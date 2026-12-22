@@ -1,0 +1,389 @@
+== 0. Observation (12 956 runes non résolues, paires internes aux 9 sections)
+paires : 12947 ; s = 0 : 86 → P = 0.00664 ± 0.00071  (≈ 1/151)
+χ² d'uniformité de s sur 1..28 : 41.2 (27 ddl, p = 0.039)
+indépendance s_i / s_{i−1} : χ² 28×28 = 679 (729 ddl), p = 0.906 ; « 0 puis 0 » : 0 (attendu 0.57)
+
+[info] x uniforme sur 1..M, s = x mod 29 : P(0) = ⌊M/29⌋/M ; le plus proche de 1/151 sur M ∈ [29, 2000] est M = 57 → P(0) = 0.0175 (jamais < 1/57 = 0,0175 ; tend vers 1/29)
+
+[info] produit de j premiers tirés parmi les m premiers nombres premiers, mod 29 : P(0) = 1 − (1 − 1/m)^j
+       29 premiers (= gématrie): j=1→0.0345, j=2→0.0678, j=3→0.0999, j=4→0.1310  100 premiers: j=1→0.0100, j=2→0.0199, j=3→0.0297, j=4→0.0394  151 premiers: j=1→0.0066, j=2→0.0132, j=3→0.0197, j=4→0.0262  premiers < 1000: j=1→0.0060, j=2→0.0119, j=3→0.0178, j=4→0.0236  302 premiers: j=1→0.0033, j=2→0.0066, j=3→0.0099, j=4→0.0132  premiers ≤ 3301: j=1→0.0022, j=2→0.0043, j=3→0.0065, j=4→0.0086  1000 premiers: j=1→0.0010, j=2→0.0020, j=3→0.0030, j=4→0.0040  3301 premiers: j=1→0.0003, j=2→0.0006, j=3→0.0009, j=4→0.0012
+
+== Détail par générateur
+- [référence] mélange ε = 1/151, sinon uniforme 1..28
+    P(0) = 0.00664 (exact) ; écart = +0.0 σ ; p(86 sur 12947) = 1
+    reste sur 1..28 : λ = 0.0 → E[χ²] ≈ 27.0 ; P(χ² ≤ 41.2) = 0.961 ; χ² d'un échantillon = 31.1
+    indépendance : χ² 28×28 = 801, p = 0.032 ; « 0 puis 0 » = 0
+    note : modèle descriptif, pas un générateur
+    → compatible (ad hoc)
+- [référence] Vigenère : s uniforme sur 0..28
+    P(0) = 0.03448 (exact) ; écart = +39.0 σ ; p(86 sur 12947) = 5.4e-99
+    reste sur 1..28 : λ = 0.0 → E[χ²] ≈ 27.0 ; P(χ² ≤ 41.2) = 0.961 ; χ² d'un échantillon = 25.9
+    indépendance : χ² 28×28 = 678, p = 0.91 ; « 0 puis 0 » = 15
+    → exclu par le taux de 0 (naturel)
+- [produits gématriques] produit de 1 premier(s) gématrique(s) de clé uniforme
+    P(0) = 0.03448 (exact) ; écart = +39.0 σ ; p(86 sur 12947) = 5.4e-99
+    reste sur 1..28 : λ = 5511.9 → E[χ²] ≈ 5538.9 ; P(χ² ≤ 41.2) = 0 ; χ² d'un échantillon = 5556.0
+    indépendance : χ² 28×28 = 554, p = 0.015 ; « 0 puis 0 » = 17
+    note : 0 ⇔ une rune ᚾ dans la clé
+    → exclu par le taux de 0 (naturel)
+- [produits gématriques] produit de 2 premier(s) gématrique(s) de clé uniforme
+    P(0) = 0.06778 (exact) ; écart = +85.6 σ ; p(86 sur 12947) = 7.7e-270
+    reste sur 1..28 : λ = 165.2 → E[χ²] ≈ 192.2 ; P(χ² ≤ 41.2) = 2.21e-15 ; χ² d'un échantillon = 185.8
+    indépendance : χ² 28×28 = 726, p = 0.52 ; « 0 puis 0 » = 63
+    note : 0 ⇔ une rune ᚾ dans la clé
+    → exclu par le taux de 0 (naturel)
+- [produits gématriques] produit de 3 premier(s) gématrique(s) de clé uniforme
+    P(0) = 0.09992 (exact) ; écart = +130.7 σ ; p(86 sur 12947) = 0
+    reste sur 1..28 : λ = 6.7 → E[χ²] ≈ 33.7 ; P(χ² ≤ 41.2) = 0.807 ; χ² d'un échantillon = 28.6
+    indépendance : χ² 28×28 = 709, p = 0.7 ; « 0 puis 0 » = 115
+    note : 0 ⇔ une rune ᚾ dans la clé
+    → exclu par le taux de 0 (naturel)
+- [produits gématriques] premier(clair) × premier(clé uniforme) mod 29
+    P(0) = 0.09900 (exact) ; écart = +129.4 σ ; p(86 sur 12947) = 0
+    reste sur 1..28 : λ = 369.9 → E[χ²] ≈ 396.9 ; P(χ² ≤ 41.2) = 2.05e-44 ; χ² d'un échantillon = 352.0
+    indépendance : χ² 28×28 = 694, p = 0.82 ; « 0 puis 0 » = 90
+    dépendance au clair : P(0 | clair=ᚾ) = 1, P(0 | clair≠ᚾ) = 0.034
+    note : f(ᚾ) anglais = 0.067
+    → exclu par le taux de 0 (naturel)
+- [produits gématriques] premier(clair) × premier(clé anglaise) mod 29
+    P(0) = 0.12917 (exact) ; écart = +171.6 σ ; p(86 sur 12947) = 0
+    reste sur 1..28 : λ = 1313.2 → E[χ²] ≈ 1340.2 ; P(χ² ≤ 41.2) = 0 ; χ² d'un échantillon = 1043.2
+    indépendance : χ² 28×28 = 995, p = 1.6e-10 ; « 0 puis 0 » = 134
+    dépendance au clair : P(0 | clair=ᚾ) = 1, P(0 | clair≠ᚾ) = 0.067
+    note : f(ᚾ) anglais = 0.067
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] φ(n) mod 29 [n=1]
+    P(0) = 0.03792 (suite (asympt. 0.0516)) ; écart = +43.8 σ ; p(86 sur 12947) = 2.4e-115
+    reste sur 1..28 : λ = 10.4 → E[χ²] ≈ 37.4 ; P(χ² ≤ 41.2) = 0.678 ; χ² d'un échantillon = 26.7
+    indépendance : χ² 28×28 = 941, p = 1.7e-07 ; « 0 puis 0 » = 18
+    note : 0 ⇔ n a un facteur premier ≡ 1 (mod 29) ou 29² | n
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] φ(n) mod 29 [n=3301]
+    P(0) = 0.04016 (suite (asympt. 0.0516)) ; écart = +47.0 σ ; p(86 sur 12947) = 3.6e-126
+    reste sur 1..28 : λ = 10.4 → E[χ²] ≈ 37.4 ; P(χ² ≤ 41.2) = 0.678 ; χ² d'un échantillon = 18.2
+    indépendance : χ² 28×28 = 902, p = 1.1e-05 ; « 0 puis 0 » = 22
+    note : 0 ⇔ n a un facteur premier ≡ 1 (mod 29) ou 29² | n
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] σ(n) mod 29 [n=1]
+    P(0) = 0.02224 (suite (asympt. 0.0363)) ; écart = +21.9 σ ; p(86 sur 12947) = 6e-45
+    reste sur 1..28 : λ = 3.6 → E[χ²] ≈ 30.6 ; P(χ² ≤ 41.2) = 0.895 ; χ² d'un échantillon = 13.9
+    indépendance : χ² 28×28 = 967, p = 7.2e-09 ; « 0 puis 0 » = 12
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] σ(n) mod 29 [n=3301]
+    P(0) = 0.02495 (suite (asympt. 0.0363)) ; écart = +25.6 σ ; p(86 sur 12947) = 4.3e-56
+    reste sur 1..28 : λ = 3.6 → E[χ²] ≈ 30.6 ; P(χ² ≤ 41.2) = 0.895 ; χ² d'un échantillon = 16.5
+    indépendance : χ² 28×28 = 907, p = 6.6e-06 ; « 0 puis 0 » = 13
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] τ(n) mod 29 (nb de diviseurs) [n=1]
+    P(0) = 0.00000 (suite (asympt. 0.0000)) ; écart = -9.3 σ ; p(86 sur 12947) = 0
+    reste sur 1..28 : λ = 36245.4 → E[χ²] ≈ 36272.4 ; P(χ² ≤ 41.2) = 0 ; χ² d'un échantillon = 42450.5
+    indépendance : χ² 28×28 = 3474, p = 0 ; « 0 puis 0 » = 0
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] τ(n) mod 29 (nb de diviseurs) [n=3301]
+    P(0) = 0.00000 (suite (asympt. 0.0000)) ; écart = -9.3 σ ; p(86 sur 12947) = 0
+    reste sur 1..28 : λ = 36245.4 → E[χ²] ≈ 36272.4 ; P(χ² ≤ 41.2) = 0 ; χ² d'un échantillon = 41347.0
+    indépendance : χ² 28×28 = 3554, p = 0 ; « 0 puis 0 » = 0
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] q_n mod 29 (n-ième premier) [n=1]
+    P(0) = 0.00008 (suite (asympt. 0.0000)) ; écart = -9.2 σ ; p(86 sur 12947) = 1.2e-131
+    reste sur 1..28 : λ = 0.2 → E[χ²] ≈ 27.2 ; P(χ² ≤ 41.2) = 0.958 ; χ² d'un échantillon = 3.8
+    indépendance : χ² 28×28 = 26870, p = 0 ; « 0 puis 0 » = 0
+    note : 0 seulement pour q = 29
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] q_n mod 29 (n-ième premier) [n=3301]
+    P(0) = 0.00000 (suite (asympt. 0.0000)) ; écart = -9.3 σ ; p(86 sur 12947) = 0
+    reste sur 1..28 : λ = 0.2 → E[χ²] ≈ 27.2 ; P(χ² ≤ 41.2) = 0.958 ; χ² d'un échantillon = 4.0
+    indépendance : χ² 28×28 = 24233, p = 0 ; « 0 puis 0 » = 0
+    note : 0 seulement pour q = 29
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] (q_n − 1) mod 29 = φ(q_n) (page 56) [n=1]
+    P(0) = 0.03561 (suite (asympt. 0.0360)) ; écart = +40.6 σ ; p(86 sur 12947) = 3.5e-104
+    reste sur 1..28 : λ = 476.4 → E[χ²] ≈ 503.4 ; P(χ² ≤ 41.2) = 4.78e-61 ; χ² d'un échantillon = 464.3
+    indépendance : χ² 28×28 = 24841, p = 0 ; « 0 puis 0 » = 0
+    note : 0 ⇔ q ≡ 1 (mod 29) : densité 1/28
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] (q_n − 1) mod 29 = φ(q_n) (page 56) [n=3301]
+    P(0) = 0.03561 (suite (asympt. 0.0360)) ; écart = +40.6 σ ; p(86 sur 12947) = 3.5e-104
+    reste sur 1..28 : λ = 476.4 → E[χ²] ≈ 503.4 ; P(χ² ≤ 41.2) = 4.78e-61 ; χ² d'un échantillon = 466.5
+    indépendance : χ² 28×28 = 22440, p = 0 ; « 0 puis 0 » = 0
+    note : 0 ⇔ q ≡ 1 (mod 29) : densité 1/28
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] somme de 2 premiers consécutifs mod 29 [n=1]
+    P(0) = 0.03769 (suite (asympt. 0.0375)) ; écart = +43.5 σ ; p(86 sur 12947) = 2.6e-114
+    reste sur 1..28 : λ = 19.9 → E[χ²] ≈ 46.9 ; P(χ² ≤ 41.2) = 0.332 ; χ² d'un échantillon = 40.5
+    indépendance : χ² 28×28 = 11249, p = 0 ; « 0 puis 0 » = 2
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] somme de 2 premiers consécutifs mod 29 [n=3301]
+    P(0) = 0.03823 (suite (asympt. 0.0375)) ; écart = +44.3 σ ; p(86 sur 12947) = 8.2e-117
+    reste sur 1..28 : λ = 19.9 → E[χ²] ≈ 46.9 ; P(χ² ≤ 41.2) = 0.332 ; χ² d'un échantillon = 52.4
+    indépendance : χ² 28×28 = 9732, p = 0 ; « 0 puis 0 » = 3
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] somme de 3 premiers consécutifs mod 29 [n=1]
+    P(0) = 0.03453 (suite (asympt. 0.0338)) ; écart = +39.1 σ ; p(86 sur 12947) = 4e-99
+    reste sur 1..28 : λ = 5.5 → E[χ²] ≈ 32.5 ; P(χ² ≤ 41.2) = 0.844 ; χ² d'un échantillon = 19.1
+    indépendance : χ² 28×28 = 7261, p = 0 ; « 0 puis 0 » = 5
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] somme de 3 premiers consécutifs mod 29 [n=3301]
+    P(0) = 0.03476 (suite (asympt. 0.0338)) ; écart = +39.4 σ ; p(86 sur 12947) = 2.7e-100
+    reste sur 1..28 : λ = 5.5 → E[χ²] ≈ 32.5 ; P(χ² ≤ 41.2) = 0.844 ; χ² d'un échantillon = 26.1
+    indépendance : χ² 28×28 = 6442, p = 0 ; « 0 puis 0 » = 5
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] somme de 5 premiers consécutifs mod 29 [n=1]
+    P(0) = 0.03499 (suite (asympt. 0.0339)) ; écart = +39.7 σ ; p(86 sur 12947) = 2.7e-101
+    reste sur 1..28 : λ = 3.2 → E[χ²] ≈ 30.2 ; P(χ² ≤ 41.2) = 0.904 ; χ² d'un échantillon = 27.2
+    indépendance : χ² 28×28 = 3613, p = 0 ; « 0 puis 0 » = 17
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] somme de 5 premiers consécutifs mod 29 [n=3301]
+    P(0) = 0.03383 (suite (asympt. 0.0339)) ; écart = +38.1 σ ; p(86 sur 12947) = 5.7e-96
+    reste sur 1..28 : λ = 3.2 → E[χ²] ≈ 30.2 ; P(χ² ≤ 41.2) = 0.904 ; χ² d'un échantillon = 29.6
+    indépendance : χ² 28×28 = 3200, p = 2.7e-305 ; « 0 puis 0 » = 15
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] somme cumulée des premiers mod 29 [n=1]
+    P(0) = 0.03476 (suite (asympt. 0.0342)) ; écart = +39.4 σ ; p(86 sur 12947) = 2.7e-100
+    reste sur 1..28 : λ = 2.8 → E[χ²] ≈ 29.8 ; P(χ² ≤ 41.2) = 0.913 ; χ² d'un échantillon = 20.4
+    indépendance : χ² 28×28 = 1150, p = 1.9e-21 ; « 0 puis 0 » = 0
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] somme cumulée des premiers mod 29 [n=3301]
+    P(0) = 0.03468 (suite (asympt. 0.0342)) ; écart = +39.3 σ ; p(86 sur 12947) = 7.6e-100
+    reste sur 1..28 : λ = 2.8 → E[χ²] ≈ 29.8 ; P(χ² ≤ 41.2) = 0.913 ; χ² d'un échantillon = 19.8
+    indépendance : χ² 28×28 = 1213, p = 9.9e-27 ; « 0 puis 0 » = 0
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] π(n) mod 29 [n=1]
+    P(0) = 0.03561 (suite (asympt. 0.0343)) ; écart = +40.6 σ ; p(86 sur 12947) = 3.5e-104
+    reste sur 1..28 : λ = 2.2 → E[χ²] ≈ 29.2 ; P(χ² ≤ 41.2) = 0.924 ; χ² d'un échantillon = 113.2
+    indépendance : χ² 28×28 = 264325, p = 0 ; « 0 puis 0 » = 407
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] π(n) mod 29 [n=3301]
+    P(0) = 0.03368 (suite (asympt. 0.0343)) ; écart = +37.9 σ ; p(86 sur 12947) = 3e-95
+    reste sur 1..28 : λ = 2.2 → E[χ²] ≈ 29.2 ; P(χ² ≤ 41.2) = 0.924 ; χ² d'un échantillon = 132.0
+    indépendance : χ² 28×28 = 269755, p = 0 ; « 0 puis 0 » = 386
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] écart entre premiers q_{n+1} − q_n mod 29 [n=1]
+    P(0) = 0.00031 (suite (asympt. 0.0011)) ; écart = -8.9 σ ; p(86 sur 12947) = 3.7e-81
+    reste sur 1..28 : λ = 17316.0 → E[χ²] ≈ 17343.0 ; P(χ² ≤ 41.2) = 0 ; χ² d'un échantillon = 24911.4
+    indépendance : χ² 28×28 = 5165, p = 0 ; « 0 puis 0 » = 0
+    note : 0 ⇔ écart = 58, 116… (rare) mais écarts pairs
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] écart entre premiers q_{n+1} − q_n mod 29 [n=3301]
+    P(0) = 0.00039 (suite (asympt. 0.0011)) ; écart = -8.8 σ ; p(86 sur 12947) = 3e-73
+    reste sur 1..28 : λ = 17316.0 → E[χ²] ≈ 17343.0 ; P(χ² ≤ 41.2) = 0 ; χ² d'un échantillon = 22315.4
+    indépendance : χ² 28×28 = 5142, p = 0 ; « 0 puis 0 » = 0
+    note : 0 ⇔ écart = 58, 116… (rare) mais écarts pairs
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] (q_n · q_{n+1}) mod 29 [n=1]
+    P(0) = 0.00015 (suite (asympt. 0.0000)) ; écart = -9.1 σ ; p(86 sur 12947) = 3.4e-106
+    reste sur 1..28 : λ = 307.6 → E[χ²] ≈ 334.6 ; P(χ² ≤ 41.2) = 4.67e-35 ; χ² d'un échantillon = 650.0
+    indépendance : χ² 28×28 = 3790, p = 0 ; « 0 puis 0 » = 1
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] (q_n · q_{n+1}) mod 29 [n=3301]
+    P(0) = 0.00000 (suite (asympt. 0.0000)) ; écart = -9.3 σ ; p(86 sur 12947) = 0
+    reste sur 1..28 : λ = 307.6 → E[χ²] ≈ 334.6 ; P(χ² ≤ 41.2) = 4.67e-35 ; χ² d'un échantillon = 533.2
+    indépendance : χ² 28×28 = 3290, p = 0 ; « 0 puis 0 » = 0
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] 2^n mod 29 (racine primitive) [n=1]
+    P(0) = 0.00000 (suite (asympt. 0.0000)) ; écart = -9.3 σ ; p(86 sur 12947) = 0
+    reste sur 1..28 : λ = 0.0 → E[χ²] ≈ 27.0 ; P(χ² ≤ 41.2) = 0.961 ; χ² d'un échantillon = 0.0
+    indépendance : χ² 28×28 = 349326, p = 0 ; « 0 puis 0 » = 0
+    note : jamais 0, période 28
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] 2^n mod 29 (racine primitive) [n=3301]
+    P(0) = 0.00000 (suite (asympt. 0.0000)) ; écart = -9.3 σ ; p(86 sur 12947) = 0
+    reste sur 1..28 : λ = 0.0 → E[χ²] ≈ 27.0 ; P(χ² ≤ 41.2) = 0.961 ; χ² d'un échantillon = 0.0
+    indépendance : χ² 28×28 = 349326, p = 0 ; « 0 puis 0 » = 0
+    note : jamais 0, période 28
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] Fibonacci F_n mod 29 [n=1]
+    P(0) = 0.07145 (suite (asympt. 0.0714)) ; écart = +90.8 σ ; p(86 sur 12947) = 6.7e-290
+    reste sur 1..28 : λ = 36151.8 → E[χ²] ≈ 36178.8 ; P(χ² ≤ 41.2) = 0 ; χ² d'un échantillon = 33808.2
+    indépendance : χ² 28×28 = 60988, p = 0 ; « 0 puis 0 » = 0
+    → exclu par le taux de 0 (naturel)
+- [Euler / premiers] Fibonacci F_n mod 29 [n=3301]
+    P(0) = 0.07145 (suite (asympt. 0.0714)) ; écart = +90.8 σ ; p(86 sur 12947) = 6.7e-290
+    reste sur 1..28 : λ = 36151.8 → E[χ²] ≈ 36178.8 ; P(χ² ≤ 41.2) = 0 ; χ² d'un échantillon = 33791.0
+    indépendance : χ² 28×28 = 60998, p = 0 ; « 0 puis 0 » = 0
+    → exclu par le taux de 0 (naturel)
+- [réduction modulaire] x uniforme sur 1..57, s = x mod 29
+    P(0) = 0.01754 (exact) ; écart = +15.3 σ ; p(86 sur 12947) = 5.3e-27
+    reste sur 1..28 : λ = 0.0 → E[χ²] ≈ 27.0 ; P(χ² ≤ 41.2) = 0.961 ; χ² d'un échantillon = 24.1
+    indépendance : χ² 28×28 = 670, p = 0.94 ; « 0 puis 0 » = 2
+    → exclu par le taux de 0 (naturel)
+- [réduction modulaire] x uniforme sur 1..151, s = x mod 29
+    P(0) = 0.03311 (exact) ; écart = +37.1 σ ; p(86 sur 12947) = 1.6e-92
+    reste sur 1..28 : λ = 79.6 → E[χ²] ≈ 106.6 ; P(χ² ≤ 41.2) = 1.23e-05 ; χ² d'un échantillon = 130.7
+    indépendance : χ² 28×28 = 698, p = 0.79 ; « 0 puis 0 » = 11
+    → exclu par le taux de 0 (naturel)
+- [réduction modulaire] x uniforme sur 1..256, s = x mod 29
+    P(0) = 0.03125 (exact) ; écart = +34.5 σ ; p(86 sur 12947) = 5.2e-84
+    reste sur 1..28 : λ = 20.1 → E[χ²] ≈ 47.1 ; P(χ² ≤ 41.2) = 0.327 ; χ² d'un échantillon = 52.2
+    indépendance : χ² 28×28 = 705, p = 0.74 ; « 0 puis 0 » = 10
+    → exclu par le taux de 0 (naturel)
+- [réduction modulaire] x uniforme sur 1..100, s = x mod 29
+    P(0) = 0.03000 (exact) ; écart = +32.7 σ ; p(86 sur 12947) = 3e-78
+    reste sur 1..28 : λ = 266.5 → E[χ²] ≈ 293.5 ; P(χ² ≤ 41.2) = 4.18e-29 ; χ² d'un échantillon = 276.8
+    indépendance : χ² 28×28 = 673, p = 0.93 ; « 0 puis 0 » = 10
+    → exclu par le taux de 0 (naturel)
+- [réduction modulaire] x uniforme sur 0..150, s = x mod 29
+    P(0) = 0.03974 (exact) ; écart = +46.4 σ ; p(86 sur 12947) = 4.4e-124
+    reste sur 1..28 : λ = 70.3 → E[χ²] ≈ 97.3 ; P(χ² ≤ 41.2) = 9.28e-05 ; χ² d'un échantillon = 99.8
+    indépendance : χ² 28×28 = 709, p = 0.69 ; « 0 puis 0 » = 20
+    → exclu par le taux de 0 (naturel)
+- [octets / chiffres] octet 0..255, s = x mod 29
+    P(0) = 0.03516 (exact) ; écart = +39.9 σ ; p(86 sur 12947) = 3.5e-102
+    reste sur 1..28 : λ = 24.2 → E[χ²] ≈ 51.2 ; P(χ² ≤ 41.2) = 0.214 ; χ² d'un échantillon = 33.2
+    indépendance : χ² 28×28 = 671, p = 0.94 ; « 0 puis 0 » = 13
+    → exclu par le taux de 0 (naturel)
+- [octets / chiffres] chiffre décimal 0..9, s = chiffre
+    P(0) = 0.10000 (exact) ; écart = +130.8 σ ; p(86 sur 12947) = 0
+    reste sur 1..28 : λ = 27151.0 → E[χ²] ≈ 27178.0 ; P(χ² ≤ 41.2) = 0 ; χ² d'un échantillon = 24603.3
+    indépendance : χ² 28×28 = 66, p = 0.4 ; « 0 puis 0 » = 132
+    → exclu par le taux de 0 (naturel)
+- [octets / chiffres] deux chiffres 00..99, s = x mod 29
+    P(0) = 0.04000 (exact) ; écart = +46.7 σ ; p(86 sur 12947) = 1.9e-125
+    reste sur 1..28 : λ = 267.9 → E[χ²] ≈ 294.9 ; P(χ² ≤ 41.2) = 2.64e-29 ; χ² d'un échantillon = 349.2
+    indépendance : χ² 28×28 = 632, p = 1 ; « 0 puis 0 » = 24
+    → exclu par le taux de 0 (naturel)
+- [octets / chiffres] octet : s = 0 si x = 0, sinon 1 + (x−1) mod 28
+    P(0) = 0.00391 (exact) ; écart = -3.8 σ ; p(86 sur 12947) = 5.5e-06
+    reste sur 1..28 : λ = 14.8 → E[χ²] ≈ 41.8 ; P(χ² ≤ 41.2) = 0.509 ; χ² d'un échantillon = 77.6
+    indépendance : χ² 28×28 = 711, p = 0.68 ; « 0 puis 0 » = 0
+    → exclu par le taux de 0 (naturel)
+- [octets / chiffres] mot de 16 bits : idem
+    P(0) = 0.00002 (exact) ; écart = -9.3 σ ; p(86 sur 12947) = 6.9e-192
+    reste sur 1..28 : λ = 0.0 → E[χ²] ≈ 27.0 ; P(χ² ≤ 41.2) = 0.961 ; χ² d'un échantillon = 41.2
+    indépendance : χ² 28×28 = 752, p = 0.27 ; « 0 puis 0 » = 0
+    → exclu par le taux de 0 (naturel)
+- [octets / chiffres] deux chiffres : s = 0 si 00, sinon 1 + (x−1) mod 28
+    P(0) = 0.01000 (exact) ; écart = +4.7 σ ; p(86 sur 12947) = 5.7e-05
+    reste sur 1..28 : λ = 255.9 → E[χ²] ≈ 282.9 ; P(χ² ≤ 41.2) = 1.37e-27 ; χ² d'un échantillon = 221.0
+    indépendance : χ² 28×28 = 763, p = 0.19 ; « 0 puis 0 » = 1
+    → exclu par le taux de 0 (naturel)
+- [octets / chiffres] x ∈ 0..150 : s = 0 si x = 0, sinon 1 + (x−1) mod 28
+    P(0) = 0.00662 (exact) ; écart = -0.0 σ ; p(86 sur 12947) = 0.96
+    reste sur 1..28 : λ = 102.9 → E[χ²] ≈ 129.9 ; P(χ² ≤ 41.2) = 5.01e-08 ; χ² d'un échantillon = 109.7
+    indépendance : χ² 28×28 = 748, p = 0.31 ; « 0 puis 0 » = 0
+    → exclu par la non-uniformité (ad hoc)
+- [octets / chiffres] x ∈ 0..140 (1 + 5·28) : idem
+    P(0) = 0.00709 (exact) ; écart = +0.6 σ ; p(86 sur 12947) = 0.6
+    reste sur 1..28 : λ = 0.0 → E[χ²] ≈ 27.0 ; P(χ² ≤ 41.2) = 0.961 ; χ² d'un échantillon = 37.2
+    indépendance : χ² 28×28 = 767, p = 0.16 ; « 0 puis 0 » = 0
+    → compatible (ad hoc)
+- [octets / chiffres] x ∈ 0..168 (1 + 6·28 = 13²) : idem
+    P(0) = 0.00592 (exact) ; écart = -1.0 σ ; p(86 sur 12947) = 0.28
+    reste sur 1..28 : λ = 0.0 → E[χ²] ≈ 27.0 ; P(χ² ≤ 41.2) = 0.961 ; χ² d'un échantillon = 33.3
+    indépendance : χ² 28×28 = 745, p = 0.33 ; « 0 puis 0 » = 1
+    → compatible (ad hoc)
+- [ensemble de premiers] produit de 1 premier(s) uniformes parmi les 151 premiers
+    P(0) = 0.00662 (exact) ; écart = -0.0 σ ; p(86 sur 12947) = 0.96
+    reste sur 1..28 : λ = 423.0 → E[χ²] ≈ 450.0 ; P(χ² ≤ 41.2) = 1.29e-52 ; χ² d'un échantillon = 506.3
+    indépendance : χ² 28×28 = 786, p = 0.071 ; « 0 puis 0 » = 0
+    → exclu par la non-uniformité (semi-naturel (m et j choisis))
+- [ensemble de premiers] produit de 2 premier(s) uniformes parmi les 302 premiers
+    P(0) = 0.00661 (exact) ; écart = -0.0 σ ; p(86 sur 12947) = 0.96
+    reste sur 1..28 : λ = 0.6 → E[χ²] ≈ 27.6 ; P(χ² ≤ 41.2) = 0.952 ; χ² d'un échantillon = 17.9
+    indépendance : χ² 28×28 = 750, p = 0.29 ; « 0 puis 0 » = 1
+    → compatible (semi-naturel (m et j choisis))
+- [ensemble de premiers] produit de 3 premier(s) uniformes parmi les premiers ≤ 3301
+    P(0) = 0.00645 (exact) ; écart = -0.3 σ ; p(86 sur 12947) = 0.78
+    reste sur 1..28 : λ = 0.0 → E[χ²] ≈ 27.0 ; P(χ² ≤ 41.2) = 0.961 ; χ² d'un échantillon = 33.0
+    indépendance : χ² 28×28 = 739, p = 0.39 ; « 0 puis 0 » = 1
+    → compatible (semi-naturel (m et j choisis))
+- [ensemble de premiers] produit de 1 premier(s) uniformes parmi les premiers < 1000
+    P(0) = 0.00595 (exact) ; écart = -1.0 σ ; p(86 sur 12947) = 0.3
+    reste sur 1..28 : λ = 374.0 → E[χ²] ≈ 401.0 ; P(χ² ≤ 41.2) = 4.9e-45 ; χ² d'un échantillon = 434.7
+    indépendance : χ² 28×28 = 735, p = 0.43 ; « 0 puis 0 » = 0
+    → exclu par la non-uniformité (semi-naturel (m et j choisis))
+- [ensemble de premiers] produit de 4 premier(s) uniformes parmi les premiers ≤ 3301
+    P(0) = 0.00859 (exact) ; écart = +2.7 σ ; p(86 sur 12947) = 0.015
+    reste sur 1..28 : λ = 0.0 → E[χ²] ≈ 27.0 ; P(χ² ≤ 41.2) = 0.961 ; χ² d'un échantillon = 19.1
+    indépendance : χ² 28×28 = 724, p = 0.54 ; « 0 puis 0 » = 2
+    → compatible (semi-naturel (m et j choisis))
+- [ensemble de premiers] produit de 2 premier(s) uniformes parmi les premiers ≤ 3301
+    P(0) = 0.00431 (exact) ; écart = -3.3 σ ; p(86 sur 12947) = 0.00016
+    reste sur 1..28 : λ = 0.1 → E[χ²] ≈ 27.1 ; P(χ² ≤ 41.2) = 0.959 ; χ² d'un échantillon = 33.1
+    indépendance : χ² 28×28 = 731, p = 0.47 ; « 0 puis 0 » = 0
+    → exclu par le taux de 0 (semi-naturel (m et j choisis))
+- [coïncidences] 0 ⇔ deux runes de clé uniformes consécutives valent ᚾ
+    P(0) = 0.00119 (exact) ; écart = -7.6 σ ; p(86 sur 12947) = 1.1e-35
+    reste sur 1..28 : λ = 0.0 → E[χ²] ≈ 27.0 ; P(χ² ≤ 41.2) = 0.961 ; χ² d'un échantillon = 25.1
+    indépendance : χ² 28×28 = 711, p = 0.68 ; « 0 puis 0 » = 0
+    → exclu par le taux de 0 (naturel)
+- [coïncidences] 0 ⇔ clé = ᚾ ET première lettre du mot
+    P(0) = 0.00839 (exact) ; écart = +2.4 σ ; p(86 sur 12947) = 0.03
+    reste sur 1..28 : λ = 0.0 → E[χ²] ≈ 27.0 ; P(χ² ≤ 41.2) = 0.961 ; χ² d'un échantillon = 19.5
+    indépendance : χ² 28×28 = 728, p = 0.51 ; « 0 puis 0 » = 1
+    dépendance au clair : le doublet serait toujours en tête de mot (E1/E2 : position indifférente)
+    → exclu : le 0 dépend du clair (E2) (ad hoc)
+- [coïncidences] clé anglaise, 0 ⇔ clé = ᛠ (EA, f = 0.0056), sinon (k−r)·2^p
+    P(0) = 0.00561 (exact) ; écart = -1.4 σ ; p(86 sur 12947) = 0.13
+    reste sur 1..28 : λ = 441.4 → E[χ²] ≈ 468.4 ; P(χ² ≤ 41.2) = 1.67e-55 ; χ² d'un échantillon = 366.5
+    indépendance : χ² 28×28 = 737, p = 0.41 ; « 0 puis 0 » = 0
+    → exclu par la non-uniformité (ad hoc)
+
+== Tableau final (trié par compatibilité)
+générateur                                                             P(0)       z    E[χ²] P(χ²≤obs)  p indép  verdict
+mélange ε = 1/151, sinon uniforme 1..28                             0.00664    +0.0     27.0     0.961    0.032  compatible [ad hoc]
+produit de 2 premier(s) uniformes parmi les 302 premiers            0.00661    -0.0     27.6     0.952     0.29  compatible [semi-naturel (m et j choisis)]
+produit de 3 premier(s) uniformes parmi les premiers ≤ 3301         0.00645    -0.3     27.0     0.961     0.39  compatible [semi-naturel (m et j choisis)]
+x ∈ 0..140 (1 + 5·28) : idem                                        0.00709    +0.6     27.0     0.961     0.16  compatible [ad hoc]
+x ∈ 0..168 (1 + 6·28 = 13²) : idem                                  0.00592    -1.0     27.0     0.961     0.33  compatible [ad hoc]
+produit de 4 premier(s) uniformes parmi les premiers ≤ 3301         0.00859    +2.7     27.0     0.961     0.54  compatible [semi-naturel (m et j choisis)]
+0 ⇔ clé = ᚾ ET première lettre du mot                               0.00839    +2.4     27.0     0.961     0.51  exclu : le 0 dépend du clair (E2) [ad hoc]
+x ∈ 0..150 : s = 0 si x = 0, sinon 1 + (x−1) mod 28                 0.00662    -0.0    129.9  5.01e-08     0.31  exclu par la non-uniformité [ad hoc]
+produit de 1 premier(s) uniformes parmi les 151 premiers            0.00662    -0.0    450.0  1.29e-52    0.071  exclu par la non-uniformité [semi-naturel (m et j choisis)]
+produit de 1 premier(s) uniformes parmi les premiers < 1000         0.00595    -1.0    401.0   4.9e-45     0.43  exclu par la non-uniformité [semi-naturel (m et j choisis)]
+clé anglaise, 0 ⇔ clé = ᛠ (EA, f = 0.0056), sinon (k−r)·2^p         0.00561    -1.4    468.4  1.67e-55     0.41  exclu par la non-uniformité [ad hoc]
+produit de 2 premier(s) uniformes parmi les premiers ≤ 3301         0.00431    -3.3     27.1     0.959     0.47  exclu par le taux de 0 [semi-naturel (m et j choisis)]
+octet : s = 0 si x = 0, sinon 1 + (x−1) mod 28                      0.00391    -3.8     41.8     0.509     0.68  exclu par le taux de 0 [naturel]
+deux chiffres : s = 0 si 00, sinon 1 + (x−1) mod 28                 0.01000    +4.7    282.9  1.37e-27     0.19  exclu par le taux de 0 [naturel]
+0 ⇔ deux runes de clé uniformes consécutives valent ᚾ               0.00119    -7.6     27.0     0.961     0.68  exclu par le taux de 0 [naturel]
+écart entre premiers q_{n+1} − q_n mod 29 [n=3301]                  0.00039    -8.8  17343.0         0        0  exclu par le taux de 0 [naturel]
+écart entre premiers q_{n+1} − q_n mod 29 [n=1]                     0.00031    -8.9  17343.0         0        0  exclu par le taux de 0 [naturel]
+(q_n · q_{n+1}) mod 29 [n=1]                                        0.00015    -9.1    334.6  4.67e-35        0  exclu par le taux de 0 [naturel]
+q_n mod 29 (n-ième premier) [n=1]                                   0.00008    -9.2     27.2     0.958        0  exclu par le taux de 0 [naturel]
+mot de 16 bits : idem                                               0.00002    -9.3     27.0     0.961     0.27  exclu par le taux de 0 [naturel]
+τ(n) mod 29 (nb de diviseurs) [n=1]                                 0.00000    -9.3  36272.4         0        0  exclu par le taux de 0 [naturel]
+τ(n) mod 29 (nb de diviseurs) [n=3301]                              0.00000    -9.3  36272.4         0        0  exclu par le taux de 0 [naturel]
+q_n mod 29 (n-ième premier) [n=3301]                                0.00000    -9.3     27.2     0.958        0  exclu par le taux de 0 [naturel]
+(q_n · q_{n+1}) mod 29 [n=3301]                                     0.00000    -9.3    334.6  4.67e-35        0  exclu par le taux de 0 [naturel]
+2^n mod 29 (racine primitive) [n=1]                                 0.00000    -9.3     27.0     0.961        0  exclu par le taux de 0 [naturel]
+2^n mod 29 (racine primitive) [n=3301]                              0.00000    -9.3     27.0     0.961        0  exclu par le taux de 0 [naturel]
+x uniforme sur 1..57, s = x mod 29                                  0.01754   +15.3     27.0     0.961     0.94  exclu par le taux de 0 [naturel]
+σ(n) mod 29 [n=1]                                                   0.02224   +21.9     30.6     0.895  7.2e-09  exclu par le taux de 0 [naturel]
+σ(n) mod 29 [n=3301]                                                0.02495   +25.6     30.6     0.895  6.6e-06  exclu par le taux de 0 [naturel]
+x uniforme sur 1..100, s = x mod 29                                 0.03000   +32.7    293.5  4.18e-29     0.93  exclu par le taux de 0 [naturel]
+x uniforme sur 1..256, s = x mod 29                                 0.03125   +34.5     47.1     0.327     0.74  exclu par le taux de 0 [naturel]
+x uniforme sur 1..151, s = x mod 29                                 0.03311   +37.1    106.6  1.23e-05     0.79  exclu par le taux de 0 [naturel]
+π(n) mod 29 [n=3301]                                                0.03368   +37.9     29.2     0.924        0  exclu par le taux de 0 [naturel]
+somme de 5 premiers consécutifs mod 29 [n=3301]                     0.03383   +38.1     30.2     0.904 2.7e-305  exclu par le taux de 0 [naturel]
+Vigenère : s uniforme sur 0..28                                     0.03448   +39.0     27.0     0.961     0.91  exclu par le taux de 0 [naturel]
+produit de 1 premier(s) gématrique(s) de clé uniforme               0.03448   +39.0   5538.9         0    0.015  exclu par le taux de 0 [naturel]
+somme de 3 premiers consécutifs mod 29 [n=1]                        0.03453   +39.1     32.5     0.844        0  exclu par le taux de 0 [naturel]
+somme cumulée des premiers mod 29 [n=3301]                          0.03468   +39.3     29.8     0.913  9.9e-27  exclu par le taux de 0 [naturel]
+somme de 3 premiers consécutifs mod 29 [n=3301]                     0.03476   +39.4     32.5     0.844        0  exclu par le taux de 0 [naturel]
+somme cumulée des premiers mod 29 [n=1]                             0.03476   +39.4     29.8     0.913  1.9e-21  exclu par le taux de 0 [naturel]
+somme de 5 premiers consécutifs mod 29 [n=1]                        0.03499   +39.7     30.2     0.904        0  exclu par le taux de 0 [naturel]
+octet 0..255, s = x mod 29                                          0.03516   +39.9     51.2     0.214     0.94  exclu par le taux de 0 [naturel]
+(q_n − 1) mod 29 = φ(q_n) (page 56) [n=1]                           0.03561   +40.6    503.4  4.78e-61        0  exclu par le taux de 0 [naturel]
+(q_n − 1) mod 29 = φ(q_n) (page 56) [n=3301]                        0.03561   +40.6    503.4  4.78e-61        0  exclu par le taux de 0 [naturel]
+π(n) mod 29 [n=1]                                                   0.03561   +40.6     29.2     0.924        0  exclu par le taux de 0 [naturel]
+somme de 2 premiers consécutifs mod 29 [n=1]                        0.03769   +43.5     46.9     0.332        0  exclu par le taux de 0 [naturel]
+φ(n) mod 29 [n=1]                                                   0.03792   +43.8     37.4     0.678  1.7e-07  exclu par le taux de 0 [naturel]
+somme de 2 premiers consécutifs mod 29 [n=3301]                     0.03823   +44.3     46.9     0.332        0  exclu par le taux de 0 [naturel]
+x uniforme sur 0..150, s = x mod 29                                 0.03974   +46.4     97.3  9.28e-05     0.69  exclu par le taux de 0 [naturel]
+deux chiffres 00..99, s = x mod 29                                  0.04000   +46.7    294.9  2.64e-29        1  exclu par le taux de 0 [naturel]
+φ(n) mod 29 [n=3301]                                                0.04016   +47.0     37.4     0.678  1.1e-05  exclu par le taux de 0 [naturel]
+produit de 2 premier(s) gématrique(s) de clé uniforme               0.06778   +85.6    192.2  2.21e-15     0.52  exclu par le taux de 0 [naturel]
+Fibonacci F_n mod 29 [n=1]                                          0.07145   +90.8  36178.8         0        0  exclu par le taux de 0 [naturel]
+Fibonacci F_n mod 29 [n=3301]                                       0.07145   +90.8  36178.8         0        0  exclu par le taux de 0 [naturel]
+premier(clair) × premier(clé uniforme) mod 29                       0.09900  +129.4    396.9  2.05e-44     0.82  exclu par le taux de 0 [naturel]
+produit de 3 premier(s) gématrique(s) de clé uniforme               0.09992  +130.7     33.7     0.807      0.7  exclu par le taux de 0 [naturel]
+chiffre décimal 0..9, s = chiffre                                   0.10000  +130.8  27178.0         0      0.4  exclu par le taux de 0 [naturel]
+premier(clair) × premier(clé anglaise) mod 29                       0.12917  +171.6   1340.2         0  1.6e-10  exclu par le taux de 0 [naturel]
+
+6 générateur(s) compatible(s) sur 58 :
+  · mélange ε = 1/151, sinon uniforme 1..28 [ad hoc]
+  · x ∈ 0..140 (1 + 5·28) : idem [ad hoc]
+  · x ∈ 0..168 (1 + 6·28 = 13²) : idem [ad hoc]
+  · produit de 2 premier(s) uniformes parmi les 302 premiers [semi-naturel (m et j choisis)]
+  · produit de 3 premier(s) uniformes parmi les premiers ≤ 3301 [semi-naturel (m et j choisis)]
+  · produit de 4 premier(s) uniformes parmi les premiers ≤ 3301 [semi-naturel (m et j choisis)]

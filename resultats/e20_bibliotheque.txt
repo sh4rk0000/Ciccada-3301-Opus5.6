@@ -1,0 +1,94 @@
+  The Kybalion                             148043 runes
+  Bhagavad Gita (Arnold)                    85300 runes
+  Dhammapada (Müller)                       47331 runes
+  Upanishads (Paramananda)                  75055 runes
+  Épictète, Enchiridion                     45867 runes
+  Gibran, The Prophet                       47502 runes
+  Thoreau, Walden                          468026 runes
+  Whitman, Leaves of Grass                 503798 runes
+  Milton, Paradise Lost                    340615 runes
+  Dante, Divine Comedy (Longfellow)        453061 runes
+  Hesse, Siddhartha                        157458 runes
+  Sun Tzu, Art of War                      225975 runes
+  Machiavel, Le Prince                     210993 runes
+  Carus, Gospel of Buddha                  354873 runes
+  Spinoza, Ethics                          365761 runes
+  Kant, Critique of Pure Reason            961014 runes
+  Descartes, Discourse on Method            96396 runes
+  Emerson, Nature                           64410 runes
+  Blake, Poems                              25937 runes
+  Lao Tseu, Tao Te Ching (Goddard)           3645 runes
+  Boèce, Consolation of Philosophy         178429 runes
+  Thomas a Kempis, Imitation of Christ     252601 runes
+  total : 5112090 décalages par fenêtre
+
+== Pages non résolues : fenêtre des 400 premières runes
+  p0-2    M1: z max 6.1 (Thomas a Kempis, Imitation of Christ) | M2: z max 6.1 (Thoreau, Walden)
+  p3-7    M1: z max 6.6 (Kant, Critique of Pure Reason) | M2: z max 6.5 (Dante, Divine Comedy (Longfellow))
+  p8-14   M1: z max 7.0 (The Kybalion) | M2: z max 6.7 (The Kybalion)
+  p15-22  M1: z max 6.6 (Carus, Gospel of Buddha) | M2: z max 6.3 (The Kybalion)
+  p23-26  M1: z max 5.8 (Machiavel, Le Prince) | M2: z max 6.5 (Kant, Critique of Pure Reason)
+  p27-32  M1: z max 6.5 (Thomas a Kempis, Imitation of Christ) | M2: z max 6.2 (Carus, Gospel of Buddha)
+  p33-39  M1: z max 6.1 (Thoreau, Walden) | M2: z max 7.6 (Kant, Critique of Pure Reason)
+  p40-53  M1: z max 6.9 (Emerson, Nature) | M2: z max 6.6 (Kant, Critique of Pure Reason)
+  p54-55  M1: z max 6.9 (Boèce, Consolation of Philosophy) | M2: z max 6.4 (Whitman, Leaves of Grass)
+
+== Vérification des 56 candidats z > 6 sur la fenêtre suivante
+  p33-39  M2 Kant, Critique of Pure Reason          o=  226339 z=7.6 → IoC regroupé suivant = 1.011 (non reproduit)
+  p8-14   M1 The Kybalion                           o=   39262 z=7.0 → IoC regroupé suivant = 0.979 (non reproduit)
+  p40-53  M1 Emerson, Nature                        o=   47246 z=6.9 → IoC regroupé suivant = 0.942 (non reproduit)
+  p54-55 M1 Boèce, Consolation of Philosophy o=124065 z=6.9 : section trop courte pour vérifier
+  p8-14   M2 The Kybalion                           o=   10540 z=6.7 → IoC regroupé suivant = 0.951 (non reproduit)
+  p3-7    M1 Kant, Critique of Pure Reason          o=  441340 z=6.6 → IoC regroupé suivant = 0.968 (non reproduit)
+  p40-53  M2 Kant, Critique of Pure Reason          o=  669818 z=6.6 → IoC regroupé suivant = 0.972 (non reproduit)
+  p40-53  M1 Thoreau, Walden                        o=  215968 z=6.6 → IoC regroupé suivant = 1.032 (non reproduit)
+  p15-22  M1 Carus, Gospel of Buddha                o=  281450 z=6.6 → IoC regroupé suivant = 0.971 (non reproduit)
+  p33-39  M2 Thoreau, Walden                        o=  390208 z=6.6 → IoC regroupé suivant = 1.021 (non reproduit)
+  p3-7    M2 Dante, Divine Comedy (Longfellow)      o=  213238 z=6.5 → IoC regroupé suivant = 1.083 (non reproduit)
+  p23-26  M2 Kant, Critique of Pure Reason          o=  472293 z=6.5 → IoC regroupé suivant = 0.969 (non reproduit)
+  p3-7    M2 Whitman, Leaves of Grass               o=  260269 z=6.5 → IoC regroupé suivant = 1.185 (non reproduit)
+  p27-32  M1 Thomas a Kempis, Imitation of Christ   o=  118513 z=6.5 → IoC regroupé suivant = 0.973 (non reproduit)
+  p23-26  M2 Spinoza, Ethics                        o=  244096 z=6.4 → IoC regroupé suivant = 0.920 (non reproduit)
+  p33-39  M2 Dante, Divine Comedy (Longfellow)      o=  140049 z=6.4 → IoC regroupé suivant = 0.873 (non reproduit)
+  p54-55 M1 Descartes, Discourse on Method o=32707 z=6.4 : section trop courte pour vérifier
+  p3-7    M1 Spinoza, Ethics                        o=  219566 z=6.4 → IoC regroupé suivant = 1.120 (non reproduit)
+  p54-55 M2 Whitman, Leaves of Grass o=177911 z=6.4 : section trop courte pour vérifier
+  p40-53  M1 Whitman, Leaves of Grass               o=  235306 z=6.3 → IoC regroupé suivant = 0.908 (non reproduit)
+  p23-26  M2 Thoreau, Walden                        o=  394451 z=6.3 → IoC regroupé suivant = 0.979 (non reproduit)
+  p15-22  M2 The Kybalion                           o=   76512 z=6.3 → IoC regroupé suivant = 0.914 (non reproduit)
+  p40-53  M1 Kant, Critique of Pure Reason          o=  912325 z=6.3 → IoC regroupé suivant = 1.006 (non reproduit)
+  p3-7    M2 Sun Tzu, Art of War                    o=   69334 z=6.3 → IoC regroupé suivant = 1.152 (non reproduit)
+  p15-22  M2 Carus, Gospel of Buddha                o=    8945 z=6.2 → IoC regroupé suivant = 1.131 (non reproduit)
+  p27-32  M2 Carus, Gospel of Buddha                o=   89665 z=6.2 → IoC regroupé suivant = 1.190 (non reproduit)
+  p3-7    M2 Machiavel, Le Prince                   o=  109761 z=6.2 → IoC regroupé suivant = 1.072 (non reproduit)
+  p27-32  M2 Descartes, Discourse on Method         o=   24263 z=6.2 → IoC regroupé suivant = 1.011 (non reproduit)
+  p33-39  M2 The Kybalion                           o=   31050 z=6.2 → IoC regroupé suivant = 1.182 (non reproduit)
+  p54-55 M2 Thoreau, Walden o=243627 z=6.2 : section trop courte pour vérifier
+  p0-2    M1 Thomas a Kempis, Imitation of Christ   o=  133541 z=6.1 → IoC regroupé suivant = 0.981 (non reproduit)
+  p27-32  M1 Dante, Divine Comedy (Longfellow)      o=   79417 z=6.1 → IoC regroupé suivant = 0.989 (non reproduit)
+  p54-55 M1 Dante, Divine Comedy (Longfellow) o=33613 z=6.1 : section trop courte pour vérifier
+  p15-22  M2 Thoreau, Walden                        o=  268283 z=6.1 → IoC regroupé suivant = 0.964 (non reproduit)
+  p3-7    M1 Carus, Gospel of Buddha                o=   84675 z=6.1 → IoC regroupé suivant = 1.047 (non reproduit)
+  p33-39  M1 Thoreau, Walden                        o=   81015 z=6.1 → IoC regroupé suivant = 1.028 (non reproduit)
+  p27-32  M2 Dante, Divine Comedy (Longfellow)      o=  357629 z=6.1 → IoC regroupé suivant = 0.965 (non reproduit)
+  p23-26  M2 Descartes, Discourse on Method         o=    7028 z=6.1 → IoC regroupé suivant = 1.074 (non reproduit)
+  p23-26  M2 Whitman, Leaves of Grass               o=  297810 z=6.1 → IoC regroupé suivant = 1.089 (non reproduit)
+  p15-22  M1 Milton, Paradise Lost                  o=  172366 z=6.1 → IoC regroupé suivant = 1.016 (non reproduit)
+  p0-2    M2 Thoreau, Walden                        o=  361047 z=6.1 → IoC regroupé suivant = 1.061 (non reproduit)
+  p40-53  M2 Whitman, Leaves of Grass               o=  308555 z=6.1 → IoC regroupé suivant = 0.867 (non reproduit)
+  p27-32  M2 Thoreau, Walden                        o=  418982 z=6.1 → IoC regroupé suivant = 0.877 (non reproduit)
+  p40-53  M2 Descartes, Discourse on Method         o=    9557 z=6.1 → IoC regroupé suivant = 0.946 (non reproduit)
+  p15-22  M2 Upanishads (Paramananda)               o=   19752 z=6.0 → IoC regroupé suivant = 1.021 (non reproduit)
+  p15-22  M2 Boèce, Consolation of Philosophy       o=  139233 z=6.0 → IoC regroupé suivant = 0.995 (non reproduit)
+  p27-32  M2 Kant, Critique of Pure Reason          o=  658319 z=6.0 → IoC regroupé suivant = 0.984 (non reproduit)
+  p40-53  M2 Dante, Divine Comedy (Longfellow)      o=  246845 z=6.0 → IoC regroupé suivant = 0.992 (non reproduit)
+  p33-39  M2 Spinoza, Ethics                        o=  152248 z=6.0 → IoC regroupé suivant = 1.138 (non reproduit)
+  p54-55 M1 Sun Tzu, Art of War o=104914 z=6.0 : section trop courte pour vérifier
+  p27-32  M2 Thomas a Kempis, Imitation of Christ   o=  149798 z=6.0 → IoC regroupé suivant = 0.988 (non reproduit)
+  p8-14   M1 Dante, Divine Comedy (Longfellow)      o=  201410 z=6.0 → IoC regroupé suivant = 1.057 (non reproduit)
+  p33-39  M1 Machiavel, Le Prince                   o=   62510 z=6.0 → IoC regroupé suivant = 1.087 (non reproduit)
+  p54-55 M2 Hesse, Siddhartha o=143922 z=6.0 : section trop courte pour vérifier
+  p8-14   M2 Épictète, Enchiridion                  o=   13470 z=6.0 → IoC regroupé suivant = 0.960 (non reproduit)
+  p8-14   M2 Blake, Poems                           o=    2009 z=6.0 → IoC regroupé suivant = 1.027 (non reproduit)
+
+Confirmés : 0
