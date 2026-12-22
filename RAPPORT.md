@@ -149,6 +149,14 @@ en chaîne** (colonnes de u = Δc − 1).
 - Section par section : les meilleurs candidats (z jusqu'à 6,7 avec 10 permutations) retombent à z = 1,2 à 4,0
   avec 400 permutations, ce qui est compatible avec ≈ 7 000 périodes testées. **Aucune clé périodique jusqu'à 2 000.**
 
+## 13. Les titres — E13 (négatif)
+
+Les six sections non résolues qui ont un titre (8+5, 2+11+3, 2+6+3+5, 3+12+4, 2+8, 1+8 runes) déchiffrées avec
+les 206 chiffres historiques du banc (clé démarrant au début de la section) : **aucun titre ne donne des mots
+du vocabulaire** (Guerre et Paix + clair LP résolu, 6 609 mots), alors qu'aucun succès n'est attendu par hasard,
+de sorte qu'un seul aurait été remarquable. (Le témoin positif sur les titres résolus valide la chaîne de traitement ;
+il n'est pas indépendant, car ces mots sont dans le vocabulaire.)
+
 ## Bilan
 
 Le chiffré se comporte comme un **masque jetable** (aucune structure à aucun ordre) avec une seule

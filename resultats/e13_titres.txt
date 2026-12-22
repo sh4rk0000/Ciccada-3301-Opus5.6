@@ -1,0 +1,18 @@
+6609 mots dans le vocabulaire
+
+== Contrôle positif : titres des pages résolues, avec leur vraie méthode
+  0_warning    A WARNNG             lisible : True
+  0_welcome    WELCOME              lisible : True
+  0_koan_1     A COAN               lisible : True
+  jpg107-167   A COAN               lisible : True
+  p56_an_end   AN END               lisible : True
+
+== Titres des sections non résolues
+  p0-2    titre 8+5        lisibles :  0 / 206 (attendu par hasard 0.00) 
+  p3-7    titre 2+11+3     lisibles :  0 / 206 (attendu par hasard 0.00) 
+  p23-26  titre 2+6+3+5    lisibles :  0 / 206 (attendu par hasard 0.00) 
+  p27-32  titre 3+12+4     lisibles :  0 / 206 (attendu par hasard 0.00) 
+  p33-39  titre 2+8        lisibles :  0 / 206 (attendu par hasard 0.00) 
+  p54-55  titre 1+8        lisibles :  0 / 206 (attendu par hasard 0.00) 
+
+Total : 0 titres « lisibles » pour 0.0 attendus par hasard
