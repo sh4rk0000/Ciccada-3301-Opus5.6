@@ -1,0 +1,25 @@
+== 1. Empreinte par section
+section   runes    IoC doublets   taux attendu   meilleur IoC périodique (p≤60)
+p0-2        729  0.988        4  0.55%    25.1   p=57 → 1.090
+p3-7       1145  1.004        6  0.52%    39.4   p=46 → 1.090
+p8-14      1729  0.999        9  0.52%    59.6   p=24 → 1.062
+p15-22     1903  1.001       10  0.53%    65.6   p=60 → 1.097
+p23-26     1021  0.994       11  1.08%    35.2   p=48 → 1.086
+p27-32     1433  0.991       13  0.91%    49.4   p=60 → 1.085
+p33-39     1680  0.996       12  0.71%    57.9   p=54 → 1.056
+p40-53     3008  1.002       18  0.60%   103.7   p=57 → 1.036
+p54-55      308  0.981        3  0.98%    10.6   p=45 → 1.369
+TOTAL     12956  1.000       86  0.66%   446.4   z = -17.4
+
+Δc ≠ 0 : χ² d'uniformité sur 1..28 = 41.2 (ddl 27), p = 0.039  → Δc uniforme hors de 0
+Δc = 0 : 86 fois ; chaque autre valeur ≈ 459.3
+
+== 2. Doublets et retours à la ligne
+paires à cheval sur une ligne : 585 / 12947 (4.5%)
+doublets à cheval sur une ligne : 4 (attendu si indifférent : 3.9) ; taux 0.68% contre 0.66% ailleurs
+test binomial bilatéral p = 0.797
+
+== 3. Écartements entre doublets (corpus concaténé dans l’ordre du livre)
+85 écarts, moyenne 151 (géométrique attendue 151), min 6, max 712
+KS contre la loi géométrique : D = 0.077, p = 0.670
+Runes doublées : ᚫ×7 ᚹ×6 ᛉ×6 ᚷ×5 ᚠ×4 ᚦ×4 ᚩ×4 ᚾ×4 ᛄ×4 ᛖ×4 ᛟ×4 ᛋ×3 ᛚ×3 ᛠ×3 ᚢ×2 ᚱ×2 ᚻ×2 ᛁ×2 ᛇ×2 ᛏ×2 ᛗ×2 ᛝ×2 ᛞ×2 ᚣ×2 ᛡ×2 ᚳ×1 ᛈ×1 ᚪ×1
