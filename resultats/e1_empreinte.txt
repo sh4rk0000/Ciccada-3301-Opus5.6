@@ -26,3 +26,7 @@ Runes doublées : ᚫ×7 ᚹ×6 ᛉ×6 ᚷ×5 ᚠ×4 ᚦ×4 ᚩ×4 ᚾ×4 ᛄ×4
 
 == 4. Homogénéité du taux de doublets entre sections
 χ² de contingence = 6.23 (ddl 8), p = 0.621  → taux homogène : un même mécanisme à taux constant partout
+
+== 5. Fréquence des runes et convention des « interruptions » ᚠ
+χ² d'uniformité des 29 runes = 26.4 (ddl 28), p = 0.55
+ᚠ : 458 occurrences pour 447 attendues (z = +0.54) ; sur les pages résolues, des ᚠ du clair passent telles quelles : ici, aucun excès visible.

@@ -68,3 +68,11 @@ table = np.vstack([obs_d, obs_n - obs_d])
 chi2, pval, ddl, _ = st.chi2_contingency(table)
 print(f"χ² de contingence = {chi2:.2f} (ddl {ddl}), p = {pval:.3f}"
       f"  → {'taux homogène : un même mécanisme à taux constant partout' if pval > 0.05 else 'taux hétérogène'}")
+
+print('\n== 5. Fréquence des runes et convention des « interruptions » ᚠ')
+cnt = np.bincount(allc, minlength=N)
+chi_u = st.chisquare(cnt)
+e_u = allc.size / N
+print(f"χ² d'uniformité des 29 runes = {chi_u.statistic:.1f} (ddl 28), p = {chi_u.pvalue:.2f}")
+print(f"ᚠ : {cnt[0]} occurrences pour {e_u:.0f} attendues (z = {(cnt[0] - e_u) / np.sqrt(e_u * 28 / 29):+.2f}) ;"
+      " sur les pages résolues, des ᚠ du clair passent telles quelles : ici, aucun excès visible.")
