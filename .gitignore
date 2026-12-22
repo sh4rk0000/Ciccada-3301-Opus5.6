@@ -1,3 +1,5 @@
 sources/
 __pycache__/
 *.pyc
+resultats/e25_balayage_gutenberg.txt
+resultats/e25_etat.json
