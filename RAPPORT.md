@@ -210,6 +210,15 @@ translittérés avec l'orthographe du LP (`lp/translit.py`), en modèle additif 
   Les 6 candidats de p54-55 (section trop courte pour cette vérification) sont au niveau du bruit (z ≤ 7,1).
 - **Ces textes ne sont pas la clé**, sous l'hypothèse « une rune de clé par rune, depuis un point quelconque du livre ».
 
+## 18. Regroupement étendu — E18 (négatif)
+
+Même test qu'E17 (indépendant de toute substitution τ sur la clé, donc il généralise E4) :
+- **Liber AL vel Legis** (Crowley), le livre du code de l'énigme 2013, et les messages signés de Cicada 2012-2014 ;
+- décimales de π, e, φ, √2, √3, ln 2 (base 10, 12 000 chiffres) ; premiers, q − 1, Fibonacci, φ(n) mod 29 ;
+- le chiffré et les incréments des **autres sections** (des sections qui se chiffreraient mutuellement).
+Témoins positifs : Liber AL au décalage 4 321 retrouvé (z = 11,0 et 9,3) ; décimales de π au décalage 777 (z = 15,9).
+Liber Primus : z max ≤ 6,2 partout ; le seul candidat (√2, p23-26) ne se reproduit pas (IoC 0,98). **Exclu.**
+
 ## Bilan
 
 **Ce qui est établi.** Le chiffré des pages non résolues ne présente aucune structure : runes uniformes,
@@ -226,7 +235,7 @@ les clés calculables sans secret à partir du texte (sommes cumulées, gématri
 
 **Ce qui n'est PAS exclu** : une clé tirée d'un texte (livre) combinée en chaîne avec des substitutions
 choisies (E10, E10b, E10c : décidable en théorie, mais seulement en cassant la clé), sauf pour les dix textes
-liés à Cicada testés directement en E17 (exclus) ; ou toute clé pseudo-aléatoire inconnue. Le livre est probablement indéchiffrable
+liés à Cicada testés directement en E17-E18, dont le Liber AL (exclus) ; ou toute clé pseudo-aléatoire inconnue. Le livre est probablement indéchiffrable
 **sans la clé**.
 
 **Deux leviers pour la suite.**

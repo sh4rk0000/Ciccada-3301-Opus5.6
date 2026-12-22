@@ -1,0 +1,31 @@
+  Liber AL vel Legis             21929 symboles, 29 valeurs
+  Messages signés de Cicada       2310 symboles, 28 valeurs
+  décimales de π                 12000 symboles, 10 valeurs
+  décimales de e                 12000 symboles, 10 valeurs
+  décimales de φ                 12000 symboles, 10 valeurs
+  décimales de √2                12000 symboles, 10 valeurs
+  décimales de √3                12000 symboles, 10 valeurs
+  décimales de ln 2              12000 symboles, 10 valeurs
+  premiers mod 29                 6000 symboles, 29 valeurs
+  q − 1 mod 29                    6000 symboles, 29 valeurs
+  Fibonacci mod 29                6000 symboles, 10 valeurs
+  φ(n) mod 29                     3000 symboles, 29 valeurs
+
+== Contrôle positif (clé = Liber AL au décalage 4 321, σ et τ aléatoires) et négatif
+  M1 : meilleur décalage 4321 (attendu 4321), z = 11.0
+  M2 : meilleur décalage 4321 (attendu 4321), z = 9.3
+  M2, clé = décimales de π au décalage 777 : meilleur décalage 777, z = 16.0
+
+== Pages non résolues
+  p0-2    M1: z max 5.1 (Liber AL vel Legis, o=14219) | M2: z max 5.0 (Liber AL vel Legis, o=12146)
+  p3-7    M1: z max 4.7 (décimales de √2, o=1117) | M2: z max 5.0 (décimales de √2, o=11115)
+  p8-14   M1: z max 5.0 (décimales de √2, o=4093) | M2: z max 5.4 (Liber AL vel Legis, o=14928)
+  p15-22  M1: z max 4.9 (Liber AL vel Legis, o=8938) | M2: z max 4.6 (décimales de √3, o=8064)
+  p23-26  M1: z max 5.2 (décimales de e, o=9100) | M2: z max 6.2 (décimales de √2, o=5459)
+  p27-32  M1: z max 5.4 (chiffré de p33-39, o=29) | M2: z max 5.3 (Liber AL vel Legis, o=14213)
+  p33-39  M1: z max 5.1 (décimales de e, o=10376) | M2: z max 5.0 (décimales de e, o=2917)
+  p40-53  M1: z max 5.5 (premiers mod 29, o=2013) | M2: z max 5.0 (décimales de √2, o=3020)
+  p54-55  M1: z max 5.7 (Liber AL vel Legis, o=3629) | M2: z max 4.9 (Liber AL vel Legis, o=5477)
+
+== Vérification des 1 candidats z > 6 sur la fenêtre suivante
+  p23-26  M2 décimales de √2              o=  5459 z=6.2 → IoC regroupé suivant = 0.976 (non reproduit)
