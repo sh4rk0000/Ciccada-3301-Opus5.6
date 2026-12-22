@@ -69,29 +69,40 @@ def ll_null(tot, dbl):
     return (dbl * np.log(r) + (tot - dbl) * np.log(1 - r)).sum()
 
 
+def delta(tot, dbl, Q, starts=6):
+    llm, pi = fit_mix(tot, dbl, Q, starts)
+    return llm - ll_null(tot, dbl), pi
+
+
 def analyse(title, obs, q, boot=0):
+    """Δ = log-vrais(meilleur mélange bijectif) − log-vrais(nul non bijectif).
+
+    Le mélange a 28 paramètres libres : Δ est positif même sous le nul. On compare donc Δ observé à
+    DEUX distributions simulées : sous le nul (doublets à taux constant) et sous le meilleur mélange.
+    Si elles se recouvrent, le test n'a pas de puissance et la question est indécidable par ce biais.
+    """
     tot, dbl, Q = grouped(obs, q)
-    llm, pi = fit_mix(tot, dbl, Q)
-    lln = ll_null(tot, dbl)
+    d_obs, pi = delta(tot, dbl, Q, starts=12)
     E = (pi @ Q * tot).sum()
     top = np.argsort(-pi)[:5]
     print(f'\n--- {title} : {int(dbl.sum())} doublets')
-    print(f'  meilleur mélange bijectif : log-vrais = {llm:.2f} ; nul (non bijectif) : {lln:.2f} ;'
-          f' Δ = {llm - lln:+.2f} ; doublets attendus = {E:.1f}')
+    print(f'  Δ observé = {d_obs:+.2f} ; doublets attendus sous le mélange = {E:.1f}')
     print('  poids π :', ', '.join(f'{RUNES[L]} {LATIN[L]} {pi[L]:.2f}' for L in top))
-    if boot:
-        # bootstrap paramétrique sous H0 = « le meilleur mélange bijectif est vrai »
-        P = pi @ Q
-        deltas = []
-        for _ in range(boot):
-            d = nrng.binomial(tot.astype(int), P).astype(float)
-            m, _ = fit_mix(tot, d, Q, starts=9)
-            deltas.append(m - ll_null(tot, d))
-        deltas = np.array(deltas)
-        pval = (1 + (deltas <= llm - lln).sum()) / (1 + boot)
-        print(f'  bootstrap ({boot} tirages sous le mélange) : Δ simulé = {deltas.mean():+.2f} ± {deltas.std():.2f} ;'
-              f' p(Δ ≤ observé) = {pval:.3f}')
-    return llm - lln
+    if not boot:
+        return d_obs
+    r = dbl.sum() / tot.sum()
+    P1 = pi @ Q
+    sims = {}
+    for name, P in (('nul (non bijectif)', np.full_like(P1, r)), ('mélange (bijectif)', P1)):
+        sims[name] = np.array([delta(tot, nrng.binomial(tot.astype(int), P).astype(float), Q)[0]
+                               for _ in range(boot)])
+    for name, d in sims.items():
+        print(f'  sous {name:20s}: Δ = {d.mean():+6.2f} ± {d.std():5.2f} ;'
+              f' P(Δ ≥ observé) = {(1 + (d >= d_obs).sum()) / (1 + boot):.3f}')
+    a, b = sims['nul (non bijectif)'], sims['mélange (bijectif)']
+    auc = (b[:, None] > a[None, :]).mean()
+    print(f'  pouvoir de séparation (AUC nul vs bijectif) = {auc:.2f}  (0,5 = aucun, 1 = parfait)')
+    return d_obs
 
 
 def bijective_chain(words, letters, rng):
@@ -124,10 +135,10 @@ def main():
     words = ref[start:start + 2900]
 
     analyse('CONTRÔLE POSITIF (chaîne bijective, L tiré parmi 7 lettres rares)',
-            observations([bijective_chain(words, rares, rng)]), q, boot=100)
+            observations([bijective_chain(words, rares, rng)]), q, boot=60)
     neg = [(k, rng.random() < 86 / 12947) for k, _ in observations(C.unsolved())]
-    analyse('CONTRÔLE NÉGATIF (doublets posés au hasard, taux 0,66 %)', neg, q, boot=100)
-    analyse('LIBER PRIMUS (12 956 runes, 86 doublets)', observations(C.unsolved()), q, boot=300)
+    analyse('CONTRÔLE NÉGATIF (doublets posés au hasard, taux 0,66 %)', neg, q, boot=60)
+    analyse('LIBER PRIMUS (12 956 runes, 86 doublets)', observations(C.unsolved()), q, boot=150)
 
 
 if __name__ == '__main__':

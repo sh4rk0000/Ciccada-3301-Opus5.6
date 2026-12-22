@@ -1,0 +1,48 @@
+
+--- CONTRÔLE POSITIF : chiffre auto-synchronisant, m = 1
+contexte                  paires coïnc. obs   attendu       z
+m = 1 runes              2575962     165297   93412.6  239.58
+m = 2 runes               165267      17887    5994.2  156.47
+m = 3 runes                17883       3399     648.6  110.01
+m = 4 runes                 3398        988     123.3   79.33
+(c_i-1, pos. dans mot)    459703      42411   16669.8  203.09
+
+--- CONTRÔLE POSITIF : chiffre auto-synchronisant, m = 2
+contexte                  paires coïnc. obs   attendu       z
+m = 1 runes              2457812      87816   85227.4    9.02
+m = 2 runes                87794       5789    3044.3   50.63
+m = 3 runes                 5787        650     200.7   32.28
+m = 4 runes                  649        124      22.5   21.78
+(c_i-1, pos. dans mot)    425901      15968   14768.7   10.04
+
+--- CONTRÔLE POSITIF : chiffre auto-synchronisant, m = 3
+contexte                  paires coïnc. obs   attendu       z
+m = 1 runes              2451092      84956   84750.0    0.72
+m = 2 runes                84939       2935    2936.9   -0.04
+m = 3 runes                 2935        173     101.5    7.23
+m = 4 runes                  173         19       6.0    5.42
+(c_i-1, pos. dans mot)    423593      14815   14646.3    1.42
+
+--- CONTRÔLE NÉGATIF : runes aléatoires (12 956)
+contexte                  paires coïnc. obs   attendu       z
+m = 1 runes              2891994      99864   99911.1   -0.15
+m = 2 runes                99850       3536    3449.6    1.50
+m = 3 runes                 3536        132     122.2    0.91
+m = 4 runes                  132          5       4.6    0.21
+(c_i-1, pos. dans mot)   2891994      99864   99911.1   -0.15
+
+--- CONTRÔLE NÉGATIF : chaîne aléatoire à doublets rares (12 956)
+contexte                  paires coïnc. obs   attendu       z
+m = 1 runes              2893236     102042  102382.6   -1.08
+m = 2 runes               102029       3611    3610.5    0.01
+m = 3 runes                 3610        156     127.7    2.55
+m = 4 runes                  156          3       5.5   -1.09
+(c_i-1, pos. dans mot)   2893236     102042  102382.6   -1.08
+
+--- LIBER PRIMUS (9 sections non résolues)
+contexte                  paires coïnc. obs   attendu       z
+m = 1 runes              2889593     102213  102168.0    0.14
+m = 2 runes               102074       3568    3609.1   -0.70
+m = 3 runes                 3559        127     125.8    0.11
+m = 4 runes                  126          6       4.5    0.75
+(c_i-1, pos. dans mot)    464153      16449   16411.2    0.30

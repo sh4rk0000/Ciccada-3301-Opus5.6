@@ -1,0 +1,21 @@
+
+--- CONTRÔLE POSITIF (chaîne bijective, L tiré parmi 7 lettres rares) : 35 doublets
+  Δ observé = +32.90 ; doublets attendus sous le mélange = 34.2
+  poids π : ᛉ X 0.60, ᛡ IO 0.30, ᛠ EA 0.09, ᚢ U 0.00, ᛇ EO 0.00
+  sous nul (non bijectif)  : Δ =  +5.31 ±  1.63 ; P(Δ ≥ observé) = 0.016
+  sous mélange (bijectif)  : Δ = +29.28 ±  6.44 ; P(Δ ≥ observé) = 0.311
+  pouvoir de séparation (AUC nul vs bijectif) = 1.00  (0,5 = aucun, 1 = parfait)
+
+--- CONTRÔLE NÉGATIF (doublets posés au hasard, taux 0,66 %) : 87 doublets
+  Δ observé = +9.69 ; doublets attendus sous le mélange = 87.3
+  poids π : ᚫ AE 0.67, ᛠ EA 0.11, ᛗ M 0.10, ᛡ IO 0.06, ᚳ C 0.03
+  sous nul (non bijectif)  : Δ =  +6.60 ±  1.77 ; P(Δ ≥ observé) = 0.066
+  sous mélange (bijectif)  : Δ = +11.17 ±  3.44 ; P(Δ ≥ observé) = 0.623
+  pouvoir de séparation (AUC nul vs bijectif) = 0.89  (0,5 = aucun, 1 = parfait)
+
+--- LIBER PRIMUS (12 956 runes, 86 doublets) : 86 doublets
+  Δ observé = +6.12 ; doublets attendus sous le mélange = 85.9
+  poids π : ᚫ AE 0.74, ᛠ EA 0.05, ᚣ Y 0.05, ᛒ B 0.04, ᚱ R 0.03
+  sous nul (non bijectif)  : Δ =  +6.84 ±  2.04 ; P(Δ ≥ observé) = 0.642
+  sous mélange (bijectif)  : Δ = +10.13 ±  3.26 ; P(Δ ≥ observé) = 0.921
+  pouvoir de séparation (AUC nul vs bijectif) = 0.81  (0,5 = aucun, 1 = parfait)

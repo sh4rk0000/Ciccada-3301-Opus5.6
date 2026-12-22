@@ -1,0 +1,96 @@
+# Liber Primus — rapport d'analyse (décembre 2026)
+
+**Le Liber Primus n'est pas déchiffré.** Ce rapport décrit ce qui a été établi, avec une méthode
+reproductible : chaque test négatif est accompagné d'un **témoin positif**, c'est-à-dire d'un faux chiffré
+construit exprès, que le test doit détecter pour que son verdict sur le vrai livre compte.
+
+Données : transcriptions de [relikd/LiberPrayground](https://github.com/relikd/LiberPrayground)
+(téléchargées par `setup_sources.sh`). Code : `lp/` (écrit pour ce dépôt). Sorties : `resultats/`.
+
+## 0. Porte de contrôle — `verifier_pages_resolues.py`
+
+Les 9 sections résolues sont reproduites **rune pour rune** (atbash ; Vigenère DIVINITY et FIRFUMFERENFE
+avec « interruptions » ᚠ ; page 56 : p = c − φ(q_i) ; textes clairs). Les positions d'interruption retrouvées
+coïncident avec celles de la communauté. L'alphabet, la transcription et la lecture des pages sont donc fiables.
+
+## 1. Empreinte des 12 956 runes non résolues — E1
+
+| mesure | valeur | attendu au hasard |
+|---|---|---|
+| indice de coïncidence | 1,000 | 1,000 (anglais : 1,7–1,8) |
+| doublets c_i = c_{i−1} | **86** (0,66 %) | 447 (3,45 %), **z = −17,4** |
+| Δc = c_i − c_{i−1} hors 0 | uniforme sur 1..28 (χ² p = 0,04) | uniforme |
+| doublets à cheval sur un retour à la ligne | 4 | 3,9 (p = 0,80) |
+| écarts entre doublets | géométriques (KS p = 0,67) | géométriques |
+| taux de doublets entre les 9 sections | homogène (χ² p = 0,62) | — |
+
+**Proposition 1.** Si c_i = p_i + k_i (mod 29) avec k_i uniforme et indépendant de (p, k_{<i}), alors
+P(c_i = c_{i−1}) = 1/29 exactement.
+*Preuve.* À (p_{≤i}, k_{<i}) fixés, c_i est uniforme sur Z/29 ; il égale la valeur fixée c_{i−1} avec probabilité 1/29. ∎
+
+La rareté des doublets prouve donc que **la clé dépend du chiffré**. Ce n'est pas une erreur de copie
+de fin de ligne, et les doublets se comportent comme des événements indépendants à taux constant.
+
+## 2. Les doublets ne trahissent aucune lettre du clair — E2
+
+Hypothèse testée : un doublet apparaît exactement quand le clair vaut une certaine lettre L. On compare
+la position des doublets dans les mots (les séparateurs de mots sont conservés par Cicada) avec le profil
+positionnel de chaque lettre en anglais (Guerre et Paix en runes, 572 000 mots).
+- Témoin positif (faux chiffré avec L = ᛠ) : retrouvé, LLR = +52.
+- Liber Primus : les **29 lettres** ont un LLR négatif (−17 à −60) ; « lettre doublée du clair » : −57.
+  **Le modèle nul (doublets placés n'importe où) l'emporte.**
+
+## 3. Quels mécanismes de clé sont compatibles ? — E3
+
+Simulations sur de l'anglais réel, critères (a)–(e) de l'empreinte :
+- **Exclus :** saut de clé sur collision avec clé uniforme (0,13 % de doublets) ou jusqu'à disparition (0 %) ;
+  clés totient, premiers mod 29, anglais courant, périodiques 8/13/29 ; clé à répétitions réglables
+  (ρ ≈ 0,20 donne bien 0,66 %, mais le clair fuit alors dans Δc : χ² = 78 au lieu de 41).
+- **Compatibles :** les seuls modèles où le doublet est autorisé par un **événement de clé indépendant
+  du clair, de probabilité ≈ 1/151** (chaîne c_i = c_{i−1} + s_i avec s_i ≠ 0 sauf sur cet événement, ou
+  équivalent). Point à noter : la chaîne naïve s = 1 + ((p + k) mod 28) n'est pas inversible.
+
+## 4. Vingt-sept familles de clés — E4 (négatif)
+
+Décimales de π, e, φ, √2, √3, ln 2 (bases 10, 28, 29) ; premiers et sommes gématriques du clair résolu ;
+suites de premiers liées à 3301 ; π(n), écarts entre premiers… Deux modèles (additif mod 29, chaîne mod 28),
+décalages 0..2000, 9 sections.
+- Détecteur : **324 témoins positifs sur 324** retrouvés (IoC ≥ 1,67 même sur 300 runes).
+- Liber Primus : meilleur rapport au bruit 1,04 ; 134 dépassements pour ≈ 129 attendus par hasard ;
+  aucun ne se reproduit sur les deux moitiés d'une section. **Toutes exclues** dans ce cadre.
+
+## 5. Le chiffre est-il une bijection rune par rune ? — E5
+
+**Proposition 2.** Si à chaque position p ↦ c est une bijection de Z/29 fixée par un état indépendant
+du clair, alors exactement une lettre L(état) produit un doublet, et
+P(doublet en i) = Σ_L π_L q_L(i), avec Σ π_L = 1.
+Pour atteindre 0,66 %, π doit se concentrer sur des lettres rares.
+- Meilleur mélange bijectif : **π(ᚫ AE) = 0,74**, une construction étrange.
+- Le Δ de vraisemblance observé (+6,1) est typique du modèle **non bijectif** (P = 0,64) et dans la queue
+  basse du modèle bijectif (P(Δ ≤ obs) ≈ 0,08). Facteur de Bayes approché ≈ 3 en faveur du non bijectif.
+- Pouvoir de séparation du test : AUC = 0,81. **Tendance, pas preuve.**
+
+## 6. La longueur des mots — E6
+
+Les mots chiffrés sont plus longs que ceux du clair résolu du même auteur (4,47 contre 4,09 runes ;
+mots de 2 runes 15,5 % contre 24 %, sous le minimum de 190 tranches de Guerre et Paix).
+- Seul modèle non rejeté : **insertion de ≈ 0,42 rune nulle par mot** (Poisson, p = 0,12).
+- Mais le registre seul simule une insertion apparente de 3 à 8 % : **indécidable** face à un texte plus soutenu.
+- « Insérer une rune pour casser un doublet » n'explique qu'un tiers de l'allongement : rejeté comme cause principale.
+- La paire de mots `ᛞᛄᚢ•ᛒᛖᛁ` apparaît deux fois (début de p27-32 ; 6 dernières runes du livre),
+  p ≈ 1 % a posteriori. Déjà notée par la communauté.
+
+## 7. Chiffres auto-synchronisants — E7 (négatif)
+
+c_i = σ_ctx(p_i), où ctx désigne les m runes chiffrées précédentes et σ une table secrète **quelconque**.
+À contexte fixé, c_i est une substitution de l'anglais : les coïncidences montent (≈ 0,06 au lieu de 0,035).
+- Témoins positifs m = 1, 2, 3 : z = 239, 51, 7.
+- Piège évité : sans correction, la rareté des doublets donne un faux z = 7,6 à m = 1 ; l'attendu corrigé l'annule.
+- Liber Primus : z = 0,1 ; −0,7 ; 0,1 ; 0,8. **Exclu pour m ≤ 3, quelle que soit la table.**
+
+## Bilan
+
+Le chiffré se comporte comme un **masque jetable** (aucune structure à aucun ordre) avec une seule
+anomalie : un mécanisme lié à la clé qui n'autorise un doublet qu'environ une fois sur 151, indépendamment
+du clair. Aucune source de clé publique testée ne convient. Le livre reste probablement indéchiffrable
+**sans la clé** ; s'il l'est, la clé est vraisemblablement un texte ou une donnée encore inconnus.

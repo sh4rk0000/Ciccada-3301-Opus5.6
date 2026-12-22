@@ -15,9 +15,8 @@ PYTHONIOENCODING=utf-8 python3 -m experiences.e1_empreinte
 
 - `lp/` : Gematria Primus, lecture des pages, chiffres des pages résolues, statistiques.
 - `verifier_pages_resolues.py` : reproduit rune pour rune les 9 sections résolues (réussi).
-- `experiences/e1_empreinte.py` : empreinte statistique des 12 956 runes non résolues
-  (IoC = 1,000 ; 86 doublets contre 447 attendus, z = −17 ; doublets indépendants des retours à la ligne ;
-  écarts entre doublets conformes à une loi géométrique). Sortie dans `resultats/`.
+- `experiences/e1` à `e7` : sept expériences, chacune avec témoin positif ; sorties dans `resultats/`.
+- **`RAPPORT.md` : la synthèse de tous les résultats (à lire en premier).**
 
 Les transcriptions ne sont pas redistribuées ici : elles viennent de
 [relikd/LiberPrayground](https://github.com/relikd/LiberPrayground).
