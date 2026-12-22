@@ -272,6 +272,21 @@ Les tests E17, E18 et E20 translittéraient la clé en runes. Ici, la clé est l
 - Témoins positifs (Liber AL au décalage 2 222, σ, τ aléatoires) : retrouvés au décalage exact, z = 11,3 et 13,0.
 - Liber Primus : z max ≤ 7,4 ; **0 sur 87 candidats vérifiables reproduit** (IoC 0,81 à 1,21 sur la fenêtre suivante).
 
+## 25. Le « Compass Cipher » (vidéo YouTube, 11/10/2025) — E26 (exclu en tant que tel)
+
+Thèse : les symboles des illustrations du LP désignent des transformations fixes de la Gematria Primus
+(atbash = rotation de 180° de la table ; albam = pliage, échange des deux moitiés ; achbi = pliage puis rotation)
+suivies de décalages. Elle retrouve « atbash puis +3 » sur la page du koan, solution déjà connue ; l'auteur indique
+lui-même que l'application directe aux sections non résolues « did not translate ».
+**Proposition 3.** Toute composition de transformations fixes est une permutation de Z/29 appliquée à chaque rune ;
+l'IoC est invariant par permutation. Les sections non résolues ont un IoC ≈ 1,00 (anglais ≈ 1,7) : aucune composition
+ne peut produire de l'anglais. *Preuve.* Une permutation ne fait que renommer les classes : les effectifs, donc
+Σ n_k(n_k − 1), sont inchangés. ∎
+- Vérification : 232 compositions, IoC inchangé à 10⁻⁴ près dans les 9 sections, score de langue ≈ −2,2 (bruit) ;
+  contrôle : le koan est reproduit exactement.
+- Ces transformations ne peuvent donc intervenir qu'avec une clé variable ; elles sont alors absorbées par les
+  substitutions inconnues σ, τ, auxquelles les tests E10 à E25 sont indifférents : **elles sont déjà couvertes**.
+
 ## Bilan
 
 **Ce qui est établi.** Le chiffré des pages non résolues ne présente aucune structure : runes uniformes,

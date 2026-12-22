@@ -1,0 +1,13 @@
+232 compositions, toutes des permutations de Z/29 (vérifié)
+Contrôle, page du koan, « atbash puis +3 » : « ACOANAMANDECIDEDTOGOANDSTUDYWITHAMASTERHEWENTTOTHEDOOROFTHEMAST… » (identique au clair publié : True)
+
+Sections non résolues : IoC avant / après la meilleure composition, et meilleur score du banc
+  p0-2    IoC 0.9884 → max après composition 0.9884 (invariant) ; meilleur score LM -2.209 (achbi puis +19) — anglais ≈ −0,83, bruit ≈ −2,3
+  p3-7    IoC 1.0044 → max après composition 1.0044 (invariant) ; meilleur score LM -2.221 (identité puis +16) — anglais ≈ −0,83, bruit ≈ −2,3
+  p8-14   IoC 0.9994 → max après composition 0.9994 (invariant) ; meilleur score LM -2.236 (atbash puis +4) — anglais ≈ −0,83, bruit ≈ −2,3
+  p15-22  IoC 1.0006 → max après composition 1.0006 (invariant) ; meilleur score LM -2.241 (atbash puis +14) — anglais ≈ −0,83, bruit ≈ −2,3
+  p23-26  IoC 0.9940 → max après composition 0.9940 (invariant) ; meilleur score LM -2.228 (identité puis +4) — anglais ≈ −0,83, bruit ≈ −2,3
+  p27-32  IoC 0.9914 → max après composition 0.9914 (invariant) ; meilleur score LM -2.232 (+21 puis albam) — anglais ≈ −0,83, bruit ≈ −2,3
+  p33-39  IoC 0.9964 → max après composition 0.9964 (invariant) ; meilleur score LM -2.243 (atbash puis +12) — anglais ≈ −0,83, bruit ≈ −2,3
+  p40-53  IoC 1.0017 → max après composition 1.0017 (invariant) ; meilleur score LM -2.252 (+27 puis albam) — anglais ≈ −0,83, bruit ≈ −2,3
+  p54-55  IoC 0.9808 → max après composition 0.9808 (invariant) ; meilleur score LM -2.169 (identité puis +15) — anglais ≈ −0,83, bruit ≈ −2,3

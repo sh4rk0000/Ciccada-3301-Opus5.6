@@ -1,13 +1,13 @@
-Balayage Gutenberg E25 — état au 22/12/2026 17:04 UTC
-Livres traités : 215 ; livres balayés avec succès : 214 ; confirmés : []
+Balayage Gutenberg E25 — état au 22/12/2026 17:39 UTC
+Livres traités : 379 ; livres balayés avec succès : 377 ; confirmés : []
 Plus hauts z (tous vérifiés sur la fenêtre suivante ; ≈ 1,7 attendu pour une vraie clé) :
   z= 8.49  # 39986  The Way of Initiation; or, How to Attain Knowledge of the Hi  [('p3-7', 52873, 6.03, 1.101), ('p8-14', 98389, 8.49, 0.945), ('p27-32', 100282, 6.32, 1.049)]
+  z= 8.13  # 14460  Faust: a Tragedy [part 1], Translated from the German of Goe  [('p40-53', 143223, 6.42, 1.03), ('p54-55', 22451, 8.13, None)]
+  z= 7.84  # 19900  The Mysteries of All Nations  
   z= 7.83  # 54268  The Ocean of Theosophy  [('p54-55', 87888, 7.83, None)]
+  z= 7.73  #  4583  Dialogues Concerning Natural Religion  [('p54-55', 125159, 7.73, None)]
+  z= 7.70  # 17897  Summa Theologica, Part I-II (Pars Prima Secundae)  
   z= 7.69  # 68705  Isis unveiled, Volume 1 (of 2), Science  [('p0-2', 1357474, 6.5, 0.845), ('p3-7', 634338, 6.22, 1.061), ('p8-14', 434059, 6.1, 0.96), ('p15-22', 128520, 6.07, 1.
   z= 7.63  # 44772  The Golden Bough: A Study in Magic and Religion (Third Editi  [('p0-2', 927081, 6.05, 1.02), ('p3-7', 1033781, 6.33, 0.981), ('p15-22', 259633, 6.38, 1.008), ('p23-26', 1288466, 6.15
   z= 7.62  #  5772  AE in the Irish Theosophist  [('p3-7', 183390, 6.35, 1.041), ('p23-26', 285563, 7.62, 0.942)]
   z= 7.53  # 57667  The changing world, and lectures to theosophical students.  
-  z= 7.50  # 55833  Letters That Have Helped Me  [('p54-55', 87906, 7.5, None)]
-  z= 7.48  # 47873  Malay Magic  
-  z= 7.48  # 74250  Yoga as philosophy and religion  [('p0-2', 209433, 7.48, 0.96), ('p15-22', 19752, 6.46, 0.969), ('p23-26', 15862, 6.02, 0.993), ('p40-53', 252129, 6.07, 
-  z= 7.46  # 70074  Invisible helpers  [('p54-55', 76873, 7.46, None)]

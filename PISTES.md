@@ -39,3 +39,5 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
 - 22/12, ≈ 16 h 40 UTC : E21 terminé et intégré (négatif, 0/87).
 - 22/12, 16 h 45 UTC : le lot n° 1 (lancé avec nohup) a été tué après 108 livres ; relancé proprement en arrière-plan.
   E25 : 112 livres, 0 confirmé (meilleur pic z = 8,49, IoC 0,945 sur la fenêtre suivante : bruit).
+- 22/12, ≈ 17 h 50 UTC : vidéo « The Compass Cipher » (fournie par l'utilisatrice) transcrite et analysée ; E26 : les
+  transformations atbash/albam/achbi + décalages sont des permutations, IoC invariant ⇒ exclues seules, couvertes sinon.
