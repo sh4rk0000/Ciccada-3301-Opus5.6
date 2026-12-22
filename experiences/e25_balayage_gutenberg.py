@@ -37,6 +37,7 @@ TOP = ('occult', 'mystic', 'gnostic', 'hermetic', 'esoteric', 'kabbal', 'theosop
 
 
 def catalog():
+    os.makedirs(CACHE, exist_ok=True)  # absent sur une copie fraîche du dépôt (signalé par la session de l'ordinateur)
     if not os.path.exists(CATALOG):
         subprocess.run(['curl', '-sS', '-L', '--max-time', '300', '-o', CATALOG,
                         'https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv'], check=True)
@@ -53,6 +54,7 @@ def catalog():
 
 
 def download(gid):
+    os.makedirs(CACHE, exist_ok=True)
     path = os.path.join(CACHE, f'g25_{gid}.txt')
     url = f'https://gutenberg.pglaf.org/cache/epub/{gid}/pg{gid}.txt'
     r = subprocess.run(['curl', '-sS', '-L', '-f', '--max-time', '120', '-o', path, url], capture_output=True)
