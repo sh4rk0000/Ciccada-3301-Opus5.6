@@ -187,6 +187,15 @@ q, q + 1, φ(n), n, n², Fibonacci), les deux sens, avec et sans atbash, décala
   décalage, score −1,29 (anglais) contre −2,78 pour le bruit.
 - Liber Primus : meilleur score par section entre −2,64 et −2,76, **niveau du bruit partout**.
 
+## 16. Clés calculables sans secret — E16 (négatif)
+
+Lecture possible de « leurs nombres sont la direction » : la clé serait une fonction déterministe du texte
+déjà écrit, à mémoire illimitée (E7 couvrait m ≤ 3). Testé : sommes cumulées des indices ou des premiers,
+produit cumulé, somme gématrique du mot précédent ou en cours, rang ; source = chiffré ou clair (autoclé) ;
+remise à zéro par section, phrase ou mot ; c ∓ k, avec et sans atbash (168 règles) ; et 42 règles en chaîne.
+- Témoin positif (autoclé « Σ premiers du clair », remise par phrase) : retrouvé, −1,29 contre −2,99 pour le bruit.
+- Liber Primus : −2,86 à −2,99 en additif, IoC ≤ 1,06 en chaîne, **niveau du bruit dans les 9 sections**.
+
 ## Bilan
 
 **Ce qui est établi.** Le chiffré des pages non résolues ne présente aucune structure : runes uniformes,
@@ -198,7 +207,8 @@ fois sur 151, indépendamment du clair (E1-E3). Cela impose une clé **dépendan
 **Ce qui est exclu** (chaque fois avec témoin positif) : les chiffres historiques de Cicada (206 variantes,
 plus les flux « page 56 » avec n'importe quel sous-ensemble d'interruptions),
 27 familles de clés mathématiques, les clés périodiques ≤ 2 000, les chiffres auto-synchronisants m ≤ 3,
-le saut de clé sur collision, la « lettre fantôme », une clé qui redémarre par mot, phrase, ligne, page ou chapitre.
+le saut de clé sur collision, la « lettre fantôme », une clé qui redémarre par mot, phrase, ligne, page ou chapitre,
+les clés calculables sans secret à partir du texte (sommes cumulées, gématrie des mots).
 
 **Ce qui n'est PAS exclu** : une clé tirée d'un texte (livre) combinée en chaîne avec des substitutions
 choisies (E10, E10b, E10c : décidable en théorie, mais seulement en cassant la clé), ou toute clé
