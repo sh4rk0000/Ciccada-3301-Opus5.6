@@ -1,0 +1,77 @@
+  Emerson, Essays (Self-Reliance)               306927 runes
+  Emerson, Essays (recueil)                     392406 runes
+  Blake, Marriage of Heaven and Hell             18531 runes
+  Blake, Songs of Innocence and Experience       21189 runes
+  The Mabinogion                                410948 runes
+  Marc Aurèle, Meditations                      290458 runes
+  Tao Te King (Legge)                            41225 runes
+  Nietzsche, Zarathustra                        460811 runes
+  Platon, La République                         882840 runes
+  Bible King James                             2992844 runes
+  Liber Primus, clair résolu                      2979 runes
+
+== Contrôles positifs (clé = Emerson au décalage 12 345, σ et τ aléatoires)
+  M1 : meilleur décalage 12345 (attendu 12345 ; M2 décalé de 0), z = 12.5
+  M2 : meilleur décalage 12345 (attendu 12345 ; M2 décalé de 0), z = 11.3
+  contrôle négatif (chiffré aléatoire, M2) : z max = 5.3
+
+== Pages non résolues : fenêtre des 400 premières runes de chaque section
+  p0-2    M1: z max 6.2 (Platon, La République, décalage 395414) | M2: z max 6.3 (Platon, La République, décalage 470706) [114 s]
+  p3-7    M1: z max 6.8 (Platon, La République, décalage 641716) | M2: z max 6.7 (Marc Aurèle, Meditations, décalage 145607) [219 s]
+  p8-14   M1: z max 7.0 (Bible King James, décalage 1137681) | M2: z max 6.8 (Bible King James, décalage 708163) [319 s]
+  p15-22  M1: z max 6.7 (Platon, La République, décalage 879221) | M2: z max 6.4 (The Mabinogion, décalage 273778) [413 s]
+  p23-26  M1: z max 6.7 (Bible King James, décalage 2616935) | M2: z max 7.3 (Bible King James, décalage 2345789) [510 s]
+  p27-32  M1: z max 6.8 (Marc Aurèle, Meditations, décalage 265957) | M2: z max 6.1 (Bible King James, décalage 1718377) [611 s]
+  p33-39  M1: z max 7.0 (Bible King James, décalage 1522883) | M2: z max 6.2 (Platon, La République, décalage 838820) [712 s]
+  p40-53  M1: z max 7.0 (Bible King James, décalage 2808565) | M2: z max 6.5 (Nietzsche, Zarathustra, décalage 46527) [809 s]
+  p54-55  M1: z max 6.2 (Bible King James, décalage 1075576) | M2: z max 7.1 (Bible King James, décalage 140905) [901 s]
+
+
+45 candidats
+
+== Vérification sur la fenêtre suivante (45 candidats)
+  p23-26  M2 Bible King James                   o= 2345789 z=7.3 → fenêtre suivante IoC regroupé = 0.960 (non reproduit)
+  p54-55 M2 Bible King James o=140905 z=7.1 : section trop courte pour vérifier
+  p40-53  M1 Bible King James                   o= 2808565 z=7.0 → fenêtre suivante IoC regroupé = 0.956 (non reproduit)
+  p33-39  M1 Bible King James                   o= 1522883 z=7.0 → fenêtre suivante IoC regroupé = 1.001 (non reproduit)
+  p8-14   M1 Bible King James                   o= 1137681 z=7.0 → fenêtre suivante IoC regroupé = 1.182 (non reproduit)
+  p23-26  M2 Nietzsche, Zarathustra             o=  216891 z=6.9 → fenêtre suivante IoC regroupé = 1.055 (non reproduit)
+  p8-14   M2 Bible King James                   o=  708163 z=6.8 → fenêtre suivante IoC regroupé = 0.923 (non reproduit)
+  p3-7    M1 Platon, La République              o=  641716 z=6.8 → fenêtre suivante IoC regroupé = 1.068 (non reproduit)
+  p27-32  M1 Marc Aurèle, Meditations           o=  265957 z=6.8 → fenêtre suivante IoC regroupé = 0.964 (non reproduit)
+  p3-7    M2 Marc Aurèle, Meditations           o=  145607 z=6.7 → fenêtre suivante IoC regroupé = 0.899 (non reproduit)
+  p15-22  M1 Platon, La République              o=  879221 z=6.7 → fenêtre suivante IoC regroupé = 0.930 (non reproduit)
+  p23-26  M1 Bible King James                   o= 2616935 z=6.7 → fenêtre suivante IoC regroupé = 0.964 (non reproduit)
+  p3-7    M1 Nietzsche, Zarathustra             o=  206854 z=6.6 → fenêtre suivante IoC regroupé = 1.008 (non reproduit)
+  p40-53  M2 Nietzsche, Zarathustra             o=   46527 z=6.5 → fenêtre suivante IoC regroupé = 0.879 (non reproduit)
+  p8-14   M2 The Mabinogion                     o=  379879 z=6.5 → fenêtre suivante IoC regroupé = 0.997 (non reproduit)
+  p54-55 M2 Platon, La République o=538610 z=6.5 : section trop courte pour vérifier
+  p15-22  M2 The Mabinogion                     o=  273778 z=6.4 → fenêtre suivante IoC regroupé = 0.956 (non reproduit)
+  p15-22  M2 Bible King James                   o= 1235230 z=6.4 → fenêtre suivante IoC regroupé = 1.006 (non reproduit)
+  p0-2    M2 Platon, La République              o=  470706 z=6.3 → fenêtre suivante IoC regroupé = 1.032 (non reproduit)
+  p23-26  M2 The Mabinogion                     o=  316750 z=6.3 → fenêtre suivante IoC regroupé = 0.983 (non reproduit)
+  p40-53  M2 Bible King James                   o=  582623 z=6.3 → fenêtre suivante IoC regroupé = 0.909 (non reproduit)
+  p3-7    M1 Bible King James                   o= 2740250 z=6.3 → fenêtre suivante IoC regroupé = 0.924 (non reproduit)
+  p15-22  M1 Bible King James                   o= 1000864 z=6.3 → fenêtre suivante IoC regroupé = 0.847 (non reproduit)
+  p0-2    M2 Emerson, Essays (Self-Reliance)    o=  151541 z=6.3 → fenêtre suivante IoC regroupé = 1.043 (non reproduit)
+  p33-39  M1 The Mabinogion                     o=  210410 z=6.3 → fenêtre suivante IoC regroupé = 0.974 (non reproduit)
+  p54-55 M1 Bible King James o=1075576 z=6.2 : section trop courte pour vérifier
+  p8-14   M2 Marc Aurèle, Meditations           o=  121083 z=6.2 → fenêtre suivante IoC regroupé = 0.903 (non reproduit)
+  p3-7    M2 Bible King James                   o= 2101019 z=6.2 → fenêtre suivante IoC regroupé = 1.021 (non reproduit)
+  p33-39  M2 Platon, La République              o=  838820 z=6.2 → fenêtre suivante IoC regroupé = 1.038 (non reproduit)
+  p0-2    M1 Platon, La République              o=  395414 z=6.2 → fenêtre suivante IoC regroupé = 1.110 (non reproduit)
+  p40-53  M2 The Mabinogion                     o=  374578 z=6.2 → fenêtre suivante IoC regroupé = 1.051 (non reproduit)
+  p0-2    M2 Bible King James                   o= 2109122 z=6.1 → fenêtre suivante IoC regroupé = 1.087 (non reproduit)
+  p54-55 M1 Nietzsche, Zarathustra o=317944 z=6.1 : section trop courte pour vérifier
+  p27-32  M1 The Mabinogion                     o=   15619 z=6.1 → fenêtre suivante IoC regroupé = 0.849 (non reproduit)
+  p54-55 M2 Marc Aurèle, Meditations o=92427 z=6.1 : section trop courte pour vérifier
+  p33-39  M2 Bible King James                   o=  233959 z=6.1 → fenêtre suivante IoC regroupé = 1.064 (non reproduit)
+  p0-2    M2 Tao Te King (Legge)                o=    6922 z=6.1 → fenêtre suivante IoC regroupé = 1.007 (non reproduit)
+  p8-14   M1 Marc Aurèle, Meditations           o=  184493 z=6.1 → fenêtre suivante IoC regroupé = 0.976 (non reproduit)
+  p27-32  M1 Bible King James                   o= 1844934 z=6.1 → fenêtre suivante IoC regroupé = 1.002 (non reproduit)
+  p33-39  M2 The Mabinogion                     o=   81589 z=6.1 → fenêtre suivante IoC regroupé = 1.064 (non reproduit)
+  p27-32  M2 Bible King James                   o= 1718377 z=6.1 → fenêtre suivante IoC regroupé = 1.075 (non reproduit)
+  p0-2    M1 Bible King James                   o= 2144013 z=6.1 → fenêtre suivante IoC regroupé = 1.040 (non reproduit)
+  p54-55 M1 Marc Aurèle, Meditations o=10042 z=6.0 : section trop courte pour vérifier
+  p3-7    M1 Emerson, Essays (Self-Reliance)    o=  116660 z=6.0 → fenêtre suivante IoC regroupé = 0.897 (non reproduit)
+  p3-7    M2 Platon, La République              o=  251257 z=6.0 → fenêtre suivante IoC regroupé = 0.978 (non reproduit)

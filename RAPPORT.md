@@ -196,6 +196,20 @@ remise à zéro par section, phrase ou mot ; c ∓ k, avec et sans atbash (168 r
 - Témoin positif (autoclé « Σ premiers du clair », remise par phrase) : retrouvé, −1,29 contre −2,99 pour le bruit.
 - Liber Primus : −2,86 à −2,99 en additif, IoC ≤ 1,06 en chaîne, **niveau du bruit dans les 9 sections**.
 
+## 17. Clé = livre lié à Cicada, test par regroupement — E17 (négatif)
+
+L'obstacle d'E10c (substitutions σ, τ inconnues) se contourne si l'on dispose du livre : en regroupant les
+positions du chiffré par lettre de clé alignée, chaque groupe devient une substitution de l'anglais
+(IoC ≈ 1,7) **quels que soient σ et τ**. Balayage de toutes les positions de départ (≈ 5,8 millions) dans
+Emerson (Self-Reliance, deux recueils), Blake (Marriage of Heaven and Hell ; Songs of Innocence and Experience),
+The Mabinogion, Marc Aurèle, Tao Te King, Zarathoustra, La République, la Bible King James et le clair résolu du LP,
+translittérés avec l'orthographe du LP (`lp/translit.py`), en modèle additif et en chaîne, fenêtre de 400 runes par section.
+- Témoins positifs (clé = Emerson au décalage 12 345, σ et τ aléatoires) : retrouvés au décalage exact, z = 12,5 et 11,3.
+- Liber Primus : 45 alignements à z > 6, ce qui est le niveau du bruit pour ce nombre de décalages ; **aucun des 39
+  vérifiables ne se reproduit** sur la fenêtre suivante (IoC regroupé 0,85 à 1,18, contre ≈ 1,7 attendu).
+  Les 6 candidats de p54-55 (section trop courte pour cette vérification) sont au niveau du bruit (z ≤ 7,1).
+- **Ces textes ne sont pas la clé**, sous l'hypothèse « une rune de clé par rune, depuis un point quelconque du livre ».
+
 ## Bilan
 
 **Ce qui est établi.** Le chiffré des pages non résolues ne présente aucune structure : runes uniformes,
@@ -211,8 +225,8 @@ le saut de clé sur collision, la « lettre fantôme », une clé qui redémarre
 les clés calculables sans secret à partir du texte (sommes cumulées, gématrie des mots).
 
 **Ce qui n'est PAS exclu** : une clé tirée d'un texte (livre) combinée en chaîne avec des substitutions
-choisies (E10, E10b, E10c : décidable en théorie, mais seulement en cassant la clé), ou toute clé
-pseudo-aléatoire inconnue. Le livre est probablement indéchiffrable
+choisies (E10, E10b, E10c : décidable en théorie, mais seulement en cassant la clé), sauf pour les dix textes
+liés à Cicada testés directement en E17 (exclus) ; ou toute clé pseudo-aléatoire inconnue. Le livre est probablement indéchiffrable
 **sans la clé**.
 
 **Deux leviers pour la suite.**
