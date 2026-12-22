@@ -1,0 +1,181 @@
+Restriction ou refus rencontré : aucune
+  Liber AL vel Legis                  21929 runes,    5914 mots
+  Emerson, Self-Reliance (2944)      306927 runes,   74175 mots
+  Blake, Marriage H&H (45315)         18531 runes,    4604 mots
+  Blake, Songs (1934)                 21189 runes,    5539 mots
+  The Mabinogion (5160)              410948 runes,  107474 mots
+  Marc Aurèle (2680)                 290458 runes,   71691 mots
+  Tao Te King (216)                   41225 runes,   10348 mots
+
+== Contrôles positifs (clé = Emerson transformé, décalage 12345, σ et τ aléatoires, 401 runes)
+  V1 espace       M1: o=12345 z=13.0 OK | M2: o=12345 z=12.4 OK | témoin négatif (aléatoire, M2) z max=6.2
+  V2 envers       M1: o=12345 z=10.4 OK | M2: o=12345 z=9.7 OK | témoin négatif (aléatoire, M2) z max=5.4
+  V3 pas 2        M1: o=12345 z=9.9 OK | M2: o=12345 z=8.6 OK | témoin négatif (aléatoire, M2) z max=5.5
+  V3 pas 3        M1: o=12345 z=13.2 OK | M2: o=12345 z=14.7 OK | témoin négatif (aléatoire, M2) z max=5.4
+  V4 doublets     M1: o=12345 z=10.1 OK | M2: o=12345 z=15.6 OK | témoin négatif (aléatoire, M2) z max=5.8
+  V6a acrostiche  M1: o=12345 z=10.2 OK | M2: o=12345 z=8.9 OK | témoin négatif (aléatoire, M2) z max=5.4
+  V6b gématrie    M1: o=12345 z=9.7 OK | M2: o=12345 z=10.7 OK | témoin négatif (aléatoire, M2) z max=4.6
+  [41 s]
+
+== Sections non résolues (fenêtre des 400 premières runes)
+  p0-2    z max 6.5 (V4 doublets M1 The Mabinogion (5160) o=256690)  [135 s]
+  p3-7    z max 7.0 (V4 doublets M1 The Mabinogion (5160) o=12656)  [236 s]
+  p8-14   z max 6.6 (V1 espace M1 Marc Aurèle (2680) o=277152)  [333 s]
+  p15-22  z max 7.2 (V1 espace M2 The Mabinogion (5160) o=439107)  [424 s]
+  p23-26  z max 7.1 (V1 espace M1 Marc Aurèle (2680) o=348672)  [519 s]
+  p27-32  z max 6.8 (V1 espace M2 Emerson, Self-Reliance (2944) o=337218)  [615 s]
+  p33-39  z max 6.9 (V1 espace M2 Emerson, Self-Reliance (2944) o=53240)  [716 s]
+  p40-53  z max 7.3 (V3 pas 3 M1 Emerson, Self-Reliance (2944) o=114522)  [802 s]
+  p54-55  z max 6.6 (V4 doublets M2 The Mabinogion (5160) o=181945)  [888 s]
+
+== Tableau : z max par (variante, livre, modèle) sur les 9 sections [section, décalage]
+  variante        livre                                                  M1                       M2
+  V1 espace       Liber AL vel Legis                    5.6 [p15-22, 10881]      5.9 [p33-39, 21188]
+  V1 espace       Emerson, Self-Reliance (2944)         7.2 [p40-53, 88407]      6.9 [p33-39, 53240]
+  V1 espace       Blake, Marriage H&H (45315)           6.1 [p54-55, 10511]      5.5 [p15-22, 15007]
+  V1 espace       Blake, Songs (1934)                   6.1 [p33-39, 20919]       6.8 [p33-39, 7655]
+  V1 espace       The Mabinogion (5160)                6.8 [p23-26, 213117]     7.2 [p15-22, 439107]
+  V1 espace       Marc Aurèle (2680)                   7.1 [p23-26, 348672]     6.6 [p23-26, 311701]
+  V1 espace       Tao Te King (216)                     5.5 [p23-26, 16116]       5.8 [p8-14, 46339]
+  V2 envers       Liber AL vel Legis                    5.1 [p23-26, 11744]      5.0 [p27-32, 15321]
+  V2 envers       Emerson, Self-Reliance (2944)          6.1 [p0-2, 177620]      6.3 [p54-55, 71729]
+  V2 envers       Blake, Marriage H&H (45315)            5.5 [p33-39, 3722]           6.0 [p0-2, 96]
+  V2 envers       Blake, Songs (1934)                    5.5 [p8-14, 20624]        5.3 [p8-14, 9487]
+  V2 envers       The Mabinogion (5160)                 6.4 [p27-32, 94818]       6.2 [p0-2, 103671]
+  V2 envers       Marc Aurèle (2680)                    6.0 [p15-22, 85124]      6.3 [p8-14, 167805]
+  V2 envers       Tao Te King (216)                      5.7 [p40-53, 6554]      5.7 [p54-55, 13621]
+  V3 pas 2        Liber AL vel Legis                     5.3 [p40-53, 8807]      6.8 [p27-32, 16920]
+  V3 pas 2        Emerson, Self-Reliance (2944)        6.0 [p23-26, 212992]      6.4 [p8-14, 192703]
+  V3 pas 2        Blake, Marriage H&H (45315)           5.4 [p40-53, 16231]      5.6 [p15-22, 15937]
+  V3 pas 2        Blake, Songs (1934)                    5.3 [p8-14, 19205]      5.6 [p27-32, 13455]
+  V3 pas 2        The Mabinogion (5160)                6.3 [p15-22, 221958]      6.4 [p40-53, 53857]
+  V3 pas 2        Marc Aurèle (2680)                    6.4 [p27-32, 19018]     6.0 [p54-55, 263803]
+  V3 pas 2        Tao Te King (216)                      5.7 [p8-14, 29116]      5.8 [p27-32, 37298]
+  V3 pas 3        Liber AL vel Legis                      4.9 [p8-14, 2959]      5.3 [p27-32, 20114]
+  V3 pas 3        Emerson, Self-Reliance (2944)        7.3 [p40-53, 114522]     5.6 [p54-55, 238380]
+  V3 pas 3        Blake, Marriage H&H (45315)             5.3 [p54-55, 781]        5.3 [p8-14, 8043]
+  V3 pas 3        Blake, Songs (1934)                   5.1 [p15-22, 10361]       5.2 [p23-26, 6592]
+  V3 pas 3        The Mabinogion (5160)                 6.9 [p40-53, 94507]     6.1 [p40-53, 120681]
+  V3 pas 3        Marc Aurèle (2680)                   6.0 [p15-22, 249689]      6.2 [p54-55, 34403]
+  V3 pas 3        Tao Te King (216)                     5.2 [p15-22, 21948]      5.2 [p40-53, 22969]
+  V4 doublets     Liber AL vel Legis                     5.8 [p33-39, 8919]         5.5 [p3-7, 9319]
+  V4 doublets     Emerson, Self-Reliance (2944)        5.9 [p33-39, 143344]      6.3 [p54-55, 75279]
+  V4 doublets     Blake, Marriage H&H (45315)           6.3 [p23-26, 10651]      5.3 [p54-55, 10697]
+  V4 doublets     Blake, Songs (1934)                     5.4 [p0-2, 20729]       6.9 [p15-22, 3357]
+  V4 doublets     The Mabinogion (5160)                   7.0 [p3-7, 12656]     6.6 [p54-55, 181945]
+  V4 doublets     Marc Aurèle (2680)                    6.2 [p8-14, 153983]       6.5 [p8-14, 91480]
+  V4 doublets     Tao Te King (216)                      5.7 [p8-14, 23499]       6.4 [p15-22, 4364]
+  V6a acrostiche  Liber AL vel Legis                       5.1 [p3-7, 4722]       5.4 [p23-26, 5395]
+  V6a acrostiche  Emerson, Self-Reliance (2944)         6.2 [p33-39, 13593]      5.5 [p33-39, 39978]
+  V6a acrostiche  Blake, Marriage H&H (45315)              5.1 [p3-7, 2157]        5.0 [p27-32, 407]
+  V6a acrostiche  Blake, Songs (1934)                    5.4 [p23-26, 4208]       5.0 [p40-53, 3728]
+  V6a acrostiche  The Mabinogion (5160)                 6.0 [p8-14, 106724]       6.4 [p54-55, 5150]
+  V6a acrostiche  Marc Aurèle (2680)                    5.9 [p54-55, 66928]      6.1 [p54-55, 35150]
+  V6a acrostiche  Tao Te King (216)                      4.8 [p15-22, 3985]       5.7 [p27-32, 4001]
+  V6b gématrie    Liber AL vel Legis                     4.9 [p27-32, 4608]       4.3 [p15-22, 3759]
+  V6b gématrie    Emerson, Self-Reliance (2944)           6.0 [p0-2, 20642]       5.8 [p8-14, 69473]
+  V6b gématrie    Blake, Marriage H&H (45315)             5.2 [p8-14, 2009]       5.2 [p15-22, 1451]
+  V6b gématrie    Blake, Songs (1934)                    5.2 [p54-55, 1446]       5.3 [p40-53, 3663]
+  V6b gématrie    The Mabinogion (5160)                   5.8 [p3-7, 92893]      6.4 [p15-22, 67990]
+  V6b gématrie    Marc Aurèle (2680)                      5.7 [p3-7, 24067]       6.3 [p8-14, 23628]
+  V6b gématrie    Tao Te King (216)                        4.8 [p3-7, 8315]       4.9 [p40-53, 9482]
+
+== V5 : la clé redémarre au début du livre (décalage 0) — z au décalage 0, max sur sections et livres
+  V1 espace       M1: z(o=0) max = 2.0 (p8-14, The Mabinogion (5160)) | M2: z(o=0) max = 3.2 (p3-7, Tao Te King (216))
+  V2 envers       M1: z(o=0) max = 3.2 (p15-22, Emerson, Self-Reliance (2944)) | M2: z(o=0) max = 2.9 (p8-14, The Mabinogion (5160))
+  V3 pas 2        M1: z(o=0) max = 2.6 (p0-2, The Mabinogion (5160)) | M2: z(o=0) max = 3.1 (p3-7, Emerson, Self-Reliance (2944))
+  V3 pas 3        M1: z(o=0) max = 2.2 (p0-2, Blake, Marriage H&H (45315)) | M2: z(o=0) max = 3.0 (p40-53, Blake, Songs (1934))
+  V4 doublets     M1: z(o=0) max = 2.3 (p27-32, Blake, Songs (1934)) | M2: z(o=0) max = 2.8 (p3-7, The Mabinogion (5160))
+  V6a acrostiche  M1: z(o=0) max = 2.0 (p40-53, Liber AL vel Legis) | M2: z(o=0) max = 2.5 (p54-55, Marc Aurèle (2680))
+  V6b gématrie    M1: z(o=0) max = 3.0 (p40-53, Tao Te King (216)) | M2: z(o=0) max = 1.6 (p3-7, Tao Te King (216))
+
+== Vérification des 87 candidats z > 6 sur la fenêtre suivante (runes 401..800)
+  p40-53  V3 pas 3        M1 Emerson, Self-Reliance (2944)    o= 114522 z=7.3 → IoC regroupé suivant = 0.955 (non reproduit)
+  p15-22  V1 espace       M2 The Mabinogion (5160)            o= 439107 z=7.2 → IoC regroupé suivant = 0.993 (non reproduit)
+  p40-53  V1 espace       M1 Emerson, Self-Reliance (2944)    o=  88407 z=7.2 → IoC regroupé suivant = 0.921 (non reproduit)
+  p23-26  V1 espace       M1 Marc Aurèle (2680)               o= 348672 z=7.1 → IoC regroupé suivant = 0.978 (non reproduit)
+  p3-7    V4 doublets     M1 The Mabinogion (5160)            o=  12656 z=7.0 → IoC regroupé suivant = 1.039 (non reproduit)
+  p15-22  V4 doublets     M2 Blake, Songs (1934)              o=   3357 z=6.9 → IoC regroupé suivant = 0.978 (non reproduit)
+  p40-53  V3 pas 3        M1 The Mabinogion (5160)            o=  94507 z=6.9 → IoC regroupé suivant = 1.101 (non reproduit)
+  p33-39  V1 espace       M2 Emerson, Self-Reliance (2944)    o=  53240 z=6.9 → IoC regroupé suivant = 1.113 (non reproduit)
+  p23-26  V1 espace       M1 The Mabinogion (5160)            o= 213117 z=6.8 → IoC regroupé suivant = 0.946 (non reproduit)
+  p27-32  V1 espace       M2 Emerson, Self-Reliance (2944)    o= 337218 z=6.8 → IoC regroupé suivant = 0.931 (non reproduit)
+  p33-39  V1 espace       M2 Blake, Songs (1934)              o=   7655 z=6.8 → IoC regroupé suivant = 0.983 (non reproduit)
+  p27-32  V3 pas 2        M2 Liber AL vel Legis               o=  16920 z=6.8 → IoC regroupé suivant = 1.028 (non reproduit)
+  p27-32  V1 espace       M1 Emerson, Self-Reliance (2944)    o= 259062 z=6.7 → IoC regroupé suivant = 1.032 (non reproduit)
+  p54-55  V4 doublets     M2 The Mabinogion (5160)            o= 181945 z=6.6 : section trop courte (bruit attendu)
+  p23-26  V1 espace       M2 Marc Aurèle (2680)               o= 311701 z=6.6 → IoC regroupé suivant = 1.089 (non reproduit)
+  p8-14   V1 espace       M1 Marc Aurèle (2680)               o= 277152 z=6.6 → IoC regroupé suivant = 0.986 (non reproduit)
+  p15-22  V1 espace       M1 The Mabinogion (5160)            o= 279388 z=6.6 → IoC regroupé suivant = 0.912 (non reproduit)
+  p8-14   V4 doublets     M1 The Mabinogion (5160)            o= 190393 z=6.5 → IoC regroupé suivant = 1.036 (non reproduit)
+  p0-2    V4 doublets     M1 The Mabinogion (5160)            o= 256690 z=6.5 → IoC regroupé suivant = 1.020 (non reproduit)
+  p54-55  V1 espace       M2 Emerson, Self-Reliance (2944)    o=  83630 z=6.5 : section trop courte (bruit attendu)
+  p8-14   V4 doublets     M2 Marc Aurèle (2680)               o=  91480 z=6.5 → IoC regroupé suivant = 1.032 (non reproduit)
+  p0-2    V1 espace       M1 Emerson, Self-Reliance (2944)    o= 181739 z=6.5 → IoC regroupé suivant = 0.991 (non reproduit)
+  p27-32  V2 envers       M1 The Mabinogion (5160)            o=  94818 z=6.4 → IoC regroupé suivant = 0.919 (non reproduit)
+  p8-14   V3 pas 2        M2 Emerson, Self-Reliance (2944)    o= 192703 z=6.4 → IoC regroupé suivant = 0.980 (non reproduit)
+  p27-32  V3 pas 2        M1 Marc Aurèle (2680)               o=  19018 z=6.4 → IoC regroupé suivant = 1.028 (non reproduit)
+  p0-2    V1 espace       M1 The Mabinogion (5160)            o= 516761 z=6.4 → IoC regroupé suivant = 1.072 (non reproduit)
+  p40-53  V3 pas 2        M2 The Mabinogion (5160)            o=  53857 z=6.4 → IoC regroupé suivant = 0.961 (non reproduit)
+  p54-55  V1 espace       M2 The Mabinogion (5160)            o= 239191 z=6.4 : section trop courte (bruit attendu)
+  p54-55  V6a acrostiche  M2 The Mabinogion (5160)            o=   5150 z=6.4 : section trop courte (bruit attendu)
+  p15-22  V6b gématrie    M2 The Mabinogion (5160)            o=  67990 z=6.4 → IoC regroupé suivant = 1.090 (non reproduit)
+  p15-22  V4 doublets     M2 Tao Te King (216)                o=   4364 z=6.4 → IoC regroupé suivant = 1.097 (non reproduit)
+  p54-55  V1 espace       M1 Emerson, Self-Reliance (2944)    o= 195863 z=6.4 : section trop courte (bruit attendu)
+  p8-14   V1 espace       M1 The Mabinogion (5160)            o= 249664 z=6.4 → IoC regroupé suivant = 0.960 (non reproduit)
+  p23-26  V1 espace       M2 The Mabinogion (5160)            o= 159718 z=6.4 → IoC regroupé suivant = 1.000 (non reproduit)
+  p8-14   V1 espace       M2 The Mabinogion (5160)            o= 379760 z=6.3 → IoC regroupé suivant = 0.990 (non reproduit)
+  p54-55  V3 pas 2        M2 The Mabinogion (5160)            o= 326484 z=6.3 : section trop courte (bruit attendu)
+  p54-55  V1 espace       M1 The Mabinogion (5160)            o= 203848 z=6.3 : section trop courte (bruit attendu)
+  p23-26  V4 doublets     M1 Blake, Marriage H&H (45315)      o=  10651 z=6.3 → IoC regroupé suivant = 1.124 (non reproduit)
+  p8-14   V6b gématrie    M2 Marc Aurèle (2680)               o=  23628 z=6.3 → IoC regroupé suivant = 1.110 (non reproduit)
+  p40-53  V1 espace       M2 Marc Aurèle (2680)               o= 215110 z=6.3 → IoC regroupé suivant = 0.921 (non reproduit)
+  p54-55  V2 envers       M2 Emerson, Self-Reliance (2944)    o=  71729 z=6.3 : section trop courte (bruit attendu)
+  p23-26  V3 pas 2        M2 The Mabinogion (5160)            o= 216074 z=6.3 → IoC regroupé suivant = 1.295 (non reproduit)
+  p8-14   V3 pas 2        M2 Liber AL vel Legis               o=  14716 z=6.3 → IoC regroupé suivant = 1.021 (non reproduit)
+  p54-55  V4 doublets     M2 Emerson, Self-Reliance (2944)    o=  75279 z=6.3 : section trop courte (bruit attendu)
+  p15-22  V3 pas 2        M1 The Mabinogion (5160)            o= 221958 z=6.3 → IoC regroupé suivant = 0.988 (non reproduit)
+  p27-32  V1 espace       M2 Marc Aurèle (2680)               o= 351654 z=6.3 → IoC regroupé suivant = 0.860 (non reproduit)
+  p8-14   V2 envers       M2 Marc Aurèle (2680)               o= 167805 z=6.3 → IoC regroupé suivant = 0.941 (non reproduit)
+  p33-39  V6a acrostiche  M1 Emerson, Self-Reliance (2944)    o=  13593 z=6.2 → IoC regroupé suivant = 1.102 (non reproduit)
+  p27-32  V2 envers       M2 Marc Aurèle (2680)               o=  83876 z=6.2 → IoC regroupé suivant = 0.924 (non reproduit)
+  p40-53  V1 espace       M2 The Mabinogion (5160)            o= 125905 z=6.2 → IoC regroupé suivant = 1.010 (non reproduit)
+  p8-14   V4 doublets     M2 The Mabinogion (5160)            o= 194024 z=6.2 → IoC regroupé suivant = 1.018 (non reproduit)
+  p33-39  V6b gématrie    M2 Marc Aurèle (2680)               o=  36953 z=6.2 → IoC regroupé suivant = 0.954 (non reproduit)
+  p3-7    V3 pas 3        M1 The Mabinogion (5160)            o= 160858 z=6.2 → IoC regroupé suivant = 0.856 (non reproduit)
+  p0-2    V2 envers       M2 The Mabinogion (5160)            o= 103671 z=6.2 → IoC regroupé suivant = 1.051 (non reproduit)
+  p8-14   V2 envers       M1 The Mabinogion (5160)            o= 118817 z=6.2 → IoC regroupé suivant = 0.994 (non reproduit)
+  p54-55  V3 pas 3        M2 Marc Aurèle (2680)               o=  34403 z=6.2 : section trop courte (bruit attendu)
+  p3-7    V2 envers       M2 The Mabinogion (5160)            o=  75549 z=6.2 → IoC regroupé suivant = 1.026 (non reproduit)
+  p8-14   V4 doublets     M1 Marc Aurèle (2680)               o= 153983 z=6.2 → IoC regroupé suivant = 0.900 (non reproduit)
+  p23-26  V4 doublets     M2 Blake, Songs (1934)              o=  15843 z=6.2 → IoC regroupé suivant = 1.062 (non reproduit)
+  p3-7    V1 espace       M2 Marc Aurèle (2680)               o= 334226 z=6.2 → IoC regroupé suivant = 1.024 (non reproduit)
+  p27-32  V4 doublets     M1 Marc Aurèle (2680)               o= 221819 z=6.1 → IoC regroupé suivant = 1.070 (non reproduit)
+  p40-53  V3 pas 3        M2 The Mabinogion (5160)            o= 120681 z=6.1 → IoC regroupé suivant = 1.007 (non reproduit)
+  p0-2    V1 espace       M2 The Mabinogion (5160)            o= 201886 z=6.1 → IoC regroupé suivant = 1.052 (non reproduit)
+  p54-55  V4 doublets     M2 Marc Aurèle (2680)               o=  74603 z=6.1 : section trop courte (bruit attendu)
+  p54-55  V6a acrostiche  M2 Marc Aurèle (2680)               o=  35150 z=6.1 : section trop courte (bruit attendu)
+  p54-55  V1 espace       M1 Blake, Marriage H&H (45315)      o=  10511 z=6.1 : section trop courte (bruit attendu)
+  p0-2    V2 envers       M1 Emerson, Self-Reliance (2944)    o= 177620 z=6.1 → IoC regroupé suivant = 1.062 (non reproduit)
+  p33-39  V1 espace       M1 Blake, Songs (1934)              o=  20919 z=6.1 → IoC regroupé suivant = 0.982 (non reproduit)
+  p40-53  V1 espace       M1 The Mabinogion (5160)            o= 471295 z=6.1 → IoC regroupé suivant = 1.038 (non reproduit)
+  p8-14   V1 espace       M2 Marc Aurèle (2680)               o= 236771 z=6.1 → IoC regroupé suivant = 0.944 (non reproduit)
+  p54-55  V2 envers       M1 The Mabinogion (5160)            o=  26475 z=6.1 : section trop courte (bruit attendu)
+  p0-2    V6a acrostiche  M1 Emerson, Self-Reliance (2944)    o=  35187 z=6.1 → IoC regroupé suivant = 1.152 (non reproduit)
+  p27-32  V1 espace       M2 The Mabinogion (5160)            o= 318334 z=6.1 → IoC regroupé suivant = 1.012 (non reproduit)
+  p15-22  V3 pas 3        M1 Emerson, Self-Reliance (2944)    o=  79822 z=6.1 → IoC regroupé suivant = 1.143 (non reproduit)
+  p15-22  V3 pas 3        M2 Marc Aurèle (2680)               o=  78966 z=6.0 → IoC regroupé suivant = 1.089 (non reproduit)
+  p8-14   V6a acrostiche  M1 The Mabinogion (5160)            o= 106724 z=6.0 → IoC regroupé suivant = nan (non reproduit)
+  p15-22  V1 espace       M2 Marc Aurèle (2680)               o= 186407 z=6.0 → IoC regroupé suivant = 1.122 (non reproduit)
+  p27-32  V3 pas 3        M1 Emerson, Self-Reliance (2944)    o= 275117 z=6.0 → IoC regroupé suivant = 0.933 (non reproduit)
+  p3-7    V1 espace       M1 The Mabinogion (5160)            o= 425249 z=6.0 → IoC regroupé suivant = 0.979 (non reproduit)
+  p0-2    V2 envers       M2 Blake, Marriage H&H (45315)      o=     96 z=6.0 → IoC regroupé suivant = 1.169 (non reproduit)
+  p23-26  V3 pas 2        M2 Emerson, Self-Reliance (2944)    o= 237132 z=6.0 → IoC regroupé suivant = 1.037 (non reproduit)
+  p15-22  V3 pas 3        M2 The Mabinogion (5160)            o= 356601 z=6.0 → IoC regroupé suivant = 0.918 (non reproduit)
+  p3-7    V1 espace       M2 Emerson, Self-Reliance (2944)    o=  15969 z=6.0 → IoC regroupé suivant = 0.961 (non reproduit)
+  p15-22  V2 envers       M1 Marc Aurèle (2680)               o=  85124 z=6.0 → IoC regroupé suivant = 0.894 (non reproduit)
+  p27-32  V6a acrostiche  M1 Emerson, Self-Reliance (2944)    o=  45320 z=6.0 → IoC regroupé suivant = 1.009 (non reproduit)
+  p0-2    V4 doublets     M1 Marc Aurèle (2680)               o= 239027 z=6.0 → IoC regroupé suivant = 1.290 (non reproduit)
+  p40-53  V2 envers       M1 Emerson, Self-Reliance (2944)    o= 121507 z=6.0 → IoC regroupé suivant = 0.980 (non reproduit)
+
+Candidats confirmés : 0   [durée totale 888 s]

@@ -255,6 +255,15 @@ gématriques, Fibonacci, chiffres, octets réduits mod 29…
 - Seules des constructions **ad hoc** passent (événement de probabilité 1/151, ensemble de cardinal 1 + 28m,
   produits de j premiers parmi m choisis après coup). **Aucun générateur simple et naturel n'explique les doublets.**
 
+## 23. Variantes d'alignement de la clé-livre — E24 (agent Opus ; négatif)
+
+Sept livres prioritaires (Liber AL, Emerson, deux Blake, Mabinogion, Marc Aurèle, Tao Te King), sept façons de lire
+la clé : espace compté comme symbole, livre à l'envers, une lettre sur 2 ou sur 3, clé bloquée sur les doublets,
+acrostiche (première lettre de chaque mot), somme gématrique par mot ; redémarrage au décalage 0.
+- 14 témoins positifs retrouvés au décalage exact (z = 8,6 à 15,6).
+- Liber Primus : z max ≤ 7,3 (niveau du bruit) ; **0 sur 72 candidats vérifiables reproduit** (IoC 0,86 à 1,30 sur la
+  fenêtre suivante, contre ≈ 1,7) ; le décalage 0 ne ressort jamais (z ≤ 3,2).
+
 ## Bilan
 
 **Ce qui est établi.** Le chiffré des pages non résolues ne présente aucune structure : runes uniformes,
