@@ -11,6 +11,7 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
 1. **[EN COURS] E25 — balayage Gutenberg** (≈ 12 600 livres de philosophie, religion, mystique, occultisme, poésie,
    classés par pertinence). Lancer un lot à chaque réveil, en arrière-plan :
    `PYTHONIOENCODING=utf-8 python3 -m experiences.e25_balayage_gutenberg --lot 400 --processus 3 --duree 6600`
+   (lancer avec l'option d'arrière-plan de l'outil Bash, PAS avec nohup/& : un lot lancé ainsi est tué à la fin du tour).
    État : `resultats/e25_etat.json` (reprise automatique) ; journal ligne à ligne : `resultats/e25_balayage_gutenberg.txt`.
    Un livre « CONFIRMÉ » (IoC regroupé > 1,4 sur la fenêtre suivante) doit être revérifié sur toutes les sections et
    suivi d'une tentative de déchiffrement (méthode E22) avant toute annonce.
@@ -32,5 +33,7 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
   E25 testé sur 2 livres (occultisme) : rien. E21 et E24 tournent encore.
 - 22/12, 16 h 30 : tâche planifiée créée (réveil toutes les 3 h jusqu'au 29/12). Lot E25 n° 1 lancé (400 livres,
   2 processus, 110 min). Tâches 3 et 4 réexaminées : 4 réglée par E12, 3 conditionnelle.
-- 22/12, 17 h : E24 intégré (négatif, 0/72). E25 : 21 livres, 0 confirmé. E21 : 4 sections sur 9, bruit.
-- 22/12, 17 h 45 : E21 terminé et intégré (négatif, 0/87).
+- 22/12, ≈ 16 h 35 UTC : E24 intégré (négatif, 0/72). E25 : 21 livres, 0 confirmé. E21 : 4 sections sur 9, bruit.
+- 22/12, ≈ 16 h 40 UTC : E21 terminé et intégré (négatif, 0/87).
+- 22/12, 16 h 45 UTC : le lot n° 1 (lancé avec nohup) a été tué après 108 livres ; relancé proprement en arrière-plan.
+  E25 : 112 livres, 0 confirmé (meilleur pic z = 8,49, IoC 0,945 sur la fenêtre suivante : bruit).

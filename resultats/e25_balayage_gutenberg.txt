@@ -100,3 +100,39 @@ Christianity Not as a Mys	[('p0-2', 479141, 6.24, 1.127), ('p8-14', 423869, 6.31
 44349	232420	6.53	Hours with the Ghosts or, Nineteenth Century Witchcraft
 Illu	[('p8-14', 226595, 6.53, 0.96), ('p15-22', 73940, 6.16, 0.998)]
 48217	136484	6.01	The Treasure of the Humble	[('p33-39', 89890, 6.01, 0.998)]
+50205	855842	5.98	The Mystical Element of Religion, as studied in Saint Cather	[]
+54260	94571	5.92	The Spiritual Guidance of Man and of Mankind	[]
+54268	228943	7.83	The Ocean of Theosophy	[('p54-55', 87888, 7.83, None)]
+54407	200944	6.02	Gleanings of a Mystic: A Series of Essays on Practical Mysti	[('p40-53', 61396, 6.02, 1.023)]
+54824	1398022	6.61	The Secret Doctrine, Vol. 1 of 4
+The Synthesis of Science, R	[('p0-2', 486335, 6.02, 1.102), ('p8-14', 359639, 6.23, 0.952), ('p15-22', 1043023, 6.61, 1.043), ('p23-26', 954650, 6.25, 0.941), ('p27-32', 265876, 6.16, 1.0)]
+55172	359388	6.50	Evolution and creation	[('p3-7', 38334, 6.01, 0.936), ('p15-22', 295905, 6.48, 1.072), ('p23-26', 299760, 6.0, 0.944), ('p33-39', 116894, 6.5, 0.976), ('p40-53', 35803, 6.09, 0.933), ('p54-55', 261046, 6.26, None)]
+55586	57153	6.05	The Education of Children from the Standpoint of Theosophy	[('p33-39', 25317, 6.05, 1.021)]
+55618	383694	7.02	The Key to Theosophy
+Being a Clear Exposition, in the Form o	[('p8-14', 147943, 7.02, 0.897)]
+55833	267111	7.50	Letters That Have Helped Me	[('p54-55', 87906, 7.5, None)]
+55940	94071	6.05	Theosophy and Life's Deeper Problems
+Being the Four Conventi	[('p0-2', 24832, 6.02, 1.0), ('p8-14', 68821, 6.05, 1.0)]
+56761	153374	5.94	Universal Brotherhood, Volume XIII, No. 10, January 1899
+A M	[]
+56880	1070967	6.50	The Secret Doctrine, Vol. 3 of 4
+The Synthesis of Science, R	[('p3-7', 660159, 6.5, 1.012), ('p8-14', 568782, 6.12, 0.982), ('p15-22', 505073, 6.11, 0.908), ('p54-55', 943874, 6.18, None)]
+57292	97153	5.81	Echoes From The Orient: A Broad Outline of Theosophical Doct	[]
+57667	420569	7.53	The changing world, and lectures to theosophical students.
+F	[('p0-2', 388476, 7.53, 1.004), ('p8-14', 252719, 6.84, 0.897), ('p15-22', 30174, 6.8, 0.901)]
+59709	452273	6.57	Chuang Tzu: Mystic, Moralist, and Social Reformer	[('p3-7', 274377, 6.27, 1.02), ('p54-55', 236786, 6.57, None)]
+60119	199128	6.74	Isis very much unveiled, being the story of the great Mahatm	[('p8-14', 78723, 6.74, 1.113)]
+60766	1252724	7.10	The Discoverie of Witchcraft	[('p0-2', 393922, 6.21, 1.185), ('p3-7', 1198717, 6.17, 1.06), ('p8-14', 1230052, 7.1, 1.147), ('p15-22', 120699, 6.41, 0.988), ('p23-26', 1169545, 6.31, 1.214), ('p33-39', 280822, 6.22, 1.024), ('p40-53', 711351, 6.23, 1.024), ('p54-55', 1027078, 6.76, None)]
+60852	1167479	6.51	Lucifer: A Theosophical Magazine. Volume I. September 1887-F	[('p8-14', 1054067, 6.51, 1.032), ('p15-22', 962466, 6.27, 1.076), ('p23-26', 287912, 6.36, 1.043), ('p27-32', 1089217, 6.1, 1.028), ('p40-53', 239475, 6.01, 1.03), ('p54-55', 1066237, 6.14, None)]
+61112	375554	6.02	A New Light of Alchymie
+Taken out of the Fountaine of Nature	[('p33-39', 152427, 6.02, 0.989)]
+61626	870763	6.81	The Secret Doctrine, Vol. 4 of 4
+The Synthesis of Science, R	[('p0-2', 232228, 6.22, 0.935), ('p15-22', 30300, 6.13, 1.1), ('p27-32', 312095, 6.81, 1.01), ('p33-39', 143777, 6.16, 0.962), ('p40-53', 261767, 6.28, 0.939), ('p54-55', 444848, 6.22, None)]
+64121	881856	6.65	The Theosophical Path Illustrated Monthly Volume 1, July-Dec	[('p8-14', 226973, 6.24, 0.921), ('p23-26', 234305, 6.65, 1.065), ('p27-32', 250872, 6.1, 1.055)]
+64568	101578	5.91	I don't know, do you?	[]
+65478	327376	7.08	Philosophumena; or, The refutation of all heresies, Volume I	[('p3-7', 256172, 6.6, 1.052), ('p8-14', 275284, 7.08, 0.871), ('p23-26', 140688, 6.34, 1.073)]
+66022	255632	6.00	The Astral World—Higher Occult Powers
+Clairvoyance, Spiritis	[]
+66820	97685	5.65	Ruysbroeck and the Mystics: with selections from Ruysbroeck	[]
+67116	328550	6.52	Philosophumena; or, The refutation of all heresies, Volume I	[('p0-2', 45790, 6.09, 1.112), ('p8-14', 71619, 6.52, 0.968), ('p27-32', 159814, 6.19, 1.076)]
+67388	166028	6.23	The Mystics of Islam	[('p23-26', 19747, 6.23, 1.058)]
