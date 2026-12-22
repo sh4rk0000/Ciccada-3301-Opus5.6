@@ -118,6 +118,18 @@ permute les runes en gardant toute la structure.
   Une grappe en p8-14 (pages 12-14 : 6 phrases premières sur 8) donne p = 0,01 avec la fenêtre 8,
   mais 0,02 à 0,55 selon la fenêtre : **non significatif** une fois les choix comptés.
 
+## 10. Banc d'essai — E11 (`lp/banc.py`)
+
+Un juge automatique pour tout déchiffrement candidat, avec trois critères indépendants : modèle de langue
+en trigrammes de runes (Guerre et Paix), excès de phrases à somme première (E9), cohérence de la paire
+ᛞᛄᚢ•ᛒᛖᛁ (E8).
+- Étalonnage sur les pages résolues : vrai clair LM = −0,83 et z(phrases premières) = +5,8, donc « candidat sérieux » ;
+  chiffré brut et bruit : LM ≈ −2,3, donc rejetés.
+- 206 chiffres « historiques » de Cicada appliqués aux pages non résolues (atbash, décalages, Vigenère avec
+  17 mots-clés du livre, flux totient de la page 56, avec et sans interruptions) : **tous rejetés**.
+- Faux positif instructif : le flux totient décalé de 2 donne z = +3,2 sur les phrases premières, ce qui
+  correspond au maximum attendu sur 206 essais (+3,1), avec un LM au niveau du bruit (−2,31). Croiser les critères évite le piège.
+
 ## Bilan
 
 Le chiffré se comporte comme un **masque jetable** (aucune structure à aucun ordre) avec une seule
