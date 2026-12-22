@@ -1,0 +1,9 @@
+34 textes, 11723373 lettres au total
+contrôle positif M1 : décalage 2222 (attendu 2222), z = 11.3
+contrôle positif M2 : décalage 2222 (attendu 2222), z = 13.0
+  p0-2    M1: z max 7.1 (Bible King James) | M2: z max 7.4 (Whitman, Leaves of Grass)
+  p3-7    M1: z max 6.7 (Hesse, Siddhartha) | M2: z max 7.0 (Bible King James)
+  p8-14   M1: z max 7.2 (Nietzsche, Zarathustra) | M2: z max 6.5 (Dante, Divine Comedy (Longfellow))
+  p15-22  M1: z max 6.5 (Bible King James) | M2: z max 6.5 (Platon, La République)
+  p23-26  M1: z max 6.4 (Platon, La République) | M2: z max 6.9 (Carus, Gospel of Buddha)
+  p27-32  M1: z max 6.8 (Bible King James) | M2: z max 6.4 (Marc Aurèle, Meditations)

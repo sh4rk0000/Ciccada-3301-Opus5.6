@@ -1,0 +1,58 @@
+71252	151478	7.28	Occult science in medicine	[('p0-2', 123501, 6.28, 1.115), ('p15-22', 27626, 7.28, 1.022)]
+26938	308682	6.28	Esoteric Christianity, or The Lesser Mysteries	[('p23-26', 115757, 6.12, 1.034), ('p27-32', 288117, 6.28, 0.998), ('p33-39', 248459, 6.23, 0.96)]
+68687	431132	6.17	Lives of alchemystical philosophers
+To which is added a bibl	[('p54-55', 301425, 6.17, None)]
+27755	495588	6.61	Hidden Symbolism of Alchemy and the Occult Arts	[('p3-7', 437075, 6.61, 1.189), ('p27-32', 209183, 6.08, 0.973)]
+14209	148043	6.66	The Kybalion
+A Study of The Hermetic Philosophy of Ancient E	[('p8-14', 10540, 6.66, 0.951), ('p15-22', 76512, 6.27, 0.914), ('p33-39', 31050, 6.15, 1.182)]
+30718	493370	6.62	An Outline of Occult Science	[('p15-22', 132379, 6.62, 0.998), ('p27-32', 84658, 6.37, 1.002), ('p54-55', 409062, 6.07, None)]
+38448	528177	6.54	Modern Magic	[('p0-2', 14216, 6.54, 1.012), ('p54-55', 382233, 6.12, None)]
+43240	188115	6.10	Alchemy: Ancient and Modern
+Being a Brief Account of the Alc	[('p0-2', 178115, 6.1, 0.909), ('p40-53', 125102, 6.04, 0.959)]
+47004	285324	6.35	The Mystery and Romance of Alchemy and Pharmacy	[('p23-26', 244788, 6.21, 0.975), ('p27-32', 6553, 6.35, 0.926), ('p33-39', 192789, 6.16, 1.054)]
+57980	458375	6.67	The Magic and Science of Jewels and Stones	[('p15-22', 437837, 6.24, 1.109), ('p40-53', 19722, 6.67, 0.97), ('p54-55', 9396, 6.08, None)]
+59038	778256	6.23	The Path, Vol. I.—1886-'7.
+A Magazine Devoted to the Brother	[('p8-14', 107071, 6.23, 0.963), ('p27-32', 392386, 6.17, 0.87), ('p40-53', 139428, 6.02, 0.961)]
+74240	3680518	7.11	The works of the highly experienced and famous chymist, John	[('p0-2', 2029241, 7.11, 1.04), ('p3-7', 2098246, 7.01, 0.955), ('p8-14', 1423337, 6.48, 0.976), ('p15-22', 771763, 6.1, 0.988), ('p23-26', 328857, 6.21, 0.974), ('p33-39', 2149792, 6.45, 1.041), ('p54-55', 2171551, 6.58, None)]
+77108	178768	6.31	Occultists & mystics of all ages	[('p54-55', 124071, 6.31, None)]
+17009	45663	5.28	Studies in Occultism; A Series of Reprints from the Writings	[]
+58393	94793	5.71	The Mirror of Alchimy	[]
+72679	84273	6.34	The lesser Key of Solomon, Goetia, the book of evil spirits	[('p23-26', 71464, 6.34, 1.071)]
+713	434234	6.48	Memoirs of Extraordinary Popular Delusions — Volume 2	[('p27-32', 84966, 6.48, 0.933)]
+3283	75055	6.05	The Upanishads	[('p15-22', 19752, 6.05, 1.021)]
+4544	132051	6.20	The Cell of Self-Knowledge : seven early English mystical tr	[('p0-2', 4639, 6.2, 1.098)]
+5772	355480	7.62	AE in the Irish Theosophist	[('p3-7', 183390, 6.35, 1.041), ('p23-26', 285563, 7.62, 0.942)]
+10088	408061	6.69	Thaumaturgia; Or, Elucidations of the Marvellous	[('p8-14', 220071, 6.36, 0.909), ('p15-22', 324629, 6.64, 1.137), ('p54-55', 269039, 6.69, None)]
+12261	658311	6.24	Balder the Beautiful, Volume I.
+A Study in Magic and Religio	[('p15-22', 112491, 6.24, 1.033), ('p27-32', 465140, 6.05, 1.021)]
+13142	42217	5.19	Self-Development and the Way to Power	[]
+13143	290199	6.09	Mystic Christianity; Or, The Inner Teachings of the Master	[('p3-7', 20420, 6.03, 0.96), ('p40-53', 222750, 6.09, 1.012)]
+14368	582929	6.26	Hebraic Literature; Translations from the Talmud, Midrashim 	[('p23-26', 287617, 6.18, 1.063), ('p40-53', 42647, 6.26, 0.962)]
+38763	495010	6.80	Witch, Warlock, and Magician
+Historical Sketches of Magic an	[('p15-22', 116855, 6.8, 1.001), ('p54-55', 32150, 6.24, None)]
+42661	841111	6.15	The Golden Bough: A Study in Magic and Religion (Third Editi	[('p54-55', 246408, 6.15, None)]
+43611	28639	5.65	The Tables of the Law; & The Adoration of the Magi	[]
+45158	58551	5.26	The Persian Mystics: Jámí	[]
+46480	415738	6.93	Magic and Religion	[('p8-14', 154002, 6.93, 0.916), ('p54-55', 158756, 6.19, None)]
+47365	291695	6.52	A Discovrse of Fire and Salt
+Discovering Many Secret Mysteri	[('p3-7', 126470, 6.03, 0.92), ('p27-32', 248528, 6.52, 1.036)]
+54488	1651728	7.29	The Secret Doctrine, Vol. 2 of 4
+The Synthesis of Science, R	[('p0-2', 170601, 6.37, 0.958), ('p3-7', 868513, 6.59, 0.969), ('p23-26', 706988, 6.26, 0.937), ('p27-32', 1062436, 6.05, 1.013), ('p33-39', 938053, 7.29, 0.905)]
+55687	55297	5.33	The Initiates of the Flame	[]
+57513	226587	5.75	Plutarch's Romane Questions
+With dissertations on Italian cu	[]
+58585	47502	5.08	The Prophet	[]
+60704	92808	5.97	The Book of the Lover and the Beloved
+Translated from the Ca	[]
+67821	327836	5.93	Life of Emanuel Swedenborg
+Together with a brief synopsis of	[]
+75871	1563087	6.90	Isis unveiled, Volume 2 (of 2), Theology	[('p3-7', 367643, 6.55, 1.094), ('p8-14', 625253, 6.05, 1.035), ('p15-22', 756888, 6.86, 1.139), ('p23-26', 400342, 6.57, 0.997), ('p27-32', 850453, 6.34, 0.956), ('p33-39', 701713, 6.05, 1.13), ('p54-55', 431917, 6.9, None)]
+636	417367	7.41	Memoirs of Extraordinary Popular Delusions — Volume 1	[('p0-2', 377684, 7.41, 1.001), ('p15-22', 406632, 7.18, 1.136), ('p23-26', 278283, 6.11, 0.965)]
+884	430650	6.37	Memoirs of Extraordinary Popular Delusions — Volume 3	[('p8-14', 304845, 6.15, 1.009), ('p15-22', 245491, 6.37, 1.022)]
+4602	536127	6.72	"The Kingdom of God Is Within You"
+Christianity Not as a Mys	[('p0-2', 479543, 6.24, 1.127), ('p8-14', 17132, 6.72, 0.984)]
+6172	267597	6.24	God and My Neighbour	[('p3-7', 262197, 6.12, 1.004), ('p33-39', 30199, 6.24, 0.992), ('p54-55', 75260, 6.09, None)]
+7082	480720	6.30	Lives of the Necromancers	[('p15-22', 304019, 6.14, 0.943), ('p40-53', 49573, 6.3, 1.016)]
+12902	184488	6.54	A Textbook of Theosophy	[('p40-53', 17401, 6.54, 0.976), ('p54-55', 87648, 6.5, None)]
+13138	40402	5.66	The Forgotten Threshold: A Journal of Arthur Middleton	[]
+14002	284998	6.42	Cosmic Consciousness: The Man-God Whom We Await	[('p15-22', 4645, 6.42, 1.03)]
