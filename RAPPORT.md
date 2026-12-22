@@ -130,6 +130,25 @@ en trigrammes de runes (Guerre et Paix), excès de phrases à somme première (E
 - Faux positif instructif : le flux totient décalé de 2 donne z = +3,2 sur les phrases premières, ce qui
   correspond au maximum attendu sur 206 essais (+3,1), avec un LM au niveau du bruit (−2,31). Croiser les critères évite le piège.
 
+## 11. Une clé tirée d'un livre ? — E10 (agent Opus ; négatif honnête)
+
+Hypothèse : une clé en langue naturelle n'est pas uniforme, et cela doit se voir dans le chiffré.
+- Avec une combinaison naïve (identité) : χ² = 672, exclue ; avec des substitutions aléatoires : χ² de 137 à 700, exclue.
+- **Mais si le chiffreur choisit ses substitutions σ et τ de façon adverse**, la loi des runes isolées
+  devient indiscernable de l'uniforme (χ² simulé ≈ 31 à 34 contre 26,4 et 41,2 observés). Une clé faite de
+  10 chiffres uniformes passe même en modèle chaîne. **Les unigrammes n'excluent donc pas « clé = livre ».**
+- Suite en cours (E10b) : les paires de runes consécutives, beaucoup plus difficiles à aplatir.
+
+## 12. Clés périodiques de longue période — E12 (négatif)
+
+Les écarts de la répétition E8 (274 dans la section, 6 395 dans le livre) suggèrent des périodes 137, 274,
+1 279… On cherche toutes les périodes P = 2..2000, dans le modèle additif (colonnes de c) **et dans le modèle
+en chaîne** (colonnes de u = Δc − 1).
+- Témoins positifs (période 1 279) : z = +34,5 (additif) et +44,9 (chaîne).
+- Livre entier : meilleur z = +4,4, comme le témoin négatif (+4,2) ; périodes motivées par E8 toutes |z| < 3.
+- Section par section : les meilleurs candidats (z jusqu'à 6,7 avec 10 permutations) retombent à z = 1,2 à 4,0
+  avec 400 permutations, ce qui est compatible avec ≈ 7 000 périodes testées. **Aucune clé périodique jusqu'à 2 000.**
+
 ## Bilan
 
 Le chiffré se comporte comme un **masque jetable** (aucune structure à aucun ordre) avec une seule

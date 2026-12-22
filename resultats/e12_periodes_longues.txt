@@ -1,0 +1,46 @@
+
+--- CONTRÔLE POSITIF : chaîne, clé de période 1279 (12956 runes)
+  additif (c)  meilleur P = 1166 : IoC colonnes = 1.059, z = +3.8 ; |z| > 5 pour 0 périodes sur 1999
+               périodes motivées par E8 : P=2: z=+1.1, P=5: z=-0.5, P=137: z=-0.2, P=274: z=+0.1, P=1279: z=-0.6
+  chaîne (u)   meilleur P = 1279 : IoC colonnes = 1.683, z = +44.9 ; |z| > 5 pour 1 périodes sur 1999
+               périodes motivées par E8 : P=2: z=+1.6, P=5: z=-0.7, P=137: z=+1.7, P=274: z=+1.5, P=1279: z=+44.9
+
+--- CONTRÔLE POSITIF : additif, clé de période 1279 (12956 runes)
+  additif (c)  meilleur P = 1279 : IoC colonnes = 1.742, z = +34.5 ; |z| > 5 pour 1 périodes sur 1999
+               périodes motivées par E8 : P=2: z=+0.5, P=5: z=-0.8, P=137: z=-1.7, P=274: z=+0.0, P=1279: z=+34.5
+  chaîne (u)   meilleur P = 1133 : IoC colonnes = 1.070, z = +4.6 ; |z| > 5 pour 0 périodes sur 1999
+               périodes motivées par E8 : P=2: z=+0.8, P=5: z=-0.6, P=137: z=-0.4, P=274: z=-0.9, P=1279: z=+4.3
+
+--- CONTRÔLE NÉGATIF : chaîne à clé aléatoire non périodique (12956 runes)
+  additif (c)  meilleur P = 1708 : IoC colonnes = 1.073, z = +4.2 ; |z| > 5 pour 0 périodes sur 1999
+               périodes motivées par E8 : P=2: z=+0.2, P=5: z=-0.6, P=137: z=-0.2, P=274: z=+2.1, P=1279: z=-0.2
+  chaîne (u)   meilleur P = 1398 : IoC colonnes = 1.069, z = +3.9 ; |z| > 5 pour 0 périodes sur 1999
+               périodes motivées par E8 : P=2: z=-0.1, P=5: z=+0.1, P=137: z=-1.0, P=274: z=-0.2, P=1279: z=+1.1
+
+--- LIBER PRIMUS — flux du livre (12956 runes)
+  additif (c)  meilleur P =  703 : IoC colonnes = 1.035, z = +4.4 ; |z| > 5 pour 0 périodes sur 1999
+               périodes motivées par E8 : P=2: z=+0.5, P=5: z=+0.6, P=137: z=+1.5, P=274: z=-0.8, P=1279: z=+2.8
+  chaîne (u)   meilleur P =  440 : IoC colonnes = 1.038, z = +4.0 ; |z| > 5 pour 0 périodes sur 1999
+               périodes motivées par E8 : P=2: z=-1.8, P=5: z=+0.1, P=137: z=+0.3, P=274: z=-0.5, P=1279: z=-0.9
+
+--- Section par section (P = 2..len/4)
+  p0-2    chaîne : P=  34 z=+3.1   additif : P= 109 z=+3.2   (180 périodes)
+  p3-7    chaîne : P= 260 z=+3.1   additif : P= 244 z=+6.5   (284 périodes)
+  p8-14   chaîne : P= 138 z=+4.0   additif : P= 240 z=+4.6   (430 périodes)
+  p15-22  chaîne : P= 200 z=+4.0   additif : P=  15 z=+4.4   (473 périodes)
+  p23-26  chaîne : P= 240 z=+5.2   additif : P= 221 z=+4.7   (253 périodes)
+  p27-32  chaîne : P= 305 z=+4.2   additif : P= 271 z=+3.1   (356 périodes)
+  p33-39  chaîne : P= 189 z=+5.6   additif : P= 214 z=+3.7   (418 périodes)
+  p40-53  chaîne : P=  40 z=+4.6   additif : P= 288 z=+6.7   (750 périodes)
+  p54-55  chaîne : P=  13 z=+3.8   additif : P=  26 z=+2.7   (75 périodes)
+
+
+
+--- Contre-vérification des meilleurs candidats (400 permutations)
+  p3-7    additif  P= 244 : IoC colonnes = 1.165, z = +1.4, p empirique = 0.0948
+  p40-53  additif  P= 288 : IoC colonnes = 1.175, z = +4.0, p empirique = 0.0025
+  p33-39  chaîne   P= 189 : IoC colonnes = 1.080, z = +1.2, p empirique = 0.1347
+  p23-26  chaîne   P= 240 : IoC colonnes = 1.363, z = +2.9, p empirique = 0.0050
+  p8-14   additif  P= 240 : IoC colonnes = 1.148, z = +2.1, p empirique = 0.0249
+  p40-53  chaîne   P=  40 : IoC colonnes = 1.041, z = +2.4, p empirique = 0.0100
+  (environ 7 000 périodes testées au total : un p de 1/400 est attendu par hasard une vingtaine de fois)
