@@ -137,7 +137,11 @@ Hypothèse : une clé en langue naturelle n'est pas uniforme, et cela doit se vo
 - **Mais si le chiffreur choisit ses substitutions σ et τ de façon adverse**, la loi des runes isolées
   devient indiscernable de l'uniforme (χ² simulé ≈ 31 à 34 contre 26,4 et 41,2 observés). Une clé faite de
   10 chiffres uniformes passe même en modèle chaîne. **Les unigrammes n'excluent donc pas « clé = livre ».**
-- Suite en cours (E10b) : les paires de runes consécutives, beaucoup plus difficiles à aplatir.
+- **E10b (paires de runes consécutives, transformée de Fourier 2D sur 784 fréquences mixtes)** : en modèle
+  additif, la clé-livre est exclue (≥ 10,8 σ), mais par le déficit de doublets, que l'adversaire ne sait pas
+  reproduire, et non par les bigrammes. **En modèle chaîne, l'adversaire aplatit aussi les paires** : son
+  meilleur point est à +1,9 à +2,6 σ de l'observé (seuil 4 σ), et la simulation le confirme. Une clé anglaise ou
+  en chiffres décimaux n'est donc pas exclue ; il faudrait une statistique à plus longue portée (trigrammes).
 
 ## 12. Clés périodiques de longue période — E12 (négatif)
 
@@ -167,9 +171,22 @@ Lois de c et de Δc selon la position dans le mot, la longueur du mot et la fron
 
 ## Bilan
 
-Le chiffré se comporte comme un **masque jetable** (aucune structure à aucun ordre) avec une seule
-anomalie : un mécanisme lié à la clé qui n'autorise un doublet qu'environ une fois sur 151, indépendamment
-du clair. Aucune source de clé publique testée ne convient. Deux faits utiles pour la suite :
-la paire de mots répétée ᛞᛄᚢ•ᛒᛖᛁ (anomalie réelle) et les sommes de phrases premières dans le clair de Cicada
-(critère de validation). Le livre reste probablement indéchiffrable
-**sans la clé** ; s'il l'est, la clé est vraisemblablement un texte ou une donnée encore inconnus.
+**Ce qui est établi.** Le chiffré des pages non résolues ne présente aucune structure : runes uniformes,
+aucune période jusqu'à 2 000, aucune dépendance aux mots, aux lignes, ni aux m ≤ 3 runes précédentes. Il se
+comporte comme un **masque jetable**, avec une seule anomalie : un doublet n'est autorisé qu'environ une
+fois sur 151, indépendamment du clair (E1-E3). Cela impose une clé **dépendante du chiffré** ; le modèle
+« en chaîne » c_i = c_{i−1} + s_i est le seul de ceux testés qui reproduit toute l'empreinte.
+
+**Ce qui est exclu** (chaque fois avec témoin positif) : les chiffres historiques de Cicada (206 variantes),
+27 familles de clés mathématiques, les clés périodiques ≤ 2 000, les chiffres auto-synchronisants m ≤ 3,
+le saut de clé sur collision, la « lettre fantôme », une clé qui redémarre par mot, phrase, ligne, page ou chapitre.
+
+**Ce qui n'est PAS exclu** : une clé tirée d'un texte (livre) combinée en chaîne avec des substitutions
+choisies (E10, E10b), ou toute clé pseudo-aléatoire inconnue. Le livre est probablement indéchiffrable
+**sans la clé**.
+
+**Deux leviers pour la suite.**
+1. La paire de mots ᛞᛄᚢ•ᛒᛖᛁ répétée (début de p27-32, fin du livre) : anomalie réelle (p < 0,0005),
+   inexpliquée, la meilleure piste de crib.
+2. Les sommes de phrases premières du clair de Cicada (z = 8,7) : un critère de validation indépendant,
+   intégré au banc d'essai `lp/banc.py` pour juger toute future hypothèse de clé.
