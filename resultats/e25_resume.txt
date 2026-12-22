@@ -1,5 +1,5 @@
-Balayage Gutenberg E25 — état au 22/12/2026 17:39 UTC
-Livres traités : 379 ; livres balayés avec succès : 377 ; confirmés : []
+Balayage Gutenberg E25 — état au 22/12/2026 18:00 UTC
+Livres traités : 512 ; livres balayés avec succès : 509 ; confirmés : []
 Plus hauts z (tous vérifiés sur la fenêtre suivante ; ≈ 1,7 attendu pour une vraie clé) :
   z= 8.49  # 39986  The Way of Initiation; or, How to Attain Knowledge of the Hi  [('p3-7', 52873, 6.03, 1.101), ('p8-14', 98389, 8.49, 0.945), ('p27-32', 100282, 6.32, 1.049)]
   z= 8.13  # 14460  Faust: a Tragedy [part 1], Translated from the German of Goe  [('p40-53', 143223, 6.42, 1.03), ('p54-55', 22451, 8.13, None)]

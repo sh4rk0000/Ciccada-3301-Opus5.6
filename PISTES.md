@@ -8,7 +8,11 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
 
 ## Tâches
 
-1. **[EN COURS] E25 — balayage Gutenberg** (≈ 12 600 livres de philosophie, religion, mystique, occultisme, poésie,
+1. **[DÉPLACÉ SUR L'ORDINATEUR GPU] E25 — balayage Gutenberg.** Depuis le 22/12 au soir, le balayage tourne (après accord
+   de la personne) sur l'ordinateur RTX 5080, dans la session « Test session », avec `experiences/e25_gpu.py` (≈ 400 fois
+   plus rapide). NE PLUS relancer la version CPU ici : à chaque réveil, intégrer les rapports envoyés par cette session
+   (nombre de livres, échecs, confirmés, à vérifier) et vérifier ici à fond tout livre signalé. Ancienne consigne CPU :
+   **E25 CPU — balayage Gutenberg** (≈ 12 600 livres de philosophie, religion, mystique, occultisme, poésie,
    classés par pertinence). Lancer un lot à chaque réveil, en arrière-plan :
    `PYTHONIOENCODING=utf-8 python3 -m experiences.e25_balayage_gutenberg --lot 400 --processus 3 --duree 6600`
    (lancer avec l'option d'arrière-plan de l'outil Bash, PAS avec nohup/& : un lot lancé ainsi est tué à la fin du tour).
@@ -43,3 +47,6 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
   transformations atbash/albam/achbi + décalages sont des permutations, IoC invariant ⇒ exclues seules, couvertes sinon.
 - 22/12 : précision importante — deux personnes partagent ce compte ; la préparation de l'agrégation concerne l'autre
   personne. Ne pas supposer qui écrit : rester neutre, sans allusion à l'agrégation dans les messages sur Cicada.
+- 22/12, ≈ 18 h 15 UTC : test GPU réussi sur la RTX 5080 (scores identiques, z = 24, 11 à 19 M décalages/s). 5 défauts
+  relevés par la session de l'ordinateur et corrigés (commits 5af7b5e, dc8702b). Calcul long en attente de l'accord de la
+  personne. Balayage CPU arrêté (379 livres faits, 0 confirmé).
