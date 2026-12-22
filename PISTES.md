@@ -13,6 +13,8 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
    `PYTHONIOENCODING=utf-8 python3 -m experiences.e25_balayage_gutenberg --lot 400 --processus 3 --duree 6600`
    (lancer avec l'option d'arrière-plan de l'outil Bash, PAS avec nohup/& : un lot lancé ainsi est tué à la fin du tour).
    État : `resultats/e25_etat.json` (reprise automatique) ; journal ligne à ligne : `resultats/e25_balayage_gutenberg.txt`.
+   Ces deux fichiers vivants NE sont PAS suivis par git (.gitignore) : à chaque réveil, lancer
+   `python3 -m experiences.e25_resume` et sauvegarder `resultats/e25_resume.txt` ; à la fin, `git add -f` des deux fichiers.
    Un livre « CONFIRMÉ » (IoC regroupé > 1,4 sur la fenêtre suivante) doit être revérifié sur toutes les sections et
    suivi d'une tentative de déchiffrement (méthode E22) avant toute annonce.
 2. **[FAIT] E21 et E24 intégrés** dans `RAPPORT.md` (22/12). Reste à les ajouter à `tout_lancer.sh` lors du nettoyage final
