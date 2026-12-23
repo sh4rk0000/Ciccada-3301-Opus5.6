@@ -1,0 +1,29 @@
+Vérification sceptique de E32 (rétroaction du chiffré à distance L)
+===================================================================
+1. Relance complète de experiences/e32_lag_unique.py (graine 3301) : sortie IDENTIQUE à resultats/e32_lag_unique.txt
+   (hors temps de calcul ; environ 130 s). Les 8 témoins positifs sont retrouvés au lag exact. LP : famille A z max 4,12,
+   famille B z max 4,11, aucun dépassement de Bonferroni.
+2. Relecture : statistique T = Σ C(N_gx,2), attendu à marges fixées (tirage sans remise), variance multinomiale.
+   Correction des doublets via h_a uniquement pour c|c à L = 1 (et pour les couples avec L1 = 1). Aucune fuite :
+   le contexte est observable, et σ n'est jamais utilisé par le détecteur.
+   Défauts mineurs :
+   - les témoins « chaîne » de E32 n'ont AUCUN doublet (1 + s%28 ∈ 1..28), alors que le LP en a 1/151 ;
+   - pas de témoin pour les variantes d|d (famille A) ni d|d,d (famille B) ;
+   - les témoins directs (c = σ(p)) ont des doublets à 1/29, et ce modèle est de toute façon exclu par les doublets ;
+   - la vérification par moitiés n'est pas indépendante de la sélection (l'auteur le dit lui-même), mais elle est sans objet.
+3. Témoins supplémentaires plus durs (script de vérification hors dépôt, graine 29, balayage A complet sur 23 790 tests) :
+--- chaîne réaliste L=733, doublets 1/151, 5 % de bruit
+    taux doublets = 0.0112 ; meilleur z = 96.1 à L = 733 (d|c) -> RETROUVÉ   [9 s]
+--- chaîne, contexte Δc_(i-58) (variante d|d, sans témoin dans E32)
+    taux doublets = 0.0068 ; meilleur z = 126.7 à L = 58 (d|d) -> RETROUVÉ   [17 s]
+--- chaîne, contexte Δc_(i-1500), clé remise à zéro par section
+    taux doublets = 0.0303 ; meilleur z = 33.9 à L = 1500 (d|d) -> RETROUVÉ   [23 s]
+--- chaîne diluée L=411 : seule une fraction 0.3 des runes suit la règle
+    taux doublets = 0.0073 ; meilleur z = 13.0 à L = 411 (d|c) -> RETROUVÉ   [31 s]
+--- chaîne diluée L=411 : seule une fraction 0.15 des runes suit la règle
+    taux doublets = 0.0062 ; meilleur z = 4.3 à L = 411 (d|c) -> MANQUÉ   [39 s]
+--- chaîne diluée L=411 : seule une fraction 0.08 des runes suit la règle
+    taux doublets = 0.0076 ; meilleur z = 4.3 à L = 2001 (c|c) -> MANQUÉ   [47 s]
+4. Conclusion : le négatif est confirmé. Le test garde une puissance énorme sur des témoins réalistes (doublets 1/151,
+   5 % de bruit, contexte Δc, clé remise à zéro à chaque section). Limite de détection : une règle suivie par
+   15 % des runes environ n'est plus détectée. Aucun signal n'est annoncé, donc il n'y a rien à réfuter.

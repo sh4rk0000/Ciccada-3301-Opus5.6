@@ -1,0 +1,80 @@
+E31 — flux pseudo-aléatoires. 9 sections, 12956 runes ; condensé page 56 = 36367763ab73783c7af28444… (128 hex)
+8722 flux générés (83 graines entières, 91 graines textuelles) [26 s]
+Nombre de cellules testées ≈ 12,280,576 (flux × 2 modèles × 64 décalages × (9 sections + regroupé + livre))
+
+== Témoin positif A : chaîne, clé random.Random(3301).randrange(29) sur tout le livre, décalage 17
+  [témoin A (500 flux au hasard + le bon)] 501 flux balayés en 23 s
+    z = 237.77  IoC = 1.734  M2 livre décalage 17  py.randrange29(3301)  (livre entier)
+    z =  14.21  IoC = 1.760  M2 sec   décalage 17  py.randrange29(3301)  (section p0-2)
+    z =   5.60  IoC = 1.716  M1 sec   décalage 28  torch.randint29(193)  (section p54-55)
+    z =   4.76  IoC = 1.255  M2 sec   décalage 26  sha512.chaine_hex.octet%29("2014")  (section p0-2)
+    z =   4.71  IoC = 1.062  M1 sec   décalage 51  py.random*29("primus")  (section p40-53)
+  vérification par moitiés du meilleur :
+    z = 237.77 py.randrange29(3301) M2 livre déc. 17 : moitié 1 IoC = 1.732 (z +46.4), moitié 2 IoC = 1.760 (z +45.5) → REPRODUIT
+
+== Témoin positif B : redémarrage à chaque section, trois générateurs
+  [témoin B (500 flux au hasard + les 3 bons)] 504 flux balayés en 18 s
+    sha256.chaine.octet("DIVINITY") au décalage 0 (M2) : z par section = 2.9 6.5 10.6 0.9 -0.7 0.2 0.3 1.3 0.3
+    npMT.randint29(1033) au décalage 3 (M1) : z par section = -1.7 -0.2 0.6 35.1 20.6 28.7 0.5 -0.4 0.9
+    md5.compteur.quartet(p56hex) au décalage 40 (M2) : z par section = 1.0 0.9 1.2 -0.7 -0.6 -0.2 38.0 79.0 6.4
+    sha256.chaine.octet%29("DIVINITY") au décalage 0 (M2) : z par section = 17.5 23.7 32.1 0.1 0.8 -0.1 -0.4 -0.1 0.2
+    z =  78.97  IoC = 1.772  M2 sec   décalage 40  md5.compteur.quartet(p56hex)  (section p40-53)
+    z =  62.91  IoC = 1.390  M2 pool  décalage 40  md5.compteur.quartet(p56hex)  (9 sections regroupées)
+    z =  35.12  IoC = 1.726  M1 sec   décalage  3  npMT.randint29(1033)  (section p15-22)
+    z =  32.09  IoC = 1.719  M2 sec   décalage  0  sha256.chaine.octet%29("DIVINITY")  (section p8-14)
+    z =  25.96  IoC = 1.211  M1 pool  décalage  3  npMT.randint29(1033)  (9 sections regroupées)
+    z =  19.51  IoC = 1.172  M2 pool  décalage  0  sha256.chaine.octet%29("DIVINITY")  (9 sections regroupées)
+  vérification par moitiés des 3 meilleurs :
+    z = 78.97 md5.compteur.quartet(p56hex) M2 sec déc. 40 : moitié 1 IoC = 1.767 (z +38.9), moitié 2 IoC = 1.734 (z +40.2) → REPRODUIT
+    z = 62.91 md5.compteur.quartet(p56hex) M2 pool déc. 40 : moitié 1 IoC = 1.395 (z +32.9), moitié 2 IoC = 1.382 (z +31.6) → REPRODUIT
+    z = 35.12 npMT.randint29(1033) M1 sec déc. 3 : moitié 1 IoC = 1.704 (z +17.4), moitié 2 IoC = 1.877 (z +20.4) → REPRODUIT
+
+== Témoin négatif : chaîne à incréments uniformes
+  [témoin négatif (500 flux)] 500 flux balayés en 22 s
+    z =   5.13  IoC = 2.949  M1 sec   décalage 13  py.octet(4012012)  (section p54-55)
+    z =   4.95  IoC = 2.882  M1 sec   décalage  1  sha512.compteur.octet("some wisdom")  (section p54-55)
+    z =   4.93  IoC = 1.625  M2 sec   décalage 52  sha256.chaine.entier%29("INSTAR EMERGENCE")  (section p54-55)
+  vérification par moitiés des 3 meilleurs du bruit :
+    z = 5.13 py.octet(4012012) M1 sec déc. 13 : moitié 1 IoC = 2.289 (z +1.5), moitié 2 IoC = 1.740 (z +1.1) → non reproduit
+    z = 4.95 sha512.compteur.octet("some wisdom") M1 sec déc. 1 : moitié 1 IoC = 2.351 (z +1.6), moitié 2 IoC = 1.415 (z +0.5) → non reproduit
+    z = 4.93 sha256.chaine.entier%29("INSTAR EMERGENCE") M2 sec déc. 52 : moitié 1 IoC = 1.604 (z +2.3), moitié 2 IoC = 2.698 (z +6.1) → non reproduit
+  z max sur bruit : 5.13 pour 500 flux (≈ 704,000 cellules) ; pour 8722 flux on attend un maximum de bruit vers 5,5-6 (queue un peu plus lourde que la gaussienne).
+  [113 s]
+
+== Liber Primus (12 956 runes non résolues), tous les flux
+  [Liber Primus] 8722 flux balayés en 581 s
+    z =   5.63  IoC = 1.087  M1 sec   décalage 11  sha256.chaine_hex.quartet("primes")  (section p15-22)
+    z =   5.63  IoC = 3.164  M1 sec   décalage  2  sha512.chaine.octet("preservation")  (section p54-55)
+    z =   5.59  IoC = 1.798  M2 sec   décalage 15  sha256.compteur.entier%29("ENLIGHTENMENT")  (section p54-55)
+    z =   5.58  IoC = 1.797  M2 sec   décalage 63  md5.compteur.rejet232("cicada 3301")  (section p54-55)
+    z =   5.57  IoC = 1.075  M2 sec   décalage 16  npPCG.int28(47)  (section p40-53)
+    z =   5.51  IoC = 3.284  M2 sec   décalage 49  sha512.chaine.octet("3301")  (section p54-55)
+    z =   5.44  IoC = 1.190  M1 sec   décalage 43  sha256.chaine.rejet232("PARABLE")  (section p3-7)
+    z =   5.32  IoC = 1.762  M2 sec   décalage 13  sha512.compteur.entier%29("PILGRIM")  (section p54-55)
+    z =   5.30  IoC = 1.760  M2 sec   décalage 31  py.u32mod29(17)  (section p54-55)
+    z =   5.24  IoC = 1.140  M1 sec   décalage 20  sha256.compteur.quartet("761")  (section p23-26)
+    z =   5.22  IoC = 3.167  M2 sec   décalage  4  sha512.compteur.octet("divinity")  (section p54-55)
+    z =   5.21  IoC = 1.080  M1 sec   décalage 10  sha1.chaine.quartet("INSTAR EMERGENCE")  (section p15-22)
+    z =   5.21  IoC = 1.748  M2 sec   décalage  2  sha256.compteur.rejet232("LIBERPRIMUS")  (section p54-55)
+    z =   5.20  IoC = 1.617  M1 sec   décalage 50  sha1.chaine_hex.entier%29("DIVINITY")  (section p54-55)
+    z =   5.18  IoC = 1.831  M1 sec   décalage 46  py.octet("enlightenment")  (section p0-2)
+    z =   5.18  IoC = 1.831  M1 sec   décalage 46  py.octet_haut32("enlightenment")  (section p0-2)
+    z =   5.18  IoC = 1.277  M2 sec   décalage  9  sha1.chaine_hex.rejet232("EMERGE")  (section p0-2)
+    z =   5.18  IoC = 1.549  M2 sec   décalage 12  sha1.compteur.octet("liber al")  (section p3-7)
+    z =   5.17  IoC = 1.045  M2 pool  décalage  9  sha512.compteur.octet%29("hello")  (9 sections regroupées)
+    z =   5.17  IoC = 1.575  M2 sec   décalage  4  sha1.compteur.octet("CIRCUMFERENCES")  (section p23-26)
+
+  Seuil de signal : z > 6.5 (le maximum sur bruit pur est ≈ 5.1 pour 500 flux ; une cellule réelle donne z de l'ordre de 15 à 60, cf. témoins).
+  Candidats au-dessus du seuil : 0
+
+== Vérification par moitiés des 8 meilleures cellules (z de chaque moitié contre 200 clés aléatoires de même alphabet ; reproduit si z > 3 sur les deux)
+    z = 5.63 sha256.chaine_hex.quartet("primes") M1 sec déc. 11 : moitié 1 IoC = 1.072 (z +2.1), moitié 2 IoC = 1.143 (z +4.7) → non reproduit
+    z = 5.63 sha512.chaine.octet("preservation") M1 sec déc. 2 : moitié 1 IoC = 2.231 (z +1.5), moitié 2 IoC = 4.833 (z +4.5) → non reproduit
+    z = 5.59 sha256.compteur.entier%29("ENLIGHTENMENT") M2 sec déc. 15 : moitié 1 IoC = 1.382 (z +1.3), moitié 2 IoC = 1.754 (z +2.9) → non reproduit
+    z = 5.58 md5.compteur.rejet232("cicada 3301") M2 sec déc. 63 : moitié 1 IoC = 1.938 (z +4.0), moitié 2 IoC = 1.185 (z +0.5) → non reproduit
+    z = 5.57 npPCG.int28(47) M2 sec déc. 16 : moitié 1 IoC = 1.073 (z +2.9), moitié 2 IoC = 1.060 (z +2.2) → non reproduit
+    z = 5.51 sha512.chaine.octet("3301") M2 sec déc. 49 : moitié 1 IoC = 4.870 (z +4.8), moitié 2 IoC = 1.647 (z +0.9) → non reproduit
+    z = 5.44 sha256.chaine.rejet232("PARABLE") M1 sec déc. 43 : moitié 1 IoC = 1.029 (z +0.4), moitié 2 IoC = 1.297 (z +4.6) → non reproduit
+    z = 5.32 sha512.compteur.entier%29("PILGRIM") M2 sec déc. 13 : moitié 1 IoC = 1.512 (z +1.8), moitié 2 IoC = 1.651 (z +2.3) → non reproduit
+
+Durée totale : 704 s

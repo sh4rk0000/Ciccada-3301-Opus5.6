@@ -287,6 +287,35 @@ ne peut produire de l'anglais. *Preuve.* Une permutation ne fait que renommer le
 - Ces transformations ne peuvent donc intervenir qu'avec une clé variable ; elles sont alors absorbées par les
   substitutions inconnues σ, τ, auxquelles les tests E10 à E25 sont indifférents : **elles sont déjà couvertes**.
 
+## 26. Vague d'attaques parallèles E30-E41 (12 agents + 12 sceptiques)
+
+Douze pistes nouvelles, chacune avec témoin positif, puis relancée par un agent sceptique chargé de la réfuter
+(synthèse complète : `resultats/e30_e41_synthese.txt`, vérifications : `resultats/*_verif.txt`). **Aucun signal validé.**
+- **E30 ordre de lecture** (256 ordres) : seuls l'ordre naturel et son inverse portent le déficit de doublets, qui traverse
+  les fins de ligne (4 doublets pour 18,4 attendus). Une transposition APRÈS la substitution est exclue (≥ 76 % des paires
+  naturelles sont consécutives dans l'ordre de chiffrement) ; une transposition AVANT reste invisible par construction.
+- **E31 flux pseudo-aléatoires** (≈ 8 700 flux : Mersenne Twister, PCG, MD5/SHA en chaîne ou compteur, graines Cicada) :
+  z max 5,63 (bruit) ; témoins z = 17 à 238. p54-55 n'y est pas couverte.
+- **E32 rétroaction à distance L ≤ 3 000** (et couples ≤ 200) : 83 490 tests, z max 4,12 ; témoins z = 40 à 190. Exclu.
+- **E33 classifieur** (45 familles) : le LP est classé « chaîne avec doublets rares » ; ne distingue pas une clé-livre adverse.
+- **E34 doublets** (157 tests) : 0 rejet (Holm, BH) ; puissance limitée à des effets ×3 ou plus.
+- **E35 casser une clé-livre en chaîne sans σ, τ** : la méthode échoue sur son propre témoin aveugle jusqu'à 12 000 runes
+  → négatif sur la méthode, pas sur l'hypothèse.
+- **E36 crib ᛞᛄᚢ•ᛒᛖᛁ** : 38 textes et 10 clés f(position) incompatibles (édition exacte seulement).
+- **E37 clés-livres hors Gutenberg** (89 textes : Crowley, Gibson, Évangile de Thomas, Kalevala…) : 0/60 reproduit.
+- **E38 artefacts numériques du LP** (hachage de p56, tableau, mise en page) : z max 4,90, sous le seuil. Exclu.
+- **E39 veille** : un écho à distance 5 à l'intérieur des mots (c_i = c_{i−5} : 104 contre 72,6 attendus, z = 3,7) tient
+  une correction sur 11 distances (p = 0,006), mais il a été repéré a posteriori par la communauté : **à tester avec un
+  protocole fixé d'avance**, pas à annoncer.
+- **E40 chiffres en chaîne inversibles** : restent possibles des constructions ad hoc (K2/K9, K3b) ; τ identité ou aléatoire exclus.
+- **E41 autres langues** : allemand, vieil anglais et gallois incompatibles (mots d'une rune) ; latin, français et anglais
+  non départagés.
+
+**Correction de méthode importante** (relevée indépendamment par trois sceptiques) : le test de clé-livre par regroupement
+exige un alignement rune pour rune parfait. Avec 0,2 à 1 % d'insertions ou de suppressions, une autre édition du livre ou
+une autre translittération, il échoue. **Les négatifs E17-E25, E37 et le balayage Gutenberg (E25) ne valent donc que pour
+l'édition et la translittération exactes testées** ; ils sont plus étroits que ce que ce rapport annonçait.
+
 ## Bilan
 
 **Ce qui est établi.** Le chiffré des pages non résolues ne présente aucune structure : runes uniformes,
@@ -303,7 +332,7 @@ les clés calculables sans secret à partir du texte (sommes cumulées, gématri
 
 **Ce qui n'est PAS exclu** : une clé tirée d'un texte (livre) combinée en chaîne avec des substitutions
 choisies (E10, E10b, E10c : décidable en théorie, mais seulement en cassant la clé), sauf pour les dix textes
-liés à Cicada testés directement en E17-E18, dont le Liber AL (exclus) ; ou toute clé pseudo-aléatoire inconnue. Le livre est probablement indéchiffrable
+liés à Cicada testés directement en E17-E18, dont le Liber AL (exclus pour l'édition et la translittération exactes testées seulement, cf. §26) ; ou toute clé pseudo-aléatoire inconnue. Le livre est probablement indéchiffrable
 **sans la clé**.
 
 **Deux leviers pour la suite.**

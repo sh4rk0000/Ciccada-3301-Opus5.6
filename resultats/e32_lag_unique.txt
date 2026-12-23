@@ -1,0 +1,183 @@
+E32 — rétroaction du chiffré à distance L : c_i = σ_{c_{i-L}}(p_i)
+LP : 12956 runes, 9 sections [729, 1145, 1729, 1903, 1021, 1433, 1680, 3008, 308], taux de doublets intra = 0.0066
+
+================ FAMILLE A : lag unique L = 1..3000
+
+--- TÉMOIN POSITIF : c_i = σ_(c_(i-5))(p_i)
+    23790 tests, seuil de Bonferroni (5 %, unilatéral) z > 4.60
+    mode    cible|ctx   z max    à L   z min    moy  é.-t. > seuil
+    intra   c|c        163.06      5   -2.86   0.06   3.13       2
+    intra   d|c         12.65      1   -3.00   0.01   1.00       1
+    intra   c|d          3.42   2583   -3.06  -0.02   0.87       0
+    intra   d|d          4.15    216   -3.20  -0.00   1.00       0
+    continu c|c        163.89      5   -2.24   0.05   3.07       2
+    continu d|c         12.63      1   -2.74   0.01   1.01       1
+    continu c|d          2.40   2914   -2.04  -0.00   0.67       0
+    continu d|d          3.18   2179   -3.29  -0.00   0.99       0
+    => meilleur : z = 163.9 à L = 5 (continu, c|c) ; RETROUVÉ
+    [3 s]
+
+--- TÉMOIN POSITIF : c_i = σ_(c_(i-97))(p_i)
+    23790 tests, seuil de Bonferroni (5 %, unilatéral) z > 4.60
+    mode    cible|ctx   z max    à L   z min    moy  é.-t. > seuil
+    intra   c|c        179.68     97   -2.96   0.08   3.43       1
+    intra   d|c          7.63      1   -3.02  -0.02   0.98       1
+    intra   c|d          3.65   2086   -3.70   0.01   0.91       0
+    intra   d|d          3.04   1512   -2.89  -0.01   0.95       0
+    continu c|c        189.87     97   -2.62   0.09   3.56       1
+    continu d|c          7.62      1   -3.01   0.01   0.96       1
+    continu c|d          2.77   1609   -2.61   0.03   0.81       0
+    continu d|d          4.06   1344   -3.16  -0.03   0.98       0
+    => meilleur : z = 189.9 à L = 97 (continu, c|c) ; RETROUVÉ
+    [6 s]
+
+--- TÉMOIN POSITIF : c_i = σ_(c_(i-1201))(p_i)
+    23790 tests, seuil de Bonferroni (5 %, unilatéral) z > 4.60
+    mode    cible|ctx   z max    à L   z min    moy  é.-t. > seuil
+    intra   c|c         65.04   1201   -3.28   0.02   1.51       1
+    intra   d|c          5.21      1   -3.06   0.01   1.01       1
+    intra   c|d          4.03   2943   -2.78   0.04   0.91       0
+    intra   d|d          4.07   1790   -3.27   0.00   0.98       0
+    continu c|c        180.55   1201   -2.93   0.06   3.40       2
+    continu d|c          5.20      1   -2.91   0.03   1.00       2
+    continu c|d          3.26     86   -2.75   0.02   0.83       0
+    continu d|d          3.22   1489   -3.56   0.00   0.99       0
+    => meilleur : z = 180.6 à L = 1201 (continu, c|c) ; RETROUVÉ
+    [8 s]
+
+--- TÉMOIN POSITIF : c_i = σ_(c_(i-2500))(p_i)
+    23790 tests, seuil de Bonferroni (5 %, unilatéral) z > 4.60
+    mode    cible|ctx   z max    à L   z min    moy  é.-t. > seuil
+    intra   c|c          7.46   2500   -2.63   0.03   0.95       1
+    intra   d|c          3.95   1720   -2.86  -0.02   0.97       0
+    intra   c|d          4.43   1787   -3.45  -0.01   0.95       0
+    intra   d|d          3.85   2939   -3.29  -0.01   0.98       0
+    continu c|c        165.61   2500   -2.55   0.08   3.15       1
+    continu d|c          3.15    997   -2.99  -0.01   0.95       0
+    continu c|d          3.22    761   -2.87  -0.01   0.87       0
+    continu d|d          3.62   2283   -3.49  -0.02   0.97       0
+    => meilleur : z = 165.6 à L = 2500 (continu, c|c) ; RETROUVÉ
+    [11 s]
+
+--- TÉMOIN POSITIF : chaîne c_i = c_(i-1) + 1 + τ(σ_(c_(i-311))(p_i))
+    23790 tests, seuil de Bonferroni (5 %, unilatéral) z > 4.60
+    mode    cible|ctx   z max    à L   z min    moy  é.-t. > seuil
+    intra   c|c         16.19      1   -3.59   0.10   1.03       1
+    intra   d|c        118.52    311   -2.60   0.05   2.33       1
+    intra   c|d          3.91   2929   -3.09   0.01   0.99       0
+    intra   d|d          3.54   2046   -3.15   0.02   0.82       0
+    continu c|c         16.14      1   -3.18   0.04   1.04       1
+    continu d|c        134.79    311   -1.85   0.07   2.52       1
+    continu c|d          3.47   1726   -3.29   0.04   0.98       0
+    continu d|d          2.07    204   -1.76   0.01   0.58       0
+    => meilleur : z = 134.8 à L = 311 (continu, d|c) ; RETROUVÉ
+    [14 s]
+
+--- TÉMOIN NÉGATIF : runes aléatoires
+    23790 tests, seuil de Bonferroni (5 %, unilatéral) z > 4.60
+    mode    cible|ctx   z max    à L   z min    moy  é.-t. > seuil
+    intra   c|c          4.49    417   -3.68   0.01   0.99       0
+    intra   d|c          3.66   2713   -2.86  -0.02   0.96       0
+    intra   c|d          3.80   2594   -3.82  -0.01   0.98       0
+    intra   d|d          3.91   1250   -3.19  -0.03   1.00       0
+    continu c|c          3.89   2711   -3.76  -0.02   1.01       0
+    continu d|c          3.29    443   -3.19  -0.02   0.99       0
+    continu c|d          3.34    282   -2.84   0.01   0.96       0
+    continu d|d          3.72   1172   -3.40  -0.03   0.99       0
+    [16 s]
+
+--- TÉMOIN NÉGATIF : chaîne aléatoire à doublets rares (1/151)
+    23790 tests, seuil de Bonferroni (5 %, unilatéral) z > 4.60
+    mode    cible|ctx   z max    à L   z min    moy  é.-t. > seuil
+    intra   c|c          3.52    902   -3.23   0.04   0.99       0
+    intra   d|c          3.35   1009   -2.94  -0.02   0.93       0
+    intra   c|d          3.67   2009   -3.55  -0.00   1.00       0
+    intra   d|d          4.02    308   -2.68  -0.02   0.96       0
+    continu c|c          3.99   1305   -2.93   0.05   0.98       0
+    continu d|c          3.30   2779   -2.80   0.00   0.91       0
+    continu c|d          3.65   2461   -2.98   0.00   1.00       0
+    continu d|d          3.27    308   -2.88   0.01   0.90       0
+    [19 s]
+
+--- LIBER PRIMUS (9 sections non résolues)
+    23790 tests, seuil de Bonferroni (5 %, unilatéral) z > 4.60
+    mode    cible|ctx   z max    à L   z min    moy  é.-t. > seuil
+    intra   c|c          3.60    142   -2.99   0.06   0.98       0
+    intra   d|c          3.38   1535   -2.97  -0.02   0.97       0
+    intra   c|d          3.32    180   -2.92  -0.01   0.98       0
+    intra   d|d          3.60   2899   -3.18  -0.02   0.95       0
+    continu c|c          4.12   2101   -3.43   0.07   0.99       0
+    continu d|c          3.17   1274   -3.76  -0.01   0.92       0
+    continu c|d          3.57    180   -3.03   0.01   0.99       0
+    continu d|d          3.31   2751   -2.78   0.00   0.91       0
+    [21 s]
+
+    Dix meilleurs (z, L, mode, cible|contexte) et vérification sur moitiés disjointes :
+    z =  4.12  L =  2101  continu c|c   moitié 1 :  1.23   moitié 2 : -0.88
+    z =  4.00  L =   142  continu c|c   moitié 1 :  1.68   moitié 2 :  1.50
+    z =  3.84  L =   460  continu c|c   moitié 1 : -0.06   moitié 2 :  0.25
+    z =  3.60  L =   142  intra   c|c   moitié 1 :  1.68   moitié 2 :  1.50
+    z =  3.60  L =  2899  intra   d|d   moitié 1 :   nan   moitié 2 :   nan
+    z =  3.57  L =   180  continu c|d   moitié 1 :  2.05   moitié 2 :  1.10
+    z =  3.50  L =  2718  continu c|d   moitié 1 :  1.23   moitié 2 :  0.24
+    z =  3.46  L =  1826  intra   c|c   moitié 1 :   nan   moitié 2 :   nan
+    z =  3.40  L =   933  intra   d|d   moitié 1 :  1.70   moitié 2 : -0.30
+    z =  3.38  L =  1535  intra   d|c   moitié 1 :   nan   moitié 2 :   nan
+
+================ FAMILLE B : couples (L1, L2), L1 < L2 ≤ 200 (intra-section)
+
+--- TÉMOIN POSITIF : σ indexée par (c_(i-13), c_(i-170))
+    59700 tests, seuil de Bonferroni (5 %, unilatéral) z > 4.79
+    cible|ctx    z max   à (L1,L2)    moy  é.-t. > seuil
+    c|c,c        40.07   (13, 170)   0.03   1.04       1
+    d|c,c         4.11    (7, 104)  -0.01   1.01       0
+    d|d,d         3.78   (20, 173)   0.01   1.00       0
+    => meilleur : z = 40.1 à (13, 170) (c|c) ; RETROUVÉ
+    [36 s]
+
+--- TÉMOIN POSITIF : σ indexée par (c_(i-1), c_(i-57))
+    59700 tests, seuil de Bonferroni (5 %, unilatéral) z > 4.79
+    cible|ctx    z max   à (L1,L2)    moy  é.-t. > seuil
+    c|c,c        43.07     (1, 57)   0.05   1.08       1
+    d|c,c        43.19     (1, 57)   0.09   1.08       2
+    d|d,d         3.84  (140, 153)   0.04   1.00       0
+    => meilleur : z = 43.2 à (1, 57) (d|c) ; RETROUVÉ
+    [57 s]
+
+--- TÉMOIN POSITIF : chaîne, σ indexée par (c_(i-40), c_(i-41))
+    59700 tests, seuil de Bonferroni (5 %, unilatéral) z > 4.79
+    cible|ctx    z max   à (L1,L2)    moy  é.-t. > seuil
+    c|c,c         5.03     (1, 13)   0.02   1.02       2
+    d|c,c        46.30    (40, 41)   0.11   1.05       1
+    d|d,d         4.56    (40, 92)   0.04   0.97       0
+    => meilleur : z = 46.3 à (40, 41) (d|c) ; RETROUVÉ
+    [82 s]
+
+--- TÉMOIN NÉGATIF : chaîne aléatoire à doublets rares
+    59700 tests, seuil de Bonferroni (5 %, unilatéral) z > 4.79
+    cible|ctx    z max   à (L1,L2)    moy  é.-t. > seuil
+    c|c,c         4.65  (153, 158)  -0.04   1.00       0
+    d|c,c         5.05   (67, 157)  -0.01   1.00       1
+    d|d,d         3.89   (10, 116)  -0.06   0.99       0
+    [107 s]
+
+--- LIBER PRIMUS (9 sections non résolues)
+    59700 tests, seuil de Bonferroni (5 %, unilatéral) z > 4.79
+    cible|ctx    z max   à (L1,L2)    moy  é.-t. > seuil
+    c|c,c         3.81  (150, 159)  -0.01   1.00       0
+    d|c,c         4.03  (144, 150)  -0.04   1.00       0
+    d|d,d         4.11   (14, 103)   0.06   1.00       0
+
+    Dix meilleurs et vérification sur moitiés disjointes :
+    z =  4.11  (L1, L2) = ( 14, 103)  d|d,d   moitié 1 :  2.66   moitié 2 :  1.77
+    z =  4.03  (L1, L2) = (144, 150)  d|c,c   moitié 1 :  1.86   moitié 2 :  1.10
+    z =  3.87  (L1, L2) = ( 45, 172)  d|c,c   moitié 1 :  1.55   moitié 2 :  2.03
+    z =  3.82  (L1, L2) = (142, 194)  d|d,d   moitié 1 :  0.93   moitié 2 :  4.96
+    z =  3.81  (L1, L2) = (150, 159)  c|c,c   moitié 1 :  1.84   moitié 2 :  2.12
+    z =  3.81  (L1, L2) = ( 27,  35)  d|d,d   moitié 1 :  2.82   moitié 2 :  1.99
+    z =  3.78  (L1, L2) = ( 52,  60)  c|c,c   moitié 1 :  1.00   moitié 2 :  2.72
+    z =  3.73  (L1, L2) = ( 43, 141)  d|d,d   moitié 1 :  2.69   moitié 2 :  3.02
+    z =  3.66  (L1, L2) = ( 58,  64)  c|c,c   moitié 1 :  1.65   moitié 2 :  2.71
+    z =  3.66  (L1, L2) = ( 90, 189)  c|c,c   moitié 1 :  0.73   moitié 2 :  3.30
+
+Durée totale : 130 s

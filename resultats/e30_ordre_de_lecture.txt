@@ -1,0 +1,206 @@
+E30 — Ordre de lecture et transposition
+========================================================================
+Géométrie lue : p0-2 729 runes / 3 pages / 33 lignes, p3-7 1145 runes / 7 pages / 55 lignes, p8-14 1729 runes / 7 pages / 79 lignes, p15-22 1903 runes / 9 pages / 86 lignes, p23-26 1021 runes / 4 pages / 46 lignes, p27-32 1433 runes / 6 pages / 65 lignes, p33-39 1680 runes / 9 pages / 80 lignes, p40-53 3008 runes / 16 pages / 135 lignes, p54-55 308 runes / 2 pages / 15 lignes
+
+========================================================================
+1. TÉMOINS : chaîne chiffrée dans l'ordre π, relue dans l'ordre naturel (anglais, géométrie réelle du LP)
+
+--- témoin π = naturel : doublets selon l'ordre de lecture (256 ordres, agrégé sur les sections)
+  ordre                        doublets  paires  attendu       z   p (bas)
+  naturel                            78   12947    444.5   -17.7  3.2e-102
+  inversé                            78   12947    444.5   -17.7  3.2e-102
+  lignes inversées                   94   12947    444.5   -16.9   8.1e-91
+  boustrophédon                      94   12947    444.5   -16.9   8.1e-91
+  boustrophédon (paires)             96   12947    444.5   -16.8   1.8e-89
+  colonnes ↓ gauche→droite          405   12947    444.5    -1.9     0.031
+  colonnes ↑ gauche→droite          409   12947    444.5    -1.7     0.047
+  colonnes ↓ droite→gauche          442   12947    444.5    -0.1      0.46
+  colonnes serpent                  377   12947    444.5    -3.3   0.00056
+  lignes de page inversées           93   12947    444.5   -17.0   1.7e-91
+  pages inversées                    79   12947    444.5   -17.6  1.8e-101
+  5 ordres de famille au plus faible taux (pas premiers, largeurs) :
+  largeur 166                       381   12640    433.8    -2.6    0.0053
+  pas 113                           394   12947    444.5    -2.4    0.0079
+  largeur 113                       396   12947    444.5    -2.3      0.01
+  largeur 77                        400   12947    444.5    -2.1     0.017
+  largeur 87                        400   12947    444.5    -2.1     0.017
+
+--- témoin π = colonnes ↓ gauche→droite : doublets selon l'ordre de lecture (256 ordres, agrégé sur les sections)
+  ordre                        doublets  paires  attendu       z   p (bas)
+  naturel                           481   12947    446.8    +1.6      0.95
+  inversé                           481   12947    446.8    +1.6      0.95
+  lignes inversées                  494   12947    446.8    +2.3      0.99
+  boustrophédon                     483   12947    446.8    +1.7      0.96
+  boustrophédon (paires)            479   12947    446.8    +1.5      0.94
+  colonnes ↓ gauche→droite           77   12947    446.8   -17.8  8.4e-104
+  colonnes ↑ gauche→droite          111   12947    446.8   -16.2   9.7e-81
+  colonnes ↓ droite→gauche          356   12947    446.8    -4.4   4.9e-06
+  colonnes serpent                  119   12947    446.8   -15.8     5e-76
+  lignes de page inversées          492   12947    446.8    +2.2      0.98
+  pages inversées                   480   12947    446.8    +1.6      0.94
+  5 ordres de famille au plus faible taux (pas premiers, largeurs) :
+  largeur 23                        359   12947    446.8    -4.2   9.8e-06
+  pas 23                            365   12947    446.8    -3.9   3.7e-05
+  largeur 22                        380   12947    446.8    -3.2   0.00066
+  largeur 30                        390   12947    446.8    -2.7    0.0033
+  largeur 24                        394   12947    446.8    -2.5    0.0059
+
+  Récapitulatif des témoins :
+  ordre de chiffrement π     z doublets naturel        ordre le plus creux       z  retrouvé ?
+  naturel                                 -17.7                    inversé   -17.7  OUI (7 ordre(s) à moins de 2 σ du meilleur)
+  boustrophédon                           -16.9              boustrophédon   -17.7  OUI (7 ordre(s) à moins de 2 σ du meilleur)
+  lignes inversées                        -16.9           lignes inversées   -17.4  OUI (7 ordre(s) à moins de 2 σ du meilleur)
+  colonnes ↓ gauche→droite                 +1.6   colonnes ↓ gauche→droite   -17.8  OUI (2 ordre(s) à moins de 2 σ du meilleur)
+  colonnes serpent                         -2.0           colonnes serpent   -17.4  OUI (3 ordre(s) à moins de 2 σ du meilleur)
+  pas 17                                   +0.8                     pas 17   -17.1  OUI (2 ordre(s) à moins de 2 σ du meilleur)
+  largeur 37                               -1.3                 largeur 37   -17.8  OUI (2 ordre(s) à moins de 2 σ du meilleur)
+  pages inversées                         -17.2            pages inversées   -17.2  OUI (7 ordre(s) à moins de 2 σ du meilleur)
+  NB : naturel/inversé, et pages inversées/naturel, ont les mêmes paires consécutives (à quelques frontières
+  près) : le taux de doublets ne peut pas les départager ; c'est une limite de principe, pas du détecteur.
+
+========================================================================
+2. LIBER PRIMUS : doublets selon l'ordre de lecture
+
+--- LIBER PRIMUS : doublets selon l'ordre de lecture (256 ordres, agrégé sur les sections)
+  ordre                        doublets  paires  attendu       z   p (bas)
+  naturel                            86   12947    445.5   -17.3   1.1e-96
+  inversé                            86   12947    445.5   -17.3   1.1e-96
+  lignes inversées                  100   12947    445.5   -16.7   3.6e-87
+  boustrophédon                      95   12947    445.5   -16.9   1.8e-90
+  boustrophédon (paires)             96   12947    445.5   -16.8   8.6e-90
+  colonnes ↓ gauche→droite          453   12947    445.5    +0.4      0.65
+  colonnes ↑ gauche→droite          451   12947    445.5    +0.3      0.62
+  colonnes ↓ droite→gauche          448   12947    445.5    +0.1      0.56
+  colonnes serpent                  405   12947    445.5    -2.0     0.028
+  lignes de page inversées          101   12947    445.5   -16.6   1.6e-86
+  pages inversées                    86   12947    445.5   -17.3   1.1e-96
+  5 ordres de famille au plus faible taux (pas premiers, largeurs) :
+  largeur 11                        381   12947    445.5    -3.1   0.00097
+  pas 11                            314   10738    369.5    -2.9    0.0017
+  largeur 76                        394   12947    445.5    -2.5     0.007
+  largeur 114                       398   12947    445.5    -2.3     0.012
+  largeur 199                       390   12640    435.1    -2.2     0.015
+  Seuil de Bonferroni (0,05 / 256 ordres) : p < 2.0e-04
+  Ordres au déficit significatif : inversé (z=-17.3), naturel (z=-17.3), pages inversées (z=-17.3), boustrophédon (z=-16.9), boustrophédon (paires) (z=-16.8), lignes inversées (z=-16.7), lignes de page inversées (z=-16.6)
+
+  Section par section : ordre le plus creux hors ordres équivalents au naturel
+  p0-2    naturel :   4 doublets /  24.8 attendus (p=2.3e-07) ; meilleur autre : boustrophédon              4 /  24.8 (p=2.3e-07)
+  p3-7    naturel :   6 doublets /  39.6 attendus (p=2.4e-11) ; meilleur autre : boustrophédon              6 /  39.6 (p=2.4e-11)
+  p8-14   naturel :   9 doublets /  59.5 attendus (p=2.0e-16) ; meilleur autre : boustrophédon             11 /  59.5 (p=7e-15)
+  p15-22  naturel :  10 doublets /  65.6 attendus (p=6.6e-18) ; meilleur autre : lignes inversées          10 /  65.6 (p=6.6e-18)
+  p23-26  naturel :  11 doublets /  35.0 attendus (p=1.7e-06) ; meilleur autre : boustrophédon (paires)    11 /  35.0 (p=1.7e-06)
+  p27-32  naturel :  13 doublets /  49.0 attendus (p=6.9e-10) ; meilleur autre : boustrophédon             13 /  49.0 (p=6.9e-10)
+  p33-39  naturel :  12 doublets /  57.7 attendus (p=1.7e-13) ; meilleur autre : boustrophédon             13 /  57.7 (p=7.7e-13)
+  p40-53  naturel :  18 doublets / 103.9 attendus (p=8.2e-26) ; meilleur autre : boustrophédon (paires)    18 / 103.9 (p=8.2e-26)
+  p54-55  naturel :   3 doublets /  10.4 attendus (p=7.1e-03) ; meilleur autre : boustrophédon              3 /  10.4 (p=0.0071)
+  (2241 tests section × ordre ; seuil de Bonferroni p < 2.2e-05)
+
+  Bruit du balayage (20 chaînes simulées dans l'ordre naturel, même géométrie) : z du meilleur ordre
+  hors ordres qui gardent les paires naturelles (naturel, inversé, lignes, boustrophédons, pages)
+  simulations : z min médian -2.65, intervalle [-3.17, -2.20] ; LIBER PRIMUS : -3.11 (fraction des simulations au moins aussi extrêmes : 0.10)
+
+  Paires de jonction : doublets sur les paires consécutives d'un ordre qui NE sont PAS consécutives dans
+  l'ordre naturel (ex. fin de ligne → fin de ligne suivante en boustrophédon). Si cet ordre était l'ordre de
+  chiffrement, ces paires seraient creuses (≈ 1/151) ; et les paires naturelles perdues (retours à la ligne)
+  seraient au taux du hasard (≈ 1/29).
+  témoin positif : chaîne chiffrée en boustrophédon, relue naturellement
+  ordre                          jonctions : doublets/attendus/paires     paires naturelles perdues : idem
+  inversé                                 0 /    0.0 /     0 (p bas=1)        0 /    0.0 /     0 (p bas=1)
+  lignes inversées                       20 /   20.1 /   585 (p bas=0.55)       15 /   20.1 /   585 (p bas=0.15)
+  boustrophédon                           5 /   19.7 /   573 (p bas=9.2e-05)       15 /   19.7 /   573 (p bas=0.17)
+  boustrophédon (paires)                 14 /   20.1 /   585 (p bas=0.1)       15 /   20.1 /   585 (p bas=0.15)
+  lignes de page inversées               21 /   20.1 /   585 (p bas=0.64)       15 /   20.1 /   585 (p bas=0.15)
+  pages inversées                         3 /    1.8 /    51 (p bas=0.9)        3 /    1.8 /    51 (p bas=0.9)
+  LIBER PRIMUS
+  ordre                          jonctions : doublets/attendus/paires     paires naturelles perdues : idem
+  inversé                                 0 /    0.0 /     0 (p bas=1)        0 /    0.0 /     0 (p bas=1)
+  lignes inversées                       18 /   20.1 /   585 (p bas=0.37)        4 /   20.1 /   585 (p bas=1.5e-05)
+  boustrophédon                          13 /   19.7 /   573 (p bas=0.074)        4 /   19.7 /   573 (p bas=2.1e-05)
+  boustrophédon (paires)                 14 /   20.1 /   585 (p bas=0.1)        4 /   20.1 /   585 (p bas=1.5e-05)
+  lignes de page inversées               19 /   20.1 /   585 (p bas=0.46)        4 /   20.1 /   585 (p bas=1.5e-05)
+  pages inversées                         0 /    1.8 /    51 (p bas=0.17)        0 /    1.8 /    51 (p bas=0.17)
+
+========================================================================
+3. Quelle fraction a des paires naturelles est consécutive dans l'ordre de chiffrement ?
+  si la chaîne donne r = 0.0000 : a = 0.806 (borne inférieure à 97,5 % : 0.764)
+  si la chaîne donne r = 0.0033 : a = 0.893 (borne inférieure à 97,5 % : 0.845)
+
+========================================================================
+4. Carte des coïncidences c_i = c_(i+d), d = 1..1500 (couvre toutes les transpositions en colonnes et
+   décimations : sous un chiffrement en chaîne dans l'ordre π, le déficit apparaît à la distance des voisins de π)
+  témoin (chaîne en colonnes de largeur 37) : distances les plus creuses d=37 (z=-17.0), d=369 (z=-2.8), d=358 (z=-2.8)
+  LIBER PRIMUS : distances les plus creuses d=1 (z=-17.3), d=11 (z=-3.0), d=211 (z=-3.0), d=555 (z=-2.9), d=1352 (z=-2.7), d=398 (z=-2.7)
+                 distances les plus riches d=717 (z=+3.6), d=568 (z=+3.3), d=1084 (z=+3.0)
+  bruit (20 chaînes naturelles simulées) : z min sur d ≥ 2 médian -3.26, intervalle [-4.03, -2.67]
+  d ≥ 2 : z moyen +0.03, écart-type 0.99, min -3.0, max +3.6 (seuil de Bonferroni bilatéral pour 1500 distances : |z| > 4.1)
+
+  Voisins géométriques dans la page
+  témoin (chaîne en colonnes ↓)
+    dessous (même colonne)           72 coïncidences /  386.5 attendues sur 11186 paires, z = -16.0, p(bas) = 5.4e-86
+    diagonale ↘                     359 coïncidences /  375.4 attendues sur 10867 paires, z =  -0.8, p(bas) = 0.21
+    diagonale ↙                     385 coïncidences /  375.4 attendues sur 10866 paires, z =  +0.5, p(bas) = 0.7
+    deux lignes dessous             360 coïncidences /  344.0 attendues sur  9956 paires, z =  +0.9, p(bas) = 0.81
+    retour à la ligne (fin→début)    13 coïncidences /   18.4 attendues sur   534 paires, z =  -1.3, p(bas) = 0.12
+    changement de page                2 coïncidences /    1.8 attendues sur    51 paires, z =  +0.2, p(bas) = 0.74
+  LIBER PRIMUS
+    dessous (même colonne)          388 coïncidences /  384.9 attendues sur 11186 paires, z =  +0.2, p(bas) = 0.58
+    diagonale ↘                     383 coïncidences /  373.9 attendues sur 10867 paires, z =  +0.5, p(bas) = 0.69
+    diagonale ↙                     357 coïncidences /  373.9 attendues sur 10866 paires, z =  -0.9, p(bas) = 0.2
+    deux lignes dessous             347 coïncidences /  342.6 attendues sur  9956 paires, z =  +0.2, p(bas) = 0.61
+    retour à la ligne (fin→début)     4 coïncidences /   18.4 attendues sur   534 paires, z =  -3.4, p(bas) = 6.3e-05
+    changement de page                0 coïncidences /    1.8 attendues sur    51 paires, z =  -1.3, p(bas) = 0.17
+
+========================================================================
+5. Détecteurs E7 / E12 / E14 dans chaque ordre principal
+
+  Témoins spécifiques (anglais, géométrie du LP, chiffré dans l'ordre π puis relu dans l'ordre naturel)
+
+--- témoin E7 : auto-synchronisant m = 2 chiffré en boustrophédon : détecteurs par ordre (E7 m=1..3, E12 P≤500, E14 si mots contigus, Δc)
+  ordre                        E7 z m=1    m=2    m=3 |    E12 additif     E12 chaîne | E14 p(c|pos) p(Δc|fr.) |   Δc p
+  naturel                          +3.4  +22.5  +15.6 |              —              — |        0.86      0.11 |   0.07
+  boustrophédon                    +7.5  +49.1  +22.2 |              —              — |        0.73     0.021 |   0.18
+  lignes inversées                 +3.1  +22.2  +14.6 |              —              — |        0.59      0.24 |   0.12
+
+--- témoin E12 : chaîne de période 211 chiffrée en colonnes de page : détecteurs par ordre (E7 m=1..3, E12 P≤500, E14 si mots contigus, Δc)
+  ordre                        E7 z m=1    m=2    m=3 |    E12 additif     E12 chaîne | E14 p(c|pos) p(Δc|fr.) |   Δc p
+  naturel                          -0.3   -2.2   -0.9 | P=  4 z=+3.6  P=132 z=+3.6 |        0.96      0.23 |   0.95
+  colonnes ↓ gauche→droite         +0.6   -1.0   +0.0 | P= 76 z=+4.2  P=211 z=+13.8 |         nan       nan |   0.03
+
+--- témoin E14 : chaîne remise à zéro en début de mot, chiffrée lignes inversées : détecteurs par ordre (E7 m=1..3, E12 P≤500, E14 si mots contigus, Δc)
+  ordre                        E7 z m=1    m=2    m=3 |    E12 additif     E12 chaîne | E14 p(c|pos) p(Δc|fr.) |   Δc p
+  naturel                          -0.6   +0.5   +0.3 |              —              — |         0.4   1.7e-25 |   0.00
+  lignes inversées                 +0.4   -0.4   -0.2 |              —              — |        0.98   4.2e-34 |   0.00
+
+--- témoin négatif : chaîne à clé uniforme, ordre naturel : détecteurs par ordre (E7 m=1..3, E12 P≤500, E14 si mots contigus, Δc)
+  ordre                        E7 z m=1    m=2    m=3 |    E12 additif     E12 chaîne | E14 p(c|pos) p(Δc|fr.) |   Δc p
+  naturel                          +0.4   +0.6   +1.4 | P= 74 z=+3.6  P=242 z=+3.8 |       0.071      0.74 |   0.17
+  inversé                          +0.4   +0.6   +1.3 | P=487 z=+3.4  P= 61 z=+3.5 |         0.6      0.74 |   0.16
+  lignes inversées                 -0.4   +0.9   +0.8 | P=230 z=+3.6  P=298 z=+3.4 |        0.49     0.034 |   0.12
+  boustrophédon                    -0.6   +0.9   +0.0 | P= 42 z=+3.9  P=383 z=+2.8 |        0.85      0.78 |   0.20
+  boustrophédon (paires)           -1.1   -0.0   -0.2 | P=263 z=+4.3  P=219 z=+3.7 |        0.66       0.8 |   0.28
+  colonnes ↓ gauche→droite         -0.1   -0.6   -1.1 | P=475 z=+3.3  P=133 z=+4.0 |         nan       nan |   0.88
+  colonnes ↑ gauche→droite         -0.9   -1.0   -0.3 | P=364 z=+4.3  P= 37 z=+3.7 |         nan       nan |   0.89
+  colonnes ↓ droite→gauche         -0.7   -2.4   -1.0 | P=485 z=+4.1  P=295 z=+4.0 |         nan       nan |   0.32
+  colonnes serpent                 -0.2   +0.6   +0.2 | P=317 z=+3.4  P=141 z=+3.3 |         nan       nan |   0.22
+  lignes de page inversées         -0.3   +1.1   +0.7 | P= 10 z=+3.6  P=299 z=+3.6 |        0.22     0.027 |   0.15
+  pages inversées                  +0.5   +0.8   +1.1 | P=343 z=+2.5  P= 74 z=+4.1 |        0.11      0.75 |   0.11
+
+  LIBER PRIMUS
+
+--- LIBER PRIMUS : détecteurs par ordre (E7 m=1..3, E12 P≤500, E14 si mots contigus, Δc)
+  ordre                        E7 z m=1    m=2    m=3 |    E12 additif     E12 chaîne | E14 p(c|pos) p(Δc|fr.) |   Δc p
+  naturel                          +0.1   -0.7   +0.1 | P= 90 z=+3.9  P= 11 z=+3.2 |        0.94      0.55 |   0.04
+  inversé                          +0.2   -0.7   +0.1 | P= 42 z=+4.7  P=409 z=+3.8 |        0.35      0.55 |   0.04
+  lignes inversées                 -0.1   -0.2   +0.5 | P=259 z=+4.0  P=500 z=+3.8 |        0.26      0.16 |   0.07
+  boustrophédon                    -1.5   -1.2   -1.0 | P=195 z=+4.0  P=391 z=+3.1 |        0.52      0.15 |   0.06
+  boustrophédon (paires)           -2.0   -0.9   -1.3 | P= 69 z=+5.3  P= 29 z=+3.8 |       0.037      0.29 |   0.08
+  colonnes ↓ gauche→droite         -0.2   +0.7   +0.4 | P=259 z=+3.3  P= 13 z=+3.7 |         nan       nan |   0.68
+  colonnes ↑ gauche→droite         +0.2   +0.9   +0.2 | P=173 z=+3.2  P=199 z=+4.5 |         nan       nan |   0.84
+  colonnes ↓ droite→gauche         -0.0   -0.4   +0.5 | P=142 z=+3.3  P= 53 z=+3.5 |         nan       nan |   0.21
+  colonnes serpent                 -0.6   -1.0   -0.6 | P=167 z=+2.9  P=181 z=+4.5 |         nan       nan |   0.52
+  lignes de page inversées         -0.0   -0.3   +0.1 | P=182 z=+4.8  P=206 z=+3.2 |        0.55      0.13 |   0.05
+  pages inversées                  +0.1   -1.1   +0.1 | P=234 z=+3.5  P=225 z=+4.0 |        0.94      0.66 |   0.04
+  88 statistiques au total ; seuil de Bonferroni : |z| > 3.4 pour E7, p < 5.7e-04 pour E14 et Δc ; pour E12 (499 périodes × 2 modèles déjà maximisés)
+  le meilleur z du témoin négatif sert de référence.
+
+Temps total : 557 s

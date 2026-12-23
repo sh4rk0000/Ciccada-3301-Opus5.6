@@ -1,0 +1,58 @@
+E35 — clé courante en chaîne, σ et τ inconnus : recuit S3 + faisceau 5-grammes sur les couples (p, k)
+============================================================================================================
+Restriction ou refus rencontré : aucun. Un seul processus ; numpy uniquement.
+Modèles appris sur 70 % de Guerre et Paix (1651356 runes) en     2 s.
+
+(a) Témoin oracle (σ, τ CONNUS, aléatoires) — borne supérieure du faisceau (largeur 300)
+  n =  500 : p correct 0.874, k correct 0.862, lisibilité (banc) -0.81 (vrai clair -0.81)   [    5 s]
+  n = 1000 : p correct 0.924, k correct 0.915, lisibilité (banc) -0.83 (vrai clair -0.83)   [    5 s]
+  n = 2000 : p correct 0.898, k correct 0.893, lisibilité (banc) -0.84 (vrai clair -0.85)   [    6 s]
+  n = 3000 : p correct 0.907, k correct 0.904, lisibilité (banc) -0.83 (vrai clair -0.83)   [    8 s]
+  extrait n = 3000 : W AND THE COSSACC S INFORMATION THAT THE LEFT FLANC OF THE FRENCH WAS TOWARDED WHAT DEGRET RANGES INDICATIONS THAT IT WAS NECESSARY TO ORDER AN
+  vrai clair       : E AND THE COSSACC S INFORMATION THAT THE LEFT FLANC OF THE FRENCH WAS UNGUARDED WERE MERELY FINAL INDICATIONS THAT IT WAS NECESSARY TO ORDER AN
+
+(c) Bassin : départ = vrais σ, τ avec m coordonnées faussées (sur 58), montée gloutonne S3, puis faisceau (n = 3000)
+  S3 au vrai σ, τ : 267.4 nats
+  m =  2 : p correct avant 0.70 → après montée 0.49 ; S3 290.9 ; σ/τ corrects (pondéré) (0.85, 0.92)   [   14 s]
+  m =  4 : p correct avant 0.73 → après montée 0.46 ; S3 287.4 ; σ/τ corrects (pondéré) (0.84, 0.9)   [   21 s]
+  m =  8 : p correct avant 0.30 → après montée 0.21 ; S3 270.2 ; σ/τ corrects (pondéré) (0.66, 0.51)   [   28 s]
+  m = 16 : p correct avant 0.26 → après montée 0.17 ; S3 255.4 ; σ/τ corrects (pondéré) (0.45, 0.64)   [   35 s]
+
+(b) Témoins positifs AVEUGLES (σ, τ aléatoires inconnus) : recuit S3 (2 départs) + glouton + faisceau
+  n =  1000 : S3 trouvé    70.5 (vrai    39.4) ; σ/τ corrects (0.19, 0.0) ; p correct 0.09 ; lisibilité -0.96 ; S3 trouvé sur bruit uniforme : 41.6, 42.6   [   71 s]
+  n =  2000 : S3 trouvé    75.4 (vrai    68.5) ; σ/τ corrects (0.19, 0.0) ; p correct 0.10 ; lisibilité -0.93 ; S3 trouvé sur bruit uniforme : 41.9, 39.2   [  107 s]
+  n =  3000 : S3 trouvé   170.2 (vrai   183.5) ; σ/τ corrects (0.2, 0.0) ; p correct 0.10 ; lisibilité -0.98 ; S3 trouvé sur bruit uniforme : 30.7, 34.6   [  145 s]
+  n = 12000 : S3 trouvé   849.8 (vrai  1111.3) ; σ/τ corrects (0.16, 0.0) ; p correct 0.06 ; lisibilité -0.98 ; S3 trouvé sur bruit uniforme : —   [  164 s]
+  extrait (n = 12000, 110 premières runes) : M SO ON ACHNG THE LARRIUERSA DIOPHE AS LIEUEMENTO HER HUSSAR IS HAD ENTIOUSLY ARM READ TWO TRAP FORMAN STEAMED UND ALLOPE OF DID NOT GO AWAY FO
+  vrai clair                               : E IT IS HARD TO UNDERSTAND WHERE THE PROFUNDITY AND GENIUS OF THIS MOUEMENT LAY FOR NOT MUCH MENTAL EFFORT WAS NEEDED TO SEE THAT THE BEST PO
+
+(e) σ, τ ADVERSES (unigrammes aplatis), n = 3000 : χ² unigrammes de u = 27 (σ, τ aléatoires : 410 ; 27 ddl) ; S3 au vrai σ, τ = 23.5 nats
+  oracle : p correct 0.93 ; aveugle : S3 trouvé 40.1, σ/τ (0.21, 0.06), p correct 0.09   [  183 s]
+
+(d) Liber Primus et témoins NÉGATIFS (u uniforme, même structure de mots et mêmes trous) :
+  p40-53 (3008 runes ; χ² unigrammes de u = 38) : S3 max 28.5 nats (bruit : 38.4, 31.8, 35.4, 30.2, 43.6, 48.5) ; lisibilité -0.96 (bruit : -0.97, -0.96, -0.97, -0.98, -0.97, -0.97)   [  288 s]
+    début du « clair » : ARE UISIT GRAUNG NOSE BENG SPEACNG WHAT US FORTUNECWUIT YOU MET AS DAYS NEITHOUT HISTLE THAT WHAT HER SEUANTAGE WHICH HALF CWARE ALONG MURDA
+  p15-22 (1903 runes ; χ² unigrammes de u = 28) : S3 max 39.7 nats (bruit : 51.2, 40.7, 37.3, 37.2, 34.3, 43.1) ; lisibilité -0.97 (bruit : -0.99, -0.98, -0.97, -0.97, -0.98, -0.96)   [  370 s]
+    début du « clair » : NEXT MOSHA ROLE DO NOTION GUNS TOUCH ROSTOU PLUMP NEARNED GAY WITH PREPARADE BEAUSSED YES SHINNG RESOMEONE OF ROOM BY THE GAUSE ANY FNGERS ILA
+
+CONCLUSION
+------------------------------------------------------------------------------------------------------------
+- Étage 1 (faisceau, σ, τ CONNUS) : clair et clé retrouvés à ≈ 90 % dès 500 runes, texte lisible ; idem avec
+  des σ, τ adverses (unigrammes plats). Le décodage n'est donc pas l'obstacle.
+- Étage 2 (recherche aveugle de σ, τ) : ÉCHEC sur tous les témoins positifs (n = 1 000 à 12 000) : σ correct à
+  ≈ 15-20 % (pondéré), p correct ≈ 9 % (hasard ≈ 6 %, 12 % en répondant toujours E), aucun texte lisible.
+  Deux causes mesurées : (i) à n ≤ 3 000, le maximum de S3 n'est PAS au vrai σ, τ : partant de la vérité faussée
+  sur 2 coordonnées, la montée augmente S3 au-delà de la valeur vraie en s'éloignant du bon clair (bassin (c)) ;
+  (ii) à n = 12 000, le vrai S3 (1111) dépasse de loin ce que trouve la recherche (850) :
+  paysage trompeur, la recherche échoue. Seul un départ à ≤ 4 coordonnées fausses sur 58 donne du texte
+  partiellement lisible (p ≈ 0,7 avant montée).
+- Détection (sans déchiffrement) : à σ, τ ALÉATOIRES, S3 sépare clé anglaise et bruit à n ≥ 2 000
+  (75 et 170 nats contre 42 au plus sur le bruit) ; mais le LP a des
+  unigrammes plats, compatibles seulement avec des σ, τ adverses, pour lesquels même le vrai S3 tombe au niveau
+  du bruit (cf. (e)) — conforme à E10c.
+- Liber Primus : S3 max et « lisibilité » au niveau du bruit de même structure (6 répétitions) ; les débuts de
+  « clair » sont des pseudo-mots produits par le faisceau (la lisibilité du banc ≈ −0,96 est atteinte aussi sur
+  le bruit : ce critère n'est pas discriminant après un décodage qui optimise un modèle de langue).
+- Verdict : la méthode n'a PAS de témoin positif réussi pour la reconstruction du clair ; le négatif sur le LP
+  ne permet donc d'exclure aucune clé-livre en chaîne. Négatif propre sur la méthode, pas sur l'hypothèse.
+Temps total :   370 s

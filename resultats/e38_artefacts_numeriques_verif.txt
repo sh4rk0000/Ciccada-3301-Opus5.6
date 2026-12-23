@@ -1,0 +1,66 @@
+VÉRIFICATION SCEPTIQUE de E38 (artefacts numériques du LP comme clé)
+Script de vérification : hors dépôt (scratchpad), importe les fonctions de e38 depuis une COPIE pour ne pas écraser resultats/e38_artefacts_numeriques.txt.
+
+0. Relance complète de e38 (copie, 169 s) : sortie IDENTIQUE à resultats/e38_artefacts_numeriques.txt, aux temps près.
+   Données vérifiées : SHA-512 p56 (128 hex) correct, tableau base 60 = 32 lignes x 8, carrés p15 / wisdom / jpg229 conformes aux valeurs connues.
+
+ET3 entraîné (111 s)
+LP agrégat ET3 : chaine_masque_evenement -11.01 ; nulls_chaine_evenement -11.64 ; chaine_cle_anglaise_evenement -19.66 ; chaine_vigenere_evenement -22.23
+LP : agg(masque) - agg(anglaise) = +8.66
+  masque               rep  0 : top=nulls_chaine_evenement         masque  -12.39 nulls_ch  -10.67 anglaise  -21.46  diff  +9.07
+  masque               rep  1 : top=nulls_chaine_evenement         masque  -13.15 nulls_ch  -12.87 anglaise  -21.13  diff  +7.98
+  masque               rep  2 : top=nulls_chaine_evenement         masque  -16.19 nulls_ch  -13.84 anglaise  -21.48  diff  +5.29
+  masque               rep  3 : top=chaine_masque_evenement        masque  -10.04 nulls_ch  -10.59 anglaise  -25.42  diff +15.37
+  masque               rep  4 : top=nulls_chaine_evenement         masque  -13.12 nulls_ch  -11.20 anglaise  -22.75  diff  +9.63
+  masque               rep  5 : top=nulls_chaine_evenement         masque  -11.28 nulls_ch  -11.00 anglaise  -20.55  diff  +9.27
+  masque               rep  6 : top=chaine_masque_evenement        masque  -12.19 nulls_ch  -13.85 anglaise  -19.25  diff  +7.06
+  masque               rep  7 : top=nulls_chaine_evenement         masque  -13.96 nulls_ch  -13.29 anglaise  -20.71  diff  +6.75
+  masque               rep  8 : top=nulls_chaine_evenement         masque  -13.74 nulls_ch  -10.84 anglaise  -22.72  diff  +8.98
+  masque               rep  9 : top=chaine_masque_evenement        masque  -10.42 nulls_ch  -11.24 anglaise  -21.98  diff +11.56
+  masque               rep 10 : top=nulls_chaine_evenement         masque  -11.88 nulls_ch  -11.83 anglaise  -23.13  diff +11.25
+  masque               rep 11 : top=nulls_chaine_evenement         masque  -12.85 nulls_ch  -12.51 anglaise  -23.33  diff +10.48
+masque: diff masque−anglaise moy +9.39 (min +5.29, max +15.37) ; rang anglaise médian 4
+  anglaise_aleatoire   rep  0 : top=chaine_cle_anglaise_evenement  masque  -24.98 nulls_ch  -23.96 anglaise   -8.55  diff -16.43
+  anglaise_aleatoire   rep  1 : top=chaine_cle_anglaise_evenement  masque  -25.48 nulls_ch  -24.69 anglaise  -11.58  diff -13.90
+  anglaise_aleatoire   rep  2 : top=chaine_cle_anglaise_evenement  masque  -25.76 nulls_ch  -22.60 anglaise  -10.17  diff -15.59
+  anglaise_aleatoire   rep  3 : top=chaine_cle_anglaise_evenement  masque  -20.46 nulls_ch  -21.53 anglaise   -9.54  diff -10.92
+  anglaise_aleatoire   rep  4 : top=chaine_cle_anglaise_evenement  masque  -19.04 nulls_ch  -17.98 anglaise  -11.80  diff  -7.24
+  anglaise_aleatoire   rep  5 : top=chaine_cle_anglaise_evenement  masque  -26.04 nulls_ch  -24.73 anglaise   -7.20  diff -18.84
+  anglaise_aleatoire   rep  6 : top=chaine_cle_anglaise_evenement  masque  -22.60 nulls_ch  -21.44 anglaise   -8.64  diff -13.95
+  anglaise_aleatoire   rep  7 : top=chaine_cle_anglaise_evenement  masque  -22.68 nulls_ch  -22.57 anglaise   -6.85  diff -15.82
+  anglaise_aleatoire   rep  8 : top=chaine_cle_anglaise_evenement  masque  -20.22 nulls_ch  -21.06 anglaise   -7.31  diff -12.92
+  anglaise_aleatoire   rep  9 : top=chaine_cle_anglaise_evenement  masque  -20.41 nulls_ch  -21.85 anglaise   -9.39  diff -11.02
+  anglaise_aleatoire   rep 10 : top=chaine_cle_anglaise_evenement  masque  -18.41 nulls_ch  -17.81 anglaise  -11.58  diff  -6.83
+  anglaise_aleatoire   rep 11 : top=chaine_cle_anglaise_evenement  masque  -21.01 nulls_ch  -22.37 anglaise  -16.59  diff  -4.42
+anglaise_aleatoire: diff masque−anglaise moy -12.32 (min -18.84, max -4.42) ; rang anglaise médian 1 ; χ²(u, 27 ddl) par section moy. 59.1
+  anglaise_adverse     rep  0 : top=chaine_masque_evenement        masque  -12.76 nulls_ch  -13.34 anglaise  -17.12  diff  +4.36
+  anglaise_adverse     rep  1 : top=nulls_chaine_evenement         masque  -12.05 nulls_ch  -11.60 anglaise  -20.59  diff  +8.54
+  anglaise_adverse     rep  2 : top=nulls_chaine_evenement         masque  -11.12 nulls_ch  -10.96 anglaise  -21.02  diff  +9.90
+  anglaise_adverse     rep  3 : top=nulls_chaine_evenement         masque  -13.23 nulls_ch  -13.13 anglaise  -20.54  diff  +7.30
+  anglaise_adverse     rep  4 : top=chaine_masque_evenement        masque   -9.88 nulls_ch  -11.52 anglaise  -19.97  diff +10.09
+  anglaise_adverse     rep  5 : top=chaine_masque_evenement        masque  -10.97 nulls_ch  -12.34 anglaise  -18.97  diff  +7.99
+  anglaise_adverse     rep  6 : top=chaine_masque_evenement        masque  -11.63 nulls_ch  -12.95 anglaise  -18.09  diff  +6.46
+  anglaise_adverse     rep  7 : top=chaine_masque_evenement        masque  -13.04 nulls_ch  -14.31 anglaise  -16.18  diff  +3.13
+  anglaise_adverse     rep  8 : top=chaine_masque_evenement        masque  -10.22 nulls_ch  -10.97 anglaise  -20.97  diff +10.75
+  anglaise_adverse     rep  9 : top=chaine_masque_evenement        masque  -10.64 nulls_ch  -11.56 anglaise  -21.96  diff +11.32
+  anglaise_adverse     rep 10 : top=nulls_chaine_evenement         masque  -14.97 nulls_ch  -11.10 anglaise  -22.69  diff  +7.72
+  anglaise_adverse     rep 11 : top=chaine_masque_evenement        masque  -11.31 nulls_ch  -11.96 anglaise  -18.89  diff  +7.58
+anglaise_adverse: diff masque−anglaise moy +7.93 (min +3.13, max +11.32) ; rang anglaise médian 3 ; χ²(u, 27 ddl) par section moy. 29.8
+Durée 123 s
+
+4b. Faux livres VRAIMENT nouveaux (graine 424242) :
+  faux livre (graine 424242) 0: max z_A 5.38, max z_tout 4.88, candidats z_A>4,5 : 9, confirmés 0
+  faux livre (graine 424242) 1: max z_A 5.02, max z_tout 5.15, candidats z_A>4,5 : 9, confirmés 0
+  faux livre (graine 424242) 2: max z_A 5.35, max z_tout 5.03, candidats z_A>4,5 : 6, confirmés 0
+  faux livre (graine 424242) 3: max z_A 4.78, max z_tout 5.08, candidats z_A>4,5 : 7, confirmés 0
+
+CONCLUSIONS
+- Chiffres reproduits exactement ; z recalculés par une implémentation naïve indépendante : identiques.
+- Témoin positif : teste bien l'hypothèse (même pipeline, σ, τ aléatoires, vraie mise en page) ; 10/10 témoins tirés au hasard
+  (avec doublets injectés à 1/151) sortent au rang 1 et confirmés, z_tout 15 à 69. Pas de fuite : clé plantée seulement via le chiffré.
+- Liber Primus : 8 candidats z_A>4,5, max z_tout 4,90 -> exactement le niveau des faux livres (6 à 9 candidats, max z_tout 4,5 à 5,15).
+  Aucun signal ; étiquettes structurelles : rien après correction (meilleur p = 0,04 sur 9 sections, non significatif).
+- LIMITE non signalée par E38 : le test exige un alignement exact clé/rune. Si la clé n'avance pas à ~1 % des positions
+  (interrupteurs inconnus, comme les F des pages résolues), la puissance s'effondre (rang 1 138 à 64 101). Le négatif ne couvre
+  donc que les clés strictement alignées (rune, mot, ligne), sans saut.
+- Limite connue : p54-55 (308 runes), puissance partielle (règle A/B jamais satisfaite).

@@ -1,0 +1,197 @@
+== 89 textes-clés, 5962232 runes au total (= nombre de décalages par fenêtre et par modèle)
+  T. May, The Cyphernomicon                                                718641
+  Crowley, Magick in Theory and Practice                                   519833
+  Pistis Sophia (Mead)                                                     465059
+  Kalevala, Kirby vol. 1 (OCR)                                             343316
+  Crowley, The Book of Thoth (OCR)                                         332048
+  Crowley, The Vision and the Voice                                        295391
+  Kalevala, Kirby vol. 2 (OCR)                                             287596
+  Soyen Shaku, Zen for Americans                                           215941
+  Hakim Bey, T.A.Z.                                                        195435
+  Suzuki, Manual of Zen Buddhism                                           188827
+  Crowley, Liber Aleph                                                     156426
+  Zen Flesh, Zen Bones (OCR archive.org)                                   135785
+  Crowley, John St. John (lib816)                                          133176
+  The Divine Pymander (Everard)                                            115598
+  Crowley, Book of lies, The (lib333)                                      107835
+  Corpus Hermeticum (Mead)                                                 101042
+  Crowley, The Qabalah (lib58)                                              93787
+  Crowley, Liber 777 (OCR)                                                  88342
+  Principia Discordia                                                       85989
+  Crowley, Across the Gulf (gulf)                                           63450
+  Crowley, Sir Palamedes the saracen knight (lib197)                        58872
+  Crowley, Treasurehouse of Images, The (lib963)                            57798
+  Crowley, On the Tarot (lib78)                                             54396
+  Oracles chaldéens (Westcott)                                              50499
+  Crowley, Tao Teh Ching (lib157)                                           46786
+  Crowley, Liber Chanokh (lib84)                                            45715
+  Crowley, Ararita (lib813)                                                 45169
+  Crowley, Liber Samekh (lib800)                                            45141
+  Crowley, Diary of Frater Achad, The (lib31)                               39375
+  The Gateless Gate (Mumonkan)                                              39295
+  Crowley, Fountain of Hyacinth, The (lib93)                                38455
+  Crowley, 20 Libri courts concaténés                                       37301
+  Crowley, Collected writings of Jack Parsons, The (lib49)                  34052
+  Crowley, AHA! (lib242)                                                    32207
+  Crowley, Liber Cordis Cincti Serpente (lib65)                             31135
+  Crowley, Energised Enthusiasm (lib811)                                    31023
+  Crowley, De Lege Libellum (lib150)                                        30957
+  Crowley, Adonis an Allegory (lib335)                                      30291
+  Évangile de Thomas (sacred-texts)                                         26251
+  Évangile de Thomas (Layton)                                               26231
+  Crowley, Soldier and the hunchback, The (lib148)                          24502
+  Crowley, Liber Astarte vel Liber Berylli (lib175)                         23538
+  Crowley, A Note on Genesis (lib2261)                                      22262
+  Crowley, Liber Liberi vel Lapidis Lazuli (lib7)                           21697
+  Crowley, Liber Arcanorum (lib231)                                         21376
+  Crowley, Lost Continent, The (lib51)                                      20067
+  Évangile de Thomas (Lambdin)                                              19487
+  Crowley, A Handbook of Geomancy (lib96)                                   19484
+  Crowley, Ecclesiæ Gnosticæ Catholicæ Canon Missæ (lib15)                  19311
+  Crowley, Liber O vel Manus et Sagitae (libero)                            18851
+  Crowley, Thien Tao (lib41)                                                16581
+  Crowley, An Open Letter to those who may wish to join 
+           the     16299
+  Crowley, Ritual of passing through the Tuat, The (lib120)                 15427
+  Crowley, Law of Thelema, The (lib161)                                     14933
+  Dee, The Calls of Enoch (angl.+énoch.)                                    14686
+  Crowley, Liber Colegii Sancti (lib185)                                    14020
+  Crowley, A syllabus of the official instructions of the A.'.A.'. (lib2    12374
+  Crowley, Liber ThIShARB (lib913)                                          12203
+  Crowley, Khaps am Pekht (lib300)                                          11717
+  Crowley, Liber V vel Reguli (lib5)                                        10759
+  Crowley, An Intimation with Reference to the Constitution of the Order    10281
+  Crowley, AMRITA (lib343)                                                   9852
+  Crowley, Liber E (lib9)                                                    9074
+  Crowley, An Account of A.'.A.'. (lib33)                                    9032
+  Crowley, Manifesto of the OTO (lib52)                                      8749
+  Crowley, Liber RU vel Spiritus (lib206)                                    7648
+  Crowley, Liber H.H.H. (lib341)                                             7387
+  Gibson, Agrippa (a book of the dead)                                       7200
+  Crowley, Liber Causae (lib61)                                              7054
+  Crowley, Liber DCCCXIII vel Ararita (lib570)                               6812
+  Crowley, Liber HAD (lib555)                                                6625
+  Crowley, Liber DCLXXI vel Pyramidos (lib671)                               6517
+  Crowley, Law of Liberty, The (lib837)                                      6320
+  Crowley, Liber Yod (lib831)                                                6105
+  Crowley, Liber NU (lib11)                                                  5952
+  Crowley, Chymical Jousting of Brother Perardua, The (lib55)                4788
+  Crowley, Liber Librae - The Book of the Balance (lib30)                    4534
+  Crowley, De Thaumaturgia (lib633)                                          4179
+  Crowley, Liber Stellae Rubeae (lib66)                                      4150
+  Crowley, Liber A'ash vel Capricorni Pneumatici (lib370)                    4150
+  Crowley, Liber Graduum Montis Abiegni (lib13)                              4099
+  Crowley, 8th Aether Liber CCCCXVIII (lib8)                                 3829
+  Crowley, Liber Turris vel Domus Dei (lib16)                                3606
+  Crowley, Concerning Death (lib106)                                         3558
+  Crowley, Liber Batrachophrenoboocosmomachia (lib536)                       3523
+  Crowley, Liber MCLI (lib1151)                                              3461
+  Crowley, Liber Tzaddi vel Hamus Hermeticus (lib90)                         3402
+  Crowley, Liber Israfel (lib64)                                             3154
+  Crowley, Liber III vel Jugorum (lib3)                                      3151
+[7 s]
+
+== Témoin positif : clé = « Crowley, Book of lies, The (lib333) » au décalage 23456, σ et τ aléatoires, clair = Guerre et Paix
+  M1 : meilleur décalage 23456 (attendu 23456), z = 9.2 ; vérification fenêtre suivante IoC = 1.771 (CONFIRMÉ)
+  M2 : meilleur décalage 23456 (attendu 23456), z = 9.0 ; vérification fenêtre suivante IoC = 1.719 (CONFIRMÉ)
+
+== Témoin positif : clé = « Gibson, Agrippa (a book of the dead) » au décalage 3301, σ et τ aléatoires, clair = Guerre et Paix
+  M1 : meilleur décalage 3301 (attendu 3301), z = 10.2 ; vérification fenêtre suivante IoC = 1.685 (CONFIRMÉ)
+  M2 : meilleur décalage 3301 (attendu 3301), z = 10.5 ; vérification fenêtre suivante IoC = 1.646 (CONFIRMÉ)
+
+== Témoins négatifs (chiffrés aléatoires de 401 runes, tous les textes)
+  uniforme      M1 : z max 6.9 (Pistis Sophia (Mead)), 5 textes à z > 6
+  uniforme      M2 : z max 6.1 (Crowley, A Note on Genesis (lib2261)), 2 textes à z > 6
+  chaîne 1/151  M1 : z max 7.1 (Crowley, Liber 777 (OCR)), 2 textes à z > 6
+  chaîne 1/151  M2 : z max 6.3 (Oracles chaldéens (Westcott)), 4 textes à z > 6
+  → 13 dépassements z > 6 sur 4 balayages de bruit (≈ 3.2 par fenêtre et par modèle)
+[107 s]
+
+== Pages non résolues : fenêtre des 400 premières runes de chaque section
+  p0-2    M1: z max 6.8 (Oracles chaldéens (Westcott), o=43227) | M2: z max 6.7 (T. May, The Cyphernomicon, o=183363) [151 s]
+  p3-7    M1: z max 6.2 (Zen Flesh, Zen Bones (OCR archive., o=36276) | M2: z max 6.6 (T. May, The Cyphernomicon, o=236544) [214 s]
+  p8-14   M1: z max 7.2 (Crowley, Adonis an Allegory (lib33, o=3700) | M2: z max 6.5 (Kalevala, Kirby vol. 2 (OCR), o=83083) [289 s]
+  p15-22  M1: z max 6.4 (Crowley, Liber Samekh (lib800), o=11110) | M2: z max 7.5 (Kalevala, Kirby vol. 1 (OCR), o=315882) [385 s]
+  p23-26  M1: z max 6.0 (Crowley, Magick in Theory and Prac, o=274869) | M2: z max 7.5 (Crowley, The Qabalah (lib58), o=85144) [445 s]
+  p27-32  M1: z max 6.1 (Zen Flesh, Zen Bones (OCR archive., o=115906) | M2: z max 5.9 (Crowley, Liber Aleph, o=79479) [496 s]
+  p33-39  M1: z max 6.6 (Oracles chaldéens (Westcott), o=37078) | M2: z max 6.8 (Crowley, Treasurehouse of Images, , o=35805) [615 s]
+  p40-53  M1: z max 7.1 (Crowley, Liber 777 (OCR), o=79841) | M2: z max 6.7 (Pistis Sophia (Mead), o=459486) [744 s]
+  p54-55  M1: z max 6.2 (Pistis Sophia (Mead), o=294374) | M2: z max 7.1 (Crowley, Lost Continent, The (lib5, o=4918) [847 s]
+
+Candidats z > 6 : 72 sur 18 balayages (bruit attendu ≈ 58)
+
+== Vérification sur la fenêtre suivante (72 candidats)
+  p15-22  M2 Kalevala, Kirby vol. 1 (OCR)                 o= 315882 z=7.5 → IoC fenêtre suivante = 0.992 (non reproduit)
+  p23-26  M2 Crowley, The Qabalah (lib58)                 o=  85144 z=7.5 → IoC fenêtre suivante = 1.083 (non reproduit)
+  p8-14   M1 Crowley, Adonis an Allegory (lib335)         o=   3700 z=7.2 → IoC fenêtre suivante = 1.022 (non reproduit)
+  p40-53  M1 Crowley, Liber 777 (OCR)                     o=  79841 z=7.1 → IoC fenêtre suivante = 0.906 (non reproduit)
+  p54-55  M2 Crowley, Lost Continent, The (lib51)         o=   4918 z=7.1 : section trop courte pour vérifier
+  p33-39  M2 Crowley, Treasurehouse of Images, The (lib96 o=  35805 z=6.8 → IoC fenêtre suivante = 1.042 (non reproduit)
+  p0-2    M1 Oracles chaldéens (Westcott)                 o=  43227 z=6.8 → IoC fenêtre suivante = 1.017 (non reproduit)
+  p0-2    M2 T. May, The Cyphernomicon                    o= 183363 z=6.7 → IoC fenêtre suivante = 1.026 (non reproduit)
+  p8-14   M1 Crowley, Magick in Theory and Practice       o= 284771 z=6.7 → IoC fenêtre suivante = 0.901 (non reproduit)
+  p40-53  M2 Pistis Sophia (Mead)                         o= 459486 z=6.7 → IoC fenêtre suivante = 0.961 (non reproduit)
+  p0-2    M1 Pistis Sophia (Mead)                         o= 410248 z=6.6 → IoC fenêtre suivante = 0.997 (non reproduit)
+  p0-2    M1 T. May, The Cyphernomicon                    o= 226276 z=6.6 → IoC fenêtre suivante = 1.171 (non reproduit)
+  p40-53  M2 T. May, The Cyphernomicon                    o= 480544 z=6.6 → IoC fenêtre suivante = 1.123 (non reproduit)
+  p3-7    M2 T. May, The Cyphernomicon                    o= 236544 z=6.6 → IoC fenêtre suivante = 1.042 (non reproduit)
+  p0-2    M1 Crowley, Liber Colegii Sancti (lib185)       o=   9689 z=6.6 → IoC fenêtre suivante = 1.064 (non reproduit)
+  p54-55  M2 Oracles chaldéens (Westcott)                 o=  25096 z=6.6 : section trop courte pour vérifier
+  p33-39  M1 Oracles chaldéens (Westcott)                 o=  37078 z=6.6 → IoC fenêtre suivante = 0.927 (non reproduit)
+  p15-22  M2 Crowley, Liber Aleph                         o=  48832 z=6.5 → IoC fenêtre suivante = 1.032 (non reproduit)
+  p0-2    M1 Soyen Shaku, Zen for Americans               o=  56500 z=6.5 → IoC fenêtre suivante = 0.913 (non reproduit)
+  p8-14   M1 T. May, The Cyphernomicon                    o= 495103 z=6.5 → IoC fenêtre suivante = 0.835 (non reproduit)
+  p8-14   M2 Kalevala, Kirby vol. 2 (OCR)                 o=  83083 z=6.5 → IoC fenêtre suivante = 0.851 (non reproduit)
+  p0-2    M2 Crowley, Tao Teh Ching (lib157)              o=  31695 z=6.5 → IoC fenêtre suivante = 1.051 (non reproduit)
+  p54-55  M2 Crowley, Tao Teh Ching (lib157)              o=  39006 z=6.4 : section trop courte pour vérifier
+  p3-7    M2 Crowley, The Vision and the Voice            o= 260401 z=6.4 → IoC fenêtre suivante = 0.991 (non reproduit)
+  p54-55  M2 Kalevala, Kirby vol. 1 (OCR)                 o=  14593 z=6.4 : section trop courte pour vérifier
+  p8-14   M1 Crowley, The Vision and the Voice            o= 292944 z=6.4 → IoC fenêtre suivante = 0.984 (non reproduit)
+  p15-22  M1 Crowley, Liber Samekh (lib800)               o=  11110 z=6.4 → IoC fenêtre suivante = 0.856 (non reproduit)
+  p15-22  M1 Crowley, Ararita (lib813)                    o=  11110 z=6.4 → IoC fenêtre suivante = 0.856 (non reproduit)
+  p15-22  M1 Kalevala, Kirby vol. 1 (OCR)                 o= 117578 z=6.4 → IoC fenêtre suivante = 0.989 (non reproduit)
+  p15-22  M1 Soyen Shaku, Zen for Americans               o=  45830 z=6.4 → IoC fenêtre suivante = 0.978 (non reproduit)
+  p8-14   M2 T. May, The Cyphernomicon                    o= 286157 z=6.3 → IoC fenêtre suivante = 1.118 (non reproduit)
+  p8-14   M1 Crowley, Liber Chanokh (lib84)               o=  45146 z=6.3 → IoC fenêtre suivante = nan (non reproduit)
+  p0-2    M2 Corpus Hermeticum (Mead)                     o=  45615 z=6.2 → IoC fenêtre suivante = 0.916 (non reproduit)
+  p54-55  M2 Crowley, Liber Chanokh (lib84)               o=  28450 z=6.2 : section trop courte pour vérifier
+  p8-14   M1 Crowley, Soldier and the hunchback, The (lib o=  19321 z=6.2 → IoC fenêtre suivante = 1.102 (non reproduit)
+  p33-39  M1 Crowley, The Book of Thoth (OCR)             o= 329207 z=6.2 → IoC fenêtre suivante = 1.018 (non reproduit)
+  p3-7    M1 Zen Flesh, Zen Bones (OCR archive.org)       o=  36276 z=6.2 → IoC fenêtre suivante = 0.959 (non reproduit)
+  p3-7    M2 Dee, The Calls of Enoch (angl.+énoch.)       o=  11452 z=6.2 → IoC fenêtre suivante = 1.029 (non reproduit)
+  p0-2    M1 Zen Flesh, Zen Bones (OCR archive.org)       o= 133639 z=6.2 → IoC fenêtre suivante = 0.875 (non reproduit)
+  p8-14   M2 Hakim Bey, T.A.Z.                            o=  44744 z=6.2 → IoC fenêtre suivante = 1.153 (non reproduit)
+  p33-39  M2 The Divine Pymander (Everard)                o=  45094 z=6.2 → IoC fenêtre suivante = 1.009 (non reproduit)
+  p54-55  M1 Pistis Sophia (Mead)                         o= 294374 z=6.2 : section trop courte pour vérifier
+  p0-2    M1 Crowley, Treasurehouse of Images, The (lib96 o=   7252 z=6.2 → IoC fenêtre suivante = 1.094 (non reproduit)
+  p3-7    M2 Crowley, An Intimation with Reference to the o=   9408 z=6.2 → IoC fenêtre suivante = 1.133 (non reproduit)
+  p33-39  M1 Kalevala, Kirby vol. 1 (OCR)                 o= 238997 z=6.2 → IoC fenêtre suivante = 0.984 (non reproduit)
+  p33-39  M2 Crowley, The Vision and the Voice            o= 218355 z=6.2 → IoC fenêtre suivante = 0.937 (non reproduit)
+  p8-14   M2 Principia Discordia                          o=  83290 z=6.2 → IoC fenêtre suivante = 0.907 (non reproduit)
+  p54-55  M1 Hakim Bey, T.A.Z.                            o= 146001 z=6.2 : section trop courte pour vérifier
+  p8-14   M2 Pistis Sophia (Mead)                         o= 167194 z=6.2 → IoC fenêtre suivante = 0.945 (non reproduit)
+  p33-39  M2 Crowley, Liber Cordis Cincti Serpente (lib65 o=   2369 z=6.1 → IoC fenêtre suivante = 0.976 (non reproduit)
+  p8-14   M2 Zen Flesh, Zen Bones (OCR archive.org)       o=   8033 z=6.1 → IoC fenêtre suivante = 1.222 (non reproduit)
+  p0-2    M1 Crowley, Liber Yod (lib831)                  o=   3174 z=6.1 → IoC fenêtre suivante = 1.046 (non reproduit)
+  p15-22  M2 Crowley, The Qabalah (lib58)                 o=  39356 z=6.1 → IoC fenêtre suivante = 0.858 (non reproduit)
+  p23-26  M2 Crowley, A Handbook of Geomancy (lib96)      o=   8902 z=6.1 → IoC fenêtre suivante = 0.982 (non reproduit)
+  p8-14   M2 Crowley, Ecclesiæ Gnosticæ Catholicæ Canon M o=  18342 z=6.1 → IoC fenêtre suivante = 1.034 (non reproduit)
+  p54-55  M2 Crowley, Liber Arcanorum (lib231)            o=  13699 z=6.1 : section trop courte pour vérifier
+  p33-39  M1 Crowley, Liber ThIShARB (lib913)             o=   6692 z=6.1 → IoC fenêtre suivante = 0.999 (non reproduit)
+  p15-22  M2 Crowley, Magick in Theory and Practice       o= 377535 z=6.1 → IoC fenêtre suivante = 0.955 (non reproduit)
+  p27-32  M1 Zen Flesh, Zen Bones (OCR archive.org)       o= 115906 z=6.1 → IoC fenêtre suivante = 0.913 (non reproduit)
+  p54-55  M2 T. May, The Cyphernomicon                    o= 370776 z=6.0 : section trop courte pour vérifier
+  p15-22  M1 Crowley, Liber Aleph                         o=  98511 z=6.0 → IoC fenêtre suivante = 0.944 (non reproduit)
+  p54-55  M1 Crowley, Liber Arcanorum (lib231)            o=  11773 z=6.0 : section trop courte pour vérifier
+  p0-2    M2 Évangile de Thomas (Lambdin)                 o=   4597 z=6.0 → IoC fenêtre suivante = 1.125 (non reproduit)
+  p33-39  M2 Crowley, Magick in Theory and Practice       o= 468620 z=6.0 → IoC fenêtre suivante = 0.956 (non reproduit)
+  p3-7    M1 Crowley, Liber Aleph                         o=  82161 z=6.0 → IoC fenêtre suivante = 1.019 (non reproduit)
+  p0-2    M2 Crowley, Magick in Theory and Practice       o= 488369 z=6.0 → IoC fenêtre suivante = 1.040 (non reproduit)
+  p33-39  M2 Crowley, Across the Gulf (gulf)              o=  57367 z=6.0 → IoC fenêtre suivante = 1.088 (non reproduit)
+  p23-26  M2 Crowley, Magick in Theory and Practice       o= 299341 z=6.0 → IoC fenêtre suivante = 1.070 (non reproduit)
+  p23-26  M1 Crowley, Magick in Theory and Practice       o= 274869 z=6.0 → IoC fenêtre suivante = 0.900 (non reproduit)
+  p3-7    M2 Kalevala, Kirby vol. 1 (OCR)                 o= 336506 z=6.0 → IoC fenêtre suivante = 0.996 (non reproduit)
+  p23-26  M1 Crowley, The Vision and the Voice            o=  40486 z=6.0 → IoC fenêtre suivante = 1.073 (non reproduit)
+  p23-26  M1 Crowley, On the Tarot (lib78)                o=  15209 z=6.0 → IoC fenêtre suivante = 1.033 (non reproduit)
+
+Bilan : 0 confirmé(s) ; z max sur le LP = 7.5 ; temps total 847 s

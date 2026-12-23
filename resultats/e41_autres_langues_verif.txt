@@ -1,0 +1,77 @@
+E41 — VÉRIFICATION SCEPTIQUE (agent vérificateur ; script temporaire hors dépôt, 61 s ; aucun fichier d'E41 modifié)
+
+Relance complète de experiences/e41_autres_langues.py : sortie IDENTIQUE à resultats/e41_autres_langues.txt
+(graines fixes), à part les temps (131 s au lieu de 70 s, machine partagée). Chiffres reproduits.
+Aucun signal positif n'est annoncé par E41 (signal = false) ; rien à réfuter de ce côté.
+
+Contrôles supplémentaires :
+V1. Calibration de p_lang : échantillons de 2 896 mots d'un TROISIÈME texte de la langue vraie
+  Guerre et Paix (anglais): p_lang(A) médiane 0.455, frac<0,0083 0.00 ; p_lang(B) médiane 0.461, frac<0,0083 0.00
+  Calibration intra-langue (cible = 2 896 mots de B, référence = A ; « inter » remplacé par A1 vs A2 pour éviter la fuite) :
+    anglais        p médiane 0.0511  frac<0,0083 0.05
+    latin          p médiane 0.7419  frac<0,0083 0.00
+    vieil anglais  p médiane 0.4118  frac<0,0083 0.00
+    allemand       p médiane 0.0025  frac<0,0083 0.65
+    gallois        p médiane 0.0509  frac<0,0083 0.10
+    français       p médiane 0.7631  frac<0,0083 0.00
+
+V2. Robustesse du rejet du français (et des autres) : graine du sous-échantillon nmax et décalage des tranches du chiffré
+  anglais        p_lang(A) min 0.0698 méd 0.0985 max 0.1147 | p_lang(B) min 0.2344 méd 0.2618 max 0.3067 | rejet Bonferroni 0.00
+  latin          p_lang(A) min 0.0449 méd 0.0623 max 0.1022 | p_lang(B) min 0.1072 méd 0.1259 max 0.1397 | rejet Bonferroni 0.00
+  vieil anglais  p_lang(A) min 0.0137 méd 0.0137 max 0.0137 | p_lang(B) min 0.0137 méd 0.0137 max 0.0137 | rejet Bonferroni 0.00
+  allemand       p_lang(A) min 0.0948 méd 0.1160 max 0.1446 | p_lang(B) min 0.0025 méd 0.0050 max 0.0075 | rejet Bonferroni 1.00
+  gallois        p_lang(A) min 0.0050 méd 0.0075 max 0.0100 | p_lang(B) min 0.0025 méd 0.0025 max 0.0025 | rejet Bonferroni 1.00
+  français       p_lang(A) min 0.0075 méd 0.0075 max 0.0125 | p_lang(B) min 0.0075 méd 0.0100 max 0.0125 | rejet Bonferroni 0.60
+
+V3. Mots de 2 runes : la raison invoquée contre le français vaut aussi pour l'anglais
+  anglais A : 27.2 %
+  anglais B : 23.4 %
+  français A : 23.2 %
+  français B : 24.0 %
+  latin A : 15.1 %
+  latin B : 13.3 %
+  Guerre et Paix : 22.7 % ; chiffré : 15.5 %
+
+V4. Surdispersion des mots d'une rune : variance entre tranches de 2 896 mots vs Poisson
+  latin A            tranches  44 moyenne   61.7 variance  2614.5 (rapport  42.4)  min 14 max 172 ; chiffré 83
+  latin B            tranches   7 moyenne   55.0 variance   208.0 (rapport   3.8)  min 30 max 77 ; chiffré 83
+  allemand A         tranches  28 moyenne    0.6 variance     4.8 (rapport   7.4)  min 0 max 11 ; chiffré 83
+  allemand B         tranches  19 moyenne    0.8 variance     1.6 (rapport   2.1)  min 0 max 5 ; chiffré 83
+  gallois A          tranches  10 moyenne  342.1 variance   474.3 (rapport   1.4)  min 311 max 368 ; chiffré 83
+  gallois B          tranches   9 moyenne  311.0 variance  2317.8 (rapport   7.5)  min 240 max 380 ; chiffré 83
+  français A         tranches  38 moyenne   70.3 variance   234.0 (rapport   3.3)  min 44 max 103 ; chiffré 83
+  français B         tranches  14 moyenne   73.4 variance    46.9 (rapport   0.6)  min 62 max 85 ; chiffré 83
+  anglais A          tranches  25 moyenne   81.2 variance   325.3 (rapport   4.0)  min 54 max 120 ; chiffré 83
+  anglais B          tranches  38 moyenne   99.9 variance   654.9 (rapport   6.6)  min 54 max 177 ; chiffré 83
+  Écart inter-texte anglais A/B : 2,82 % contre 3,44 % (attendu 82 contre 100) ; latin 62 et 55.
+  ('latin', 'A'): fraction de tranches avec ≥ 83 mots d'une rune : 0.318 (44 tranches)
+  ('latin', 'B'): fraction de tranches avec ≥ 83 mots d'une rune : 0.000 (7 tranches)
+
+V5. Test du témoin E17 : chevauchement clé/clair pour l'anglais (clair Emerson et clé Emerson)
+  Le clair anglais est tiré dans tout Emerson, la clé est Emerson[12345:12746] : probabilité de chevauchement ≈ 800/ 306956
+
+Temps 61 s
+
+Bilan de la vérification
+  * Reproduit : toutes les valeurs (longueurs, p_lang, mots d'une rune, λ, témoins E2/E9/E17).
+  * Témoins positifs : l'attribution par la forme (29/30) et les témoins E2, E9, E17 sont réels et réussissent.
+    MAIS le test de rejet p_lang n'avait pas de témoin de calibration. V1 montre qu'il rejette à tort la
+    langue vraie quand l'auteur ou le registre change : allemand 65 % (Jenseits contre Zarathustra), gallois
+    10 %, anglais 5 %. Les rejets « allemand sur B » et « français » ne sont donc pas fiables à eux seuls.
+  * Français : rejet fragile (V2 : rejeté dans 60 % des combinaisons graine/décalage, p entre 0,0075 et 0,0125).
+    L'argument « trop de mots de 2 runes » vaut aussi pour l'anglais (23-27 %, contre 15,5 % dans le chiffré). Le
+    français et l'anglais sont à égalité en découverte (χ² 55,0 contre 55,1). L'anglais n'est « non rejeté »
+    que parce que la paire Emerson / Zarathustra traduit est plus hétérogène que la paire Descartes / Rousseau.
+  * Latin : les p de Poisson sur les mots d'une rune (0,013 ; 4e-4) sont trop optimistes. Il y a de la
+    surdispersion (rapport variance/moyenne de 4 à 42) et 32 % des tranches d'Augustin ont ≥ 83 mots d'une rune.
+    Le latin n'est rejeté ni par p_lang ni par les mots d'une rune ; seules la longueur moyenne (σ intra-texte)
+    et la vraisemblance multinomiale, qui ignorent la variabilité entre textes, le défavorisent.
+  * Solides : l'allemand et le vieil anglais n'ont quasiment pas de mots d'une rune (au plus 11 par tranche de
+    2 896 mots, contre 83 dans le chiffré) ; le gallois en a trop (au moins 240). Ces trois langues sont exclues
+    sans insertion ni suppression.
+  * Conclusion surinterprétée : E41 ne vérifie que E2, E9 et E17. Écrire que « les négatifs E17 à E25 ne
+    dépendent pas de l'anglais » est trop général.
+  * Témoin E17 anglais : le clair et la clé viennent tous deux d'Emerson. Le risque de chevauchement est
+    faible (≈ 0,3 %), sans effet notable.
+Verdict : négatif propre pour l'allemand, le vieil anglais et le gallois. Le latin, le français et l'anglais
+ne sont pas départagés par la seule longueur des mots (indécidable, comme E6). Aucun signal.

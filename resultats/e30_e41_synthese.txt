@@ -1,0 +1,115 @@
+SYNTHÈSE DES ATTAQUES E30 À E41 (Liber Primus, pages non résolues)
+
+Je n'ai rien modifié dans le dépôt. J'ai seulement lu RAPPORT.md et PISTES.md, sans refus ni restriction.
+
+== 1. Une ligne par attaque (hypothèse | témoin | résultat | verdict du sceptique) ==
+
+E30 Ordre de lecture.
+- Hypothèse : une transposition a lieu après la substitution (256 ordres testés : boustrophédons, colonnes, pas, largeurs 2 à 200).
+- Témoin : 8 ordres sur 8 retrouvés (z ≈ −17).
+- Résultat : seuls l'ordre naturel et l'ordre inversé sont creux (86 doublets pour 454 attendus). La chaîne traverse les fins de ligne (4 doublets pour 18,4 attendus).
+- Sceptique : négatif reproduit (630 s). Plusieurs chiffres du résumé JSON diffèrent du fichier de sortie. Une transposition avant la substitution reste invisible par construction, et une permutation qui garde au moins 76 % des paires n'est pas exclue.
+
+E31 Flux pseudo-aléatoires (MT, PCG, torch, MD5/SHA, environ 8 548 flux distincts).
+- Témoin : z de 17 à 238 au décalage exact.
+- Résultat : z max = 5,63, le niveau du bruit. Aucune cellule au-dessus de 6,5, aucune reproduite par moitiés.
+- Sceptique : négatif confirmé. p54-55 n'est en réalité pas testée du tout. Il y a des flux en double, et le seuil a été fixé après avoir vu le bruit.
+
+E32 Rétroaction à distance L.
+- Hypothèse : la substitution est choisie par c_{i−L} ou Δc_{i−L}, ou par un couple de lags (L ≤ 3000, couples ≤ 200).
+- Témoin : 8 sur 8 au lag exact (z de 40 à 190).
+- Résultat : z max = 4,12, sous le seuil de Bonferroni. Les z suivent une loi N(0,1).
+- Sceptique : négatif confirmé, avec des témoins durcis (chaîne à 1/151 avec bruit : z = 96). Une règle suivie par 15 % des runes ou moins n'est pas détectée, et la variante d|d,d n'a pas de témoin.
+
+E33 Classifieur entraîné sur 45 familles de chiffres.
+- Témoin : 60 % de bonnes familles et 76 à 79 % de bonnes super-familles sur des données jamais vues.
+- Résultat : le LP est classé « chaîne avec doublet rare », exactement comme un bruit uniforme dont on a raréfié les doublets.
+- Sceptique : chiffres reproduits. Une chaîne à clé anglaise avec σ, τ adverses est classée comme le LP : la clé-livre en chaîne n'est donc PAS écartée. Le libellé « clé uniforme » est trop fort.
+
+E34 Les 86 doublets au microscope (157 tests).
+- Témoin : 9 sur 9 avec Holm, mais pour des effets forts (×4 à ×6).
+- Résultat : 0 rejet avec Holm comme avec BH. L'excès en première moitié de section (53 contre 33) a été repéré après coup.
+- Sceptique : reproduit. Le négatif ne vaut que pour des effets d'au moins ×3 ou ×4 ; à ×2, Holm ne rejette que 1 fois sur 9.
+
+E35 Casser une clé courante en chaîne sans connaître σ, τ (faisceau sur 5-grammes).
+- Témoin oracle (σ, τ connus) : 90 % du texte retrouvé. Témoin aveugle : ÉCHEC jusqu'à 12 000 runes.
+- Résultat : sur le LP, S3 et la lisibilité restent au niveau du bruit.
+- Sceptique : témoin invalide. C'est un négatif sur la méthode, pas sur l'hypothèse : le paysage S3 est trompeur et le bassin d'attraction ne dépasse pas 4 coordonnées fausses sur 58.
+
+E36 Crib ᛞᛄᚢ•ᛒᛖᛁ.
+- Hypothèse : même clair aux deux occurrences ; on teste clé f(position), clé-livre alignée par le crib, et clé anglaise avec combinaison identité.
+- Témoin : partie C z de 228 à 282 ; partie B puissance 0,15 à 0,37 seulement.
+- Résultat : 38 textes et 10 clés f(position) exclus ; z = 4,60 est du bruit.
+- Sceptique : Bonferroni gaussien trop permissif (P(max ≥ 4,60) = 0,20), et le « p corrigé = 1 » est un artefact. Le témoin échoue dès 1 lettre supprimée sur 300 à 2 000 : l'exclusion ne vaut que pour l'édition et la translittération exactes. La répétition du 6-gramme n'est d'ailleurs que faiblement surprenante (p ≈ 0,13).
+
+E37 Clés-livres hors Gutenberg (89 textes : Crowley, Gibson, Thomas, Kalevala, Zen, hermétisme…).
+- Témoin : z de 9 à 10,5, confirmé sur la fenêtre suivante.
+- Résultat : z max = 7,5 et 0 candidat sur 60 reproduit.
+- Sceptique : témoin invalide, car trop facile. Avec 0,2 % d'insertions ou suppressions, la clé n'est retrouvée qu'environ 4 fois sur 8 ; avec une translittération différente, 0 ou 1 fois sur 8. La méthode est quasi aveugle sur les textes OCR, donc le négatif est étroit.
+
+E38 Artefacts numériques du LP (SHA-512 de p56, tableau base 60, carrés) et étiquettes de mise en page.
+- Témoin : 5 sur 7, dont 2 non confirmés sur p54-55.
+- Résultat : z max = 4,90, sous Bonferroni, dans la plage des faux livres. 0 confirmé.
+- Sceptique : confirmé, mais avec une limite. Le test exige un alignement sans saut : avec 1 % de positions sautées, le témoin tombe au rang 1 138 ou plus loin. La marge face au bruit est faible (bruit jusqu'à 5,15).
+
+E39 Veille sur les idées de la communauté (recherche documentaire, sans script).
+- Témoin : aucun n'a été lancé.
+- Résultat : quatre recomptages. (a) Écho c_i = c_{i−5} dans les mots : 104 contre 72,6, z = 3,7. (b) Relation c_i = 24 − 2c_{i−6} : z = 5,3. (c) Dépendance à la parité de la somme du mot. (d) Évitement de la première rune.
+- Sceptique : les comptes sont reproduits, mais le script n'existe pas. (a) tient sur 11 distances (p = 0,006), mais reste au bord de la puissance et a été choisi a posteriori par la communauté. (b) est réfutée (p famille = 0,056). (c) et (d) sont des sélections a posteriori.
+
+E40 Chaînes inversibles.
+- Contenu : théorie (un chiffre inversible de même longueur est bijectif à chaque pas, et le doublet y trahit une lettre), déconvolution NNLS, 12 constructions simulées.
+- Témoins : tous réussis.
+- Résultat : τ identité et τ aléatoire sont exclus. Les nulles (K4/K5) sont défavorisées (doublets dans les mots de 2 runes, P ≤ 0,024). Restent K2/K9 (bijectifs ad hoc) et K3b (chaîne mod 28 « à perte » sur un clair de 28 lettres).
+- Sceptique : reproduit. Le rejet des nulles repose sur 4 doublets et sur un test conçu après le catalogue E34 ; le calcul analytique donne P ≈ 0,003. En partie E, le détecteur tel quel réussit 1 fois sur 8, et non 0.
+
+E41 Autres langues (latin, vieil anglais, allemand, gallois, français).
+- Témoins : attribution 29 sur 30 ; E2, E9 et E17 restent puissants dans toutes ces langues.
+- Résultat : l'allemand et le vieil anglais sont exclus (pas de mots d'une rune), le gallois aussi (beaucoup trop).
+- Sceptique : p_lang est mal calibré (l'allemand est rejeté à tort 65 % du temps). Latin, français et anglais ne sont pas départagés par la longueur des mots.
+
+== 2. Signaux qui ont réellement survécu ==
+
+Aucun déchiffrement et aucun signal validé selon les règles (témoin positif plus données indépendantes).
+
+Un seul candidat reste ouvert : l'écho intra-mot à distance 5 (E39 a). Il passe une correction max-T sur 11 distances (p = 0,006) et apparaît sur les deux moitiés. Mais la distance et la restriction aux mots ont été choisies par la communauté sur le texte entier, et l'effet est à la limite de la puissance d'un témoin. C'est à tester avec une statistique fixée d'avance, pas à annoncer.
+
+Acquis de structure, qui ne sont pas des signaux :
+- La chaîne suit l'ordre naturel (ou inverse) et traverse les fins de ligne (E30).
+- Les doublets sont des événements placés au hasard, au taux d'environ 1/151 (E34).
+- Le LP ressemble à « masque jetable + doublets rares » (E33).
+- Les familles compatibles se réduisent à K3b, K2/K9, et aux nulles (défavorisées) (E40).
+
+Correction méthodologique majeure, qui revient dans trois vérifications (E36, E37, E38) : les tests clé-livre par regroupement exigent un alignement rune pour rune parfait. Ils échouent dès 0,2 à 1 % d'insertions ou suppressions, avec une autre édition ou une autre translittération. Les négatifs E17 à E25, E37 et le balayage Gutenberg GPU sont donc bien plus étroits que ne le dit RAPPORT.md. Autres corrections : E33 n'écarte pas la clé-livre en chaîne, et p54-55 n'est couverte par presque aucun test.
+
+== 3. Cinq pistes les plus prometteuses (classées) ==
+
+1. Détecteur clé-livre tolérant aux décalages. Regroupement par fenêtres courtes avec une dérive du décalage suivie par Viterbi ou programmation dynamique, robuste aux insertions et suppressions (0,1 à 1 %), aux sauts sur collision (règle 1c d'E3) et à plusieurs translittérations (digrammes activés ou non, TH seul, latin).
+   - Pourquoi en premier : c'est le seul moyen de rendre leur portée aux négatifs E17 à E25 et E37, et la clé-livre en chaîne reste l'hypothèse principale non exclue.
+   - Témoins obligatoires : clé d'Emerson ou d'Agrippa avec 0,2 % et 1 % d'insertions ou suppressions, et avec une autre translittération. On doit montrer que E17 rigide les manque et que le nouveau détecteur les retrouve.
+   - Ensuite : relancer sur les textes prioritaires (Liber AL, Emerson, Blake, Crowley, Agrippa).
+
+2. Crib ᛞᛄᚢ•ᛒᛖᛁ comme ancre locale pour une clé-livre qui repart d'un point quelconque à chaque section (piste d'E36, tâche 3 de PISTES).
+   - Principe : le 5-gramme de clé doit se répéter dans le livre à l'écart voulu. Cette contrainte est locale, donc peu sensible aux écarts d'édition ailleurs dans le texte.
+   - Avantage : elle fixe d'avance les décalages de p54-55.
+   - Coût : environ 10^10 opérations par livre, sur GPU ou en numpy vectorisé. À combiner avec la piste 1 pour la vérification.
+
+3. Test pré-enregistré de l'écho intra-mot à distance 5 (E39 a).
+   - Méthode : nul de Metropolis qui fixe K = 86 doublets, max-T sur les distances 2 à 12, intérieur des mots contre entre les mots.
+   - Témoins : règle E56w plantée dans 25 % et 50 % des mots.
+   - Contrôles : témoin négatif sur les pages résolues et sur une transcription indépendante, pour écarter un artefact de transcription.
+   - Si l'écho tient, il contredit « le chiffre ignore les mots » et contraint fortement la clé. Il faudrait alors l'interpréter en termes d'incréments u de la chaîne.
+
+4. Mesurer d'abord si la clé-livre en chaîne est décidable, puis tenter de la casser (pistes d'E35).
+   - Étape 1 : savoir si le vrai σ, τ est le maximum global de la vraisemblance complète (faisceau sur 5-grammes ou HMM d'ordre plus élevé) à n = 3 000 et à n = 12 000, avec des σ, τ adverses. Ce serait une expérience de bassin sur le faisceau plutôt que sur S3.
+   - Étape 2, seulement si c'est le cas : tempérage parallèle ou EM dur avec ε décroissant, initialisé par les mots courts aux frontières connues.
+   - Sinon : conclure proprement que le livre est indécidable sans la clé.
+
+5. Exploiter les familles restantes d'E40 (K3b contre K2/K9) et combler l'angle mort p54-55.
+   - Sous K3b : traiter les 86 doublets comme des trous (lettre inconnue, clé consommée) dans les détecteurs, au lieu de u = 27.
+   - Sous K2/K9 : utiliser chaque doublet comme crib (lettre rare probable parmi ᚫ, ᛄ, ᛇ, ᛠ, ᛉ, ᛡ), confronté à ᛞᛄᚢ•ᛒᛖᛁ.
+   - Pour p54-55 (308 runes) : test à décalages fixés d'avance, sans coupure en moitiés, puisque presque tous les tests actuels y sont aveugles (E31, E37, E38).
+
+Pistes de moindre priorité : refaire E11, E15, E16 et E22 avec des modèles de langue latin ou français (E41) ; puissance pour des effets ×2 sur les doublets (E34) ; lags variables (E32) ; graines plus larges pour les générateurs (E31, faible probabilité a priori).
+
+Je n'ai rencontré ni refus ni restriction. Je n'ai fait aucun commit et n'ai modifié aucun fichier.

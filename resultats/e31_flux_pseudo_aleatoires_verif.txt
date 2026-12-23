@@ -1,0 +1,59 @@
+Vérification sceptique d'E31 (flux pseudo-aléatoires et hachages), 23/12/2026
+
+1. Relance complète du script d'E31 (543 s, OMP_NUM_THREADS=2) : sortie IDENTIQUE à resultats/e31_flux_pseudo_aleatoires.txt
+   hors durées (diff vide). Tous les chiffres annoncés sont reproduits : témoin A z = 237,8 ; témoin B z = 17,5-79 ;
+   bruit 5,13 ; LP max 5,63 ; 0 cellule > 6,5 ; 8 meilleures non reproduites par moitiés.
+
+2. Témoins supplémentaires et recalibrage (script de vérification hors dépôt, graine 3131, 69 s) :
+   Vérification d'E31 (graine 3131)
+   Longueurs des sections : [729, 1145, 1729, 1903, 1021, 1433, 1680, 3008, 308]
+   
+   T1 : chaîne, py.octet_haut32(3301), τ aléatoire 256→29, redémarrage par section, décalage 9
+     z par section : 6.1 8.6 16.0 13.9 7.2 9.4 11.0 22.9 1.6 | regroupé z = 36.4
+     sections au-dessus du seuil 6,5 : 7/9
+     max z (sec) des autres flux à 256 valeurs (décalages 0 et 9) : 22.9
+   
+   T1b : idem, clé courant sur tout le livre (décalage 9)
+     z livre = 82.9
+   
+   T2 : chaîne, npMT.randint29(3301), redémarrage, décalage 0
+     z par section : 13.8 24.0 34.7 39.7 19.3 26.6 33.2 56.4 3.5 | regroupé z = 94.3
+       z = 3.52 npMT.randint29(3301) M2 sec déc. 0 : moitié 1 IoC = 1.102 (z +0.7), moitié 2 IoC = 1.240 (z +1.0) → non reproduit
+       z = 13.80 npMT.randint29(3301) M2 sec déc. 0 : moitié 1 IoC = 1.646 (z +6.2), moitié 2 IoC = 1.863 (z +7.6) → REPRODUIT
+       z = 19.34 npMT.randint29(3301) M2 sec déc. 0 : moitié 1 IoC = 1.663 (z +8.5), moitié 2 IoC = 1.892 (z +13.0) → REPRODUIT
+   
+   T3 : additif, sha256.compteur.quartet("DIVINITY"), redémarrage, décalage 5
+     z par section : 18.0 33.5 46.5 45.1 27.9 40.1 43.9 78.4 10.4 | regroupé z = 126.8
+   
+   T4 : recalibrage (120 clés aléatoires par alphabet, autre graine) des meilleures cellules LP annoncées
+     sha256.chaine_hex.quartet("primes") M1 p15-22 déc. 11 : IoC = 1.087, z = 5.60 (rang du décalage 11 parmi 64 : 1)
+     sha512.chaine.octet("preservation") M1 p54-55 déc. 2 : IoC = 3.164, z = 5.66 (rang du décalage 2 parmi 64 : 1)
+     sha256.compteur.entier%29("ENLIGHTENMENT") M2 p54-55 déc. 15 : IoC = 1.798, z = 5.57 (rang du décalage 15 parmi 64 : 1)
+     md5.compteur.rejet232("cicada 3301") M2 p54-55 déc. 63 : IoC = 1.797, z = 5.56 (rang du décalage 63 parmi 64 : 1)
+   
+   T5 : queue de la statistique sous H0 (clés aléatoires) sur le LP, par section, alphabet 256 et 29, M2
+     A =  29 : P(z > 4) par section = 0.0000 0.0000 0.0000 0.0000 0.0005 0.0003 0.0000 0.0000 0.0003
+     A = 256 : P(z > 4) par section = 0.0003 0.0000 0.0005 0.0003 0.0000 0.0003 0.0000 0.0000 0.0000
+   
+   Durée : 69 s
+
+3. Constats
+ - Aucun signal annoncé ; les meilleures cellules LP gardent z ≈ 5,6 avec un étalonnage indépendant (120 clés),
+   mais ce sont des maxima sélectionnés parmi ≈ 12 M cellules ; la queue sous H0 est ≈ 6 fois plus lourde qu'une
+   gaussienne (P(z>4) ≈ 2e-4) : z = 5,6 est compatible avec le bruit. Aucun ne se reproduit par moitiés. NÉGATIF confirmé.
+ - Témoin plus dur (T1 : octet haut, τ arbitraire 256→29, aucun flux %29 correspondant) : 7/9 sections > 6,5,
+   regroupé z = 36, livre entier z = 83. Le détecteur couvre donc bien les réductions arbitraires de l'octet via le
+   regroupement des sections et la clé courante, au-delà de la seule réduction %29.
+ - p54-55 (308 runes) N'EST PAS couverte : une vraie clé mod 29 en chaîne y donne z = 3,5 (T2), octet 1,6 (T1),
+   et la vérification par moitiés rejette alors le VRAI alignement. « Mal couverte » doit se lire « non testée ».
+   Les 5 cellules p54-55 du haut du classement LP ne disent donc rien, ni pour ni contre.
+ - Redondance : random.getrandbits(8) renvoie les 8 bits de poids fort d'un mot de 32 bits, donc py.octet(g) ≡
+   py.octet_haut32(g) pour chaque graine (vérifié sur 10 000 tirages ; cf. les deux lignes z = 5,18 identiques).
+   Le nombre de flux DISTINCTS est ≈ 8 548, pas 8 722. Sans effet sur le verdict.
+ - Le seuil 6,5 a été fixé après coup ; sur p0-2 un flux à 256 valeurs plafonne vers z ≈ 6 (T1) : couverture
+   limite pour ce cas sur cette section, compensée par les statistiques regroupée et livre entier.
+ - Pas de fuite possible (aucun clair LP utilisé) ; l'étalonnage se fait sur le même chiffré avec des clés
+   aléatoires, donc la rareté des doublets ne peut pas créer d'artefact.
+
+Verdict : témoins valides et non triviaux, chiffres reproduits, aucun signal. Négatif propre dans le cadre annoncé,
+sauf p54-55 qui n'est pas testée. Aucun refus ni restriction rencontré ; aucun fichier d'E31 modifié, aucun commit.

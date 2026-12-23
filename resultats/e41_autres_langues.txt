@@ -1,0 +1,168 @@
+E41 — autres langues pour le clair du Liber Primus
+
+== 0. Textes et translittération
+  latin         A pg33849  Augustin, Confessiones                                      130001 mots  mots fréquents : E-T I-N N-O-N E-S-T C-W-O-D C-U-M U-T D-E
+  latin         B pg23306  Descartes, Meditationes de prima philosophia                 20790 mots  mots fréquents : E-T I-N N-O-N M-E E-S-S-E U-T E-S-T A
+  vieil anglais A pg9700   Beowulf, vers 1-1600 (éd. Harrison-Sharp)                     8743 mots  mots fréquents : TH-AE-T O-N TH-A A-N-D H-E W-AE-S TH-E N-E
+  vieil anglais B pg9700   Beowulf, vers 1601-fin + Finnsburh + Physiologus (14529)      9904 mots  mots fréquents : O-N TH-AE-T A-N-D TH-A H-E TH-E W-AE-S H-I-M
+  allemand      A pg7205   Nietzsche, Also sprach Zarathustra                           83718 mots  mots fréquents : U-N-D D-E-R I-C-H D-I-E I-S-T D-A-S N-I-C-H-T S-U
+  allemand      B pg7204   Nietzsche, Jenseits von Gut und Böse                         57305 mots  mots fréquents : U-N-D D-E-R D-I-E S-U I-S-T E-S D-A-S S-I-C-H
+  gallois       A pg3680   O. M. Edwards, Cartrefi Cymru                                30698 mots  mots fréquents : Y Y-N Y-R A A-R I E-I OE-TH
+  gallois       B pg57981  T. Gwynn Jones, Brethyn Cartref                              27259 mots  mots fréquents : Y-N Y I Y-R A E-I OE-TH A-R
+  français      A pg13846  Descartes, Discours de la méthode (éd. avec préface)        112471 mots  mots fréquents : D-E C-W-E E-T L-A A L-E-S C-W-I J-E
+  français      B pg65434  Rousseau, Rêveries du promeneur solitaire                    41594 mots  mots fréquents : D-E E-T J-E L-A C-W-E A L-E L-E-S
+  anglais       A pg2944   Emerson, Essays (First Series)                               74413 mots  mots fréquents : TH-E O-F A-N-D T-O I-S A I-N TH-A-T
+  anglais       B pg1998   Nietzsche, Zarathustra (trad. anglaise)                     111933 mots  mots fréquents : TH-E A-N-D O-F T-O I I-S A I-T
+  [24 s]
+
+== 1. Distribution des longueurs de mots (en runes ; %, classes 1..11, 12+)
+corpus                          mots   moy      1     2     3     4     5     6     7     8     9    10    11   12+
+CHIFFRÉ non résolu              2896  4.47    2.9  15.5  24.9  17.7  10.9   8.8   7.5   5.4   2.7   1.8   1.1   0.9
+clair LP résolu                  728  4.09    3.7  24.0  23.9  17.2   7.7   8.8   6.2   3.3   2.3   1.2   0.7   1.0
+Guerre et Paix (relikd)       572155  4.14    3.7  22.7  23.6  15.4  10.1   8.8   6.2   4.4   2.5   1.3   0.6   0.6
+anglais A                      74413  4.13    2.8  27.2  21.8  14.4   9.8   8.0   5.7   3.8   3.0   1.7   1.0   0.8
+anglais B                     111933  4.12    3.4  23.4  23.6  17.6   8.9   7.9   5.7   3.4   2.6   1.9   0.8   0.8
+latin A                       130001  5.20    2.1  15.1  16.3  14.8  11.9   9.9   9.1   7.2   5.1   3.8   2.5   2.2
+latin B                        20790  5.21    1.9  13.3  16.6  15.0  13.1  11.3   8.9   6.9   4.9   3.8   2.4   1.9
+vieil anglais A                 8743  4.75    0.1  15.7  19.0  14.7  17.7  13.2   8.1   5.3   3.3   1.6   0.8   0.5
+vieil anglais B                 9904  4.72    0.2  16.3  18.5  15.2  17.9  12.9   7.6   5.0   3.5   1.6   0.8   0.5
+allemand A                     83718  4.86    0.0   8.0  28.6  17.4  15.2  12.1   5.7   4.4   2.6   2.5   1.4   2.0
+allemand B                     57305  5.50    0.0   7.3  27.6  12.9  13.7  10.4   6.4   5.5   4.4   3.3   2.9   5.5
+gallois A                      30698  3.90   11.7  23.2  15.7  13.0  12.7   9.9   6.7   3.4   1.9   1.0   0.6   0.2
+gallois B                      27259  3.56   10.9  27.1  18.6  13.1  13.9   8.1   4.4   2.0   1.0   0.4   0.3   0.1
+français A                    112471  4.63    2.4  23.2  17.3  14.8  10.0   9.5   7.4   5.3   4.7   2.6   1.2   1.7
+français B                     41594  4.59    2.6  24.0  16.2  15.5   9.5   9.5   7.7   5.8   4.2   2.5   1.3   1.2
+  variante « apostrophes / traits d'union coupent le mot » :
+  anglais A (coupé)            74879  4.10    3.0  27.1  21.9  14.5   9.8   8.1   5.6   3.8   2.9   1.7   0.9   0.7
+  anglais B (coupé)           113582  4.06    3.7  23.2  23.7  17.8   9.1   8.0   5.7   3.4   2.5   1.8   0.6   0.5
+  latin A (coupé)             130006  5.20    2.1  15.1  16.3  14.8  11.9   9.9   9.1   7.2   5.1   3.8   2.5   2.2
+  latin B (coupé)              20834  5.20    2.0  13.3  16.6  15.0  13.1  11.3   8.9   6.9   4.9   3.7   2.3   1.9
+  vieil anglais A (coupé)       9563  4.35    0.1  15.1  21.2  19.1  19.9  13.3   6.7   3.0   1.2   0.2   0.1   0.0
+  vieil anglais B (coupé)      10714  4.36    0.2  15.5  20.6  19.0  20.0  13.2   6.3   3.1   1.5   0.4   0.1   0.1
+  allemand A (coupé)           84582  4.81    0.3   8.0  28.3  17.4  15.3  12.3   5.8   4.5   2.6   2.6   1.3   1.6
+  allemand B (coupé)           57979  5.43    0.3   7.3  27.3  12.8  13.8  10.6   6.5   5.6   4.5   3.4   2.9   4.9
+  gallois A (coupé)            32328  3.70   18.4  20.4  14.4  12.8  11.8   9.4   6.1   3.2   1.8   0.9   0.5   0.1
+  gallois B (coupé)            28404  3.42   17.0  24.0  17.5  12.8  13.3   7.6   4.2   1.9   1.0   0.4   0.3   0.1
+  français A (coupé)          122483  4.25    8.2  24.7  16.5  13.0   9.6   8.6   6.2   4.5   4.0   2.2   1.1   1.3
+  français B (coupé)           45444  4.20    9.4  24.7  15.2  13.4   9.5   8.4   6.7   5.2   3.6   2.0   1.0   1.0
+
+  Variabilité entre tranches de 1000 mots (moyenne de longueur ; chiffré : 2 896 mots, moy 4.47, 2 runes 15.5 %)
+  texte              tranches moy min médiane    max      σ   z(chiffré, σ ramené à 2896 mots)  %2 min %2 max
+  anglais A                74    3.89    4.15   4.38  0.100                                6.0    23.1   30.4
+  anglais B               111    3.83    4.06   4.56  0.178                                3.4    17.6   29.8
+  latin A                 130    4.31    5.21   5.80  0.310                               -4.0    10.5   22.3
+  latin B                  20    4.93    5.21   5.67  0.190                               -6.7    10.2   15.4
+  vieil anglais A           8    4.56    4.77   4.89  0.108                               -4.4    13.3   18.2
+  vieil anglais B           9    4.61    4.73   4.79  0.053                               -7.9    14.9   18.4
+  allemand A               83    4.63    4.85   5.40  0.145                               -4.6     5.0   11.8
+  allemand B               57    4.99    5.52   5.93  0.198                               -8.8     5.1   10.3
+  gallois A                30    3.69    3.88   4.25  0.133                                7.3    18.0   27.3
+  gallois B                27    3.27    3.56   4.14  0.158                                9.8    16.4   32.3
+  français A              112    4.30    4.61   5.04  0.144                               -1.9    18.7   28.7
+  français B               41    4.35    4.60   4.81  0.107                               -1.9    20.6   27.8
+
+  Distance χ² (homogénéité, 12 classes) entre tranches de 1000 mots :
+  langue         χ² intra A χ² inter A-B χ² chiffré-A p_lang (A) χ² chiffré-B p_lang (B)
+  anglais              17.2         33.6         55.1     0.0798         44.1     0.2444
+  latin                38.6         32.3         74.5     0.0848         59.8     0.1372
+  vieil anglais        14.4         12.7         75.4     0.0137         71.1     0.0137
+  allemand             20.6         56.6         87.9     0.1172        130.2     0.0100
+  gallois              18.0         45.0        128.7     0.0025        168.0     0.0025
+  français             22.3         21.0         55.0     0.0075         53.6     0.0075
+  (p_lang = probabilité qu'un autre texte de la même langue soit aussi éloigné de A que le chiffré ; seuil corrigé de Bonferroni pour 6 langues : 0.0083 ; résolution : p ≥ 1/(1 + nombre de paires inter-texte), soit 0,0137 pour le vieil anglais (8 × 9 tranches), 0,0025 ailleurs)
+
+  Mots d'une rune (le chiffré en a 83 sur 2 896, 2,9 %) : attendu sous chaque texte et p (Poisson, bilatéral)
+    anglais A          fréquence  2.82 %  attendu   81.6  p = 9.11e-01
+    anglais B          fréquence  3.44 %  attendu   99.5  p = 1.03e-01
+    latin A            fréquence  2.14 %  attendu   62.1  p = 1.29e-02
+    latin B            fréquence  1.89 %  attendu   54.6  p = 4.18e-04
+    vieil anglais A    fréquence  0.07 %  attendu    2.0  p = 4.08e-101
+    vieil anglais B    fréquence  0.20 %  attendu    5.8  p = 7.23e-64
+    allemand A         fréquence  0.02 %  attendu    0.6  p = 2.29e-142
+    allemand B         fréquence  0.03 %  attendu    1.0  p = 6.74e-127
+    gallois A          fréquence 11.75 %  attendu  340.3  p = 1.54e-62
+    gallois B          fréquence 10.91 %  attendu  316.1  p = 1.13e-54
+    français A         fréquence  2.43 %  attendu   70.2  p = 1.49e-01
+    français B         fréquence  2.58 %  attendu   74.6  p = 3.61e-01
+
+  Insertion Poisson λ (runes ajoutées par mot, modèle E6) pour passer de chaque texte au chiffré :
+  base                       λ̂   logL(λ̂)    logL(0)       Δ
+  clair LP résolu         0.410    -6249.0    -6331.3    82.4
+  Guerre et Paix          0.343    -6146.3    -6197.4    51.1
+  anglais A               0.440    -6168.3    -6258.4    90.1
+  anglais B               0.363    -6157.7    -6217.1    59.5
+  latin A                 0.000    -6287.7    -6287.7    -0.0
+  latin B                 0.000    -6291.2    -6291.2    -0.0
+  vieil anglais A         0.000    -6474.7    -6474.7    -0.0
+  vieil anglais B         0.008    -6395.4    -6395.5     0.1
+  allemand A              0.000    -6608.0    -6608.0    -0.0
+  allemand B              0.000    -6706.0    -6706.0    -0.0
+  gallois A               0.749    -6234.2    -6467.1   232.9
+  gallois B               0.933    -6212.5    -6611.6   399.1
+  français A              0.225    -6231.4    -6256.9    25.5
+  français B              0.262    -6232.4    -6269.3    36.9
+  [25 s]
+
+  TÉMOIN POSITIF — attribution d'un faux « chiffré » (2 000 mots contigus du texte B, ou anglais + insertion) à une langue, référence = textes A (même méthode : χ² médian aux tranches de A) :
+    anglais                        → attribué à : anglais, anglais, anglais, français, anglais
+    latin                          → attribué à : latin, latin, latin, latin, latin
+    vieil anglais                  → attribué à : vieil anglais, vieil anglais, vieil anglais, vieil anglais, vieil anglais
+    allemand                       → attribué à : allemand, allemand, allemand, allemand, allemand
+    gallois                        → attribué à : gallois, gallois, gallois, gallois, gallois
+    français                       → attribué à : français, français, français, français, français
+    anglais B + insertion λ=0,42   → attribué à : anglais, anglais, vieil anglais, anglais, français
+    → 29/30 faux chiffrés attribués à leur propre langue
+
+  LIBER PRIMUS — χ² médian aux tranches des textes A (découverte) : français 55.0, anglais 55.1, latin 74.5, vieil anglais 75.4, allemand 87.9, gallois 128.7
+  → langue la plus proche en découverte : français ; vérification sur le texte B : p_lang(B) = 0.0075 (χ² 53.6) ; anglais : p_lang(A) = 0.0798, p_lang(B) = 0.2444
+
+== 2. Validité des détecteurs pour chaque langue
+  2a. IoC du clair en runes (1 = uniforme) et lettres doublées p_i = p_{i-1} (dans les mots)
+    anglais        IoC = 1.787   doublets internes = 2.87 %   runes les plus fréquentes : E:12.4 A:7.5 O:7.5 S:7.4 N:7.1   runes absentes/rares (<0,1 %) : J EO OE AE
+    latin          IoC = 1.978   doublets internes = 2.14 %   runes les plus fréquentes : E:11.1 I:10.1 T:8.8 U:7.7 S:7.5   runes absentes/rares (<0,1 %) : TH OE Y
+    vieil anglais  IoC = 1.585   doublets internes = 1.49 %   runes les plus fréquentes : E:11.9 N:8.4 R:6.3 A:6.3 D:5.3   runes absentes/rares (<0,1 %) : J X OE IO
+    allemand       IoC = 2.228   doublets internes = 3.20 %   runes les plus fréquentes : E:16.8 N:9.3 S:8.4 I:7.9 R:7.0   runes absentes/rares (<0,1 %) : EO X Y IO EA
+    gallois        IoC = 1.669   doublets internes = 2.70 %   runes les plus fréquentes : Y:9.7 A:8.6 N:8.3 R:8.1 E:6.9   runes absentes/rares (<0,1 %) : J EO X EA
+    français       IoC = 2.389   doublets internes = 3.11 %   runes les plus fréquentes : E:18.8 S:8.9 N:7.4 T:7.2 I:6.9   runes absentes/rares (<0,1 %) : TH EO NG OE AE
+
+  2b. Test par regroupement (E17), modèle en chaîne, clé = Emerson (60 000 premières runes), fenêtre 400 runes, σ, τ aléatoires, décalage vrai 12 345
+    anglais        témoin positif : z = 11.3, 7.1, 12.8 ; décalage exact retrouvé 2/3
+    latin          témoin positif : z = 18.0, 9.8, 14.8 ; décalage exact retrouvé 3/3
+    vieil anglais  témoin positif : z = 9.2, 9.5, 12.6 ; décalage exact retrouvé 3/3
+    allemand       témoin positif : z = 17.2, 11.4, 15.6 ; décalage exact retrouvé 3/3
+    gallois        témoin positif : z = 7.6, 9.0, 7.4 ; décalage exact retrouvé 3/3
+    français       témoin positif : z = 16.4, 18.1, 18.2 ; décalage exact retrouvé 3/3
+    témoin négatif (chiffré aléatoire) : z max = 5.4, 5.7, 4.8
+  [44 s]
+
+  2c. Profil positionnel des doublets (E2) avec les profils de chaque langue
+    anglais        témoin + (L=IO, fréq 0.64 %) → désigné         ᛡ IO LLR +105.4 | témoin − : max LLR médian -22.4, 95 %  -5.3 | LP : meilleur          ᚾ N LLR  -16.9 (0 hypothèses > seuil)
+    latin          témoin + (L=AE, fréq 0.70 %) → désigné         ᚫ AE LLR  +72.0 | témoin − : max LLR médian  -7.9, 95 %  -2.2 | LP : meilleur          ᚪ A LLR   -8.4 (0 hypothèses > seuil)
+    vieil anglais  témoin + (L=NG, fréq 0.62 %) → désigné         ᛝ NG LLR  +35.4 | témoin − : max LLR médian -25.0, 95 % -14.7 | LP : meilleur          ᚾ N LLR  -26.7 (0 hypothèses > seuil)
+    allemand       témoin + (L=AE, fréq 0.47 %) → désigné         ᚫ AE LLR  +81.0 | témoin − : max LLR médian -26.4, 95 % -12.6 | LP : meilleur          ᛖ E LLR  -22.8 (0 hypothèses > seuil)
+    gallois        témoin + (L=P, fréq 0.72 %) → désigné          ᛈ P LLR  +77.1 | témoin − : max LLR médian -19.1, 95 % -11.6 | LP : meilleur          ᛚ L LLR  -14.7 (0 hypothèses > seuil)
+    français       témoin + (L=H, fréq 0.66 %) → désigné          ᚻ H LLR +123.2 | témoin − : max LLR médian -17.6, 95 % -10.9 | LP : meilleur          ᚾ N LLR  -19.0 (0 hypothèses > seuil)
+  [55 s]
+
+  2d. Sommes premières des phrases (E9) dans le texte naturel de chaque langue (permutation des runes, structure gardée, 200 tirages, 3 000 premières phrases)
+    anglais         3000 phrases : premières 376 / attendu 373.2, z = +0.17   | témoin positif (sélection) : z = +12.7
+    latin           3000 phrases : premières 352 / attendu 361.1, z = -0.54   | témoin positif (sélection) : z = +11.0
+    vieil anglais    367 phrases : premières 34 / attendu 43.0, z = -1.49   | témoin positif (sélection) : z = +2.5
+    allemand        3000 phrases : premières 378 / attendu 382.8, z = -0.28   | témoin positif (sélection) : z = +12.0
+    gallois         1517 phrases : premières 208 / attendu 189.3, z = +1.43   | témoin positif (sélection) : z = +11.4
+    français        2609 phrases : premières 310 / attendu 301.8, z = +0.53   | témoin positif (sélection) : z = +11.2
+
+== Lecture
+  * Aucune des cinq langues n'explique mieux que l'anglais la distribution des longueurs : l'allemand et le vieil
+    anglais n'ont presque pas de mots d'une rune (0,0-0,2 % contre 2,9 % ; p < 1e-60) ; le gallois en a trop (11 %) ;
+    le latin, le vieil anglais et l'allemand ont des mots trop longs (moyenne 4,7-5,5 ; z = -4 à -9) ; le français
+    a la bonne moyenne (4,6, z = -1,9 sur les deux textes) mais trop de mots de 2 runes (23-24 %, contre 15,5 %) et
+    il est rejeté par la distance de forme (p_lang = 0,0075 sur A et sur B).
+  * La meilleure vraisemblance reste « anglais + ≈ 0,35-0,44 rune insérée par mot » (modèle E6) ; le latin sans
+    insertion est 130-140 nats plus bas. Mais l'anglais seul n'est pas rejeté non plus par la distance de forme
+    quand on prend comme référence la variabilité ENTRE deux textes anglais (p_lang = 0,08 et 0,24).
+  * Les détecteurs E2, E9 et E17 restent valides dans toutes ces langues (témoins positifs retrouvés ; IoC
+    1,59 à 2,39) : les négatifs déjà obtenus ne dépendent pas de l'hypothèse « clair anglais » pour leur puissance
+    (sauf les tests qui utilisent un modèle de langue anglais : E11, E15, E16, E22, non refaits ici).
+
+Temps total : 70 s

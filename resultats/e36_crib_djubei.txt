@@ -1,0 +1,168 @@
+== Partie A — ce que le crib impose, modèle par modèle
+  occurrences : p27-32 rune 28 (global 6555), p54-55 rune 302 (global 12950) ; écarts 274 et 6395
+  chaîne : Δc internes [17, 19, 16, 1, 21] → u = [16, 18, 15, 0, 20] (communs) ; Δc_0 = 23 contre 9 → u_0 = 22 contre 8 (écart 14)
+  additif : 6 lettres de clé égales (τ injective) ; chaîne : 5 égales (j = 1..5), j = 0 DIFFÉRENTE ;
+  auto-synchronisant m = 1 : j = 1..5 automatiques, j = 0 coïncidence ≈ 1/29 ;
+  clé périodique de période P | écart : compatible en additif (P | 274 : 2, 137, 274 ; P | 6395 : 5, 1279, 6395, tous exclus par E12 avec σ, τ quelconques), INCOMPATIBLE en chaîne avec un clair identique.
+
+== Partie B — énumération des cribs 3+3 runes, combinaisons identité (clé = texte anglais courant)
+  univers : 518 mots de 3 runes → 268324 cribs ; 3791 couples attestés
+  A: c=p+k: T réel = -9.48 ; hasard -9.92 ± 0.72 (p = 0.252) ; témoin + : T = -9.24, puissance à 5 % = 0.27, rang médian du vrai crib 3 / 268324 (top 10 : 0.68)
+      cribs dont la clé passe le seuil anglais : réel 3357 ; hasard 3578 ± 1481 (1.3% des cribs) [20 s]
+      meilleurs cribs (clair → clé occ. 1) : W-H-Y TH-I-S→T-O-R-S-H-A, A-L-L TH-I-S→EA-L-I-S-H-A, W-H-Y D-O-N→T-O-R-D-S-U, A-L-L H-I-S→EA-L-I-N-H-A, B-O-X A-N-D→G-H-T-OE-N-T
+  A: c=p-k: T réel = -11.04 ; hasard -10.02 ± 0.72 (p = 0.940) ; témoin + : T = -9.42, puissance à 5 % = 0.15, rang médian du vrai crib 4 / 268324 (top 10 : 0.67)
+      cribs dont la clé passe le seuil anglais : réel 1288 ; hasard 3392 ± 1377 (0.5% des cribs) [36 s]
+      meilleurs cribs (clair → clé occ. 1) : N-O-T L-E-T→S-NG-S-O-F-G, O-U-R O-W-N→N-M-O-S-E-EA, W-A-R A-R-E→P-P-O-W-S-H, TH-E-M H-E-R→H-W-E-L-F-D, W-A-R A-L-L→P-P-O-W-TH-I
+  A: c=k-p: T réel = -9.90 ; hasard -10.02 ± 0.68 (p = 0.424) ; témoin + : T = -9.46, puissance à 5 % = 0.17, rang médian du vrai crib 2 / 268324 (top 10 : 0.78)
+      cribs dont la clé passe le seuil anglais : réel 2742 ; hasard 3578 ± 1395 (1.0% des cribs) [53 s]
+      meilleurs cribs (clair → clé occ. 1) : A-N-D N-O-W→E-L-A-Y-NG-B, A-N-D EA-C-H→E-L-A-T-D-E, A-N-D N-O-T→E-L-A-Y-NG-Y, A-R-E W-H-O→E-S-M-A-Y-P, A-N-D TH-A-T→E-L-A-M-P-Y
+  C: u=p+k: T réel = -17.27 ; hasard -16.87 ± 1.06 (p = 0.656) ; témoin + : T = -15.50, puissance à 5 % = 0.37, rang médian du vrai crib 1 / 268324 (top 10 : 0.77)
+      cribs dont la clé passe le seuil anglais : réel 1687 ; hasard 1969 ± 894 (0.6% des cribs) [90 s]
+      meilleurs cribs (clair → clé occ. 1) : W-A-S TH-I-S→S-L-O-P-E-C, W-A-S H-E-R→S-L-O-W-I-T, W-A-S S-E-T→S-L-O-F-I-R, W-A-S H-I-S→S-L-O-W-E-C, W-A-S L-I-T→S-L-O-D-E-R
+  C: u=p-k: T réel = -16.48 ; hasard -16.85 ± 1.13 (p = 0.351) ; témoin + : T = -15.60, puissance à 5 % = 0.18, rang médian du vrai crib 3 / 268324 (top 10 : 0.75)
+      cribs dont la clé passe le seuil anglais : réel 2999 ; hasard 1833 ± 857 (1.1% des cribs) [127 s]
+      meilleurs cribs (clair → clé occ. 1) : B-O-X A-N-D→D-S-A-N-N-O, A-G-O W-A-S→TH-E-P-L-A-D, N-O-T G-O-NG→S-S-Y-M-O-U, D-O-NG A-N-D→U-S-O-N-N-O, A-N-D W-A-S→TH-NG-C-L-A-D
+  C: u=k-p: T réel = -15.81 ; hasard -16.89 ± 1.00 (p = 0.166) ; témoin + : T = -15.64, puissance à 5 % = 0.35, rang médian du vrai crib 2 / 268324 (top 10 : 0.78)
+      cribs dont la clé passe le seuil anglais : réel 3151 ; hasard 1850 ± 798 (1.2% des cribs) [164 s]
+      meilleurs cribs (clair → clé occ. 1) : A-L-L F-EA-R→E-H-I-S-F-A, TH-NG-S O-N-E→A-N-C-E-N-I, TH-NG-S C-A-N→A-N-C-L-A-U, A-L-L F-O-R→E-H-I-S-O-A, W-H-Y TH-E-Y→U-A-T-B-E-E
+  cribs choisis (fin de livre, LP) et score de la clé (seuil 5 % anglais : -8.08 en 29 lettres, -8.08 en mod 28) :
+    OUR OWN : c=p+k:L-I-Y-X-J-U(-10.2) c=p-k:N-M-O-S-E-EA(-7.9) c=k-p:Y-EO-C-L-AE-M(-12.4) u=p+k:M-S-X-EO-NG-J/C-S-X-EO-NG-J(-11.1) u=p-k:N-P-X-T-W-B/D-P-X-T-W-B(-14.1) u=k-p:AE-B-OE-E-W-U/J-B-OE-E-W-U(-11.8)
+    AND DIE : c=p+k:EA-TH-W-D-H-NG(-14.0) c=p-k:U-IO-OE-G-NG-H(-10.2) c=k-p:E-L-A-J-EA-EA(-11.2) u=p+k:Y-W-D-L-E-TH/EO-W-D-L-E-TH(-10.6) u=p-k:TH-NG-C-H-I-Y/T-NG-C-H-I-Y(-11.1) u=k-p:E-AE-P-I-I-I/R-AE-P-I-I-I(-12.3)
+    YOU ARE : c=p+k:Y-H-F-OE-X-NG(-13.2) c=p-k:O-NG-F-W-S-H(-11.9) c=k-p:L-X-TH-EO-OE-EA(-12.9) u=p+k:A-P-B-M-A-TH/I-P-B-M-A-TH(-12.0) u=p-k:R-S-J-N-R-Y/E-S-J-N-R-Y(-10.6) u=k-p:L-M-M-J-R-I/G-M-M-J-R-I(-13.1)
+    ARE ONE : c=p+k:EA-W-EO-X-N-NG(-11.4) c=p-k:U-OE-B-S-L-H(-14.4) c=k-p:E-S-M-L-IO-EA(-13.0) u=p+k:Y-EO-F-EO-M-TH/EO-EO-F-EO-M-TH(-13.9) u=p-k:TH-T-F-T-N-Y/T-T-F-T-N-Y(-11.3) u=k-p:E-L-H-E-N-I/R-L-H-E-N-I(-8.0)
+    ALL ONE : c=p+k:EA-L-I-X-N-NG(-12.0) c=p-k:U-N-M-S-L-H(-13.8) c=k-p:E-TH-NG-L-IO-EA(-11.2) u=p+k:Y-A-Y-EO-M-TH/EO-A-Y-EO-M-TH(-13.6) u=p-k:TH-R-TH-T-N-Y/T-R-TH-T-N-Y(-14.1) u=k-p:E-H-I-E-N-I/R-H-I-E-N-I(-7.3)
+    FOR YOU : c=p+k:D-H-Y-L-S-N(-13.7) c=p-k:G-NG-O-N-X-L(-12.2) c=k-p:D-X-C-X-NG-J(-12.6) u=p+k:OE-P-X-B-AE-M/H-P-X-B-AE-M(-11.0) u=p-k:G-S-X-J-O-N/L-S-X-J-O-N(-12.5) u=k-p:OE-M-OE-P-O-NG/H-M-OE-P-O-NG(-13.3)
+    WHO ARE : c=p+k:T-O-IO-OE-X-NG(-11.3) c=p-k:P-Y-TH-W-S-H(-12.1) c=k-p:U-M-R-EO-OE-EA(-13.4) u=p+k:S-H-S-M-A-TH/U-H-S-M-A-TH(-10.4) u=p-k:P-L-P-N-R-Y/IO-L-P-N-R-Y(-12.4) u=k-p:U-A-NG-J-R-I/S-A-NG-J-R-I(-12.0)
+    YOU ALL : c=p+k:Y-H-F-OE-IO-M(-12.3) c=p-k:O-NG-F-W-TH-I(-12.3) c=k-p:L-X-TH-EO-N-U(-11.7) u=p+k:A-P-B-M-H-F/I-P-B-M-H-F(-11.7) u=p-k:R-S-J-N-L-F/E-S-J-N-L-F(-10.8) u=k-p:L-M-M-J-L-EO/G-M-M-J-L-EO(-13.1)
+    AND SEE : c=p+k:EA-TH-W-TH-F-NG(-13.3) c=p-k:U-IO-OE-IO-F-H(-10.6) c=k-p:E-L-A-O-W-EA(-12.2) u=p+k:Y-W-D-F-I-TH/EO-W-D-F-I-TH(-11.7) u=p-k:TH-NG-C-F-E-Y/T-NG-C-F-E-Y(-12.0) u=k-p:E-AE-P-TH-E-I/R-AE-P-TH-E-I(-9.5)
+    NOT END : c=p+k:X-H-X-EA-N-T(-10.9) c=p-k:S-NG-S-U-L-P(-9.7) c=k-p:O-X-B-G-IO-R(-10.7) u=p+k:P-P-TH-AE-M-AE/IO-P-TH-AE-M-AE(-12.1) u=p-k:S-S-Y-O-N-O/U-S-Y-O-N-O(-7.2) u=k-p:O-M-G-C-N-S/B-M-G-C-N-S(-13.7)
+    THIS WAY : c=p+k:NG-U-S-I-D-P(-8.5) c=p-k:H-EA-X-M-G-T(-12.1) c=k-p:AE-NG-T-A-P-W(-12.3) u=p+k:L-G-O-H-R-OE/G-G-O-H-R-OE(-14.7) u=p-k:H-OE-AE-L-A-G/OE-OE-AE-L-A-G(-10.9) u=k-p:A-Y-C-OE-A-E/I-Y-C-OE-A-E(-13.4)
+    WITH GOD : c=p+k:T-U-EA-J-S-T(-10.9) c=p-k:P-EA-U-E-X-P(-9.7) c=k-p:U-NG-O-D-NG-R(-10.6) u=p+k:S-G-T-N-AE-AE/U-G-T-N-AE-AE(-13.3) u=p-k:P-OE-EO-M-O-O/IO-OE-EO-M-O-O(-11.2) u=k-p:U-Y-L-NG-O-S/S-Y-L-NG-O-S(-12.4)
+    OUR WAY : c=p+k:L-I-Y-I-D-P(-10.7) c=p-k:N-M-O-M-G-T(-10.0) c=k-p:Y-EO-C-A-P-W(-12.2) u=p+k:M-S-X-H-R-OE/C-S-X-H-R-OE(-13.0) u=p-k:N-P-X-L-A-G/D-P-X-L-A-G(-10.5) u=k-p:AE-B-OE-OE-A-E/J-B-OE-OE-A-E(-11.5)
+    AND BEING : c=p+k:EA-TH-W-F-F-E(-11.0) c=p-k:U-IO-OE-F-F-J(-12.0) c=k-p:E-L-A-C-W-TH(-9.9) u=p+k:Y-W-D-Y-I-IO/EO-W-D-Y-I-IO(-12.9) u=p-k:TH-NG-C-TH-E-U/T-NG-C-TH-E-U(-9.5) u=k-p:E-AE-P-R-E-P/R-AE-P-R-E-P(-9.8)
+    DEATH AND : c=p+k:F-EO-EA-OE-N-T(-9.7) c=p-k:F-B-U-W-L-P(-13.5) c=k-p:B-I-O-EO-IO-R(-10.9) u=p+k:IO-T-T-M-M-AE/P-T-T-M-M-AE(-16.4) u=p-k:U-EO-EO-N-N-O/S-EO-EO-N-N-O(-10.4) u=k-p:B-T-L-J-N-S/O-T-L-J-N-S(-12.0)
+    THIS END : c=p+k:NG-U-S-EA-N-T(-8.6) c=p-k:H-EA-X-U-L-P(-11.9) c=k-p:AE-NG-T-G-IO-R(-14.8) u=p+k:L-G-O-AE-M-AE/G-G-O-AE-M-AE(-13.0) u=p-k:H-OE-AE-O-N-O/OE-OE-AE-O-N-O(-10.7) u=k-p:A-Y-C-C-N-S/I-Y-C-C-N-S(-15.1)
+[165 s]
+
+== Partie D — clés f(position) : coïncidences f(i1 + j) = f(i2 + j), j = 0..5
+  premiers             s0:0 s1:0 c0:0 c1:0   (coïncidences sur 6 ; s/c = section/continue, 0/1 = indexation)
+  premiers − 1         s0:0 s1:0 c0:0 c1:0   (coïncidences sur 6 ; s/c = section/continue, 0/1 = indexation)
+  φ(n)                 s0:0 s1:0 c0:0 c1:0   (coïncidences sur 6 ; s/c = section/continue, 0/1 = indexation)
+  Fibonacci            s0:1 s1:1 c0:0 c1:0   (coïncidences sur 6 ; s/c = section/continue, 0/1 = indexation)
+  n                    s0:0 s1:0 c0:0 c1:0   (coïncidences sur 6 ; s/c = section/continue, 0/1 = indexation)
+  n²                   s0:0 s1:0 c0:0 c1:1   (coïncidences sur 6 ; s/c = section/continue, 0/1 = indexation)
+  n³                   s0:0 s1:0 c0:0 c1:0   (coïncidences sur 6 ; s/c = section/continue, 0/1 = indexation)
+  triangulaires        s0:0 s1:0 c0:0 c1:0   (coïncidences sur 6 ; s/c = section/continue, 0/1 = indexation)
+  2^n                  s0:0 s1:0 c0:0 c1:0   (coïncidences sur 6 ; s/c = section/continue, 0/1 = indexation)
+  3^n                  s0:0 s1:0 c0:0 c1:0   (coïncidences sur 6 ; s/c = section/continue, 0/1 = indexation)
+  TÉMOIN période 137   s0:6 s1:6 c0:0 c1:0   (coïncidences sur 6 ; s/c = section/continue, 0/1 = indexation)
+  40 essais : coïncidences moyennes 0.07 (hasard 6/29 = 0.21), max 1 ; il faudrait 6/6 (additif) ou 5/5 sur j = 1..5 (chaîne)
+
+== Partie C — clé-livre (σ, τ quelconques) alignée par le crib, vérifiée sur les 12 956 runes
+  hypothèses : « section » (clé redémarrant au même point o du livre à chaque section, écart 274) ; « continue » (clé courant sur tout le livre, écart 6395)
+  témoins positifs (faux LP de 12 956 runes, clair = Guerre et Paix, crib planté, σ, τ aléatoires) :
+    M1 section : o planté 740047, 1274 candidats tirés du livre ; meilleur o = 740047, z = 245.6, IoC regroupé 1.80 → RETROUVÉ [190 s]
+    M1 continue: o planté 2648887, 318 candidats tirés du livre ; meilleur o = 2648887, z = 281.7, IoC regroupé 1.77 → RETROUVÉ [191 s]
+    M2 section : o planté 2340781, 633 candidats tirés du livre ; meilleur o = 2340781, z = 228.2, IoC regroupé 1.67 → RETROUVÉ [191 s]
+    M2 continue: o planté 1328225, 329 candidats tirés du livre ; meilleur o = 1328225, z = 260.3, IoC regroupé 1.71 → RETROUVÉ [191 s]
+  témoin négatif (chiffré aléatoire, KJV) : M1 section: 1274 cand., z max 3.3; M1 continue: 318 cand., z max 3.5; M2 section: 633 cand., z max 3.1; M2 continue: 329 cand., z max 3.1
+  Liber Primus :
+    runes The King James Version of the Bible      1s:1274/3.5 1c:318/3.1 2s:633/3.2 2c:329/2.6
+    latin The King James Version of the Bible      1s:1657/3.3 1c:528/3.1 2s:751/4.6 2c:490/3.6
+    runes Divine Comedy, Longfellow's Translation, 1s:20/2.9 1c:21/2.1 2s:22/1.5 2c:17/2.1
+    latin Divine Comedy, Longfellow's Translation, 1s:23/1.5 1c:24/1.6 2s:30/1.9 2c:22/2.0
+    runes The Prince                               1s:48/1.4 1c:4/1.3 2s:19/1.5 2c:10/1.4
+    latin The Prince                               1s:32/2.9 1c:13/1.2 2s:29/3.2 2c:18/2.3
+    runes The Art of War                           1s:35/2.3 1c:3/0.8 2s:19/0.8 2c:6/1.6
+    latin The Art of War                           1s:24/3.1 1c:0/- 2s:19/2.3 2c:5/0.6
+    runes Leaves of Grass                          1s:29/1.7 1c:2/-0.7 2s:28/1.8 2c:11/1.5
+    latin Leaves of Grass                          1s:53/2.1 1c:8/0.8 2s:55/2.5 2c:25/1.7
+    runes The Kybalion                             1s:41/3.5 1c:23/1.8 2s:21/1.3 2c:13/1.1
+    latin The Kybalion                             1s:26/1.5 1c:21/2.5 2s:27/2.4 2c:20/2.4
+    runes The Consolation of Philosophy            1s:7/1.4 1c:25/1.2 2s:8/0.6 2c:8/0.7
+    latin The Consolation of Philosophy            1s:20/2.3 1c:10/1.4 2s:31/2.1 2c:14/2.1
+    runes Faust: a Tragedy [part 1], Translated fr 1s:35/2.2 1c:2/0.7 2s:16/1.3 2c:3/0.2
+    latin Faust: a Tragedy [part 1], Translated fr 1s:10/1.0 1c:14/2.4 2s:14/1.7 2c:10/1.3
+    runes The Republic                             1s:123/2.2 1c:54/2.4 2s:81/2.9 2c:44/2.5
+    latin The Republic                             1s:113/2.0 1c:47/2.7 2s:106/3.0 2c:76/2.6
+    runes The Imitation of Christ                  1s:38/1.9 1c:6/0.8 2s:26/1.9 2c:14/2.3
+    latin The Imitation of Christ                  1s:55/1.9 1c:17/3.3 2s:35/2.1 2c:17/2.6
+    runes Essays by Ralph Waldo Emerson            1s:45/2.3 1c:28/2.2 2s:27/2.4 2c:18/2.1
+    latin Essays by Ralph Waldo Emerson            1s:42/2.1 1c:39/3.1 2s:29/2.6 2c:33/2.6
+    runes Songs of Innocence and of Experience     1s:2/-0.3 1c:0/- 2s:1/1.5 2c:0/-
+    latin Songs of Innocence and of Experience     1s:1/-1.6 1c:4/1.4 2s:2/0.5 2c:3/0.2
+    runes Fables of Infidelity and Facts of Faith  1s:85/3.1 1c:34/2.1 2s:51/2.0 2c:33/1.1
+    latin Fables of Infidelity and Facts of Faith  1s:116/2.7 1c:47/2.0 2s:98/1.9 2c:68/2.3
+    runes Thus Spake Zarathustra: A Book for All a 1s:86/2.2 1c:14/1.9 2s:39/1.5 2c:19/2.6
+    latin Thus Spake Zarathustra: A Book for All a 1s:120/2.2 1c:16/2.3 2s:59/2.7 2c:28/2.4
+    runes Dhammapada, a Collection of Verses; Bein 1s:28/1.4 1c:2/-0.3 2s:7/2.1 2c:3/2.7
+    latin Dhammapada, a Collection of Verses; Bein 1s:14/2.1 1c:3/0.5 2s:7/1.1 2c:3/0.7
+    runes Walden, and On The Duty Of Civil Disobed 1s:14/1.4 1c:12/1.8 2s:26/2.7 2c:15/0.4
+    latin Walden, and On The Duty Of Civil Disobed 1s:54/2.5 1c:9/1.0 2s:41/2.5 2c:28/1.3
+    runes The Tao Teh King, or the Tao and its Cha 1s:7/0.7 1c:0/- 2s:3/0.4 2c:1/0.7
+    latin The Tao Teh King, or the Tao and its Cha 1s:3/1.5 1c:0/- 2s:7/1.4 2c:3/1.0
+    runes The Song Celestial; Or, Bhagavad-Gîtâ (f 1s:9/1.5 1c:1/-2.1 2s:4/1.3 2c:1/-1.4
+    latin The Song Celestial; Or, Bhagavad-Gîtâ (f 1s:7/2.4 1c:0/- 2s:9/0.8 2c:2/0.3
+    runes Siddhartha                               1s:23/1.7 1c:3/0.5 2s:14/1.5 2c:8/2.0
+    latin Siddhartha                               1s:29/3.1 1c:10/1.4 2s:12/0.8 2c:9/1.2
+    runes Paradise Lost                            1s:7/1.4 1c:3/1.1 2s:10/0.8 2c:12/2.7
+    latin Paradise Lost                            1s:14/2.9 1c:12/1.5 2s:19/2.7 2c:20/2.7
+    runes Meditations                              1s:27/1.7 1c:14/1.8 2s:19/1.5 2c:20/2.3
+    latin Meditations                              1s:27/2.8 1c:10/1.6 2s:36/2.8 2c:20/1.0
+    runes Nature                                   1s:1/-1.2 1c:1/-0.8 2s:3/-0.1 2c:2/1.3
+    latin Nature                                   1s:6/1.3 1c:2/2.1 2s:7/1.7 2c:3/1.2
+    runes Essays — First Series                    1s:20/2.2 1c:4/1.7 2s:14/1.9 2c:12/3.5
+    latin Essays — First Series                    1s:20/1.8 1c:12/1.9 2s:30/1.9 2c:14/0.8
+    runes The Upanishads                           1s:41/2.5 1c:0/- 2s:10/1.3 2c:1/0.9
+    latin The Upanishads                           1s:17/1.8 1c:1/-0.9 2s:16/1.3 2c:7/1.7
+    runes The Gospel of Buddha, Compiled from Anci 1s:124/3.0 1c:15/0.9 2s:54/1.4 2c:20/2.8
+    latin The Gospel of Buddha, Compiled from Anci 1s:131/3.8 1c:82/2.7 2s:53/2.5 2c:35/2.6
+    runes Ethics                                   1s:164/3.0 1c:76/2.2 2s:53/2.9 2c:34/2.2
+    latin Ethics                                   1s:239/2.5 1c:62/1.5 2s:81/3.5 2c:47/3.7
+    runes The Critique of Pure Reason              1s:441/3.2 1c:140/3.8 2s:145/3.1 2c:86/2.1
+    latin The Critique of Pure Reason              1s:378/2.7 1c:209/2.6 2s:214/3.1 2c:151/2.6
+    runes The Enchiridion                          1s:13/1.6 1c:0/- 2s:8/1.0 2c:0/-
+    latin The Enchiridion                          1s:26/1.7 1c:5/1.3 2s:13/2.0 2c:2/-0.6
+    runes Dialogues Concerning Natural Religion    1s:33/1.0 1c:9/1.8 2s:15/1.4 2c:6/0.2
+    latin Dialogues Concerning Natural Religion    1s:28/1.3 1c:8/1.6 2s:14/0.8 2c:9/0.9
+    runes The Mabinogion                           1s:198/2.5 1c:23/2.5 2s:49/2.1 2c:30/2.6
+    latin The Mabinogion                           1s:129/2.2 1c:39/2.3 2s:83/2.3 2c:54/2.4
+    runes The Ocean of Theosophy                   1s:37/2.6 1c:0/- 2s:20/2.0 2c:12/1.2
+    latin The Ocean of Theosophy                   1s:46/2.4 1c:21/1.5 2s:28/4.0 2c:16/2.1
+    runes Poems of William Blake                   1s:2/1.1 1c:0/- 2s:3/2.1 2c:1/-0.6
+    latin Poems of William Blake                   1s:30/2.1 1c:1/-3.0 2s:4/0.1 2c:1/1.9
+    runes The Prophet                              1s:4/1.4 1c:2/2.4 2s:3/-0.1 2c:1/-0.7
+    latin The Prophet                              1s:11/1.0 1c:1/-0.2 2s:8/0.9 2c:1/0.9
+    runes Discourse on the Method of Rightly Condu 1s:3/1.3 1c:3/-0.4 2s:11/1.3 2c:5/1.4
+    latin Discourse on the Method of Rightly Condu 1s:9/0.6 1c:3/-1.2 2s:12/2.6 2c:7/1.6
+    runes Journal 02, 1850-September 15, 1851      1s:18/1.5 1c:19/1.8 2s:28/2.0 2c:16/1.6
+    latin Journal 02, 1850-September 15, 1851      1s:58/2.7 1c:22/1.9 2s:54/1.9 2c:38/1.7
+    runes Isis unveiled, Volume 1 (of 2), Science  1s:126/3.3 1c:50/1.5 2s:105/3.0 2c:62/2.0
+    latin Isis unveiled, Volume 1 (of 2), Science  1s:114/2.6 1c:78/2.5 2s:130/3.5 2c:100/3.4
+    runes Liber AL vel Legis                       1s:2/0.7 1c:0/- 2s:2/-0.2 2c:0/-
+    latin Liber AL vel Legis                       1s:4/0.9 1c:0/- 2s:2/-0.0 2c:2/1.6
+    runes Guerre et Paix (réf.)                    1s:436/3.2 1c:99/2.4 2s:166/2.9 2c:77/2.8
+  total : 15999 alignements candidats imposés par le crib ; seuil de Bonferroni (5 %) z > 4.52
+    z = 4.60  IoC regroupé 1.011  latin The King James Version of the Bible M2 section o = 2022383
+    z = 3.96  IoC regroupé 1.010  latin The Ocean of Theosophy M2 section o = 93581
+    z = 3.82  IoC regroupé 1.009  runes The Critique of Pure Reason M1 continue o = 735047
+    z = 3.77  IoC regroupé 1.007  latin The Gospel of Buddha, Compiled from An M1 section o = 311062
+    z = 3.68  IoC regroupé 1.009  latin Ethics M2 continue o = 264050
+    z = 3.59  IoC regroupé 1.008  latin The King James Version of the Bible M2 continue o = 817763
+    z = 3.54  IoC regroupé 1.008  runes The King James Version of the Bible M1 section o = 482100
+    z = 3.52  IoC regroupé 1.009  runes Essays — First Series M2 continue o = 229745
+  vérification des 3 meilleurs (nul à 3 000 décalages ; IoC regroupé par moitié du chiffré) :
+    latin The King James Version of the  M2 section o = 2022383 : z = 4.56 (p brut = 0.0003, ×15999 essais = 1.00) ; moitiés : IoC 1.011 et 1.007 (vrai alignement ≈ 1,7)
+    latin The Ocean of Theosophy M2 section o = 93581 : z = 4.20 (p brut = 0.0003, ×15999 essais = 1.00) ; moitiés : IoC 1.010 et 1.006 (vrai alignement ≈ 1,7)
+    runes The Critique of Pure Reason M1 continue o = 735047 : z = 4.01 (p brut = 0.0007, ×15999 essais = 1.00) ; moitiés : IoC 1.009 et 1.010 (vrai alignement ≈ 1,7)
+  [204 s]
+
+== Résumé
+  B A: c=p+k: p = 0.252 (puissance du test 0.27)
+  B A: c=p-k: p = 0.940 (puissance du test 0.15)
+  B A: c=k-p: p = 0.424 (puissance du test 0.17)
+  B C: u=p+k: p = 0.656 (puissance du test 0.37)
+  B C: u=p-k: p = 0.351 (puissance du test 0.18)
+  B C: u=k-p: p = 0.166 (puissance du test 0.35)
+  C : 15999 candidats ; meilleur (np.float64(4.602197212788355), 'latin', 'The King James Version of the Bible', 'M2', 'section', 2022383, np.float64(1.0105559999715152)) ; seuil z > 4.52
+[204 s]

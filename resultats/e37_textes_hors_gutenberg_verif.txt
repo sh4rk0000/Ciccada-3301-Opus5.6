@@ -1,0 +1,76 @@
+Vérification sceptique d'E37 (textes hors Gutenberg) — relance partielle, script de vérification hors dépôt
+(scratchpad), sortie brute ci-dessous. Aucun fichier d'E37 modifié, aucun commit.
+
+VERDICT
+- Chiffres reproduits à l'identique : 89 textes, 5 962 232 runes ; témoins positifs (z = 9,16 / 8,96 / 10,15 / 10,49,
+  décalages exacts, IoC suivants 1,771 / 1,719 / 1,685 / 1,646) ; p15-22, p23-26, p54-55 identiques (z max 7,49 ;
+  7,49 ; 7,09), tous les candidats vérifiables retombent à IoC 0,86-1,08. fast_scan == grouped_scan, aussi sur une
+  vraie fenêtre LP.
+- Aucun signal annoncé ; aucun à réfuter. Négatif confirmé, MAIS sa portée est plus étroite que ce qu'annonce E37.
+- Le témoin positif est « trop facile » sur un point : la clé qui chiffre est EXACTEMENT le tableau de runes balayé
+  (même édition, même translittération gloutonne, zéro erreur). Témoins durcis (Agrippa, 8 décalages) :
+    * bruit d'insertion/suppression de 0,2 % (1 runes sur 500) : détection 4/8 (M1) et 3/8 (M2) ; 1 % : 0-2/8.
+    * clé translittérée sans les digrammes EA/IO/IA/EO/OE/AE (ou TH seulement), balayage standard : 0-1/8.
+  → La phrase d'E37 « un vrai alignement y perdrait un peu de puissance, sans la perdre totalement » est FAUSSE :
+    sur les textes OCR (Kalevala Kirby, 777, Thoth, Zen Flesh) et les pages sacred-texts (en-têtes, notes, autre
+    édition que celle de Cicada), la méthode est quasi aveugle. Le négatif n'exclut que : « cette transcription
+    précise, à l'orthographe gloutonne de lp/translit.py, sans un seul écart sur ~400 runes ».
+- Défauts mineurs : Liber Samekh (lib800) et Ararita (lib813) partagent ~60 % de contenu (même hit o=11110), un
+  doublon exact de plus parmi les clés ; « bruit attendu ≈ 58 » estimé sur 4 balayages seulement (imprécis, mais
+  sans conséquence vu 0 confirmation) ; p54-55 ne fait que 308 runes (fenêtre < 400, témoin non fait à cette
+  taille) ; Liber Chanokh nan compté « non reproduit » (déjà signalé par l'auteur).
+
+SORTIE BRUTE
+textes 89, runes 5962232
+fast_scan == grouped_scan sur fenêtre LP réelle : OK
+
+== Reproduction des témoins positifs
+  Crowley, Book of lies, The (li M1 : o=23456 (att. 23456) z=9.16 IoC suiv=1.771
+  Crowley, Book of lies, The (li M2 : o=23456 (att. 23456) z=8.96 IoC suiv=1.719
+  Gibson, Agrippa (a book of the M1 : o=3301 (att. 3301) z=10.15 IoC suiv=1.685
+  Gibson, Agrippa (a book of the M2 : o=3301 (att. 3301) z=10.49 IoC suiv=1.646
+
+== Témoins plus durs (clé chiffrante ≠ clé balayée) : Agrippa, 8 décalages par condition
+  indel 0.000 M1: z médian 10.1 (min 8.1), détectés (z>6, bon o) 8/8
+  indel 0.000 M2: z médian 10.5 (min 6.8), détectés (z>6, bon o) 8/8
+  indel 0.002 M1: z médian 6.3 (min 4.1), détectés (z>6, bon o) 4/8
+  indel 0.002 M2: z médian 4.8 (min 4.0), détectés (z>6, bon o) 3/8
+  indel 0.005 M1: z médian 6.1 (min 4.0), détectés (z>6, bon o) 4/8
+  indel 0.005 M2: z médian 4.6 (min 4.1), détectés (z>6, bon o) 2/8
+  indel 0.010 M1: z médian 4.4 (min 4.2), détectés (z>6, bon o) 0/8
+  indel 0.010 M2: z médian 4.9 (min 4.2), détectés (z>6, bon o) 2/8
+  indel 0.020 M1: z médian 4.5 (min 4.3), détectés (z>6, bon o) 1/8
+  indel 0.020 M2: z médian 4.1 (min 3.8), détectés (z>6, bon o) 0/8
+  translit clé « sans EA/IO/IA/EO/OE/AE », balayage standard, M1: z médian 4.3 (max 6.9), z>6 : 1/8
+  translit clé « sans EA/IO/IA/EO/OE/AE », balayage standard, M2: z médian 4.2 (max 5.3), z>6 : 0/8
+  translit clé « seulement TH », balayage standard, M1: z médian 4.4 (max 4.7), z>6 : 0/8
+  translit clé « seulement TH », balayage standard, M2: z médian 4.3 (max 4.6), z>6 : 0/8
+[43 s]
+
+== Reproduction LP (p15-22, p23-26, p54-55)
+  p15-22 M1: z max 6.37 (Crowley, Liber Samekh (lib800), o=11110), 5 à z>6 : Crowley, Liber Samek@11110 z=6.4, Crowley, Ararita (li@11110 z=6.4, Kalevala, Kirby vol.@117578 z=6.4, Soyen Shaku, Zen for@45830 z=6.4
+     vérif Crowley, Liber Samekh (lib800) o=11110: IoC suiv = 0.856
+     vérif Crowley, Ararita (lib813) o=11110: IoC suiv = 0.856
+     vérif Kalevala, Kirby vol. 1 (OCR) o=117578: IoC suiv = 0.989
+     vérif Soyen Shaku, Zen for Americans o=45830: IoC suiv = 0.978
+     vérif Crowley, Liber Aleph o=98511: IoC suiv = 0.944
+  p15-22 M2: z max 7.49 (Kalevala, Kirby vol. 1 (OCR), o=315882), 4 à z>6 : Kalevala, Kirby vol.@315882 z=7.5, Crowley, Liber Aleph@48832 z=6.5, Crowley, The Qabalah@39356 z=6.1, Crowley, Magick in T@377535 z=6.1
+     vérif Kalevala, Kirby vol. 1 (OCR) o=315882: IoC suiv = 0.992
+     vérif Crowley, Liber Aleph o=48832: IoC suiv = 1.032
+     vérif Crowley, The Qabalah (lib58) o=39356: IoC suiv = 0.858
+     vérif Crowley, Magick in Theory and  o=377535: IoC suiv = 0.955
+  [202 s]
+  p23-26 M1: z max 6.01 (Crowley, Magick in Theory and Pract, o=274869), 3 à z>6 : Crowley, Magick in T@274869 z=6.0, Crowley, The Vision @40486 z=6.0, Crowley, On the Taro@15209 z=6.0
+     vérif Crowley, Magick in Theory and  o=274869: IoC suiv = 0.900
+     vérif Crowley, The Vision and the Vo o=40486: IoC suiv = 1.073
+     vérif Crowley, On the Tarot (lib78) o=15209: IoC suiv = 1.033
+  p23-26 M2: z max 7.49 (Crowley, The Qabalah (lib58), o=85144), 3 à z>6 : Crowley, The Qabalah@85144 z=7.5, Crowley, A Handbook @8902 z=6.1, Crowley, Magick in T@299341 z=6.0
+     vérif Crowley, The Qabalah (lib58) o=85144: IoC suiv = 1.083
+     vérif Crowley, A Handbook of Geomanc o=8902: IoC suiv = 0.982
+     vérif Crowley, Magick in Theory and  o=299341: IoC suiv = 1.070
+  [360 s]
+  p54-55 M1: z max 6.21 (Pistis Sophia (Mead), o=294374), 3 à z>6 : Pistis Sophia (Mead)@294374 z=6.2, Hakim Bey, T.A.Z.@146001 z=6.2, Crowley, Liber Arcan@11773 z=6.0
+  p54-55 M2: z max 7.09 (Crowley, Lost Continent, The (lib51, o=4918), 7 à z>6 : Crowley, Lost Contin@4918 z=7.1, Oracles chaldéens (W@25096 z=6.6, Crowley, Tao Teh Chi@39006 z=6.4, Kalevala, Kirby vol.@14593 z=6.4
+  [423 s]
+longueur p54-55 = 308 ; Liber Chanokh = 45715
+doublon : lib800 vs lib813, 60,9 % des 45 000 premières runes identiques position par position

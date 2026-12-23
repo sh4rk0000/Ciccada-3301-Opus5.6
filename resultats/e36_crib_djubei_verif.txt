@@ -1,0 +1,22 @@
+== 1. Faits du crib
+  p27-32 len=1433 runes[27:34] = ᚠᛞᛄᚢᛒᛖᛁ
+  p54-55 len=308 runes[301:308] = ᛉᛞᛄᚢᛒᛖᛁ
+  G1,G2,écarts 6555 12950 274 6395 total 12956
+  occurrences du 6-gramme (flux global, sans séparateurs) : [6555, 12950]
+  6-grammes répétés dans tout le flux : 1 (attendu au hasard ≈ 0.14)
+
+== 2. Queue du nul pour le meilleur candidat (latin KJV, M2, section)
+  IoC candidat 1.0106 ; nul (60 000 décalages) moy 1.0010 sd 0.0021 ; z = 4.57
+  p empirique = 3.33e-05 ; × 15 999 candidats = 0.53 ; asymétrie du nul = 0.18
+  fraction du nul au-delà de z=4.52 : 3.33e-05 (gaussienne : 3.1e-06)
+  max de 15 999 tirages du nul : médiane 4.49, P(max ≥ 4.60) = 0.20
+
+== 3. Témoin positif durci : la clé vient d'une autre édition / translittération du même livre
+  perturbation 1/∞ M1 section : 1274 cand., best z = 268.0, o retrouvé = 70663, o vrai ≈ 70663 → RETROUVÉ
+  perturbation 1/∞ M2 continue: 329 cand., best z = 267.0, o retrouvé = 59497, o vrai ≈ 59497 → RETROUVÉ
+  perturbation 1/20000 M1 section : 1274 cand., best z = 231.3, o retrouvé = 783758, o vrai ≈ 783758 → RETROUVÉ
+  perturbation 1/20000 M2 continue: 329 cand., best z = 318.6, o retrouvé = 2967977, o vrai ≈ 2967977 → RETROUVÉ
+  perturbation 1/2000 M1 section : 1274 cand., best z = 85.0, o retrouvé = 428210, o vrai ≈ 428210 → RETROUVÉ
+  perturbation 1/2000 M2 continue: 329 cand., best z = 3.0, o retrouvé = 2259269, o vrai ≈ 1094129 → MANQUÉ
+  perturbation 1/300 M1 section : 1274 cand., best z = 3.3, o retrouvé = 392690, o vrai ≈ 1094613 → MANQUÉ
+  perturbation 1/300 M2 continue: 329 cand., best z = 3.0, o retrouvé = 1605074, o vrai ≈ 2725338 → MANQUÉ

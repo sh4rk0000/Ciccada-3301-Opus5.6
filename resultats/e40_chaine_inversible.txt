@@ -1,0 +1,153 @@
+E40 — Chiffres en chaîne inversibles et conformes à l'empreinte du Liber Primus
+12956 runes, 9 sections ; taux de doublets du LP = 0.664 % (1/151)
+
+====================================================================================================
+PARTIE A — Théorie : ce que l'inversibilité impose
+====================================================================================================
+Lemme 1. Soit un chiffre séquentiel de même longueur sur Z/29 : c_i = F(e_i, p_i), où l'état e_i est connu
+  du destinataire une fois c_{<i} déchiffré (clé, chiffré passé, clair passé). Il est déchiffrable sans ambiguïté
+  ssi p ↦ F(e, p) est injective pour tout état atteignable, donc une BIJECTION de Z/29 (29 lettres → 29 runes).
+  Preuve : si F(e,p) = F(e,p') avec p ≠ p', les deux clairs ...p... et ...p'... donnent le même chiffré. ∎
+Corollaire (= Proposition 2 d'E5). Pour tout état, exactement une lettre L(e) = F(e,·)^{-1}(c_{i-1}) donne un
+  doublet ; P(doublet) = E[q_{L(e)}]. Le doublet RÉVÈLE la lettre L(e) ; il ne peut être « indépendant du clair »
+  que si L(e) suit une loi π telle que Σ π_L q_L ≈ 1/151, c.-à-d. concentrée sur des lettres rares (E5 : ᚫ 0,74).
+Lemme 2. Si l'on exige un doublet indépendant du clair (P(doublet | clair) constant) ET l'inversibilité, alors
+  à l'événement « doublet » le chiffre ne peut pas transmettre de lettre (toutes les lettres y donneraient la
+  même rune) : la rune doublée est une NULLE (ou un échappement) dictée par la clé. Hors de cet événement,
+  les pas « lettre » doivent éviter Δc = 0, donc injecter l'alphabet du clair dans les 28 valeurs Δc ∈ 1..28 :
+  le clair a AU PLUS 28 lettres distinctes. Conséquence : le chiffré est plus long que le clair (≈ +0,66 %).
+  Preuve : pas lettre injectif sur A dans {1..28} ⇒ |A| ≤ 28 ; à l'événement, si une lettre était transmise,
+  il faudrait que F(e,·) soit constante = c_{i-1} sur A, non injective sauf |A| = 1. ∎
+Remarque 1. Le modèle « compatible » d'E3 (s = 1 + ((p+k) mod 28), s = 0 sur événement) viole les deux points :
+  il consomme une lettre à l'événement (perdue) et confond ᚠ (0) et ᛠ (28). Il n'est pas inversible (Partie C).
+Remarque 2. Le clair résolu de Cicada (2 979 runes) ne contient AUCUN ᛟ (OE) ni ᛇ (EO) : un alphabet de clair à
+  28 lettres (ou 27) est donc naturel pour Cicada ; le Lemme 2 ne demande rien d'exotique.
+
+====================================================================================================
+PARTIE B — Familles « sandwich » Δc = σ(τ(p) + k) avec clé de loi π quelconque (déconvolution positive)
+====================================================================================================
+Avec σ fixe, Δc = 0 ⇔ τ(p) + k = σ^{-1}(0) ; la loi de x = τ(p) + k est q_τ ⊛ π. On cherche π ≥ 0 tel que
+P(x = x0) = r et x uniforme ailleurs. λ = excès de χ² attendu sur 12 947 paires (29 cases). Le LP a χ²Δc = 41,2
+sur 27 ddl : λ ≲ 36 au plus (marge à 3σ). Les clés-livres, clés non uniformes, etc. sont toutes des cas de π.
+
+Témoin positif (cible = q ⊛ π0, π0 de Dirichlet(0,3) ; P(x0) = 0.0306) : λ retrouvé = 7.24e-27 (≈ 0 attendu) → le solveur trouve une loi de clé quand elle existe.
+Témoin r = 1/29 (Vigenère) : λ = 3.19e-25 (π uniforme, exact).
+
+ taux visé r   λ min (τ = id, Guerre et Paix)   λ min (τ = id, clair LP)   λ min sur 300 τ aléatoires   λ min τ optimisé
+      0.0345                              0.0                        0.0                          0.0                0.0
+      0.0250                              2.8                        2.5                          0.0                0.0
+      0.0167                             28.8                       22.2                          2.0                0.0
+      0.0100                             91.6                       69.8                         11.4                0.2
+      0.0066                            148.0                      116.7                         64.2                3.4
+      0.0033                            248.8                      196.4                        100.7               18.3
+
+Construction adverse retenue (r = 1/151) : λ = 0.6 ; support de la loi de clé π (poids > 1 %) :
+  k=24:0.169, k=0:0.138, k=4:0.119, k=5:0.111, k=19:0.087, k=9:0.080, k=16:0.039, k=23:0.038, k=3:0.036, k=2:0.033, k=15:0.028, k=25:0.027, k=6:0.023, k=21:0.021, k=22:0.017, k=27:0.011, k=12:0.010  (17 valeurs, entropie 3.70 bits au lieu de 4.86)
+  lettre « doublée » L(k) pour ces clés : ᚫ AE (q=0.01 %), ᛄ J (q=0.10 %), ᛇ EO (q=0.07 %), ᛠ EA (q=0.56 %), ᛉ X (q=0.17 %), ᛟ OE (q=0.02 %), ᚷ G (q=1.10 %), ᛝ NG (q=1.05 %), ᛗ M (q=2.59 %), ᛒ B (q=1.45 %), ᚣ Y (q=1.94 %), ᚠ F (q=2.30 %), ᛡ IO (q=0.43 %), ᚦ TH (q=3.10 %), ᚹ W (q=2.59 %), ᚢ U (q=3.77 %), ᛈ P (q=1.89 %)
+  P(doublet) = Σ π_k q_L(k) = 0.00682
+
+→ Chaîne additive « naturelle » (τ = identité) : λ ≥ 148 ≫ 36 : EXCLUE quelle que soit la loi de la clé
+  (clé uniforme, clé-livre, clé biaisée…) ; avec τ aléatoire : λ ≥ 64, exclue aussi.
+  MAIS une substitution τ choisie EXPRÈS et une clé restreinte à quelques valeurs atteignent λ = 1 :
+  indiscernable par Δc. Cette construction est bijective par pas (Lemme 1) : c'est un cas de K2 (le doublet
+  révèle une lettre rare), et la clé n'a que 17 valeurs utiles — elle est simulée en Partie C (K9).
+
+====================================================================================================
+PARTIE C — Simulations sur de l'anglais : inversibilité et empreinte complète (6 tirages par construction)
+====================================================================================================
+construction                                                 inj. aller-ret. doublets %  p(χ²Δc)   p(ind)    IoC  p(gap)  p(hom)  L mot
+LIBER PRIMUS                                                                      0.664  3.9e-02  3.1e-01  1.000   0.673   0.621   4.50
+V0 Vigenère additif mod 29 (témoin)                         1.000     1.0000  3.445±0.09 7.4e-01  4.6e-01  1.000   0.513   0.485   4.22
+K1 chaîne Δc = σ(p + k) mod 29, k uniforme                  1.000     1.0000  3.341±0.18 5.3e-01  3.8e-01  1.001   0.340   0.120   4.12
+K2 bijection par pas, L(état) concentrée sur lettres rares  1.000     1.0000  0.726±0.09 3.8e-01  6.1e-01  0.999   0.545   0.476   4.15
+K3 chaîne E3-4a : s=1+((p+k) mod 28), s=0 sur événement     0.000     0.9653  0.653±0.06 5.0e-02  5.4e-01  1.000   0.665   0.511   4.15
+K3b clair 28 lettres, lettre sacrifiée à l'événement (à perte)  0.990     0.9928  0.703±0.07 2.9e-01  5.9e-01  1.000   0.684   0.399   4.14
+K4 clair 28 lettres, Δc=1+τ(σp+k mod 28), nulle s=0 (1/151)  1.000     1.0000  0.686±0.06 5.1e-01  3.7e-01  1.000   0.788   0.365   4.11
+K5 = K4 + nulles invisibles (0,094/rune, E6)                1.000     1.0000  0.681±0.07 6.2e-01  4.6e-01  1.000   0.722   0.216   4.58
+K6 doublet = lettre ᛠ (échappement), autres lettres mod 28  1.000     1.0000  0.510±0.06 4.4e-01  4.6e-01  1.000   0.705   0.266   4.15
+K7 Vigenère, saut de clé sur collision (E3-1a)              0.036     0.9310  0.139±0.03 6.3e-01  6.0e-01  0.999   0.564   0.292   4.14
+K8 ré-émission : doublet = échappement, on rechiffre        1.000     1.0000  3.399±0.12 4.6e-01  5.1e-01  1.000   0.247   0.617   4.19
+K9 chaîne Δc = σ(τp + k), τ et loi de clé adverses (Part. B)  1.000     1.0000  0.660±0.05 1.6e-01  5.1e-01  1.000   0.765   0.664   4.05
+
+(inj. = part des 3 000 états tirés où le pas est injectif ; aller-ret. = part des lettres retrouvées exactement
+ par le destinataire qui connaît toute la clé ; L mot = longueur moyenne des mots chiffrés ; clair Guerre et
+ Paix : ≈ 4,1 ; critères de verdict : ceux d'E3)
+
+construction                                               inversible  verdict empreinte
+V0 Vigenère additif mod 29 (témoin)                               OUI  EXCLU : (a) taux 3.44 %
+K1 chaîne Δc = σ(p + k) mod 29, k uniforme                        OUI  EXCLU : (a) taux 3.34 %
+K2 bijection par pas, L(état) concentrée sur lettres rares        OUI  compatible
+K3 chaîne E3-4a : s=1+((p+k) mod 28), s=0 sur événement           NON  compatible
+K3b clair 28 lettres, lettre sacrifiée à l'événement (à perte)        NON  compatible
+K4 clair 28 lettres, Δc=1+τ(σp+k mod 28), nulle s=0 (1/151)        OUI  compatible
+K5 = K4 + nulles invisibles (0,094/rune, E6)                      OUI  compatible
+K6 doublet = lettre ᛠ (échappement), autres lettres mod 28        OUI  compatible
+K7 Vigenère, saut de clé sur collision (E3-1a)                    NON  EXCLU : (a) taux 0.14 %
+K8 ré-émission : doublet = échappement, on rechiffre              OUI  EXCLU : (a) taux 3.40 %
+K9 chaîne Δc = σ(τp + k), τ et loi de clé adverses (Part. B)        OUI  compatible
+
+K3b lisible au contexte ? Une lettre inconnue (position connue) dans un mot : complétée correctement par le mot
+le plus fréquent dans 86.3 % des cas (complétion unique : 38.6 %), sans même utiliser la phrase.
+Avec 1 trou pour 151 runes, le texte reste lisible : K3b est « inversible au contexte près ».
+
+====================================================================================================
+PARTIE D — Signature des NULLES : une rune nulle allonge forcément un mot ; le doublet doit donc éviter
+            les mots courts (un mot chiffré de 2 runes contenant une nulle vient d'un mot clair d'1 lettre)
+====================================================================================================
+Taux de doublets (%) selon la longueur du mot chiffré (2e rune de la paire) ; colonne 9 : ≥ 9 ;
+L/rune = longueur moyenne du mot qui contient une rune (moyenne pondérée par les runes)
+                                                  1      2      3      4      5      6      7      8      9  L/rune
+LIBER PRIMUS                                   0.00   0.45   0.74   0.83   0.76   0.59   0.46   0.88   0.53    5.72
+   (doublets observés)                            0      4     16     17     12      9      7     11     10
+K4 sur Guerre et Paix                          0.00   0.08   0.41   0.66   0.69   0.64   0.74   0.73   1.16    5.29
+K5 sur Guerre et Paix                          0.00   0.06   0.47   0.72   0.70   0.76   0.76   0.62   0.91    6.05
+K2 sur Guerre et Paix                          0.80   0.47   0.62   0.63   0.58   0.68   0.76   0.74   0.70    5.29
+K3b sur Guerre et Paix                         0.69   0.66   0.66   0.62   0.68   0.61   0.56   0.65   0.65    5.30
+K4 sur clair LP résolu                         0.00   0.10   0.37   0.64   1.03   0.43   0.82   1.10   1.05    5.62
+K5 sur clair LP résolu                         0.00   0.05   0.50   0.65   0.86   0.76   0.64   0.77   0.82    6.19
+K2 sur clair LP résolu                         0.44   0.50   0.78   0.70   0.67   0.63   0.66   0.90   1.15    5.56
+K3b sur clair LP résolu                        0.79   0.66   0.67   0.64   0.76   0.63   0.58   0.63   0.71    5.57
+K4 sur Emerson (registre soutenu)              0.00   0.05   0.57   0.86   0.77   0.65   0.76   0.77   1.02    5.54
+K5 sur Emerson (registre soutenu)              0.00   0.04   0.53   0.59   0.77   0.70   0.78   0.74   0.83    6.15
+K2 sur Emerson (registre soutenu)              0.27   0.55   0.61   0.70   0.78   0.74   0.88   0.81   0.99    5.51
+K3b sur Emerson (registre soutenu)             0.65   0.62   0.63   0.65   0.75   0.68   0.66   0.62   0.71    5.50
+
+Test S = LLR(profil des nulles K4 ; constant). Calibration : S sur 200 placements aléatoires des 86 doublets
+(témoin négatif) et sur 40 faux chiffrés K4 / K2 (témoins) ; mêmes cases de longueur que le LP.
+profil K4 estimé sur             S(LP)   nul : moy ± σ  P_nul(S≥obs)    K4 : moy ± σ  P_K4(S≤obs)    K2 : moy ± σ
+Guerre et Paix                   -8.95  -14.67 ± 7.07         0.179   +9.71 ± 4.36        0.024   -8.49 ± 8.88
+clair LP résolu                  -9.31  -16.33 ± 8.35         0.214  +12.34 ± 6.92        0.024   -9.48 ± 9.91
+Emerson (registre soutenu)       -6.66  -15.16 ± 8.27         0.144   +7.18 ± 3.15        0.024   -9.67 ± 10.50
+
+Détecteur E2 (doublet = une lettre fixe ?) — meilleure lettre et son LLR de forme (> 0 : lettre trahie) :
+  K6 doublet = lettre ᛠ (échappement), autres lettres mod 28   : 63 doublets, meilleure lettre ᛠ EA    LLR =   +39.4
+  K2 bijection par pas, L(état) concentrée sur lettres rares   : 73 doublets, meilleure lettre ᚾ N     LLR =   -10.7
+  K3b clair 28 lettres, lettre sacrifiée à l'événement (à pert : 90 doublets, meilleure lettre ᚾ N     LLR =   -17.3
+  K4 clair 28 lettres, Δc=1+τ(σp+k mod 28), nulle s=0 (1/151)  : 96 doublets, meilleure lettre ᚪ A     LLR =    +4.9
+  LIBER PRIMUS (E2)                                            : 86 doublets, meilleure lettre ᛚ L     LLR =   -17.6
+
+Contrôle croisé avec le détecteur E5 (mélange bijectif contre taux constant) : K4 donne Δ = +25.9 ± 2.1 (3 faux chiffrés) ; le LP donne +6,1 (E5) et le taux constant
++6,8 ± 2,0 (E5) : le LP ressemble au taux constant, pas aux nulles.
+
+====================================================================================================
+PARTIE E — Conséquence pour l'attaque par clé-livre : la nulle consomme-t-elle une lettre de clé ?
+====================================================================================================
+Si la nulle est dictée par la clé SANS consommer de lettre de clé (ex. : clé = livre en 28 valeurs, nulle tirée
+à part), l'alignement « lettre de clé n° o + i pour la rune n° i » utilisé par E17/E25 glisse d'un cran à chaque
+doublet. Correction : retirer d'abord les runes doublées, puis aligner (c'est la variante V4 d'E24, testée sur
+7 livres seulement ; le balayage Gutenberg E25 ne l'utilise pas).
+
+ ε nulles doublets/400  z E17 tel quel  écart décalage  z corrigé  écart décalage
+   0.0066            3             6.0         -146977        8.8               1
+   0.0199            7             5.3         -118049        8.9               1
+   0.0066            1             6.5               0        9.5               1
+   0.0199           11             5.8          -63472        8.4               1
+   0.0066            1             6.5          139582        7.9               1
+   0.0199            8             6.1          131970        7.9               1
+   0.0066            4             5.6         -230778       12.4               1
+   0.0199            4             6.1          -47082       12.4               1
+  témoin négatif (chiffré aléatoire, détecteur corrigé) : z max = 5.5
+  (écart décalage = décalage trouvé − vrai ; détecteur corrigé : écart 1 attendu, la 1re rune ne sert que de
+   référence pour Δc ; détecteur tel quel : décalages quelconques = bruit, au niveau du témoin négatif)
+
+Durée totale : 157 s

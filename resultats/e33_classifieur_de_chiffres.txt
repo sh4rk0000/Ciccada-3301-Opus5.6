@@ -1,0 +1,160 @@
+E33 — Identification de la famille de chiffre par apprentissage
+45 familles ; clair d'entraînement = 70 % de Guerre et Paix (1651356 runes) ; témoins = 30 % restants + clair résolu du LP (2979 runes)
+Entraînement : 4950 chiffrés, 55 variables (42 s)
+
+[TÉMOIN POSITIF 1] Validation croisée 5 plis (68 s) : extra-trees 0.587, kNN 0.427 (hasard 0.022)
+Super-familles (confusion mutuelle ≥ 15 %) : 33 groupes ; précision au niveau super-famille : 0.757
+  SF00 (2) précision famille moy. 0.70 : substitution, decalage_atbash
+  SF01 (1) précision famille moy. 0.60 : vigenere_P13-60
+  SF02 (1) précision famille moy. 0.43 : vigenere_P61-400
+  SF03 (4) précision famille moy. 0.31 : vigenere_P3-12, beaufort_P3-30, vigenere_sigma_P3-30, vigenere_multiplicatif
+  SF04 (1) précision famille moy. 0.65 : cle_courante_anglaise_sigma_tau
+  SF05 (2) précision famille moy. 0.59 : cle_courante_anglaise, cle_chiffres_decimaux
+  SF06 (1) précision famille moy. 0.95 : autocle_clair
+  SF07 (1) précision famille moy. 0.72 : autocle_clair_decale
+  SF08 (1) précision famille moy. 1.00 : autocle_chiffre
+  SF09 (1) précision famille moy. 0.32 : chaine_masque_evenement
+  SF10 (1) précision famille moy. 0.42 : chaine_cle_anglaise_evenement
+  SF11 (2) précision famille moy. 0.42 : chaine_vigenere_evenement, chaine_periodique
+  SF12 (1) précision famille moy. 0.78 : saut_sur_collision
+  SF13 (2) précision famille moy. 0.49 : chaine_masque_sans_doublet, saut_jusqu_a_disparition
+  SF14 (1) précision famille moy. 0.20 : cle_a_repetitions
+  SF15 (1) précision famille moy. 0.95 : auto_synchronisant_m1
+  SF16 (1) précision famille moy. 0.85 : auto_synchronisant_m2
+  SF17 (1) précision famille moy. 1.00 : cle_progressive
+  SF18 (1) précision famille moy. 0.15 : flux_totient_premiers
+  SF19 (1) précision famille moy. 0.65 : vigenere_interruptions
+  SF20 (2) précision famille moy. 0.70 : transposition_colonnes, transposition_substitution
+  SF21 (1) précision famille moy. 0.88 : transposition_vigenere
+  SF22 (1) précision famille moy. 0.99 : homophonique_29
+  SF23 (1) précision famille moy. 0.90 : nulls_substitution
+  SF24 (1) précision famille moy. 0.73 : nulls_vigenere
+  SF25 (1) précision famille moy. 0.61 : nulls_chaine_evenement
+  SF26 (1) précision famille moy. 0.98 : playfair_5x6
+  SF27 (1) précision famille moy. 0.81 : bifide_6x6
+  SF28 (2) précision famille moy. 0.67 : digraphique_aleatoire, hill_2x2
+  SF29 (1) précision famille moy. 0.94 : hill_3x3
+  SF30 (4) précision famille moy. 0.15 : vigenere_P401-2000, masque_jetable, gromark_fibonacci, chaocipher_29
+  SF31 (1) précision famille moy. 0.88 : rotor_progressif
+  SF32 (1) précision famille moy. 0.09 : bruit_uniforme
+
+Modèles finaux entraînés (144 s) ; ablation sans les 8 variables dépendant des doublets : coinc_lag1, freq_delta0, ioc_bigrammes, ioc_cond_m1, ioc_cond_delta, coinc_lag1_dans_mot, coinc_lag1_entre_mots, ioc_intra_mot
+
+[TÉMOIN POSITIF 2] chiffrés tenus à l'écart, clair = fin de Guerre et Paix (810 chiffrés, longueurs des 9 sections) :
+  extra-trees : famille 0.623, super-famille 0.788 ; kNN famille 0.425 ; ablation (sans doublets) famille 0.548 ; sans longueurs de mots famille 0.606, super-famille 0.772
+    L =   729 : famille 0.47, super-famille 0.66
+    L =  1145 : famille 0.69, super-famille 0.84
+    L =  1729 : famille 0.66, super-famille 0.86
+    L =  1903 : famille 0.62, super-famille 0.82
+    L =  1021 : famille 0.61, super-famille 0.76
+    L =  1433 : famille 0.69, super-famille 0.82
+    L =  1680 : famille 0.73, super-famille 0.89
+    L =  3008 : famille 0.71, super-famille 0.88
+    L =   308 : famille 0.43, super-famille 0.57
+    plantée chaine_masque_evenement          -> chaine_masque_evenement 6, vigenere_P401-2000 3, masque_jetable 2
+    plantée chaine_cle_anglaise_evenement    -> chaine_cle_anglaise_evenement 10, cle_a_repetitions 2, saut_sur_collision 2
+    plantée masque_jetable                   -> vigenere_P401-2000 7, chaocipher_29 3, bruit_uniforme 2
+    plantée bruit_uniforme                   -> vigenere_P401-2000 5, chaocipher_29 2, masque_jetable 2
+
+[TÉMOIN POSITIF 2] chiffrés tenus à l'écart, clair = clair résolu du LP (810 chiffrés, longueurs des 9 sections) :
+  extra-trees : famille 0.596, super-famille 0.760 ; kNN famille 0.420 ; ablation (sans doublets) famille 0.553 ; sans longueurs de mots famille 0.572, super-famille 0.751
+    L =   729 : famille 0.59, super-famille 0.72
+    L =  1145 : famille 0.58, super-famille 0.77
+    L =  1729 : famille 0.54, super-famille 0.79
+    L =  1903 : famille 0.71, super-famille 0.90
+    L =  1021 : famille 0.57, super-famille 0.76
+    L =  1433 : famille 0.62, super-famille 0.80
+    L =  1680 : famille 0.71, super-famille 0.82
+    L =  3008 : famille 0.71, super-famille 0.86
+    L =   308 : famille 0.33, super-famille 0.43
+    plantée chaine_masque_evenement          -> chaine_masque_evenement 11, saut_sur_collision 2, flux_totient_premiers 1
+    plantée chaine_cle_anglaise_evenement    -> chaine_cle_anglaise_evenement 11, flux_totient_premiers 2, cle_a_repetitions 1
+    plantée masque_jetable                   -> flux_totient_premiers 4, vigenere_P401-2000 4, masque_jetable 3
+    plantée bruit_uniforme                   -> chaocipher_29 5, vigenere_P401-2000 4, flux_totient_premiers 2
+
+=== LIBER PRIMUS (9 sections, chacune classée indépendamment) ===
+section   L     | extra-trees : 3 familles les plus probables              | super-famille | kNN (7 voisins) | dist. NN (centile témoins)
+p0-2       729 | nulls_chaine_evenement 0.41 ; chaine_masque_evenement 0.22 ; chaine_vigenere_evenement 0.13 | SF25 0.41 | nulls_chaine_evenement 0.57, saut_jusqu_a_disparition 0.29 | 3.87 (55 %)
+p3-7      1145 | nulls_chaine_evenement 0.56 ; chaine_vigenere_evenement 0.22 ; chaine_masque_evenement 0.08 | SF25 0.56 | nulls_chaine_evenement 0.71, saut_sur_collision 0.14 | 3.09 (37 %)
+p8-14     1729 | nulls_chaine_evenement 0.72 ; chaine_masque_evenement 0.20 ; saut_sur_collision 0.03 | SF25 0.72 | nulls_chaine_evenement 0.57, chaine_masque_sans_doublet 0.14 | 2.40 (13 %)
+p15-22    1903 | nulls_chaine_evenement 0.43 ; chaine_masque_evenement 0.32 ; chaine_vigenere_evenement 0.08 | SF25 0.43 | saut_jusqu_a_disparition 0.57, saut_sur_collision 0.14 | 2.58 (19 %)
+p23-26    1021 | nulls_chaine_evenement 0.61 ; chaine_masque_evenement 0.23 ; chaine_cle_anglaise_evenement 0.06 | SF25 0.61 | nulls_chaine_evenement 0.71, cle_courante_anglaise_sigma_tau 0.14 | 2.87 (30 %)
+p27-32    1433 | nulls_chaine_evenement 0.59 ; chaine_masque_evenement 0.23 ; chaine_cle_anglaise_evenement 0.08 | SF25 0.59 | nulls_chaine_evenement 0.43, saut_jusqu_a_disparition 0.14 | 2.65 (22 %)
+p33-39    1680 | nulls_chaine_evenement 0.57 ; chaine_masque_evenement 0.23 ; chaine_cle_anglaise_evenement 0.14 | SF25 0.57 | nulls_chaine_evenement 0.57, chaine_masque_evenement 0.14 | 2.71 (24 %)
+p40-53    3008 | nulls_chaine_evenement 0.71 ; chaine_masque_evenement 0.12 ; chaine_cle_anglaise_evenement 0.06 | SF25 0.71 | nulls_chaine_evenement 0.57, chaine_masque_evenement 0.14 | 2.36 (12 %)
+p54-55     308 | nulls_chaine_evenement 0.16 ; chaine_cle_anglaise_evenement 0.15 ; chaine_vigenere_evenement 0.13 | SF11 0.20 | saut_sur_collision 0.29, chaine_masque_sans_doublet 0.29 | 7.00 (88 %)
+
+Ablation (sans variables dépendant des doublets) — famille la plus probable par section :
+  p0-2     nulls_chaine_evenement 0.24 ; gromark_fibonacci 0.09 ; cle_a_repetitions 0.06
+  p3-7     nulls_chaine_evenement 0.49 ; chaocipher_29 0.06 ; saut_jusqu_a_disparition 0.06
+  p8-14    nulls_chaine_evenement 0.67 ; gromark_fibonacci 0.05 ; chaocipher_29 0.04
+  p15-22   nulls_chaine_evenement 0.20 ; chaine_masque_sans_doublet 0.07 ; masque_jetable 0.07
+  p23-26   nulls_chaine_evenement 0.55 ; saut_jusqu_a_disparition 0.07 ; gromark_fibonacci 0.06
+  p27-32   nulls_chaine_evenement 0.36 ; gromark_fibonacci 0.08 ; flux_totient_premiers 0.06
+  p33-39   nulls_chaine_evenement 0.31 ; cle_a_repetitions 0.08 ; chaocipher_29 0.07
+  p40-53   nulls_chaine_evenement 0.51 ; chaine_masque_sans_doublet 0.06 ; bruit_uniforme 0.05
+  p54-55   saut_jusqu_a_disparition 0.12 ; flux_totient_premiers 0.08 ; chaine_periodique 0.08
+
+Agrégat sur les 9 sections (somme des log-probabilités extra-trees, lissage 1e-3) :
+  nulls_chaine_evenement                -6.44   (sections où elle est 1re : 9)
+  chaine_masque_evenement              -15.55   (sections où elle est 1re : 0)
+  chaine_cle_anglaise_evenement        -24.18   (sections où elle est 1re : 0)
+  chaine_vigenere_evenement            -25.90   (sections où elle est 1re : 0)
+  saut_sur_collision                   -32.16   (sections où elle est 1re : 0)
+  cle_a_repetitions                    -48.67   (sections où elle est 1re : 0)
+  saut_jusqu_a_disparition             -49.83   (sections où elle est 1re : 0)
+  chaine_periodique                    -50.39   (sections où elle est 1re : 0)
+Agrégat, ablation sans doublets :
+  nulls_chaine_evenement               -10.14   (sections où elle est 1re : 8)
+  gromark_fibonacci                    -26.22   (sections où elle est 1re : 0)
+  saut_jusqu_a_disparition             -26.67   (sections où elle est 1re : 1)
+  chaocipher_29                        -26.73   (sections où elle est 1re : 0)
+  flux_totient_premiers                -27.52   (sections où elle est 1re : 0)
+  chaine_masque_sans_doublet           -28.28   (sections où elle est 1re : 0)
+  masque_jetable                       -29.46   (sections où elle est 1re : 0)
+  cle_a_repetitions                    -29.74   (sections où elle est 1re : 0)
+
+[TÉMOIN NÉGATIF] bruit uniforme avec la structure en mots du LP — classe prédite (super-famille) :
+  p0-2: bruit_uniforme (SF32) ; p3-7: nulls_chaine_evenement (SF25) ; p8-14: nulls_chaine_evenement (SF25) ; p15-22: cle_a_repetitions (SF14) ; p23-26: nulls_chaine_evenement (SF25) ; p27-32: nulls_chaine_evenement (SF25) ; p33-39: nulls_chaine_evenement (SF25) ; p40-53: nulls_chaine_evenement (SF25) ; p54-55: cle_courante_anglaise_sigma_tau (SF04)
+  -> si le bruit pur est classé « nulls_* », c'est la STRUCTURE EN MOTS du LP qui décide, pas le chiffre.
+
+=== LIBER PRIMUS, modèle SANS variables de longueur de mots (ET3) ===
+  p0-2     nulls_chaine_evenement 0.33 ; chaine_masque_evenement 0.21 ; chaine_vigenere_evenement 0.16 | SF25 0.33
+  p3-7     nulls_chaine_evenement 0.26 ; chaine_vigenere_evenement 0.21 ; chaine_masque_evenement 0.18 | SF25 0.26
+  p8-14    nulls_chaine_evenement 0.39 ; chaine_masque_evenement 0.39 ; saut_sur_collision 0.10 | SF25 0.39
+  p15-22   chaine_masque_evenement 0.39 ; nulls_chaine_evenement 0.33 ; saut_sur_collision 0.09 | SF09 0.39
+  p23-26   chaine_masque_evenement 0.46 ; nulls_chaine_evenement 0.32 ; chaine_cle_anglaise_evenement 0.08 | SF09 0.46
+  p27-32   nulls_chaine_evenement 0.38 ; chaine_masque_evenement 0.36 ; chaine_cle_anglaise_evenement 0.15 | SF25 0.38
+  p33-39   chaine_masque_evenement 0.49 ; nulls_chaine_evenement 0.22 ; chaine_cle_anglaise_evenement 0.14 | SF09 0.49
+  p40-53   nulls_chaine_evenement 0.34 ; chaine_masque_evenement 0.33 ; chaine_cle_anglaise_evenement 0.15 | SF25 0.34
+  p54-55   chaine_vigenere_evenement 0.17 ; chaine_cle_anglaise_evenement 0.14 ; chaine_masque_evenement 0.10 | SF11 0.20
+Agrégat ET3 sur les 9 sections :
+  chaine_masque_evenement              -11.01   (sections où elle est 1re : 3)
+  nulls_chaine_evenement               -11.64   (sections où elle est 1re : 5)
+  chaine_cle_anglaise_evenement        -19.66   (sections où elle est 1re : 0)
+  chaine_vigenere_evenement            -22.23   (sections où elle est 1re : 1)
+  saut_sur_collision                   -28.38   (sections où elle est 1re : 0)
+  chaocipher_29                        -47.22   (sections où elle est 1re : 0)
+  masque_jetable                       -48.54   (sections où elle est 1re : 0)
+  cle_a_repetitions                    -48.76   (sections où elle est 1re : 0)
+[TÉMOIN NÉGATIF, ET3] bruit uniforme, structure en mots du LP :
+  p0-2: masque_jetable ; p3-7: bruit_uniforme ; p8-14: chaocipher_29 ; p15-22: flux_totient_premiers ; p23-26: cle_a_repetitions ; p27-32: vigenere_P401-2000 ; p33-39: masque_jetable ; p40-53: vigenere_P401-2000 ; p54-55: cle_courante_anglaise_sigma_tau
+  agrégat bruit : masque_jetable -20.3 ; bruit_uniforme -21.1 ; gromark_fibonacci -21.4 ; chaocipher_29 -21.7
+[TÉMOIN] bruit uniforme à doublets rares (≈ 1/151, sans clair) : chaine_masque_evenement -10.2 ; nulls_chaine_evenement -12.3 ; chaine_vigenere_evenement -20.7 ; chaine_cle_anglaise_evenement -22.5
+
+Variables où le LP s'écarte le plus de « chaine_masque_evenement » (z = (LP − moyenne famille) / écart-type, famille simulée aux longueurs de chaque section) :
+  mot_frac_2                 z combiné =  -5.53   (par section : -1.1 -2.7 -2.3 -1.7 -2.4 -1.6 -1.4 -2.3 -0.9)
+  mot_long_moy               z combiné =  +4.80   (par section : +1.7 +1.5 +1.8 +0.9 +1.7 +1.4 +1.5 +2.3 +1.6)
+  coinc_lag1_dans_mot        z combiné =  -3.20   (par section : -1.3 -1.7 -1.2 -0.7 -0.6 -0.8 -1.2 -1.1 -1.0)
+  coinc_lag1                 z combiné =  -3.00   (par section : -1.1 -1.7 -1.3 -0.8 -0.6 -0.6 -1.1 -1.1 -0.7)
+  freq_delta0                z combiné =  -3.00   (par section : -1.1 -1.7 -1.3 -0.8 -0.6 -0.6 -1.1 -1.1 -0.7)
+  ioc_cond_delta             z combiné =  +2.50   (par section : -1.0 +3.7 +2.3 +1.5 +0.4 -0.8 +1.0 +0.1 +0.2)
+  u_chi2_norm                z combiné =  +2.19   (par section : -0.3 +1.9 +0.2 -0.0 -1.2 +1.3 +0.9 +1.4 +2.3)
+  ioc_u_chaine               z combiné =  +2.15   (par section : -0.3 +1.9 +0.2 -0.0 -1.2 +1.3 +0.9 +1.4 +2.3)
+  coinc_lag5                 z combiné =  +2.03   (par section : +0.1 -1.3 +0.6 +2.8 +0.7 +0.6 +0.5 +1.2 +0.8)
+  ioc_u_per_max_2_60         z combiné =  +1.97   (par section : +2.3 +0.4 +1.9 -0.2 -1.2 +0.9 +0.4 +0.4 +1.0)
+  coinc_lag1_entre_mots      z combiné =  -1.91   (par section : -0.3 -1.0 -1.2 -1.2 -0.6 +0.0 -0.7 -1.1 +0.3)
+  mot_frac_ge8               z combiné =  +1.86   (par section : +0.9 +0.1 +0.6 +0.3 +0.6 +0.4 +0.7 +1.2 +0.9)
+  (seuil Bonferroni à 5 % pour 55 variables : |z| > 3.32)
+
+Durée totale : 290 s

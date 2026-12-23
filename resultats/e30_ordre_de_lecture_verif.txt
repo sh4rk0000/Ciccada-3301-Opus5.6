@@ -1,0 +1,33 @@
+Vérification sceptique de E30 (ordre de lecture et transposition)
+=================================================================
+1. J'ai relancé intégralement experiences/e30_ordre_de_lecture.py (630 s, un seul processus).
+   La sortie est identique, ligne pour ligne, à resultats/e30_ordre_de_lecture.txt (seul le temps diffère).
+   Le script est déterministe.
+2. Écarts entre le résumé JSON de l'agent et le fichier : plusieurs chiffres du JSON ne figurent pas dans le fichier
+   et viennent sans doute d'une version antérieure du script. Le sens est le même, mais le JSON n'est pas reproductible tel quel.
+   E7 : le JSON annonce +47,9 contre +22,9, le fichier donne +49,1 contre +22,5.
+   E12 : le JSON annonce z = +15,8, le fichier donne +13,8.
+   Carte des distances, d = 37 : le JSON annonce -16,8, le fichier donne -17,0.
+   Voisin « dessous » : le JSON annonce -16,1, le fichier donne -16,0.
+   E14 : le JSON annonce p = 8e-39, le fichier donne 4,2e-34 (et déjà 1,7e-25 en lecture naturelle, donc E14 ne départage pas l'ordre).
+3. Géométrie : j'ai comparé p0.jpg à p0-2.txt. Les retours à la ligne de la transcription sont bien ceux de l'image
+   (12 lignes, avec des mots coupés en fin de ligne). La lettrine décale les colonnes des 3 premières lignes, ce qui est mineur.
+4. Contrôle indépendant (réimplémentation minimale, graine distincte) :
+   Lecture naturelle, dans une même ligne : 82 doublets pour 425,3 attendus, soit 0,193 fois le hasard.
+   Aux sauts de ligne et de page : 4 doublets pour 20,1 attendus, soit 0,199 fois le hasard (p = 1,5e-5).
+   Comparaison des deux taux (test de Fisher) : p = 0,80. Ils sont identiques.
+   Moitiés indépendantes. Sections paires : 2 doublets pour 8,5 attendus (p = 0,009). Sections impaires : 2 pour 11,6 (p = 7e-4).
+   Témoin positif indépendant, sur 30 répétitions : chaîne en boustrophédon avec un clair uniforme, puis sauts naturels testés.
+   Le seuil p < 1e-3 n'est jamais atteint (0/30) ; la p-valeur médiane est de 0,50.
+   Chaîne naturelle, sur 30 répétitions : le seuil est atteint 30 fois sur 30 ; la p-valeur médiane est de 1,5e-5.
+   Le test des sauts de ligne a donc la puissance voulue, et le LP se comporte comme une chaîne lue dans l'ordre naturel.
+5. Réfutation des signaux annoncés : aucun signal de transposition n'est annoncé.
+   Le meilleur ordre hors de la classe naturelle (largeur 11, z = -3,1) est du bruit : 10 % des simulations font aussi bien.
+   Il est aussi sous le seuil de Bonferroni.
+   Le résultat de structure (la chaîne traverse les fins de ligne) n'est pas un signal nouveau.
+   C'est le même déficit de doublets (E3), mesuré sur un sous-ensemble défini a priori par la géométrie.
+   Il se réplique sur les deux moitiés.
+6. Limites. Le témoin ne teste que la transposition APRÈS la substitution. La transposition AVANT reste invisible
+   par construction, comme l'agent le reconnaît. Les ordres naturel, inversé et pages inversées ne sont pas distinguables.
+   Les ordres testés forment une liste finie : une permutation arbitraire, avec clé, n'est pas exclue.
+   Elle doit seulement garder au moins environ 76 % des paires naturelles consécutives.

@@ -1,0 +1,100 @@
+E39 — VÉRIFICATION SCEPTIQUE (vérificateur indépendant, 23/12/2026)
+====================================================================
+Fichiers vérifiés : resultats/e39_veille_communaute.txt. NB : experiences/e39_veille_communaute.py N'EXISTE PAS
+(l'agent l'indique lui-même : recherche documentaire, comptages « en une ligne » non archivés). Aucun témoin positif
+n'avait été exécuté. J'ai recodé les comptages dans un script de travail hors dépôt (scratchpad, ~10 s de calcul,
+1 processus) ; seuls ce fichier-ci a été écrit dans le dépôt. Aucun commit, aucun refus de modèle rencontré.
+
+Nul utilisé ici : permutation des runes DANS chaque section (garde mots, longueurs, multiplicités) ; contrôle :
+la même chaîne de Markov que l'agent donne les mêmes attendus. Familles corrigées par le nul du MAXIMUM.
+
+--- Sortie brute ---
+=== 1. Reproduction des chiffres annoncés ===
+a) égalité lag 5 intra : 104/2105 att 72.8 z=+3.66
+   moitié 0: 51/1028 att 35.6 z=+2.58
+   moitié 1: 53/1077 att 37.1 z=+2.62
+   inter : 373/10806 att 373.2 z=-0.01
+b) c_i=24-2c_(i-6) intra : 80/1290 att 44.4 z=+5.35
+   moitié 0: 41/634 att 22.0 z=+4.06
+   moitié 1: 39/656 att 22.4 z=+3.50
+   inter : 400/11612 att 400.5 z=-0.02
+c) écho lag 5 selon parité somme du mot (parité, moitié) : {(0, 0): '35/506=6.92%', (0, 1): '38/548=6.93%', (1, 0): '16/522=3.07%', (1, 1): '15/529=2.84%'}
+d) même 1re rune, mots impairs même longueur gap<=5 : 2/521 att 18.3
+   mots pairs : 24/539 att 18.9
+   dernière rune impairs : 18/521 att 18.3
+
+=== 2. Nul par permutation, famille complète (lags 2..12, égalité et 812 affines) ===
+z égalité intra par lag : 2:+0.1 3:+0.9 4:+1.8 5:+3.7 6:-1.9 7:+0.9 8:-1.0 9:-0.8 10:-0.6 11:-0.3 12:-0.5
+z max affine par lag   : 2:+3.2 3:+2.8 4:+3.7 5:+3.8 6:+5.4 7:+2.9 8:+3.2 9:+4.0 10:+4.8 11:+3.8 12:+4.9
+Égalité, max_L z : obs +3.66 ; p famille (11 lags) = 0.0060 ; p lag 5 seul (unilat.) ≈ 0.0
+Affine 812×11 max z : obs +5.35 (lag 6) ; p famille = 0.0560 ; nul max z : médiane 4.46, 99e pct 6.00
+(-2,24) lag 6 seul : z nul moyen -0.05 sd 0.98
+Parité : écart pair-impair obs +3.98 pts ; nul (300 perm) sd 0.82 ; p bilat = 0.0000
+1re rune impairs : obs - att = -16.3 ; nul sd 4.44 ; p (<=) = 0.0000
+[temps 8s]
+
+=== 3. Famille de d) : parité × {1re,dernière} × gap max 1..10 ; z obs ===
+parité 0 1re : g1:6/4(+1.0) g2:10/7(+0.9) g3:17/11(+1.7) g5:24/19(+1.2) g7:33/26(+1.3) g10:40/37(+0.5)
+parité 0 der : g1:5/4(+0.5) g2:5/7(-0.9) g3:9/11(-0.7) g5:20/19(+0.3) g7:24/26(-0.4) g10:32/37(-0.8)
+parité 1 1re : g1:0/4(-2.0) g2:2/7(-2.0) g3:2/11(-2.8) g5:2/18(-3.8) g7:12/25(-2.7) g10:21/36(-2.6)
+parité 1 der : g1:4/4(+0.1) g2:6/7(-0.5) g3:11/11(-0.1) g5:18/18(-0.1) g7:25/25(-0.1) g10:32/36(-0.7)
+
+=== 4. Témoins positifs (chaîne + règle plantée, sur anglais) ===
+None frac=0: z lag5 eq=-0.5 (exc -4/1985), argmax eq lag=9, max aff z=+4.8 lag 10, z(-2,24)@6=+1.1
+   détections sur 5 graines : égalité@lag5 0/5 ; affine-max 0/5
+E56w frac=0.5: z lag5 eq=+4.6 (exc +38/1985), argmax eq lag=5, max aff z=+4.6 lag 5, z(-2,24)@6=+0.3
+   détections sur 5 graines : égalité@lag5 5/5 ; affine-max 3/5
+E56w frac=0.25: z lag5 eq=+2.6 (exc +21/1985), argmax eq lag=5, max aff z=+4.7 lag 9, z(-2,24)@6=-1.2
+   détections sur 5 graines : égalité@lag5 2/5 ; affine-max 1/5
+R4 frac=0.5: z lag5 eq=+1.0 (exc +8/1985), argmax eq lag=2, max aff z=+6.6 lag 6, z(-2,24)@6=+6.6
+   détections sur 5 graines : égalité@lag5 0/5 ; affine-max 4/5
+[temps total 9s]
+
+=== 5. Robustesse : mots répétés, sites, lettre S ===
+écho5: 104 sites dans 93 mots ; mots chiffrés identiques répétés parmi eux : 0 ; runes cibles les + fréquentes : [(np.int64(15), 11), (np.int64(24), 7), (np.int64(21), 7), (np.int64(13), 7)]
+affine6: 80 sites dans 74 mots ; mots chiffrés identiques répétés parmi eux : 0 ; runes cibles les + fréquentes : [(np.int64(10), 7), (np.int64(21), 5), (np.int64(18), 5), (np.int64(20), 5)]
+mots >=6 runes répétés dans le chiffré : 0
+z écho5 par section  : +1.0 -0.6 +2.5 +2.4 +0.9 +0.5 +1.2 +1.4 +0.6
+z affine6 par section: +2.1 +1.3 +1.5 +2.7 +0.7 +2.7 +1.6 +3.0 -1.2
+[temps total 9s]
+--- Partitions binaires des mots pour l'écho de distance 5 (200 permutations) ---
+somme mod 2              écart +3.98 pts  z=+5.1
+somme mod 3 ==0          écart -0.47 pts  z=-0.6
+somme mod 4 <2           écart -1.19 pts  z=-1.6
+somme mod 29 <15         écart +0.31 pts  z=+0.4
+longueur paire           écart +0.54 pts  z=+0.7
+1re rune paire           écart -2.02 pts  z=-2.7
+dern. rune paire         écart -3.42 pts  z=-4.4
+mot pair/impair (rang)   écart -0.21 pts  z=-0.3
+
+--- Verdict ---
+1. Chiffres : a), b), c), d) sont reproduits à l'unité près (104/2105, 80/1290, 35/506 38/548 16/522 15/529,
+   2/521). Pas de mots chiffrés répétés derrière les sites (0 mot >= 6 runes répété), donc pas de double comptage.
+2. a) écho c_i = c_(i-5) intra-mot : survit à la correction sur les 11 distances (p famille = 0,006, 1000 perm.).
+   Témoin positif (anglais chiffré en chaîne + règle E56w plantée dans 50 % des mots, excès ≈ 38 paires, du même
+   ordre que l'excès observé ≈ 31) : retrouvé 5/5 à la distance 5 ; avec 25 % des mots (excès ≈ 21) : 2/5
+   seulement. Témoin négatif : 0/5. L'effet du LP est donc AU BORD de la sensibilité. Par section, z = -0,6..+2,5 :
+   il ne se lit que sur le total. Les « deux moitiés » ne sont PAS des données indépendantes : la distance 5 et la
+   restriction intra-mot ont été choisies par la communauté sur le texte entier (espace de recherche inconnu,
+   bien plus large que 11 distances). Non confirmable ici.
+3. b) c_i = 24 - 2 c_(i-6) : RÉFUTÉ tel qu'annoncé. Le z = +5,3 est celui de la meilleure de 812 x 11 cellules ;
+   sous le nul du maximum (même recherche rejouée sur 1000 permutations), médiane du max = 4,46, p famille = 0,056
+   (non significatif). Le nul seul (sans recherche) donne aussi des max de 4,8–4,9 aux distances 10 et 12 du LP.
+   Témoin R4 planté (~6 % des positions de distance 6 dans la moitié des mots) : retrouvé 4/5 par la recherche,
+   donc le test avait de la puissance pour un effet plus fort ; celui du LP n'en sort pas.
+4. c) parité de la somme du mot : écart pair-impair +3,98 pts, z = +5,1 sous permutation (p < 1/300). Ce n'est pas
+   un artefact arithmétique simple (c_i = c_(i-5) ajoute 2c, pair, à la somme) et les autres partitions naïves
+   (somme mod 3, mod 4, longueur, rang du mot) donnent |z| < 1,6. MAIS : parité de la dernière rune z = -4,4 et
+   de la première -2,7 — explicable par le fait que les runes « échos » sont surtout impaires (ᛋ = 15 : 11 fois,
+   21, 13) et que dans les mots de 6 runes l'écho touche la 1re et la dernière : la partition « parité » n'est
+   donc pas unique et a été choisie a posteriori. C'est une conséquence/découpage de a), pas un signal
+   indépendant ; sans données neuves, non confirmé.
+5. d) première rune des mots impairs : 2/521 contre 18,3, p < 1/300 sous permutation, cohérent sur tous les écarts
+   (z de -2,0 à -3,8), rien pour les mots pairs ni pour la dernière rune. Trouvé par une recherche a posteriori
+   (parité x position x écart x longueur, famille réelle inconnue) ; aucune donnée indépendante pour le rejouer.
+   Curiosité à reprendre avec une famille pré-enregistrée, pas un signal validé.
+6. Le signal global d'E39 est déclaré « false » par l'agent : c'est juste. La phrase « contredit le RAPPORT
+   (le chiffre ignore les mots) » est trop forte : seul a) (et son découpage c) tient une correction locale, et
+   il est au bord de la puissance, sur des données qui ont servi à le découvrir.
+7. Le « trou de méthode » (clé-livre avec saut sur collision non couverte par E17–E25) est un argument
+   logique, non vérifié numériquement ici ; il est plausible vu que les témoins d'E17 n'avaient pas de saut.

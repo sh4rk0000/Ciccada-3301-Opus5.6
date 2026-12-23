@@ -1,0 +1,55 @@
+E38 — artefacts numériques du LP comme clé, test par regroupement
+Artefacts lus : hachage p56 (128 hex), tableau base 60 p40-53 (32, 8) (valeurs 0..255), carrés (4, 4) (5, 5) (5, 5)
+  carré p15 : [[3258, 3222, 3152, 3038], [3278, 3299, 3298, 2838], [3288, 3294, 3296, 2472], [4516, 1206, 708, 1820]]
+  carré wisdom (mots → somme des premiers) : [[272, 138, 341, 131, 151], [366, 199, 130, 320, 18], [226, 245, 91, 245, 226], [18, 320, 130, 199, 366], [151, 131, 341, 138, 272]]
+  carré jpg229 : [[434, 1311, 312, 278, 966], [204, 812, 934, 280, 1071], [626, 620, 809, 620, 626], [1071, 280, 934, 812, 204], [966, 278, 312, 1311, 434]]
+  nombres isolés non utilisables comme flux : « 1..5 » (paragraphes de p33-39, utilisés en étiquette structurelle) et « 7 » (p8-14 : un décalage constant ne change aucun regroupement)
+Flux de clé : 44 lectures × réductions = 92 étiquetages ; indexation rune/mot/ligne ; M1 et M2 ; + 15 étiquettes structurelles par modèle
+
+== Témoins négatifs : faux livres en chaîne aléatoire, même mise en page, même pipeline
+  faux livre 0: 651618 tests, max z_A = 5.32, max z_tout = 4.53, candidats z_A>4,5 et z_B>3,5 : 0   [25 s]
+  faux livre 1: 651618 tests, max z_A = 5.00, max z_tout = 4.67, candidats z_A>4,5 et z_B>3,5 : 0   [48 s]
+  faux livre 2: 651618 tests, max z_A = 5.05, max z_tout = 5.00, candidats z_A>4,5 et z_B>3,5 : 0   [75 s]
+  seuil de Bonferroni (5 %, 651618 tests par livre) : z = 5.25
+  RÈGLE DE DÉCISION : candidat si z_A > 4,5 ; CONFIRMÉ si de plus z_B > 3,5 (2de moitié, même alignement) et z_tout > 5.25
+
+== Témoins positifs : anglais (Guerre et Paix, orthographe LP) chiffré avec un artefact, σ, τ aléatoires
+  [p27-32 1433 runes] planté : M1 rune  hash.octets/m29 o=41
+      → meilleur : M1 rune  hash.octets/m29 o=41 (z_A 16.0, z_B 13.9, z_tout 30.0) ; confirmés : 152 ; retrouvé : OUI
+  [p27-32 1433 runes] planté : M2 rune  table.val/m28 o=100
+      → meilleur : M2 rune  table.val/m28 o=100 (z_A 12.5, z_B 10.9, z_tout 24.7) ; confirmés : 1 ; retrouvé : OUI
+  [p15-22 1903 runes] planté : M2 mot   carre.wisdom.col/m29 o=7
+      → meilleur : M2 mot   carre.wisdom.col/m29 o=7 (z_A 27.7, z_B 27.9, z_tout 57.0) ; confirmés : 396 ; retrouvé : OUI
+  [p8-14 1729 runes] planté : M2 ligne hash.b29/m29 o=60
+      → meilleur : M2 ligne hash.b29/m29 o=60 (z_A 15.2, z_B 19.5, z_tout 33.7) ; confirmés : 7985 ; retrouvé : OUI
+  [p23-26 1021 runes] planté : M2 struct pos.ligne
+      → meilleur : M2 struct pos.ligne (z_A 15.3, z_B 9.7, z_tout 26.3) ; confirmés : 2 ; retrouvé : OUI
+  [p54-55 308 runes] planté : M2 rune  hash.hex/m29 o=5
+      → meilleur : M2 rune  hash.hex/m29 o=5 (z_A 2.3, z_B 2.1, z_tout 5.5) ; confirmés : 0 ; retrouvé : OUI
+  [p54-55 308 runes] planté : M1 rune  carre.p15.lig/m28 o=3
+      → meilleur : M1 rune  carre.p15.lig/m28 o=3 (z_A 3.2, z_B 5.8, z_tout 9.7) ; confirmés : 0 ; retrouvé : OUI
+  Témoins positifs retrouvés : 5/7   [95 s]
+
+== Liber Primus : 9 sections non résolues
+  p0-2       tests  72402 | max z_A  3.92 (M1 rune  table.car60.inv/m29 o=41; z_B = -0.32) | max z_tout  3.71 (M2 rune  table.b29/m29 o=22)
+  p3-7       tests  72402 | max z_A  4.30 (M1 rune  table.b29.inv/m29 o=302; z_B = -0.36) | max z_tout  4.04 (M1 rune  table.val/m28 o=186)
+  p8-14      tests  72402 | max z_A  4.87 (M2 rune  table.val.col/m28 o=53; z_B =  1.29) | max z_tout  4.20 (M2 rune  table.val.col/m28 o=53)
+  p15-22     tests  72402 | max z_A  4.41 (M2 mot   tous.nombres/m28 o=71; z_B = -0.68) | max z_tout  4.55 (M2 mot   tous.nombres.inv/m28 o=112)
+  p23-26     tests  72402 | max z_A  4.91 (M1 rune  hash.b29.inv/m29 o=76; z_B =  0.75) | max z_tout  4.46 (M2 rune  hash.b60.inv/m28 o=44)
+  p27-32     tests  72402 | max z_A  4.30 (M2 rune  table.b29.inv/m29 o=169; z_B =  0.77) | max z_tout  4.17 (M2 mot   table.chiffre/m29 o=247)
+  p33-39     tests  72402 | max z_A  3.98 (M1 rune  hash.b60/m28 o=8; z_B =  2.05) | max z_tout  4.33 (M1 rune  hash.b60/m28 o=8)
+  p40-53     tests  72402 | max z_A  4.52 (M2 rune  table.val.inv/m29 o=64; z_B =  0.38) | max z_tout  4.90 (M2 mot   table.val/m29 o=196)
+  p54-55     tests  72402 | max z_A  4.16 (M1 rune  hash.b29/m28 o=12; z_B = -1.54) | max z_tout  4.02 (M2 rune  hash.hex/m29 o=125)
+
+  Candidats z_A > 4,5 : 8 (faux livres : max z_A = 5.32, 5.00, 5.05)
+    p23-26  M1 rune  hash.b29.inv/m29 o=76                z_A  4.91  z_B  0.75  z_tout  1.88  non reproduit
+    p8-14   M2 rune  table.val.col/m28 o=53               z_A  4.87  z_B  1.29  z_tout  4.20  non reproduit
+    p8-14   M2 rune  tous.nombres/m29 o=50                z_A  4.68  z_B  1.74  z_tout  2.10  non reproduit
+    p8-14   M2 rune  table.car60/m29 o=87                 z_A  4.65  z_B -0.48  z_tout  1.25  non reproduit
+    p8-14   M2 rune  table.car60/m29 o=18                 z_A  4.55  z_B -0.57  z_tout  1.36  non reproduit
+    p23-26  M2 rune  hash.b60.inv/m28 o=44                z_A  4.54  z_B  0.46  z_tout  4.46  non reproduit
+    p23-26  M1 rune  hash.b29.inv/m28 o=76                z_A  4.54  z_B  0.76  z_tout  1.74  non reproduit
+    p40-53  M2 rune  table.val.inv/m29 o=64               z_A  4.52  z_B  0.38  z_tout  2.43  non reproduit
+  CONFIRMÉS : 0
+
+Durée totale : 126 s

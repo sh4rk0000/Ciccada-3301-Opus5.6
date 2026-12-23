@@ -80,3 +80,7 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
   (à utiliser après la fin du lot, avec accord). Rapport à 3 000 livres : 0 confirmé, 23 échecs, 671 à vérifier ; nouveaux
   candidats p54-55 (Recent Developments in European Thought 8,24 ; Stories from the Odyssey 8,04) → E27 : bruit
   (−1,756 et −1,749, égaux au hasard du même livre).
+- 23/12, ≈ 12 h 30 UTC : vague E30-E41 (25 agents, 3,2 M jetons) terminée : aucun signal ; correction de méthode (tests
+  clé-livre valables seulement pour l'édition exacte). Pistes suivantes classées par la synthèse : (1) détecteur clé-livre
+  tolérant aux insertions/suppressions et aux translittérations ; (2) ᛞᛄᚢ•ᛒᛖᛁ comme ancre locale ; (3) test pré-enregistré
+  de l'écho intra-mot à distance 5 ; (4) décidabilité de la clé-livre en chaîne ; (5) familles K3b/K2/K9 et angle mort p54-55.

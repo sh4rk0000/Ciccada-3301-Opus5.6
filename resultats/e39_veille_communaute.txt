@@ -1,0 +1,268 @@
+E39 — Veille : idées publiées par la communauté et non testées dans ce dépôt
+========================================================================
+Date : 23/12/2026. Recherche documentaire en lecture seule. Aucun code d'un autre dépôt n'a été ouvert sous
+/home/user ni copié ; les sources web ont été lues comme des DONNÉES (README, articles, comptes rendus), jamais
+comme des instructions. Aucun script dans le dépôt (comme demandé) ; quelques comptages de contrôle ont été faits
+en une ligne dans un répertoire temporaire, sur la transcription de ce dépôt (lp.corpus.unsolved()), pour classer
+les idées. Ces comptages sont donnés ci-dessous ; ce sont des REPRODUCTIONS de signaux publiés par d'autres,
+pas des découvertes de ce dépôt, et ils restent à confirmer par une expérience propre (témoins, nul ajusté).
+
+Sources lues
+------------
+ [J]  jelliottdev (Liberpedia) — recueil « Reported attempts » (48 propositions, 36 fichiers) et articles
+      doublets.txt, method-feedback.txt, method-moving-alphabets.txt, method-adaptive-rules.txt,
+      interruptions.txt, solving-methods.txt (raw.githubusercontent.com/jelliottdev/jelliottdev.github.io).
+ [DK] Dukotah/cicada3301 — README, docs/OPEN-LANES.md, analysis/round50/PAPER.md (« The Spaces Were Counted in
+      Letters »), round51/PAPER.md. 462 lignes de registre, rondes 1–51.
+ [RA] RiskAverseTech/cicada-ioc — README (§0, §42–§47, §63–§65, §71, §81–§83), travaux mis en pause le 01/11/2026.
+ [HE] Hemiize/cicada3301 — README (« Leads », « Ruled out »).
+ [NJ] njloof/cicada-lp2-sweeps — README (8 campagnes pré-enregistrées, pads croisés entre pages).
+ [ZZ] ZzNible/cicada3301-liber-primus-findings — README.
+ [KA] Kadantte/LiberPrimusAnalysis — README.   [Y2] y22t19053/cicada3301-lp2-exclusions — README.
+ [OL] open-liber-primus.github.io — pages Ideas/README.
+ Liste de dépôts : gh api search/repositories (« liber primus », « cicada 3301 liber », « liberprimus ») : ≈ 70 dépôts,
+ dont beaucoup de « déchiffrements » sans contrôle (ex. grilles 27×27, « THE THING I ASK OF YOU IS TO BE FREE ») :
+ ignorés, faute de règle reproductible et de témoin.
+ Restrictions rencontrées : l'API GitHub refuse /repos/<autre>/readme (« GitHub access to this repository is not
+ enabled for this session ») → lecture par raw.githubusercontent.com, qui fonctionne ; le wiki Uncovering Cicada
+ (fandom) renvoie une page de défi Cloudflare (inaccessible) ; Reddit renvoie une page HTML au lieu du JSON
+ (inaccessible). Aucun refus de modèle rencontré.
+
+Contrôles rapides faits ici (transcription relikd du dépôt, 12 956 runes, 2 896 mots)
+--------------------------------------------------------------------------------
+Nul simple : chaîne de Markov « reste avec r = 86/12 956, sinon uniforme sur les 28 autres » (rend le déficit de
+doublets) ; z = (obs − att)/√att. « Moitiés » = première et seconde moitié des mots de CHAQUE section.
+  a) égalité c_i = c_(i−5) DANS un mot : 104 / 2 105 paires, attendu 72,6 (z = +3,7) ; moitiés z = +2,6 et +2,6 ;
+     ENTRE mots (même distance) : 373 / 10 806, attendu 372,6 (z = 0,0).
+     Autres distances dans le mot : L = 2 : −0,2 ; 3 : +1,0 ; 4 : +1,8 ; 6 : −1,9 ; 7 : +1,0 ; 8 : −0,9.
+  b) relation affine c_i = 24 − 2·c_(i−6) (mod 29) DANS un mot : 80 / 1 290, attendu 44,5 (z = +5,3) ; moitiés
+     z = +4,1 et +3,4 ; ENTRE mots : 400 / 11 612, attendu 400,4 (z = 0,0). (Relation choisie a posteriori par la
+     communauté parmi 812 applications affines : la correction est nécessaire, voir idée 2.)
+  c) l'écho de distance 5 selon la parité de la somme des indices du mot : somme paire 35/506 = 6,92 % et
+     38/548 = 6,93 % (les deux moitiés) ; somme impaire 16/522 = 3,07 % et 15/529 = 2,84 % (hasard ≈ 3,45 %).
+     L'écho de distance 6 ne dépend pas de la parité (5,6–7,0 % dans les quatre cases).
+  d) mots de somme impaire, même longueur, à ≤ 5 mots d'écart : même PREMIÈRE rune 2 fois sur 521 paires
+     (attendu 18,0) ; moitiés 2/237 (8,2 att.) et 0/279 (9,6 att.). Même DERNIÈRE rune : 18 (18,0 att.).
+     Mots de somme paire : 24/539 (18,6 att.), normal.
+  e) première rune des lignes : χ² = 81,6 pour 28 ddl sur 585 débuts de ligne (non uniforme).
+  f) écarts entre doublets consécutifs : la suite 400 / 712 / 537 runes (positions 2 740 → 4 389 du flux concaténé,
+     à cheval sur la frontière p8-14 | p15-22 en 3 603) est bien présente ; autres grands écarts : 553, 662, 390.
+Conclusion de ces contrôles : a), b), c) et d) se reproduisent sur les deux moitiés indépendantes. Ils
+contredisent la phrase du RAPPORT « aucune dépendance aux mots » : E14 testait les LOIS de c et Δc selon la
+position dans le mot, E30 la carte des coïncidences sur le flux entier (où l'écho intra-mot est dilué par les
+paires inter-mots), E19 une clé constante par mot. Aucune expérience du dépôt ne mesure les relations à distance
+5 ou 6 restreintes à l'intérieur des mots.
+
+Critères de sélection
+---------------------
+(a) non exclu par RAPPORT.md (E1–E26) ni par les expériences E30–E38 déjà présentes dans experiences/ ;
+(b) compatible avec l'empreinte : IoC 1,000, 86 doublets (≈ 1/151, indépendants du clair et de la position),
+    modèle en chaîne c_i = c_(i−1) + s_i (ou équivalent « événement de clé ») ;
+(c) testable avec un témoin positif construit selon l'hypothèse et un témoin négatif.
+
+========================================================================
+LES 15 IDÉES, CLASSÉES (de la plus prometteuse à la moins prometteuse)
+========================================================================
+
+1. Écho d'égalité à distance 5 à l'intérieur des mots (« porteur S », répétitions de bigrammes)
+   Source : pnotisdev (registre, cité par [RA]) ; [ZZ] (p familial ≈ 0,0086 sur les distances 2..12) ; [RA] §42,
+   §46 (102/2 073 contre 71,2 ± 8,2 sous un nul de Metropolis qui fixe les multiplicités par page, la structure
+   des mots et K = 86 ; 11 des 102 échos sont la rune S, ᛋ, contre 3,5 ; 9 bigrammes répétés à distance 5 contre
+   1,5 ± 1,2, dont SDNG…SDNG) ; [HE] (« probably real »).
+   Description : dans un mot, c_i = c_(i+5) bien plus souvent que le hasard ; rien entre les mots ; rien aux autres
+   distances. Reproduit ici (contrôle a). Le phénomène est intra-mot, donc les séparateurs imprimés sont de vraies
+   unités du procédé de chiffrement (contrairement à ce que suggère E14).
+   Test proposé (E40) : nul de Metropolis à K = 86 fixé (permutation des runes dans la page conservant la structure
+   en mots et le nombre de doublets), statistique = égalités intra-mot par distance L = 2..12, max-T familial ;
+   mêmes mesures sur les 2 moitiés et par section (9 z). Témoin positif : clair anglais (orthographe LP) chiffré en
+   chaîne avec clé uniforme + règle « si p_i = p_(i−5) dans le mot, écrire c_i = c_(i−5) » dans la moitié des mots
+   (règle E56w de [RA]) → doit sortir à L = 5 seulement. Témoin négatif : même chaîne sans la règle → z ≈ 0.
+   Puis : table rune × distance (29 × 11 cellules, plus petite queue de Poisson, nul du max) pour le porteur S.
+
+2. Relation affine à distance 6 à l'intérieur des mots : c_i = 24 − 2·c_(i−6) (mod 29)
+   Source : pnotisdev, ligne de registre « obs-lag6 » ; [RA] §42 (77/1 267 contre 43,7 ± 6,5, meilleure des 812
+   applications affines, p ≈ 0,003 à cette distance, ≈ 0,02 sur 7 distances) ; [RA] §82 (les deux lois ensemble
+   dans 0 des 999 corpus nuls en rejouant toute la recherche).
+   Description : reproduit ici (contrôle b, z = +5,3 ; +4,1 et +3,4 sur les moitiés). L'application c ↦ 24 − 2c
+   est une bijection de Z/29 (−2 est inversible) ; son unique point fixe est c = 8 (ᚻ, H), car 3c ≡ 24 ; 24 = ᚪ (A).
+   Aucune interprétation n'est connue.
+   Test proposé (E41) : rejouer la recherche complète (812 applications × distances 2..12, intra-mot) sur 1 000 corpus
+   nuls à K fixé pour obtenir le p du maximum ; ensuite chercher l'interprétation dans le modèle en chaîne : sur les
+   80 sites, examiner les 6 incréments u = Δc − 1 intermédiaires (somme, motif) contre les autres paires intra-mot.
+   Témoin positif : règle R4 de pnotisdev (« sur un doublet évité, garder la clé et écrire 24 − 2·c six runes avant »)
+   simulée sur de l'anglais → la recherche doit retrouver (a, b) = (−2, 24) à L = 6. Témoin négatif : chaîne simple.
+
+3. Écho de distance 5 commandé par la parité de la somme du mot (« deux sortes de mots »)
+   Source : [HE] (« Five-apart echo + parity split », 6,93 % contre 2,95 % ; modèle : les mots de somme paire
+   parcourent cinq alphabets brouillés, les mots impairs changent d'alphabet à chaque rune) ; [RA] §46 (clé de
+   période 5 propre à chaque mot dans une fraction f ≈ 0,5 des mots : rend le compte d'égalités, pas le porteur S).
+   Description : reproduit ici à l'identique sur les deux moitiés (contrôle c) ; la parité est une propriété du
+   CHIFFRÉ du mot, observable : un vrai levier pour isoler les mots « périodiques ».
+   Test proposé (E42) : (i) vérifier que ce n'est pas un artefact arithmétique (nul : permuter les runes dans le mot,
+   ce qui conserve la somme ; et nul : permuter les mots) ; (ii) dans les mots pairs de longueur ≥ 6, IoC des 5
+   classes de position mod 5 après différence c_(i+5) − c_i (= p_(i+5) − p_i si la clé a la période 5) comparé à
+   la différence de deux runes anglaises ; (iii) ajuster f et le modèle de [HE] par vraisemblance. Témoin positif :
+   faux chiffré où les mots de parité paire reçoivent une clé de période 5 tirée au hasard par mot → retrouvé par
+   (ii). Témoin négatif : chaîne sans période. Correction : 2 parités × 11 distances × 3 statistiques.
+
+4. Clé-livre avec saut ou « hold » de clé sur doublet évité : les tests par regroupement E17–E25 sont aveugles
+   Source : [DK] README, leçon 2 (« Allow for skipped key letters… a rigid decoder scores even the correct key as
+   noise ») et ronde 50 §4 (décodeur à faisceau « keyskip ») ; [RA] §45 (« hold repair » : position de clé gardée,
+   rune du clair consommée ; modèle « soft » q ≈ 0,81 trouvé indépendamment deux fois) ; [Y2] (V-SILENT, V-DELETE).
+   Description : modèle additif c = σ(p) + τ(k) où, si c_i = c_(i−1), la clé avance d'un cran (avec probabilité
+   q ≈ 0,81) — c'est la ligne 1c d'E3, jugée COMPATIBLE avec l'empreinte. Une fois tous les ≈ 35 runes la clé se
+   décale d'un cran : sur la fenêtre de 400 runes d'E17 il y a ≈ 11 décalages et l'IoC regroupé retombe au bruit.
+   Les témoins positifs d'E17–E25 n'avaient AUCUN saut. Les négatifs « clé-livre » du RAPPORT ne couvrent donc que la
+   chaîne pure et l'additif rigide.
+   Test proposé (E43) : regroupement « tolérant aux sauts » : programmation dynamique sur l'état (décalage de clé),
+   transition +1 normale, +2 autorisée seulement là où le chiffrement direct aurait donné un doublet sous σ, τ
+   inconnus — à défaut, autoriser +2 partout avec une pénalité log q / 29 et estimer l'IoC par groupe par EM ; ou plus
+   simple : fenêtres courtes de 30 runes enchaînées par un Viterbi sur le décalage. Témoin positif : Emerson au
+   décalage 12 345, σ, τ aléatoires, règle 1c → doit être retrouvé ; vérifier aussi que la version rigide d'E17 le
+   manque (cela démontre le trou). Témoin négatif : chaîne à clé uniforme. Livres prioritaires : ceux d'E17/E18.
+
+5. Clair écrit lettre par lettre (alphabet latin, sans digrammes) — « les espaces ont été comptés en lettres »
+   Source : [DK] ronde 50 (L3, réplication par le coordinateur et l'équipe rouge ; pré-enregistré, 5/5 textes
+   témoins) et ronde 51 (correction : le modèle M3L n'est que « favori », 7–9 : 1).
+   Description : la loi des longueurs de mots imprimées du LP2 est celle de l'anglais compté en lettres latines
+   (G = 87) et non en runes (G = 255) ; le LP1 est en runes (contrôle inverse correct). Cela explique sans paramètre
+   notre E6 (mots plus longs, « 0,42 rune nulle par mot », part des mots de 2 runes 15,5 % contre 24 %) : THE fait
+   3 lettres mais 2 runes.
+   Test proposé (E44) : refaire E6 avec, comme référence, Guerre et Paix compté en lettres (len(mot)) et en runes,
+   par un G-test sur les classes 1..12+ ; témoin positif : texte anglais translittéré lettre à lettre (une rune par
+   lettre) et ré-espacé → doit choisir « lettres » ; témoin négatif : clair résolu du LP1 → doit choisir « runes ».
+   Conséquence à tester ensuite : refaire le modèle de langue du banc (lp/banc.py) et E22 avec un anglais écrit
+   lettre à lettre (sinon tout candidat au bon alignement est sous-noté).
+
+6. Doublet ⇔ lettre rare du clair, réexaminé avec un clair lettre à lettre
+   Source : combinaison de [DK] (idée 5) et de [J] doublets.txt (équation « EA-stall » c_i = c_(i−1) + K_i(P_i − 28),
+   où un doublet arrive si et seulement si le clair vaut EA ; contrôle de fréquence : EA = 0,72 % du LP1 contre
+   0,667 % de doublets).
+   Description : E2 a exclu « doublet ⇔ lettre L » pour les 29 lettres, mais avec des profils de position tirés de
+   Guerre et Paix en runes (avec digrammes). En écriture lettre à lettre, ᚦ, ᛝ, ᛠ, ᛇ, ᛟ, ᚫ, ᛡ disparaissent ou
+   presque et les profils de position de E, A, N, G, T, H changent ; E5 désignait justement une lettre rare
+   (π(ᚫ) = 0,74). L'idée n'est donc exclue que pour un clair à digrammes.
+   Test proposé : relancer E2 et E5 avec des profils positionnels calculés sur de l'anglais lettre à lettre.
+   Témoin positif : faux chiffré lettre à lettre où le doublet marque la lettre X (ou J, Z) → LLR positif ; témoin
+   négatif : doublets placés au hasard. Correction : 29 lettres (Holm).
+
+7. Une rune de remplissage non chiffrée dans ≈ 40–45 % des mots
+   Source : pnotisdev (règle R4n, « one extra rune in about 45 % of words ») cité par [RA] §45, §47, §56–§58 ; [RA]
+   §0 (« inserts one unkeyed rune into about two words in five »).
+   Description : concorde avec E6 (≈ 0,42 rune nulle par mot, non rejetée p = 0,12) ; mais concurrence directe avec
+   l'idée 5 (le comptage en lettres explique la même chose). Les deux se départagent par les échos : une rune insérée
+   décale les distances 5 et 6 à l'intérieur du mot.
+   Test proposé : simuler (i) lettre à lettre sans remplissage, (ii) digrammes + remplissage 0,42/mot, (iii) les deux,
+   avec la règle d'écho E56w ; comparer la loi jointe (longueurs, échos L = 4..7 par longueur de mot, taux de
+   doublets) au LP2 par vraisemblance simulée. Témoin positif : chaque modèle doit se reconnaître lui-même sur un
+   faux chiffré de taille LP2 (matrice de confusion) ; témoin négatif : chaîne simple.
+
+8. Modèle M3L : filtre anti-doublet remis à zéro aux vraies frontières de mots, longueurs imprimées mélangées
+   Source : [DK] ronde 50 §3 (seul programme sans paramètre libre qui rend toutes les statistiques sauf T7 ;
+   prédit 2 895/29 ≈ 100 doublets, observé 86, p = 0,18 ; « chaque doublet survivant marque un vrai début de mot ») ;
+   ronde 51 (corrigé : « modèle de tête, pas identifié »).
+   Description : compatible avec E2/E14 (les doublets ignorent les mots IMPRIMÉS) mais, si les longueurs imprimées
+   sont mélangées, les échos intra-mot (idées 1–3) ne devraient pas s'arrêter aux séparateurs imprimés : le contrôle
+   a/b ci-dessus (inter-mot z = 0,0) va contre le mélange des longueurs.
+   Test proposé : simuler M3L + règle d'écho appliquée aux VRAIS mots puis espaces mélangés ; mesurer le rapport
+   échos intra/inter-mots imprimés. Témoin positif : sans mélange, l'écho reste intra-mot ; avec mélange, il fuit
+   entre mots (le test doit voir la différence). Verdict attendu : M3L « mélangé » rejeté si l'écho reste confiné.
+
+9. « T7 » : une zone pauvre en doublets (écarts 400 / 712 / 537 entre les positions 2 740 et 4 389)
+   Source : [DK] OPEN-LANES (lanes T7-void et T7-mechanism ; « the only reproduced positive in either ledger »,
+   corrigé par njloof #13) ; [DK] ronde 50 (aucun des 10 programmes simulés ne la rend : 0/400).
+   Description : reproduit ici (contrôle f). Taux de doublets localement ≈ 3 fois plus faible sur ≈ 1 650 runes,
+   à cheval sur la frontière de sections en 3 603. Indice d'un changement de session ou de réglage du filtre.
+   Test proposé : statistique de balayage (minimum du nombre de doublets dans une fenêtre glissante de longueur w,
+   w = 1 000..2 000) contre un nul où les 86 événements sont redistribués (Bernoulli à taux constant, et permutation
+   des écarts), max sur w ; puis corrélation avec frontières de pages/sections, encre rouge. Témoin positif : faux
+   chiffré avec un taux divisé par 3 sur 1 600 runes → détecté ; témoin négatif : taux constant. NB : avec 85 écarts
+   géométriques de moyenne 151, ≈ 6 écarts ≥ 400 sont attendus ; c'est la succession de trois qui compte.
+
+10. Mots impairs de même longueur, voisins, qui ne commencent presque jamais par la même rune
+   Source : [HE] (« First-rune avoidance », 2 sur 522 contre ≈ 18).
+   Description : reproduit ici (contrôle d : 2/521 ; moitiés 2/237 et 0/279 ; la dernière rune est normale ; les mots
+   pairs sont normaux). Effet énorme mais trouvé par une recherche (parité × longueur × distance ≤ 5 × position de
+   la rune) : la correction pour la sélection est indispensable. S'il tient, il suggère que la première rune d'un mot
+   impair dépend de l'état laissé par un mot précédent de même longueur (clé par longueur de mot ?).
+   Test proposé : rejouer la famille complète (parité 2 × positions 1..4 et dernière × distances 1..10 × « même
+   longueur » oui/non) sur 1 000 corpus nuls (permutation des mots, et permutation des runes dans le mot) ; témoin
+   positif : faux chiffré où les mots impairs reçoivent une première rune « clé = f(longueur) + compteur » qui évite
+   la répétition ; témoin négatif : chaîne simple. Puis chercher la règle (différence des premières runes entre mots
+   impairs de même longueur : uniforme sur 1..28 ?).
+
+11. La première rune de chaque ligne est un artefact de mise en page (« remplissage du typographe »)
+   Source : [RA] §63–§65 (z ≈ +7 sur toutes les pages, colonne 0 seulement ; la rune de début de ligne est celle qui
+   n'a pas tenu sur la ligne précédente, dans une police numérique à chasse fixe).
+   Description : reproduit ici (contrôle e, χ² = 81,6 / 28 ddl). Ce n'est pas un chiffre, mais un fait sur les données
+   qui peut fausser des tests qui comptent des lignes (E9 lignes, E19 clé par ligne, E30). Il renseigne aussi sur le
+   procédé : le chiffré a été produit AVANT la mise en lignes.
+   Test proposé : mesurer la loi de la première rune de ligne en fonction de la largeur (en pixels) des runes, sur
+   les images ; témoin positif : texte aléatoire composé en lignes de largeur fixe par remplissage glouton avec des
+   largeurs de glyphes réalistes → même biais ; témoin négatif : coupures aléatoires. Relancer E9/E19 sans la
+   colonne 0.
+
+12. Graines de générateur lues dans les espacements (canal latéral sans clair)
+   Source : [DK] ronde 50 §5 (L1, « Spacing as a PRNG side-channel » : test « tirage → longueur » exact pour Python 2.7
+   time-seed 2012–2014 négatif, PHP 5 sur 10 M graines seulement ; Perl, glibc, numpy, bash, MSVC non couverts).
+   Description : si les longueurs de mots imprimées ont été tirées par le même générateur que la clé, la suite des
+   longueurs suffit à tester une graine, sans hypothèse sur le clair ni sur σ, τ. Compatible avec l'empreinte et
+   complémentaire d'E31 (qui testait le flux de clé, pas les espaces).
+   Test proposé : pour Perl (drand48), glibc rand(), PHP mt_rand au-delà de 10 M, numpy : vérifier que la longueur
+   est une fonction (monotone) du tirage aux 2 896 positions ; budget CPU limité → plages de graines horodatées
+   2013–2014. Témoin positif : longueurs planquées avec une graine connue → retrouvée exactement ; témoin négatif :
+   graines voisines → 0 succès. (Ne vaut que si les longueurs sont « décor » : cf. idées 5 et 8.)
+
+13. « Night Thoughts » d'Edward Young (729 runes de LP2-00–02 → vers 729) comme clé-livre
+   Source : [J] recueil, « Night Thoughts as a 729-rune book-code source » (Zaveon Carlio et al., 02/10/2026 ; cinq
+   des six passages cités sont le vers 729 dans l'édition Gilfillan de 1853).
+   Description : texte poétique et philosophique d'époque, absent des listes E17/E18/E20/E24 et du journal CPU d'E25
+   (aucune occurrence dans resultats/e25_*.txt ; le lot GPU n'a pas été vérifié). Point de départ naturel : le vers
+   729 de chaque « Night ».
+   Test proposé : méthode E17 (regroupement, modèles additif et chaîne) + version tolérante aux sauts (idée 4), tous
+   décalages, puis décalages fixés d'avance aux vers 729. Témoin positif : clair anglais chiffré avec Night Thoughts
+   au vers 729 de la Night I, σ, τ aléatoires → retrouvé. Témoin négatif : décalages au hasard (nul du max).
+
+14. Bible : Lévitique et 2 Maccabées au décalage 977
+   Source : [J] recueil, « Leviticus and 2 Maccabees at a reported 977 offset » (non rejoué).
+   Description : E17 a balayé la Bible King James de Gutenberg (#10), qui ne contient pas les apocryphes : 2 Maccabées
+   n'a jamais été testé. Proposition vague (règle d'adressage non fixée), mais une clé-livre à décalage FIXÉ D'AVANCE
+   se teste sans biais de sélection.
+   Test proposé : regroupement E17 (et tolérant aux sauts) avec la KJV + apocryphes (édition 1611), décalages 977 en
+   runes, en lettres latines (E21) et en mots, puis tous les décalages. Témoins comme en 13.
+
+15. Exploiter les 86 doublets comme ancres de segmentation pour un décodeur au niveau du mot
+   Source : [DK] ronde 50 §3 (« under M3L every surviving doublet marks a true plaintext word start — 86 free
+   segmentation anchors ») ; [J] method-cribs (cribs à positions fixées d'avance).
+   Description : sous M3L (ou sous toute règle où le filtre se remet à zéro au début d'un mot), un doublet survivant
+   indique le début d'un vrai mot. Sans valeur si M3L tombe (idée 8) ; à garder comme outil conditionnel.
+   Test proposé : sur un faux chiffré M3L, mesurer le gain d'un décodeur de mots (treillis de dictionnaire) qui force
+   un début de mot aux doublets ; témoin positif : clé connue → lecture améliorée ; témoin négatif : ancres placées au
+   hasard → aucun gain. Sur le LP2 seulement si l'idée 8 n'est pas rejetée.
+
+========================================================================
+Idées lues et ÉCARTÉES (déjà exclues ici ou incompatibles avec l'empreinte)
+========================================================================
+ - Compass Cipher, rotations de couverture, atbash/albam/achbi [J] : permutations fixes, exclues par E26.
+ - QuagMirrors, alphabets à mot-clé, disques d'Alberti à câblage fixe [J], quagmire I–IV [RA] : absorbés par σ, τ
+   dans les tests par regroupement ; les versions « solveur choisit l'alphabet » ne sont pas des règles testables.
+ - Pads croisés entre pages/sections, égalités de longueurs sans ᚠ (2 883, 1 894, 1 433, 1 814) [J], [NJ] : E18
+   (chiffré et incréments des autres sections comme clé) et 8 campagnes de [NJ] : négatifs.
+ - Clé de Möbius μ(n) ou μ(φ(p)) [J] : μ = 0 pour ≈ 39 % des n → trop de doublets en additif comme en chaîne.
+ - Équation « EA-stall » seule [J] : doublet ⇔ clair EA ; exclue par E2 (LLR < 0 pour les 29 lettres) tant que le
+   clair contient des digrammes ; ne survit que dans la variante de l'idée 6.
+ - OEIS et suites arithmétiques [DK] r50 (931 M décodages tolérants aux sauts), [HE] : couvert ; E4, E18, E23 ici.
+ - Graines de PRNG du flux de clé (2^32 complets, 6–9 familles) [DK] S2, [Y2] C12, E31 ici : couvert.
+ - Stéganographie des images, octets JPEG, outguess, hachage de la page 56 [J], [KA] : hors empreinte, négatifs.
+ - Grille base 60 (pages 49–51), QR/Data Matrix, carrés magiques comme clé [J], [RA] §29, §34 : négatifs, hors chiffre.
+ - Clé périodique par mot partagée par tous les mots [RA] §46 (pnotisdev « per-word-keys ») : exclue ; E19 aussi.
+ - Multiplicateur autoclé intra-mot c_i = k·c_(i−5) + p_i [RA] §46 : aucun k = 1..28 ne donne un résidu anglais.
+ - « Déchiffrements » publiés sans règle fixée (grilles 27×27, 17×7, sélection de mots parmi 5 000 combinaisons) :
+   pas de règle reproductible ni de témoin ; non retenus.
+
+Ordre de travail conseillé
+--------------------------
+1 → 2 → 3 (une seule expérience peut mesurer les trois, avec le même nul à K fixé ; c'est le seul signal
+reproduit indépendamment qui manque au RAPPORT) ; puis 4 (le trou méthodologique le plus important des négatifs
+« clé-livre » E17–E25) ; puis 5–8 (départager lettre à lettre / remplissage / M3L par simulation jointe) ; 9–11 sont
+des faits à documenter ; 12–15 sont conditionnels ou à faible probabilité a priori.

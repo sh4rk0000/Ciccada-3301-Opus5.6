@@ -1,0 +1,37 @@
+Vérification sceptique de E34 (doublets au microscope) — aucun fichier de E34 modifié, aucun commit.
+1. Relance complète (copie du script dans un répertoire temporaire, sortie redirigée) : sortie IDENTIQUE
+   ligne à ligne à resultats/e34_doublets_approfondis.txt (hors temps ; 175 s). Recomptage indépendant
+   via lp.corpus : 12956 runes, 12947 paires, 86 doublets.
+2. Témoins : 3 négatifs à 0 rejet, 9/9 positifs retrouvés, reproduit. Les témoins positifs simulent bien
+   le modèle en chaîne avec structure réelle du LP et passent par la même correction Holm (pas de triche).
+   MAIS leurs forces (×4 à ×6) sont fortes : à ×2, la batterie ne retrouve presque rien (essais ci-dessous).
+   Le négatif n'exclut donc que des effets forts (≥ ×3-4) ; il n'exclut pas des effets modestes.
+3. Calibration sous H0 (10 faux chiffrés négatifs) : fraction de p < 0,05 = 0,03 (légèrement conservateur),
+   plus petite p par batterie entre 0,004 et 0,033 ; la plus petite p du LP (0,011) est au milieu : banal.
+4. Excès en 1re moitié de section (53/33) : repéré a posteriori. Découpages alternatifs sur les MÊMES
+   données (tiers p = 0,044, quarts p = 0,11, KS p = 0,021) ne sont pas indépendants ; retirer une section
+   donne p entre 0,003 et 0,17. Un effet de cette taille (×1,6) n'est retrouvé après Holm dans 0/3 témoins :
+   la batterie ne peut pas trancher. Considéré comme NON établi (réfuté par défaut).
+--- sortie brute de la vérification ---
+recomptage: runes 12956 paires 12947 doublets 86
+puissance bord x2 [('1.1e-01', False), ('2.2e-02', False), ('1.5e-03', False)]
+puissance ponct x2 [('1.9e-02', False), ('1.0e-04', True), ('3.8e-01', False)]
+puissance premier x2 [('5.2e-04', False), ('3.1e-01', False), ('1.1e-02', False)]
+puissance 1re moitié x1.6 (taille de l effet observé 53/33) [('1.1e-02', False), ('2.1e-03', False), ('2.7e-02', False)]
+H0: min p par batterie [0.0039 0.0047 0.0078 0.0084 0.0115 0.0122 0.0186 0.0242 0.0267 0.0327]  fraction p<0.05 = 0.03  (LP min p = 0.011)
+découpage en 3: [36 32 18] [28.6 28.7 28.7] chi2 p= 0.044
+découpage en 4: [25 28 20 13] [21.4 21.5 21.5 21.5] chi2 p= 0.11
+KS position normalisée dans la section: p= 0.021
+ sans section p0-2 51/82 p=0.027
+ sans section p3-7 48/80 p=0.074
+ sans section p8-14 46/77 p=0.088
+ sans section p15-22 51/76 p=0.003
+ sans section p23-26 47/75 p=0.028
+ sans section p27-32 44/73 p=0.080
+ sans section p33-39 43/74 p=0.165
+ sans section p40-53 42/68 p=0.053
+ sans section p54-55 52/83 p=0.021
+
+real	3m14.520s
+user	2m14.704s
+sys	0m0.196s

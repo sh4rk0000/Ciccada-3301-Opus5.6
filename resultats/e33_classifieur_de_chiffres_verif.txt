@@ -1,0 +1,76 @@
+VÉRIFICATION SCEPTIQUE de E33 (classifieur de familles de chiffres)
+Script de vérification (hors dépôt) : /tmp/claude-0/s/118588345460/scratchpad/verif_e33.py
+(copie du script E33 avec sortie redirigée vers le scratchpad ; aucun fichier d'E33 modifié, aucun commit)
+
+1) Reproduction : relance complète d'E33 (242 s, un processus). Sortie IDENTIQUE ligne pour ligne à
+   resultats/e33_classifieur_de_chiffres.txt (hors durées). Les chiffres annoncés (0,587 / 0,427 / 0,757 ;
+   0,623 / 0,788 ; 0,596 / 0,760 ; agrégats ET3 −11,01 / −11,64 / −19,66 ; témoin doublets rares −10,2 / −12,3 ;
+   z combinés −5,53 / +4,80 / −3,00 / +2,50) sont reproduits.
+
+2) Témoin positif : le classifieur est réellement entraîné et validé sur données tenues à l'écart (autre clair,
+   autres clés). MAIS pour la question pertinente (clé uniforme contre clé anglaise en chaîne), le témoin
+   « chaîne à clé anglaise » utilise σ, τ ALÉATOIRES : c'est la version facile (E10 : χ²(u) élevé).
+   Test ajouté, aux longueurs exactes des 9 sections, taux de doublets fixé à 1/151, 12 répétitions,
+   ET3 (même modèle, même graine), statistique d = agg(chaine_masque) − agg(chaine_cle_anglaise) :
+     LP                                   d = +8,66
+     chaîne à clé uniforme (contrôle)     d moyen +9,39 (min +5,3, max +15,4)
+     chaîne clé anglaise, σ, τ aléatoires d moyen −12,32 (−18,8 à −4,4) ; χ²(u) moyen 59 par section -> détectée 12/12
+     chaîne clé anglaise, σ, τ ADVERSES   d moyen +7,93 (+3,1 à +11,3) ; χ²(u) moyen 30 -> classée comme le LP 12/12
+   => Le classifieur NE distingue PAS une clé anglaise à substitutions adverses d'une clé uniforme. La formule
+      « chaînes à clé uniforme » de la conclusion est trop forte : il faut lire « chaîne dont Δc est uniforme
+      hors doublets », ce qui n'exclut pas la clé-livre (cohérent avec E10c).
+   De plus, sur le contrôle chaîne-masque pure, ET3 met « nulls_chaine_evenement » en tête 9 fois sur 12 :
+   le partage 5 nulls / 3 masque observé sur le LP est du hasard entre deux familles indiscernables.
+
+3) Réfutation des signaux : aucun signal n'est revendiqué (signal=false). Les écarts z (mots, doublets) sont
+   des artefacts connus (E6, loi a priori q ~ U[0 ; 0,04]) ; ioc_cond_delta p3-7 (+3,7) est sélectionné a
+   posteriori parmi 55×9 = 495 z avec σ estimé sur 40 simulations : non significatif. Fuite mineure : KEYFLAT
+   (flux de clé anglaise) inclut la partie « test » de Guerre et Paix, sans effet sur les conclusions.
+
+Verdict : chiffres reproduits, négatif honnête confirmé, aucun signal ; nuance : la clé anglaise en chaîne
+avec σ, τ adverses n'est pas écartée par ce classifieur.
+
+--- sortie brute du test ajouté ---
+ET3 entraîné (111 s)
+LP agrégat ET3 : chaine_masque_evenement -11.01 ; nulls_chaine_evenement -11.64 ; chaine_cle_anglaise_evenement -19.66 ; chaine_vigenere_evenement -22.23
+LP : agg(masque) - agg(anglaise) = +8.66
+  masque               rep  0 : top=nulls_chaine_evenement         masque  -12.39 nulls_ch  -10.67 anglaise  -21.46  diff  +9.07
+  masque               rep  1 : top=nulls_chaine_evenement         masque  -13.15 nulls_ch  -12.87 anglaise  -21.13  diff  +7.98
+  masque               rep  2 : top=nulls_chaine_evenement         masque  -16.19 nulls_ch  -13.84 anglaise  -21.48  diff  +5.29
+  masque               rep  3 : top=chaine_masque_evenement        masque  -10.04 nulls_ch  -10.59 anglaise  -25.42  diff +15.37
+  masque               rep  4 : top=nulls_chaine_evenement         masque  -13.12 nulls_ch  -11.20 anglaise  -22.75  diff  +9.63
+  masque               rep  5 : top=nulls_chaine_evenement         masque  -11.28 nulls_ch  -11.00 anglaise  -20.55  diff  +9.27
+  masque               rep  6 : top=chaine_masque_evenement        masque  -12.19 nulls_ch  -13.85 anglaise  -19.25  diff  +7.06
+  masque               rep  7 : top=nulls_chaine_evenement         masque  -13.96 nulls_ch  -13.29 anglaise  -20.71  diff  +6.75
+  masque               rep  8 : top=nulls_chaine_evenement         masque  -13.74 nulls_ch  -10.84 anglaise  -22.72  diff  +8.98
+  masque               rep  9 : top=chaine_masque_evenement        masque  -10.42 nulls_ch  -11.24 anglaise  -21.98  diff +11.56
+  masque               rep 10 : top=nulls_chaine_evenement         masque  -11.88 nulls_ch  -11.83 anglaise  -23.13  diff +11.25
+  masque               rep 11 : top=nulls_chaine_evenement         masque  -12.85 nulls_ch  -12.51 anglaise  -23.33  diff +10.48
+masque: diff masque−anglaise moy +9.39 (min +5.29, max +15.37) ; rang anglaise médian 4
+  anglaise_aleatoire   rep  0 : top=chaine_cle_anglaise_evenement  masque  -24.98 nulls_ch  -23.96 anglaise   -8.55  diff -16.43
+  anglaise_aleatoire   rep  1 : top=chaine_cle_anglaise_evenement  masque  -25.48 nulls_ch  -24.69 anglaise  -11.58  diff -13.90
+  anglaise_aleatoire   rep  2 : top=chaine_cle_anglaise_evenement  masque  -25.76 nulls_ch  -22.60 anglaise  -10.17  diff -15.59
+  anglaise_aleatoire   rep  3 : top=chaine_cle_anglaise_evenement  masque  -20.46 nulls_ch  -21.53 anglaise   -9.54  diff -10.92
+  anglaise_aleatoire   rep  4 : top=chaine_cle_anglaise_evenement  masque  -19.04 nulls_ch  -17.98 anglaise  -11.80  diff  -7.24
+  anglaise_aleatoire   rep  5 : top=chaine_cle_anglaise_evenement  masque  -26.04 nulls_ch  -24.73 anglaise   -7.20  diff -18.84
+  anglaise_aleatoire   rep  6 : top=chaine_cle_anglaise_evenement  masque  -22.60 nulls_ch  -21.44 anglaise   -8.64  diff -13.95
+  anglaise_aleatoire   rep  7 : top=chaine_cle_anglaise_evenement  masque  -22.68 nulls_ch  -22.57 anglaise   -6.85  diff -15.82
+  anglaise_aleatoire   rep  8 : top=chaine_cle_anglaise_evenement  masque  -20.22 nulls_ch  -21.06 anglaise   -7.31  diff -12.92
+  anglaise_aleatoire   rep  9 : top=chaine_cle_anglaise_evenement  masque  -20.41 nulls_ch  -21.85 anglaise   -9.39  diff -11.02
+  anglaise_aleatoire   rep 10 : top=chaine_cle_anglaise_evenement  masque  -18.41 nulls_ch  -17.81 anglaise  -11.58  diff  -6.83
+  anglaise_aleatoire   rep 11 : top=chaine_cle_anglaise_evenement  masque  -21.01 nulls_ch  -22.37 anglaise  -16.59  diff  -4.42
+anglaise_aleatoire: diff masque−anglaise moy -12.32 (min -18.84, max -4.42) ; rang anglaise médian 1 ; χ²(u, 27 ddl) par section moy. 59.1
+  anglaise_adverse     rep  0 : top=chaine_masque_evenement        masque  -12.76 nulls_ch  -13.34 anglaise  -17.12  diff  +4.36
+  anglaise_adverse     rep  1 : top=nulls_chaine_evenement         masque  -12.05 nulls_ch  -11.60 anglaise  -20.59  diff  +8.54
+  anglaise_adverse     rep  2 : top=nulls_chaine_evenement         masque  -11.12 nulls_ch  -10.96 anglaise  -21.02  diff  +9.90
+  anglaise_adverse     rep  3 : top=nulls_chaine_evenement         masque  -13.23 nulls_ch  -13.13 anglaise  -20.54  diff  +7.30
+  anglaise_adverse     rep  4 : top=chaine_masque_evenement        masque   -9.88 nulls_ch  -11.52 anglaise  -19.97  diff +10.09
+  anglaise_adverse     rep  5 : top=chaine_masque_evenement        masque  -10.97 nulls_ch  -12.34 anglaise  -18.97  diff  +7.99
+  anglaise_adverse     rep  6 : top=chaine_masque_evenement        masque  -11.63 nulls_ch  -12.95 anglaise  -18.09  diff  +6.46
+  anglaise_adverse     rep  7 : top=chaine_masque_evenement        masque  -13.04 nulls_ch  -14.31 anglaise  -16.18  diff  +3.13
+  anglaise_adverse     rep  8 : top=chaine_masque_evenement        masque  -10.22 nulls_ch  -10.97 anglaise  -20.97  diff +10.75
+  anglaise_adverse     rep  9 : top=chaine_masque_evenement        masque  -10.64 nulls_ch  -11.56 anglaise  -21.96  diff +11.32
+  anglaise_adverse     rep 10 : top=nulls_chaine_evenement         masque  -14.97 nulls_ch  -11.10 anglaise  -22.69  diff  +7.72
+  anglaise_adverse     rep 11 : top=chaine_masque_evenement        masque  -11.31 nulls_ch  -11.96 anglaise  -18.89  diff  +7.58
+anglaise_adverse: diff masque−anglaise moy +7.93 (min +3.13, max +11.32) ; rang anglaise médian 3 ; χ²(u, 27 ddl) par section moy. 29.8
+Durée 123 s

@@ -1,0 +1,56 @@
+VÉRIFICATION SCEPTIQUE — E35 (clé courante en chaîne, σ, τ inconnus : recuit S3 + faisceau 5-grammes)
+=====================================================================================================
+Restriction ou refus rencontré : aucun. Aucun fichier d'E35 modifié, aucun commit.
+
+1. Relance intégrale (python -m experiences.e35_cle_courante_faisceau, 1 processus, 339 s) :
+   sortie IDENTIQUE rune pour rune à resultats/e35_cle_courante_faisceau.txt (seuls les temps diffèrent).
+   Tous les chiffres annoncés sont reproduits (oracle 0,87-0,92 ; adverse oracle 0,93 ; aveugles p 0,06-0,10 ;
+   bassin 267,4 → 290,9 ; n = 12 000 : 849,8 contre 1 111,3 ; LP p40-53 28,5 nats, p15-22 39,7 nats, bruit idem).
+
+2. Témoins.
+   - L'oracle (σ, τ connus) est volontairement facile : c'est une borne supérieure du décodage, pas un témoin
+     de l'hypothèse. Il réussit (texte lisible).
+   - Le vrai témoin positif (aveugle : clair et clé disjoints des 30 % de test, σ, τ aléatoires) ÉCHOUE à
+     toutes les longueurs. L'agent le dit honnêtement : la méthode n'a pas de témoin positif réussi.
+     Pas de fuite : modèles appris sur les 70 % initiaux, passages tirés dans les 30 % finaux, clair et clé
+     dans les deux moitiés disjointes du test. La fonction exactitude est saine (vérité → (1,0, 1,0), jauge
+     (σ+c, τ−c) → (1,0, 1,0)).
+
+3. Contre-vérification indépendante (autre graine, glouton jusqu'à 8 balayages, recuit 10× plus long) :
+   Sanity exactitude(vrai, vrai) : (1.0, 1.0) (1.0, 1.0)
+   
+   n = 3000 : S3 vrai = 123.7
+     départ vérité +  4 fausses : S3 départ 16.3 → glouton 133.1 ; exactitude (0.81, 0.59)   [12 s]
+     départ vérité +  8 fausses : S3 départ 68.9 → glouton 145.8 ; exactitude (0.75, 0.73)   [26 s]
+     départ vérité + 16 fausses : S3 départ -6.7 → glouton 132.1 ; exactitude (0.54, 0.56)   [38 s]
+     départ vérité + 32 fausses : S3 départ -156.4 → glouton 89.8 ; exactitude (0.22, 0.27)   [46 s]
+   
+   n = 12000 : S3 vrai = 679.2
+     départ vérité +  4 fausses : S3 départ 597.8 → glouton 690.3 ; exactitude (0.93, 0.98)   [52 s]
+     départ vérité +  8 fausses : S3 départ 239.1 → glouton 559.0 ; exactitude (0.79, 0.68)   [64 s]
+     départ vérité + 16 fausses : S3 départ -329.0 → glouton 491.0 ; exactitude (0.68, 0.61)   [72 s]
+     départ vérité + 32 fausses : S3 départ -1507.9 → glouton 407.9 ; exactitude (0.23, 0.13)   [83 s]
+     recuit long 30000 pas (Thi=12.0) + glouton : S3 454.5 (vrai 679.2) ; exactitude (0.19, 0.0)   [118 s]
+     recuit long 30000 pas (Thi=4.0) + glouton : S3 462.3 (vrai 679.2) ; exactitude (0.15, 0.07)   [155 s]
+   Temps : 155 s
+   → À n = 3 000, le glouton dépasse encore le S3 vrai (145,8 contre 123,7) : le maximum de S3 n'est pas
+     au vrai σ, τ (confirmé). À n = 12 000, seul un départ à ≤ 4 coordonnées fausses revient à la vérité ;
+     avec 8 erreurs, on reste bloqué (559 contre 679). Un recuit de 30 000 pas (au lieu de 4 000) plafonne
+     à 455-462 nats, avec σ correct à 15-19 % : le paysage est vitreux (le bassin est étroit). Ce n'est pas
+     seulement un manque d'effort de recherche. La conclusion « la recherche échoue » tient.
+
+4. Signal : aucun signal n'est annoncé. Sur le LP, S3 et lisibilité sont au niveau du bruit de même
+   structure, et le texte produit est fait de pseudo-mots. Il n'y a rien à réfuter.
+
+Défauts mineurs :
+   - Le modèle S3 utilise les trigrammes du flux continu pour p (frontières de mots ignorées dans S3).
+   - Les témoins n'ont pas les trous des doublets. L'effet est négligeable (86 trous).
+   - Seulement 2 tirages de bruit par n pour l'affirmation de « détection » à σ, τ aléatoires, et
+     6 tirages sans p-valeur pour le LP.
+   - Les prototypes HMM (EM doux, montée sur la vraisemblance exacte) ne sont pas dans le script :
+     ils sont invérifiables.
+   - Le critère de lisibilité du banc ne discrimine pas après un décodage par modèle de langue (admis par l'agent).
+
+VERDICT : les chiffres sont reproduits. Le témoin positif aveugle teste bien l'hypothèse, mais il échoue :
+c'est un négatif propre sur la MÉTHODE, sans portée d'exclusion sur l'hypothèse « clé-livre en chaîne ».
+Aucun signal.
