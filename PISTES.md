@@ -70,3 +70,8 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
   (Short Studies 8,29 ; The Creator 8,16 ; Maya Manuscripts 7,87) : IoC de vérification 0,93 à 1,00 = bruit. Nouveau
   candidat p54-55 (Thoreau, Journal 02, z 7,71) : E27 → −1,745 contre −1,784 au hasard, illisible = bruit.
   Débit ≈ 420 livres/h depuis la reprise ; limite de 20 h vers 18 h 35 le 23/12 (700 à 2 900 livres restants).
+- 23/12 : ordinateur GPU éteint par la personne pour la nuit (≈ 2 000+ livres faits). Reprise prévue dans la journée, sur
+  sa demande dans « Test session ». À la reprise : vérifier que resultats/e25gpu_etat.json est un JSON valide (arrêt
+  brutal possible pendant une écriture ; sinon restaurer la copie de sauvegarde), puis relancer la même commande :
+  PYTHONIOENCODING=utf-8 ~/cicada-venv/bin/python -m experiences.e25_gpu --lot 20000 --duree 72000
+  Entre-temps, les réveils automatiques n'ont rien à relancer ici.
