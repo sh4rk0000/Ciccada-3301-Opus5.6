@@ -94,3 +94,7 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
   testé). E53 (balayage du détecteur continu E52 sur 367 textes) : calcul local, pas un agent, encore en cours.
 - 23/12, ≈ 14 h 05 UTC : réveils automatiques (tâche planifiée « Liber Primus : semaine autonome ») MIS EN PAUSE pour
   économiser le quota de la personne. À réactiver seulement sur sa demande.
+- 23/12 : IMPORTANT — depuis que cette session a été limitée aux appareils de confiance (accord donné pour parler à la
+  « Test session »), les tâches planifiées NE PEUVENT PLUS la réveiller : les réveils toutes les 3 h ne tournaient donc
+  probablement plus. La reprise se fera quand la personne écrira (prévue vers 15 h 40, heure de Paris, après le reset du
+  quota) : réactiver alors les agents, reprendre E54 (en pause), intégrer E53.
