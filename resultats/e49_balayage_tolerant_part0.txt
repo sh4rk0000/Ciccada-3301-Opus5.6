@@ -1,0 +1,202 @@
+E49 partie 0/3 : 200 textes, sections ['p8-14', 'p15-22', 'p33-39', 'p40-53'], translittérations ('LP', 'LATIN26'), seuil z_AB ≥ 5.5
+cicada/C5G2fNPR.txt	trop court
+cicada/Outguessing the welcome image yields a signed message.txt	4.14	p40-53	LATIN26	o=9094	[4 s]
+cicada/final message for 2012.txt	trop court
+cicada/onion 5 signed message.txt	3.97	p8-14	LATIN26	o=2799	[8 s]
+e37/archive.org_download_aaqp-zen-flesh-zen-bones-paul-reps-and-nyogen-senzaki_Zen_20Flesh_20Zen_20Bones_20-_20Paul_20Reps_20and_20Nyogen_20Senzaki_djvu.txt	3.46	p33-39	LATIN26	o=22097	[29 s]
+e37/archive.org_download_in.ernet.dli.2015.93357_2015.93357.Kalevala-The-Land-Of-Heroes--Vol-2_djvu.txt	3.85	p8-14	LP	o=91651	[55 s]
+e37/raw.githubusercontent.com_drwasho_Cyphernomicon_HEAD_01-Introduction_01-Introduction.md	3.63	p40-53	LP	o=4336	[59 s]
+e37/raw.githubusercontent.com_drwasho_Cyphernomicon_HEAD_04-Goals-and-Ideology_04-Goals-and-Ideology.md	3.77	p15-22	LATIN26	o=14068	[73 s]
+e37/raw.githubusercontent.com_drwasho_Cyphernomicon_HEAD_07-Summary-PGP_07-Summary-PGP.md	3.65	p33-39	LP	o=1661	[87 s]
+e37/raw.githubusercontent.com_drwasho_Cyphernomicon_HEAD_10-Legal-Issues_10-Legal-Issues.md	3.57	p40-53	LATIN26	o=20270	[105 s]
+e37/raw.githubusercontent.com_drwasho_Cyphernomicon_HEAD_13-Activism-and-Projects_13-Activism-and-Projects.md	3.21	p8-14	LP	o=33793	[122 s]
+e37/raw.githubusercontent.com_drwasho_Cyphernomicon_HEAD_16-Crypto-Anarchy_16-Crypto-Anarchy.md	4.64	p8-14	LP	o=54871	[143 s]
+e37/raw.githubusercontent.com_drwasho_Cyphernomicon_HEAD_19-Appendices_19-Appendices.md	3.48	p15-22	LATIN26	o=7805	[163 s]
+e37/raw.githubusercontent.com_jbarke_textfiles.com_HEAD_textfiles.com_etext_MODERN_agrippa.txt	2.97	p33-39	LATIN26	o=1853	[166 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg02.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg05.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg08.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg11.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg14.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg17.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg20.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg23.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg26.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg29.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg32.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg35.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg38.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg41.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg44.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg47.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_index.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_mzb_mzb01.md	4.41	p15-22	LP	o=1689	[169 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_mzb_mzb04.md	3.56	p33-39	LATIN26	o=75882	[189 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_mzb_oxherd.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_zfa00.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_zfa03.md	3.74	p33-39	LATIN26	o=4963	[200 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_zfa06.md	4.20	p8-14	LATIN26	o=2117	[205 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_zfa09.md	3.77	p15-22	LATIN26	o=4467	[211 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_zfa12.md	2.75	p40-53	LATIN26	o=396	[216 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_zfa15.md	4.30	p33-39	LATIN26	o=8701	[224 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_zfa18.md	3.04	p8-14	LP	o=4551	[231 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_zfa21.md	2.95	p40-53	LP	o=995	[232 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_zfa24.md	3.06	p33-39	LATIN26	o=6025	[239 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_herm_hermes10.md	3.85	p8-14	LP	o=3822	[247 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_herm_hermes13.md	3.64	p40-53	LP	o=553	[253 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_herm_hermes4.md	3.12	p40-53	LATIN26	o=1480	[255 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_herm_hermes7.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_herm_index.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps000.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps003.md	4.72	p33-39	LATIN26	o=6145	[273 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps006.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps009.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps012.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps015.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps018.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps021.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps024.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps027.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps030.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps033.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps036.md	3.42	p15-22	LP	o=828	[275 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps039.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps042.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps045.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps048.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps051.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps054.md	3.10	p40-53	LATIN26	o=1804	[277 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps057.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps060.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps063.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps066.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps069.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps072.md	4.08	p8-14	LATIN26	o=3504	[280 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps075.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps078.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps081.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps084.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps087.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps090.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps093.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps096.md	3.77	p40-53	LATIN26	o=3931	[282 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps099.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps102.md	2.79	p15-22	LP	o=2340	[284 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps105.md	3.40	p33-39	LP	o=3081	[288 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps108.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps111.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps114.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps117.md	3.05	p8-14	LP	o=3755	[290 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps120.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps123.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps126.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps129.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps132.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps135.md	2.80	p33-39	LP	o=2406	[292 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps138.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps141.md	3.26	p8-14	LP	o=2310	[293 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps144.md	2.50	p33-39	LATIN26	o=1621	[294 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps147.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps150.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps153.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_coz_coz00.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_coz_coz03.md	3.08	p8-14	LATIN26	o=4637	[297 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_coz_coz06.md	2.50	p40-53	LATIN26	o=8	[299 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_coz_index.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_pym_index.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_pym_pym02.md	2.84	p15-22	LP	o=3724	[302 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_pym_pym05.md	3.11	p8-14	LP	o=605	[306 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_pym_pym08.md	3.93	p40-53	LP	o=5981	[310 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_pym_pym11.md	3.41	p15-22	LATIN26	o=7847	[315 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_pym_pym14.md	2.77	p15-22	LP	o=179	[317 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_pym_pym17.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_index.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvintro.md	3.78	p8-14	LP	o=21774	[332 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune02.md	4.04	p8-14	LATIN26	o=3629	[336 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune05.md	3.08	p15-22	LATIN26	o=2649	[338 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune08.md	3.04	p40-53	LP	o=3403	[341 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune11.md	3.52	p8-14	LP	o=4412	[346 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune14.md	3.76	p33-39	LP	o=708	[353 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune17.md	3.88	p33-39	LATIN26	o=5288	[362 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune20.md	3.46	p33-39	LATIN26	o=15064	[377 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune23.md	3.52	p40-53	LATIN26	o=20253	[396 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune26.md	3.95	p40-53	LP	o=18366	[415 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune29.md	3.99	p15-22	LP	o=3654	[434 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune32.md	3.69	p33-39	LP	o=4161	[452 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune35.md	3.29	p15-22	LP	o=1675	[466 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune38.md	3.43	p15-22	LATIN26	o=1661	[476 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune41.md	3.65	p40-53	LATIN26	o=2487	[485 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune44.md	2.71	p40-53	LP	o=6354	[497 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune47.md	3.62	p8-14	LP	o=3689	[511 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune50.md	4.66	p8-14	LATIN26	o=81	[533 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_418.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr11.md	3.13	p33-39	LP	o=4415	[541 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr14.md	3.64	p15-22	LATIN26	o=848	[555 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr17.md	3.72	p40-53	LATIN26	o=6791	[572 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr2.md	4.33	p8-14	LATIN26	o=991	[617 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr22.md	3.16	p33-39	LATIN26	o=454	[631 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr25.md	3.72	p33-39	LATIN26	o=7414	[641 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr28.md	3.17	p33-39	LATIN26	o=6379	[648 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr30.md	3.23	p15-22	LATIN26	o=1392	[651 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr6.md	3.43	p8-14	LATIN26	o=7095	[660 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr9.md	3.56	p40-53	LATIN26	o=2020	[665 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_aba1.md	4.53	p40-53	LATIN26	o=54492	[715 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_chap0.md	3.79	p8-14	LP	o=11388	[737 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_chap11.md	2.86	p33-39	LATIN26	o=1841	[741 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_chap14.md	4.35	p8-14	LP	o=6286	[768 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_chap16-2.md	2.60	p15-22	LP	o=231	[773 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_chap19.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_chap3.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_chap6.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_chap9.md	3.66	p15-22	LP	o=6715	[786 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aleph_1.md	3.45	p8-14	LATIN26	o=1393	[804 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aleph_5.md	3.87	p15-22	LP	o=11896	[824 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aleph_8.md	3.87	p8-14	LATIN26	o=3559	[850 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_index.md	3.26	p33-39	LATIN26	o=28390	[884 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib101.md	3.25	p8-14	LATIN26	o=5518	[899 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib1151.md	3.52	p15-22	LATIN26	o=1413	[902 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib148.md	3.61	p40-53	LATIN26	o=262	[924 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib156.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib161.md	4.70	p40-53	LATIN26	o=1117	[935 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib194.md	2.71	p8-14	LATIN26	o=8523	[944 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib200.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib21.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib231.md	3.06	p33-39	LP	o=3058	[962 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib27.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib300.md	4.06	p15-22	LATIN26	o=6810	[972 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib333.md	4.56	p33-39	LP	o=89462	[1003 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib343.md	3.14	p8-14	LP	o=5475	[1010 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib4.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib412.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib474.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib51.md	4.47	p33-39	LATIN26	o=17545	[1024 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib55.md	3.59	p15-22	LP	o=848	[1027 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib58.md	3.55	p40-53	LP	o=81051	[1080 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib64.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib67.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib70.md	trop court
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib8.md	3.75	p40-53	LATIN26	o=1435	[1083 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib813.md	3.76	p33-39	LP	o=24808	[1124 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib837.md	2.82	p33-39	LP	o=4499	[1129 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib9.md	3.79	p15-22	LATIN26	o=7604	[1137 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib93.md	3.90	p8-14	LATIN26	o=38114	[1164 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_libero.md	3.34	p33-39	LATIN26	o=11769	[1178 s]
+e41/pg23306.txt	3.97	p40-53	LATIN26	o=9557	[1212 s]
+e41/pg57981.txt	4.50	p8-14	LP	o=13479	[1247 s]
+e41/pg7204.txt	3.44	p40-53	LATIN26	o=190829	[1273 s]
+liber_al.txt	3.34	p40-53	LP	o=19305	[1284 s]
+pg1004.txt	3.25	p40-53	LATIN26	o=363868	[1324 s]
+pg1322.txt	3.61	p8-14	LATIN26	o=179069	[1363 s]
+pg14328.txt	3.69	p33-39	LP	o=106386	[1382 s]
+pg15084.txt	3.69	p8-14	LP	o=161333	[1412 s]
+pg1934.txt	3.73	p33-39	LP	o=19382	[1421 s]
+pg2017.txt	3.28	p8-14	LP	o=31657	[1439 s]
+pg2388.txt	3.28	p33-39	LATIN26	o=45789	[1460 s]
+pg2680.txt	3.34	p15-22	LP	o=60452	[1490 s]
+pg3283.txt	3.57	p15-22	LP	o=26286	[1512 s]
+pg4280.txt	4.09	p15-22	LATIN26	o=469485	[1564 s]
+pg4583.txt	4.42	p8-14	LATIN26	o=125902	[1589 s]
+pg54268.txt	4.79	p40-53	LATIN26	o=94263	[1615 s]
+pg59.txt	4.07	p40-53	LP	o=68768	[1642 s]
+toniwidmo_enigmagick_HEAD_texts_liberal.txt	3.34	p40-53	LP	o=19289	[1657 s]
+fini en 1657 s

@@ -88,3 +88,4 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
 - 23/12, 13 h 26 locale : rapport PC à 4 002 livres : 0 confirmé, 863 à vérifier (top 5 de p54-55 inchangé, déjà passés à
   E27 : bruit). Nouveau pic des sections vérifiables : The Witch-cult in Western Europe (p0-2, z 8,59, IoC 1,098 = bruit).
   Rappel §26 : ce balayage est « rigide » (édition exacte) ; E49 applique le détecteur tolérant aux textes locaux.
+- 23/12, ≈ 14 h UTC : vague 3 (E50-E52, 6 agents, 0,8 M jetons) et E49 (367 textes, détecteur tolérant) : aucun signal.

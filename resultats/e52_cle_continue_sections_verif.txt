@@ -1,0 +1,93 @@
+Vérification sceptique d'E52 — clé-livre continue d'une section à l'autre
+
+D. Sections de C.unsolved() : ['p0-2', 'p3-7', 'p8-14', 'p15-22', 'p23-26', 'p27-32', 'p33-39', 'p40-53', 'p54-55']
+   ORDRE E52 = ['p0-2', 'p3-7', 'p8-14', 'p15-22', 'p23-26', 'p27-32', 'p33-39', 'p40-53', 'p54-55'] ; même ensemble : True ; ordre naturel identique : True ; total 12956 runes
+   positions invalides en tête de section : True ; fenêtres longues 97, frontières marquées 4 (attendu 4)
+   taux de doublets du LP : 0.00726 (≈ 1/151 = 0.00662, frontières comprises)
+
+A. Relance de la partie Liber Primus et comparaison avec resultats/e52_cle_continue_sections.txt
+  Emerson 2944    /LP        z_AB 3.64 (départ 260464) ; contigu p0-2 2.8, p3-7 2.7, p23-26 2.8, p54-55 3.6 ; saut p0-2 2.1, p3-7 1.9, p23-26 1.1, p54-55 0.4 ; IDENTIQUE  [22 s]
+  Emerson 2944    /TH_NG     z_AB 1.58 (départ 145492) ; contigu p0-2 1.6, p3-7 1.9, p23-26 2.9, p54-55 2.3 ; saut p0-2 1.2, p3-7 1.4, p23-26 0.4, p54-55 0.5 ; IDENTIQUE  [41 s]
+  Emerson 2944    /SANS_DIGR z_AB 3.30 (départ 110444) ; contigu p0-2 2.5, p3-7 1.7, p23-26 2.2, p54-55 2.2 ; saut p0-2 1.1, p3-7 -0.2, p23-26 1.6, p54-55 1.5 ; IDENTIQUE  [64 s]
+  Emerson 2944    /LATIN26   z_AB 2.58 (départ 208292) ; contigu p0-2 2.6, p3-7 2.9, p23-26 2.1, p54-55 3.6 ; saut p0-2 1.9, p3-7 2.2, p23-26 0.3, p54-55 1.7 ; IDENTIQUE  [83 s]
+  Liber AL        /LP        z_AB 3.54 (départ 2554) ; contigu p0-2 4.2, p3-7 1.7, p23-26 2.7, p54-55 4.2 ; saut p0-2 0.2, p3-7 1.8, p23-26 0.2, p54-55 1.5 ; IDENTIQUE  [91 s]
+  Liber AL        /TH_NG     z_AB 2.21 (départ 8732) ; contigu p0-2 1.6, p3-7 2.2, p23-26 1.7, p54-55 1.5 ; saut p0-2 0.5, p3-7 1.6, p23-26 1.0, p54-55 0.1 ; IDENTIQUE  [99 s]
+  Liber AL        /SANS_DIGR z_AB 2.32 (départ 1285) ; contigu p0-2 2.4, p3-7 3.4, p23-26 1.5, p54-55 2.6 ; saut p0-2 1.8, p3-7 2.1, p23-26 1.0, p54-55 1.0 ; IDENTIQUE  [107 s]
+  Liber AL        /LATIN26   z_AB 2.39 (départ 3542) ; contigu p0-2 1.3, p3-7 3.9, p23-26 1.5, p54-55 2.5 ; saut p0-2 1.5, p3-7 0.6, p23-26 1.5, p54-55 1.0 ; IDENTIQUE  [116 s]
+  Blake 45315     /LP        z_AB 2.43 (départ 1106) ; contigu p0-2 1.6, p3-7 2.3, p23-26 0.8, p54-55 1.1 ; saut p0-2 0.8, p3-7 2.0, p23-26 1.0, p54-55 0.9 ; IDENTIQUE  [123 s]
+  Blake 45315     /TH_NG     z_AB 1.97 (départ 4845) ; contigu p0-2 2.4, p3-7 1.5, p23-26 2.5, p54-55 1.8 ; saut p0-2 1.4, p3-7 1.6, p23-26 3.2, p54-55 1.8 ; IDENTIQUE  [130 s]
+  Blake 45315     /SANS_DIGR z_AB 2.46 (départ 6040) ; contigu p0-2 1.5, p3-7 1.5, p23-26 0.9, p54-55 1.6 ; saut p0-2 0.5, p3-7 2.3, p23-26 1.5, p54-55 1.2 ; IDENTIQUE  [134 s]
+  Blake 45315     /LATIN26   z_AB 2.03 (départ 370) ; contigu p0-2 3.2, p3-7 3.4, p23-26 0.9, p54-55 2.2 ; saut p0-2 1.7, p3-7 -0.7, p23-26 0.5, p54-55 0.7 ; IDENTIQUE  [139 s]
+  Blake 1934      /LP        z_AB 2.75 (départ 4151) ; contigu p0-2 1.7, p3-7 2.4, p23-26 2.5, p54-55 2.6 ; saut p0-2 0.2, p3-7 1.1, p23-26 2.0, p54-55 1.4 ; IDENTIQUE  [144 s]
+  Blake 1934      /TH_NG     z_AB 0.35 (départ 5570) ; contigu p0-2 1.8, p3-7 3.4, p23-26 2.4, p54-55 1.2 ; saut p0-2 2.0, p3-7 -0.4, p23-26 3.7, p54-55 -0.2 ; IDENTIQUE  [149 s]
+  Blake 1934      /SANS_DIGR z_AB 1.46 (départ 9316) ; contigu p0-2 2.5, p3-7 3.6, p23-26 0.7, p54-55 1.1 ; saut p0-2 -0.3, p3-7 0.1, p23-26 1.0, p54-55 0.5 ; IDENTIQUE  [156 s]
+  Blake 1934      /LATIN26   z_AB 2.42 (départ 99) ; contigu p0-2 2.2, p3-7 2.8, p23-26 1.7, p54-55 0.9 ; saut p0-2 0.4, p3-7 1.5, p23-26 0.5, p54-55 1.8 ; IDENTIQUE  [161 s]
+  Mabinogion 5160 /LP        z_AB 3.50 (départ 235319) ; contigu p0-2 1.9, p3-7 1.8, p23-26 2.6, p54-55 2.2 ; saut p0-2 1.9, p3-7 2.4, p23-26 0.8, p54-55 0.7 ; IDENTIQUE  [177 s]
+  Mabinogion 5160 /TH_NG     z_AB 3.58 (départ 76665) ; contigu p0-2 1.9, p3-7 2.2, p23-26 2.1, p54-55 3.0 ; saut p0-2 -0.4, p3-7 1.2, p23-26 1.0, p54-55 0.9 ; IDENTIQUE  [193 s]
+  Mabinogion 5160 /SANS_DIGR z_AB 3.47 (départ 30456) ; contigu p0-2 4.0, p3-7 3.3, p23-26 2.4, p54-55 1.9 ; saut p0-2 1.5, p3-7 -0.1, p23-26 1.3, p54-55 0.8 ; IDENTIQUE  [209 s]
+  Mabinogion 5160 /LATIN26   z_AB 3.80 (départ 99242) ; contigu p0-2 2.1, p3-7 2.1, p23-26 2.3, p54-55 2.9 ; saut p0-2 0.6, p3-7 0.3, p23-26 1.4, p54-55 1.0 ; IDENTIQUE  [225 s]
+  couples comparés : 20, différences : 0
+  LP z_AB        : n=620, moyenne -0.07, é.-t. 1.01, max 3.80, ≥ seuil 5.5 : 0
+  LP z_S contigu : n=2480, moyenne -0.13, é.-t. 1.04, max 4.19, ≥ seuil 6.0 : 0
+  LP z_S saut    : n=400, moyenne -0.17, é.-t. 1.07, max 3.70, ≥ seuil 6.5 : 0
+
+B. Témoins positifs, graine 5299 (« + » = z_S ≥ 6,0 ET état final à ±6 du vrai ; saut affiché pour info)
+  [Emerson LP 0,2 %] rang 0, z_AB 14.4 ; p0-2 38.0+/saut 45.3 ; p3-7 36.9+/saut 45.0 ; p23-26 38.9+/saut 50.7 ; p54-55 19.0+/saut 23.9 ; faux max z_S 3.4  [238 s]
+  [Emerson LP 0,2 %] rang 0, z_AB 12.7 ; p0-2 36.5+/saut 38.0 ; p3-7 39.8+/saut 53.6 ; p23-26 36.2+/saut 44.5 ; p54-55 23.0+/saut 25.9 ; faux max z_S 3.6  [252 s]
+    -> Emerson LP 0,2 %: long 2/2 ; p0-2 2/2, p3-7 2/2, p23-26 2/2, p54-55 2/2
+  [Emerson LP 0,5 %] rang 0, z_AB 13.4 ; p0-2 36.4+/saut 34.5 ; p3-7 41.9+/saut 44.3 ; p23-26 29.6+/saut 32.6 ; p54-55 23.4+/saut 25.9 ; faux max z_S 3.4  [266 s]
+    -> Emerson LP 0,5 %: long 1/1 ; p0-2 1/1, p3-7 1/1, p23-26 1/1, p54-55 1/1
+  [Emerson LP 1 %] bon chemin ABSENT ; z_AB max 10.0  [280 s]
+  [Emerson LP 1 %] rang 0, z_AB 12.2 ; p0-2 22.6+/saut 23.8 ; p3-7 33.6+/saut 44.0 ; p23-26 27.1+/saut 36.1 ; p54-55 11.6+/saut 9.8 ; faux max z_S 3.9  [294 s]
+    -> Emerson LP 1 %: long 1/2 ; p0-2 1/2, p3-7 1/2, p23-26 1/2, p54-55 1/2
+  [Emerson LP 1 % + table F[k](p)] rang 0, z_AB 6.7 ; p0-2 14.4+/saut 13.1 ; p3-7 19.2+/saut 16.1 ; p23-26 12.3+/saut 12.3 ; p54-55 9.3+/saut 7.6 ; faux max z_S 4.1  [308 s]
+    -> Emerson LP 1 % + table F[k](p): long 1/1 ; p0-2 1/1, p3-7 1/1, p23-26 1/1, p54-55 1/1
+  [Blake 1934 LP 0,2 %] rang 0, z_AB 12.0 ; p0-2 29.4+/saut 37.9 ; p3-7 35.0+/saut 49.6 ; p23-26 38.7+/saut 57.0 ; p54-55 18.9+/saut 22.3 ; faux max z_S 2.5  [313 s]
+    -> Blake 1934 LP 0,2 %: long 1/1 ; p0-2 1/1, p3-7 1/1, p23-26 1/1, p54-55 1/1
+  [Liber AL LATIN26 0,2 %] rang 0, z_AB 11.9 ; p0-2 26.2+/saut 39.3 ; p3-7 35.4+/saut 42.5 ; p23-26 28.4+/saut 37.4 ; p54-55 24.1+/saut 22.9 ; faux max z_S 4.4  [317 s]
+    -> Liber AL LATIN26 0,2 %: long 1/1 ; p0-2 1/1, p3-7 1/1, p23-26 1/1, p54-55 1/1
+
+C. Nul de bruit (chaînes uniformes, doublets 1/151) contre les petits livres, translittération LP
+  bruit 0 fait  [320 s]
+  bruit 1 fait  [324 s]
+  z_AB        : n=54, moyenne -0.31, é.-t. 0.78, max 2.27, ≥ seuil 5.5 : 0
+  z_S contigu : n=216, moyenne -0.12, é.-t. 0.97, max 3.01, ≥ seuil 6.0 : 0
+
+Durée totale : 324 s
+
+== NOTES DU VÉRIFICATEUR (ajoutées à la main après l'exécution ci-dessus) ==
+Un seul processus, 324 s. Ni refus ni restriction. Aucun autre dépôt ouvert, aucun commit. Les fichiers d'E52 n'ont pas été modifiés.
+Seuls deux fichiers ont été créés : experiences/e52_cle_continue_sections_verif.py et ce fichier.
+
+1. Reproduction (A). Les 20 couples livre × translittération donnent des valeurs IDENTIQUES à celles d'E52
+   (z_AB max, départ, z_S max contigu et en saut par section). Les lois globales aussi : 620 / 2 480 / 400 valeurs,
+   max 3,80 / 4,19 / 3,70, aucun dépassement de seuil. Chiffres reproduits.
+2. Témoin positif (B, nouvelle graine 5299). Il est réaliste : même découpage que le LP, clair anglais, doublets 1/151,
+   clé avec indels, et la table générale F[k](p) est une variante dure. Il réussit :
+   - 0,2 % : 2/2 (z_AB 12,7 à 14,4 ; z_S de 19 à 40) ;
+   - 0,5 % : 1/1 ;
+   - clé tirée d'un petit livre (Blake 1934 ; Liber AL en LATIN26) : 1/1 chacun, avec p54-55 de 19 à 24 ;
+   - condition nouvelle, 1 % + table F[k](p) : 1/1 (z_AB 6,7, z_S de 9 à 19).
+   À 1 % en σ+τ, le « bon chemin » n'est trouvé que 1 fois sur 2. Dans l'échec, z_AB max vaut pourtant 10,0 : le chemin
+   détecté est vraisemblablement décalé de plus de ±25 par la dérive, donc le LP aurait quand même dépassé le seuil.
+   Le critère « bon chemin » sous-estime la détection.
+3. Nul (C). Contre les petits livres (Liber AL, Blake 45315), que E52 n'avait pas mesurés : z_AB max 2,27 (54 valeurs),
+   z_S max 3,01 (216 valeurs). Aucune queue lourde.
+4. Tentative de réfutation. Aucun signal n'est annoncé, il n'y a donc rien à réfuter. Les lois de z sur le LP
+   (moyenne −0,1, écart-type 1,0) sont celles du bruit. Le négatif est confirmé.
+5. Défauts et limites (ils ne changent pas le verdict) :
+   a. Les sections courtes ne sont PAS testées indépendamment. Le z_S dépend du profil et de l'état tirés des sections
+      longues : si l'alignement des longues échoue (grands sauts, 1 % d'indels, un autre ordre), les courtes échouent aussi.
+      La couverture de p54-55 est conditionnelle à l'hypothèse d'une clé strictement continue.
+   b. Le témoin « TH_NG » chiffre et détecte avec la MÊME translittération. Une translittération ou une édition hors des
+      4 testées (au-delà de simples indels) n'est pas couverte.
+   c. Le mode saut ne s'applique qu'aux 5 meilleurs chemins par z_AB. Les grands sauts (plus de 128 lettres) restent
+      mal couverts (3/8 selon E52), ce qu'E52 reconnaît.
+   d. L'en-tête annonce « ≤ 1 000 z_AB » ; il y en a 620 réellement, à cause du dédoublonnage des départs, surtout pour
+      les petits livres. Ce n'est pas une erreur, mais le nombre de tests effectifs est plus faible.
+   e. On ne peut pas vérifier que les seuils ont été fixés avant de regarder le LP. Sans conséquence : le maximum du LP
+      (4,19) est loin sous tous les seuils.
+   f. Peu de répétitions par condition, dans E52 comme ici. La puissance est bien établie à 0,2-0,5 % ; à 1 % elle est
+      d'environ 1/2 à 2/3.
+VERDICT : témoin valide, chiffres reproduits exactement, aucun signal (négatif confirmé, avec une puissance élevée
+pour une clé continue à 0,2-0,5 % d'erreurs). Aucun déchiffrement.

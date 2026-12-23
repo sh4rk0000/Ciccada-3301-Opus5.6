@@ -1,0 +1,72 @@
+
+====================================================================================================
+1. Recomptage indépendant sur relikd et comparaison au master iddqd
+====================================================================================================
+runes 12956, paires intra d=5 2105, échos 104, paires enjambant une ligne 460, échos enjambant 32, fins de ligne 585
+sections relikd sous-chaînes exactes et uniques du master : True ; coupures de mots identiques : True ; fins de ligne identiques (hors frontières de page) : True
+
+====================================================================================================
+2. Nul de Metropolis d'E45 (graine 4501, B = 10 000) et signatures D3, D4
+====================================================================================================
+[39 s] E_in(5) = 104 / 72.5, z = +3.76, p_adj = 0.0110
+D4  (E50) : enjambant obs 32, attendu 15.8, z = +4.13, p = 0.0000
+D4c (cond.) : part enjambant obs 0.308 (32/104), nul moyenne 0.219, p = 0.0382
+D3  (E50) : X² = 95.2, p = 0.0045
+D3c (cond.) : X² = 56.8, p = 0.2945
+   (contrôle) d = 3 intra : échos 181, enjambant 29, part 0.160 (nul 0.126), p cond. = 0.0936
+   (contrôle) d = 4 intra : échos 131, enjambant 21, part 0.160 (nul 0.172), p cond. = 0.6224
+   (contrôle) d = 6 intra : échos 32, enjambant 7, part 0.219 (nul 0.252), p cond. = 0.6897
+   (contrôle) d = 7 intra : échos 30, enjambant 13, part 0.433 (nul 0.276), p cond. = 0.0488
+
+====================================================================================================
+3. Témoins : échos plantés dans des échantillons du nul du LP (mêmes mots, lignes, pages)
+====================================================================================================
+[78 s] 20 répliques par témoin (5 avec nul recalibré B = 1000)
+U = excès UNIFORME (témoin négatif : aucun lien avec lignes/pages)
+   E_in(5) médian 104 ; taux p ≤ 0,01 : D4 0.15, D4c 0.00, D3 0.55, D3c 0.00 ; p médians D4 0.0501, D4c 0.4685, D3 0.0057, D3c 0.3821
+L = excès planté sur paires enjambant une ligne (témoin positif pour D4/D4c)
+   E_in(5) médian 104 ; taux p ≤ 0,01 : D4 1.00, D4c 0.90, D3 0.60, D3c 0.00 ; p médians D4 0.0000, D4c 0.0000, D3 0.0062, D3c 0.4091
+
+====================================================================================================
+4. Bilan
+====================================================================================================
+D3 (E50) déclenché par un excès uniforme dans 55% des répliques ; D4 (E50) dans 15%.
+Sur le LP, versions conditionnelles : D4c p = 0.0382, D3c p = 0.2945 ; Holm (D1 = 0,4077 repris d'E50, D3c, D4c) :
+   0.5890, 0.5890, 0.1146 → signature conditionnelle : NON
+Durée totale : 78 s
+
+====================================================================================================
+5. NOTES DU VÉRIFICATEUR SCEPTIQUE (script : experiences/e50_echo_transcription_verif.py, 78 s, un processus)
+====================================================================================================
+Reproduit :
+ - E45 sur relikd à l'identique avec code de comptage réécrit : 104 échos / 72,5, z = +3,76, p_adj = 0,0110 ;
+   2 105 paires intra d=5, 460 enjambant une ligne, 32 échos enjambant, 585 fins de ligne.
+ - relikd = master iddqd pour les runes, les coupures de mots et les fins de ligne (vérification indépendante,
+   le fichier du master téléchargé par E50 a été lu comme donnée ; aucun code tiers ouvert). Les autres transcriptions
+   (T, V2, PV, S) n'ont pas été re-téléchargées ; leurs écarts (≤ 1 rune, ≤ 5 coupures, 0 paire d=5 touchée) sont
+   plausibles mais non revérifiés ici. Comme toutes descendent du master, cela ne change rien : il n'existe pas de
+   donnée indépendante, E50 le dit lui-même.
+ - D4 = 32 / 15,8 (z = +4,13) et D3 X² = 95,2 (p = 0,0045) : identiques.
+ - Témoins D1 (TN, TM, TC) : non relancés ; le code est cohérent avec ce qui est rapporté. TC est construit
+   exactement sur le mécanisme que D1 mesure (copie de c_{i-5} dans la même famille) : il prouve la puissance de D1
+   contre CE mécanisme seulement, pas contre une erreur de recopie hors familles.
+
+Réfuté / corrigé :
+ 1. Le verdict « artefact signé : OUI » d'E50 est un défaut de conception, pas un résultat. D3 et D4 comparent le LP
+    à un nul SANS excès d'échos : tout excès global les gonfle mécaniquement. Témoin négatif (31 échos plantés
+    UNIFORMÉMENT, sans lien avec lignes ni pages, dans des échantillons du nul du LP) : D3 s'allume (p ≤ 0,01) dans
+    55 % des répliques (p médian 0,0057, plus petit que celui du LP !), D4 dans 15 %. Ces deux tests ne signent donc
+    pas un artefact de transcription ; l'absence de témoin positif ET de témoin négatif pour D3/D4 dans E50 l'a masqué.
+ 2. Versions conditionnelles au nombre d'échos (fixées avant calcul sur le LP ; témoin positif D4c 90 %, témoin
+    négatif 0 %) : D4c part enjambant 32/104 = 0,308 contre 0,219, p = 0,038 ; D3c X² = 56,8, p = 0,29.
+    Holm (D1, D3c, D4c) : 0,59 ; 0,59 ; 0,11 → AUCUNE signature. La « concentration sur p16, p9, p51, p13 » est
+    entièrement expliquée par l'excès global (D3c nul). Le léger penchant « fins de ligne » (p = 0,038 non corrigé)
+    n'est pas plus fort que celui de d = 7 (p = 0,049, non pertinent) : bruit compatible.
+ 3. La conclusion d'E50 « l'excès se concentre sur les paires qui enjambent une fin de ligne (z = +4,1) » est donc
+    exagérée : le z = +4,1 est hérité de l'excès global ; la part conditionnelle n'est pas significative.
+
+Ce qui tient : l'écho d = 5 est identique sur toutes les transcriptions publiques (aucune n'est indépendante) ;
+D1 ne montre pas de confusion de glyphes contextuelle ; l'écho reste à la frontière (p_adj = 0,011 > 0,01).
+VERDICT : pas de signal. Ni signal de chiffre (écho non significatif au seuil fixé), ni « signature d'artefact »
+(D3/D4 non spécifiques ; versions conditionnelles nulles). Piste « fins de ligne » à abandonner.
+Restrictions : aucune ; rien téléchargé, aucun commit, aucun fichier d'E50 modifié.

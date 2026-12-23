@@ -1,0 +1,161 @@
+E51 — Clé-livre qui repart d'un point QUELCONQUE du livre à chaque PAGE (modèle en chaîne).
+
+Pourquoi. Les détecteurs de clé-livre précédents (E17 rigide, E43 tolérant à des dérives ≤ 64, E44 départ libre par
+SECTION) supposent une clé continue sur toute une section. Un chiffreur à la main peut très bien rouvrir le livre à une
+page quelconque pour chaque page du Liber Primus : la clé repart alors d'un décalage o_j libre et indépendant pour
+chaque page j. Sur une seule page (≈ 200-270 runes) le pic du bon décalage est au niveau du bruit maximal, mais sur les
+58 pages le nombre de pics au-dessus du bruit doit dépasser l'attendu. (Bonus : une clé qui repart à chaque page est
+naturellement robuste aux insertions/suppressions rares de l'édition, qui ne cassent que la fin d'une page.)
+
+Modèle (chaîne, cf. E17) : u_i = Δc_i − 1 (mod 28) = F(p_i, k_i) aux positions sans doublet ; à l'intérieur d'un
+groupe de positions partageant la même lettre de clé, u est une substitution de l'anglais (IoC ≈ 1,7), quels que soient
+σ, τ (ou une table F[p, k] générale).
+
+Unités « pages » (FIXÉES AVANT tout calcul sur le LP) : blocs séparés par une ligne vide dans
+sources/LiberPrayground/pages/<section>.txt, pour les 9 sections non résolues, en gardant les blocs d'au moins
+60 runes (on écarte 5 blocs de 0, 0, 0, 9 et 14 runes) → 58 pages, 12 896 runes. La première rune de chaque page est
+exclue (son Δc traverse la frontière de page).
+
+Statistique par page j et par livre : score(o) = IoC regroupé (E17) de la page pour la clé livre[o : o + n_j], pour
+TOUS les décalages o ; z_j(o) = (score(o) − moyenne_o) / écart-type_o ; Z_j = max_o z_j(o).
+Calcul exact et rapide : num(o) = Σ sur les paires (a < b) de la page à u égal de [clé[o+a] = clé[o+b]] (tableaux
+d'égalité précalculés par écart d), den(o) par sommes cumulées des lettres de clé ; identique à grouped_scan d'E17
+(vérifié à 0 près ci-dessous).
+
+Statistiques agrégées par livre (fixées d'avance) :
+  S1 = Σ_j Z_j  (somme des meilleurs z par page) ; loi nulle par simulation : R pages de bruit en chaîne (u uniforme,
+       doublets au taux 1/151) de MÊMES longueurs que chaque page, μ_S = Σ_j moyenne_r Z_{r,j},
+       z_S1 = (S1 − μ_S) / √(58 σ̂² (1 + 1/R))  (l'incertitude de la moyenne simulée est incluse).
+  S2 = nombre de pages avec Z_j ≥ q95 (quantile 95 % des Z nuls du même livre) ; p-valeur binomiale avec
+       p0 = (dépassements nuls + 1) / (pages nulles + 2).
+  (NB : une première version utilisait un seuil absolu Z ≥ 5,0 ; un essai à blanc sur témoins seuls, AVANT tout
+  passage sur le LP, a montré que le Z nul médian vaut déjà ≈ 5 (queue lourde du score par page) : remplacé par q95.)
+Seuils (fixés AVANT de regarder le LP) : risque global α = 0,01, Bonferroni sur 11 livres × 2 statistiques = 22 tests
+→ p < 4,5e-4 par test (z_S1 > 3,32). Vérification sur données indépendantes : un livre retenu doit AUSSI donner
+z_S1 > 2,33 séparément sur les pages de rang pair et sur les pages de rang impair (deux moitiés disjointes du LP).
+Et aucun « déchiffrement » sans texte anglais lisible.
+
+Témoins positifs réalistes (faux LP de 58 pages aux longueurs des vraies pages, clair = Guerre et Paix hors corpus de
+clés, chaque page chiffrée en chaîne avec un départ aléatoire indépendant dans le livre, doublets au taux 1/151,
+clé consommée au doublet) :
+  T1 : Emerson 2944, σ, τ aléatoires, édition exacte ;
+  T2 : Emerson 2944, table F[p, k] générale, 0,5 % d'insertions/suppressions dans la clé ;
+  T3 : Liber AL, σ, τ aléatoires, édition exacte.
+Chaque témoin est testé contre les 5 livres prioritaires : les AUTRES livres servent de témoins négatifs « clé fausse
+mais réaliste » (chiffré à clé anglaise, loi de u pas tout à fait uniforme). Autres témoins négatifs : N1 = faux LP de
+bruit en chaîne (indépendant du nul), N2 = pages du LP dont les u sont permutés aléatoirement à l'intérieur de chaque
+page (casse tout alignement, garde la composition exacte du LP).
+
+Livres : 5 prioritaires (Liber AL, Emerson 2944, Blake 45315 et 1934, Mabinogion 5160) puis, si le temps le permet,
+6 autres (Emerson 16643, Marc Aurèle 2680, Tao Te King 216, Zarathoustra 1998, clair résolu du LP, République 1497).
+Un seul processus, numpy mono-fil.
+
+Usage : OMP_NUM_THREADS=1 python3 -m experiences.e51_cle_par_page > resultats/e51_cle_par_page.txt
+
+Pages retenues : 58, 12933 runes (min 66, max 277) ; blocs écartés : [('p3-7', 6, 14), ('p15-22', 0, 9), ('p40-53', 10, 0), ('p40-53', 11, 0), ('p40-53', 12, 0)]
+Seuil par test : p < 4.55e-04 (z_S1 > 3.32) ; réplication : z_S1 > 2.33 sur chaque moitié (pages paires / impaires)
+
+Contrôle d'exactitude du balayage rapide (vs grouped_scan E17) : écart max = 0.00e+00
+
+== Liber AL vel Legis (prioritaires) : 21929 runes [2 s]
+   nul : 348 pages, Z moyen 5.05, écart-type 0.54, max 7.30, corr(Z, longueur) -0.43 [4 s]
+  T1 Emerson exact σ+τ [négatif]         S1=  297.2 (nul   293.1) z_S1= +0.93 p=1.8e-01 | S2= 5 (att.  3.1) p=2.1e-01 | moitiés z=-0.31/+1.72 → bruit
+  T2 Emerson F général +0,5 % indels [négatif] S1=  301.5 (nul   293.1) z_S1= +1.88 p=3.0e-02 | S2= 9 (att.  3.1) p=3.9e-03 | moitiés z=+1.34/+1.32 → bruit
+  T3 Liber AL exact σ+τ [POSITIF]        S1=  392.9 (nul   293.1) z_S1=+22.33 p=9.0e-111 | S2=30 (att.  3.1) p=7.1e-23 | moitiés z=+17.86/+13.61 → SIGNAL (répliqué) | décalage exact retrouvé sur 39/58 pages
+  N1 bruit en chaîne [négatif]           S1=  293.6 (nul   293.1) z_S1= +0.11 p=4.5e-01 | S2= 3 (att.  3.1) p=6.2e-01 | moitiés z=+1.17/-1.10 → bruit
+  N2 LP à u permutés [négatif]           S1=  290.0 (nul   293.1) z_S1= -0.68 p=7.5e-01 | S2= 2 (att.  3.1) p=8.3e-01 | moitiés z=-0.35/-0.62 → bruit
+  LIBER PRIMUS                           S1=  289.5 (nul   293.1) z_S1= -0.81 p=7.9e-01 | S2= 4 (att.  3.1) p=3.9e-01 | moitiés z=-0.60/-0.54 → bruit [7 s]
+   meilleures pages du LP : p27-32#1 (n=269) Z=6.51 o=4848 ; p54-55#1 (n=76) Z=6.33 o=13311 ; p3-7#0 (n=119) Z=6.14 o=3137 ; p40-53#9 (n=66) Z=6.09 o=170 ; p40-53#14 (n=263) Z=5.91 o=18298
+   quantile 95 % du nul = 5.93, 99 % = 6.57 ; Z max du LP = 6.51
+
+== Emerson 2944 (Self-Reliance) (prioritaires) : 306927 runes [7 s]
+   nul : 348 pages, Z moyen 6.05, écart-type 0.55, max 8.47, corr(Z, longueur) -0.55 [52 s]
+  T1 Emerson exact σ+τ [POSITIF]         S1=  381.2 (nul   351.0) z_S1= +6.68 p=1.2e-11 | S2=12 (att.  3.1) p=5.6e-05 | moitiés z=+5.50/+3.91 → SIGNAL (répliqué) | décalage exact retrouvé sur 21/58 pages
+  T2 Emerson F général +0,5 % indels [POSITIF] S1=  368.2 (nul   351.0) z_S1= +3.80 p=7.2e-05 | S2= 5 (att.  3.1) p=2.1e-01 | moitiés z=+2.16/+3.26 → dépasse mais NON répliqué | décalage exact retrouvé sur 10/58 pages
+  T3 Liber AL exact σ+τ [négatif]        S1=  354.8 (nul   351.0) z_S1= +0.84 p=2.0e-01 | S2= 3 (att.  3.1) p=6.2e-01 | moitiés z=+0.05/+1.17 → bruit
+  N1 bruit en chaîne [négatif]           S1=  354.8 (nul   351.0) z_S1= +0.85 p=2.0e-01 | S2= 3 (att.  3.1) p=6.2e-01 | moitiés z=+0.54/+0.67 → bruit
+  N2 LP à u permutés [négatif]           S1=  347.6 (nul   351.0) z_S1= -0.75 p=7.7e-01 | S2= 4 (att.  3.1) p=3.9e-01 | moitiés z=-1.19/+0.17 → bruit
+  LIBER PRIMUS                           S1=  349.2 (nul   351.0) z_S1= -0.39 p=6.5e-01 | S2= 5 (att.  3.1) p=2.1e-01 | moitiés z=-0.51/-0.03 → bruit [94 s]
+   meilleures pages du LP : p3-7#1 (n=98) Z=7.91 o=262789 ; p40-53#9 (n=66) Z=7.31 o=194442 ; p40-53#13 (n=92) Z=7.26 o=6530 ; p3-7#0 (n=119) Z=7.18 o=136226 ; p8-14#3 (n=273) Z=7.13 o=140215
+   quantile 95 % du nul = 7.11, 99 % = 7.69 ; Z max du LP = 7.91
+
+== Blake 45315 (Marriage) (prioritaires) : 18531 runes [94 s]
+   nul : 348 pages, Z moyen 4.99, écart-type 0.55, max 7.06, corr(Z, longueur) -0.35 [96 s]
+  T1 Emerson exact σ+τ [négatif]         S1=  288.5 (nul   289.6) z_S1= -0.23 p=5.9e-01 | S2= 4 (att.  3.1) p=3.9e-01 | moitiés z=-0.33/+0.01 → bruit
+  T2 Emerson F général +0,5 % indels [négatif] S1=  292.9 (nul   289.6) z_S1= +0.74 p=2.3e-01 | S2= 2 (att.  3.1) p=8.3e-01 | moitiés z=-0.49/+1.57 → bruit
+  T3 Liber AL exact σ+τ [négatif]        S1=  295.7 (nul   289.6) z_S1= +1.36 p=8.8e-02 | S2= 6 (att.  3.1) p=9.4e-02 | moitiés z=+0.29/+1.65 → bruit
+  N1 bruit en chaîne [négatif]           S1=  288.6 (nul   289.6) z_S1= -0.21 p=5.8e-01 | S2= 3 (att.  3.1) p=6.2e-01 | moitiés z=-0.23/-0.06 → bruit
+  LIBER PRIMUS                           S1=  287.1 (nul   289.6) z_S1= -0.54 p=7.1e-01 | S2= 3 (att.  3.1) p=6.2e-01 | moitiés z=+0.05/-0.83 → bruit [98 s]
+   meilleures pages du LP : p40-53#5 (n=270) Z=6.87 o=3002 ; p33-39#5 (n=228) Z=6.44 o=3103 ; p8-14#2 (n=263) Z=6.09 o=5183 ; p40-53#13 (n=92) Z=5.98 o=158 ; p40-53#1 (n=273) Z=5.89 o=17705
+   quantile 95 % du nul = 6.04, 99 % = 6.49 ; Z max du LP = 6.87
+
+== Blake 1934 (Songs) (prioritaires) : 21189 runes [98 s]
+   nul : 348 pages, Z moyen 5.02, écart-type 0.53, max 6.98, corr(Z, longueur) -0.49 [100 s]
+  T1 Emerson exact σ+τ [négatif]         S1=  288.5 (nul   291.4) z_S1= -0.68 p=7.5e-01 | S2= 1 (att.  3.1) p=9.6e-01 | moitiés z=-0.58/-0.39 → bruit
+  T2 Emerson F général +0,5 % indels [négatif] S1=  300.3 (nul   291.4) z_S1= +2.04 p=2.1e-02 | S2= 3 (att.  3.1) p=6.2e-01 | moitiés z=+2.30/+0.64 → bruit
+  T3 Liber AL exact σ+τ [négatif]        S1=  295.6 (nul   291.4) z_S1= +0.96 p=1.7e-01 | S2= 4 (att.  3.1) p=3.9e-01 | moitiés z=+0.62/+0.74 → bruit
+  N1 bruit en chaîne [négatif]           S1=  291.8 (nul   291.4) z_S1= +0.09 p=4.7e-01 | S2= 5 (att.  3.1) p=2.1e-01 | moitiés z=+0.69/-0.53 → bruit
+  LIBER PRIMUS                           S1=  294.1 (nul   291.4) z_S1= +0.62 p=2.7e-01 | S2= 6 (att.  3.1) p=9.4e-02 | moitiés z=+0.02/+0.83 → bruit [102 s]
+   meilleures pages du LP : p40-53#9 (n=66) Z=7.79 o=5072 ; p33-39#0 (n=91) Z=6.50 o=9799 ; p8-14#1 (n=268) Z=6.39 o=9869 ; p3-7#0 (n=119) Z=6.15 o=15736 ; p27-32#5 (n=121) Z=6.08 o=16810
+   quantile 95 % du nul = 6.00, 99 % = 6.49 ; Z max du LP = 7.79
+
+== Mabinogion 5160 (prioritaires) : 410948 runes [103 s]
+   nul : 348 pages, Z moyen 6.13, écart-type 0.58, max 8.62, corr(Z, longueur) -0.49 [161 s]
+  T1 Emerson exact σ+τ [négatif]         S1=  363.9 (nul   355.7) z_S1= +1.72 p=4.3e-02 | S2= 5 (att.  3.1) p=2.1e-01 | moitiés z=+1.18/+1.25 → bruit
+  T2 Emerson F général +0,5 % indels [négatif] S1=  365.1 (nul   355.7) z_S1= +1.97 p=2.5e-02 | S2= 4 (att.  3.1) p=3.9e-01 | moitiés z=+1.98/+0.77 → bruit
+  T3 Liber AL exact σ+τ [négatif]        S1=  356.7 (nul   355.7) z_S1= +0.21 p=4.2e-01 | S2= 1 (att.  3.1) p=9.6e-01 | moitiés z=+0.35/-0.07 → bruit
+  N1 bruit en chaîne [négatif]           S1=  354.5 (nul   355.7) z_S1= -0.25 p=6.0e-01 | S2= 3 (att.  3.1) p=6.2e-01 | moitiés z=+0.62/-1.02 → bruit
+  LIBER PRIMUS                           S1=  360.4 (nul   355.7) z_S1= +0.97 p=1.7e-01 | S2= 4 (att.  3.1) p=3.9e-01 | moitiés z=+0.79/+0.58 → bruit [211 s]
+   meilleures pages du LP : p15-22#6 (n=269) Z=7.90 o=343656 ; p54-55#1 (n=76) Z=7.85 o=253903 ; p40-53#9 (n=66) Z=7.73 o=281542 ; p33-39#8 (n=121) Z=7.61 o=378119 ; p33-39#0 (n=91) Z=7.05 o=271091
+   quantile 95 % du nul = 7.23, 99 % = 7.93 ; Z max du LP = 7.90
+
+== Emerson 16643 (recueil) (autres) : 392406 runes [211 s]
+   nul : 174 pages, Z moyen 6.16, écart-type 0.62, max 8.16, corr(Z, longueur) -0.59 [240 s]
+  LIBER PRIMUS                           S1=  355.6 (nul   357.2) z_S1= -0.29 p=6.1e-01 | S2= 2 (att.  3.3) p=8.5e-01 | moitiés z=-0.30/-0.11 → bruit [250 s]
+   meilleures pages du LP : p15-22#1 (n=150) Z=7.97 o=217713 ; p3-7#1 (n=98) Z=7.94 o=294071 ; p40-53#9 (n=66) Z=7.34 o=272066 ; p27-32#5 (n=121) Z=7.11 o=22624 ; p23-26#2 (n=273) Z=7.07 o=374805
+   quantile 95 % du nul = 7.40, 99 % = 7.98 ; Z max du LP = 7.97
+
+== Marc Aurèle 2680 (autres) : 290458 runes [250 s]
+   nul : 174 pages, Z moyen 6.05, écart-type 0.65, max 8.45, corr(Z, longueur) -0.51 [270 s]
+  LIBER PRIMUS                           S1=  340.9 (nul   350.9) z_S1= -1.75 p=9.6e-01 | S2= 2 (att.  3.3) p=8.5e-01 | moitiés z=-1.40/-1.05 → bruit [277 s]
+   meilleures pages du LP : p40-53#9 (n=66) Z=8.00 o=11534 ; p54-55#1 (n=76) Z=7.87 o=236245 ; p15-22#8 (n=131) Z=7.29 o=165121 ; p33-39#1 (n=123) Z=6.84 o=44157 ; p33-39#7 (n=119) Z=6.68 o=104261
+   quantile 95 % du nul = 7.36, 99 % = 8.12 ; Z max du LP = 8.00
+
+== Tao Te King 216 (autres) : 41225 runes [277 s]
+   nul : 174 pages, Z moyen 5.30, écart-type 0.56, max 9.01, corr(Z, longueur) -0.54 [280 s]
+  LIBER PRIMUS                           S1=  307.5 (nul   307.3) z_S1= +0.04 p=4.8e-01 | S2= 5 (att.  3.3) p=2.3e-01 | moitiés z=-0.42/+0.41 → bruit [280 s]
+   meilleures pages du LP : p33-39#1 (n=123) Z=7.48 o=27659 ; p33-39#0 (n=91) Z=7.15 o=37904 ; p40-53#9 (n=66) Z=6.90 o=2830 ; p54-55#1 (n=76) Z=6.83 o=37815 ; p33-39#7 (n=119) Z=6.36 o=9518
+   quantile 95 % du nul = 6.10, 99 % = 6.97 ; Z max du LP = 7.48
+
+== Zarathoustra 1998 (autres) : 460811 runes [281 s]
+   nul : 174 pages, Z moyen 6.21, écart-type 0.67, max 8.60, corr(Z, longueur) -0.57 [313 s]
+  LIBER PRIMUS                           S1=  356.1 (nul   360.0) z_S1= -0.67 p=7.5e-01 | S2= 0 (att.  3.3) p=1.0e+00 | moitiés z=-0.33/-0.61 → bruit [324 s]
+   meilleures pages du LP : p54-55#1 (n=76) Z=7.41 o=273047 ; p27-32#0 (n=234) Z=7.33 o=322122 ; p40-53#9 (n=66) Z=7.20 o=318175 ; p15-22#7 (n=273) Z=7.13 o=64908 ; p33-39#2 (n=261) Z=7.12 o=69471
+   quantile 95 % du nul = 7.48, 99 % = 8.39 ; Z max du LP = 7.41
+
+== LP, clair résolu (autres) : 2979 runes [324 s]
+   nul : 174 pages, Z moyen 4.22, écart-type 0.53, max 6.19, corr(Z, longueur) -0.22 [324 s]
+  LIBER PRIMUS                           S1=  243.6 (nul   244.8) z_S1= -0.25 p=6.0e-01 | S2= 2 (att.  3.3) p=8.5e-01 | moitiés z=-0.89/+0.53 → bruit [324 s]
+   meilleures pages du LP : p3-7#5 (n=194) Z=5.40 o=2054 ; p40-53#9 (n=66) Z=5.27 o=1206 ; p3-7#3 (n=263) Z=5.15 o=2327 ; p40-53#6 (n=270) Z=5.05 o=433 ; p3-7#4 (n=196) Z=5.05 o=1274
+   quantile 95 % du nul = 5.22, 99 % = 5.95 ; Z max du LP = 5.40
+
+== Platon, République 1497 (autres) : 882840 runes [325 s]
+   nul : 174 pages, Z moyen 6.44, écart-type 0.65, max 9.29, corr(Z, longueur) -0.50 [392 s]
+  LIBER PRIMUS                           S1=  365.4 (nul   373.6) z_S1= -1.43 p=9.2e-01 | S2= 3 (att.  3.3) p=6.5e-01 | moitiés z=-1.06/-0.99 → bruit [415 s]
+   meilleures pages du LP : p3-7#1 (n=98) Z=8.03 o=550314 ; p54-55#1 (n=76) Z=7.85 o=413853 ; p33-39#1 (n=123) Z=7.75 o=94898 ; p15-22#1 (n=150) Z=7.08 o=198360 ; p33-39#0 (n=91) Z=6.92 o=533265
+   quantile 95 % du nul = 7.63, 99 % = 8.73 ; Z max du LP = 8.03
+
+== Bilan (Liber Primus)
+  Liber AL vel Legis                     z_S1= -0.81  p1=7.90e-01  S2=4 (att. 3.1) p2=3.87e-01  → sous le seuil
+  Emerson 2944 (Self-Reliance)           z_S1= -0.39  p1=6.50e-01  S2=5 (att. 3.1) p2=2.06e-01  → sous le seuil
+  Blake 45315 (Marriage)                 z_S1= -0.54  p1=7.06e-01  S2=3 (att. 3.1) p2=6.16e-01  → sous le seuil
+  Blake 1934 (Songs)                     z_S1= +0.62  p1=2.67e-01  S2=6 (att. 3.1) p2=9.39e-02  → sous le seuil
+  Mabinogion 5160                        z_S1= +0.97  p1=1.65e-01  S2=4 (att. 3.1) p2=3.87e-01  → sous le seuil
+  Emerson 16643 (recueil)                z_S1= -0.29  p1=6.14e-01  S2=2 (att. 3.3) p2=8.49e-01  → sous le seuil
+  Marc Aurèle 2680                       z_S1= -1.75  p1=9.60e-01  S2=2 (att. 3.3) p2=8.49e-01  → sous le seuil
+  Tao Te King 216                        z_S1= +0.04  p1=4.83e-01  S2=5 (att. 3.3) p2=2.33e-01  → sous le seuil
+  Zarathoustra 1998                      z_S1= -0.67  p1=7.49e-01  S2=0 (att. 3.3) p2=1.00e+00  → sous le seuil
+  LP, clair résolu                       z_S1= -0.25  p1=5.99e-01  S2=2 (att. 3.3) p2=8.49e-01  → sous le seuil
+  Platon, République 1497                z_S1= -1.43  p1=9.23e-01  S2=3 (att. 3.3) p2=6.47e-01  → sous le seuil
+
+Livres testés : 11 sur 11 (Bonferroni sur 22 tests dans tous les cas). Durée [415 s]

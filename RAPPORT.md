@@ -334,6 +334,21 @@ l'édition et la translittération exactes testées** ; ils sont plus étroits q
 - **E48 latin et français** : chiffres historiques (E11), flux « page 56 » avec interruptions (E15), clés sans secret (E16)
   exclus aussi pour un clair latin ou français (27 témoins sur 27). **Négatif.**
 
+## 28. Troisième vague et balayage tolérant — E49 à E52 (aucun signal)
+
+- **E49 détecteur tolérant (E43) sur tout le corpus local** : 367 textes assez longs (Gutenberg déjà téléchargés,
+  89 textes hors Gutenberg d'E37 dont Crowley, Gibson, Évangile de Thomas, Kalevala ; langues d'E41 ; Liber AL), 4 sections
+  longues, translittérations LP et LATIN26 : z_AB max 4,88 (seuil 5,5 fixé d'avance par E43). **Aucun au-dessus du seuil.**
+- **E50 l'écho à distance 5 et la transcription** : cinq transcriptions publiques (iddqd, Taiiwo, mortlach, pnotisdev,
+  scream314) ont les mêmes runes que relikd à une près, et donnent la même statistique (z = +3,76). Elles descendent
+  toutes du même original de 2014 : il n'existe pas de donnée vraiment indépendante en ligne. Une confusion de glyphes est
+  peu probable (test D1 nul, avec témoin). L'excès semble plus fort aux fins de ligne, mais le sceptique montre que ce
+  test est gonflé par l'excès global : **l'écho reste une curiosité à la frontière, sans explication**.
+- **E51 clé-livre qui repart à chaque page** (11 livres) : z de −1,75 à +0,97 ; témoins z = 5,7 à 33,6. **Négatif.**
+- **E52 clé-livre continue d'une section à l'autre** (5 livres prioritaires, 4 translittérations, 0,2 % d'erreurs,
+  sauts aux frontières) : z_AB max 3,80, z_S max 4,19 ; une vraie clé donnerait z_S ≈ 15 à 50, **y compris sur p54-55**
+  (≈ 18), enfin couverte. **Négatif.**
+
 ## Bilan
 
 **Ce qui est établi.** Le chiffré des pages non résolues ne présente aucune structure : runes uniformes,

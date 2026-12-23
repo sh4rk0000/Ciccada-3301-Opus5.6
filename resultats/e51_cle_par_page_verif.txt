@@ -1,0 +1,97 @@
+Vérification sceptique d'E51 (clé-livre qui repart d'un point quelconque à chaque page).
+
+Ce script NE MODIFIE PAS e51 : il en importe les fonctions et refait, avec une autre graine, les contrôles clés.
+  V1. Recomptage indépendant des pages (blocs séparés par une ligne vide, ≥ 60 runes).
+  V2. Les Z par page du LP pour Liber AL recalculés avec l'implémentation ORIGINALE d'E17 (grouped_scan, lente) au lieu
+      du balayage rapide d'E51 → écart maximal, S1, meilleures pages.
+  V3. Témoins positifs NEUFS (graine 777, autres positions du clair) : Liber AL exact σ+τ, Liber AL table F générale
+      + 0,5 % indels, Blake 1934 exact σ+τ (petit livre), Mabinogion exact σ+τ (gros livre, aucun témoin dans E51).
+  V4. Nul CONDITIONNEL (u du LP permutés dans chaque page, R répétitions) pour les deux livres les plus hauts du LP
+      (Mabinogion +0,97, Blake 1934 +0,62) : z du LP contre ce nul, qui garde la composition exacte du LP.
+  V5. Normalisation par longueur (piste proposée par E51) : p-valeur empirique par page contre un nul de MÊME longueur
+      (Liber AL et Blake 1934, livres courts, R = 40), combinaison de Fisher et min-p corrigé (Bonferroni 58 pages).
+      Sert à vérifier que les pages « en tête » (p40-53#9, p54-55#1) ne cachent pas un signal.
+Seuils (fixés avant de lancer) : un livre est « signal » si z > 3,32 (Bonferroni 22 tests, α = 0,01) ; pour V5, Fisher
+p < 0,01/2 et min-p×58 < 0,01. Un seul processus, mono-fil.
+
+Usage : OMP_NUM_THREADS=1 python3 -m experiences.e51_cle_par_page_verif > resultats/e51_cle_par_page_verif.txt
+
+V1 pages : E51 58 pages / 12933 runes ; recomptage 58 / 12933 ; total sections non résolues = 12956 ; écartés = [14, 9, 0, 0, 0]
+   (NB : la docstring d'E51 annonce « 12 896 runes » alors que la sortie donne 12933 ; runes réellement scorées (1re de chaque page exclue) = 12875)
+
+V2 Liber AL sur les 58 pages du LP : écart max rapide/E17 = 0.00e+00 ; S1(E17) = 289.5 (E51 : 289,5) ; meilleures : p27-32#1 Z=6.51 ; p54-55#1 Z=6.33 ; p3-7#0 Z=6.14 [13 s]
+
+V3 témoins positifs neufs (graine 777) — chaque témoin testé contre son livre
+  T3' Liber AL exact σ+τ                 S1=  365.6 (nul   294.4) z_S1=+15.01 p=2.9e-51 | S2=29 (att.  3.1) p=1.3e-21 | moitiés z=+13.33/+7.79 → SIGNAL (répliqué)
+     décalage exact retrouvé : 30/58
+  T4 Liber AL F général +0,5 % indels    S1=  326.1 (nul   294.4) z_S1= +6.69 p=1.2e-11 | S2=12 (att.  3.1) p=5.6e-05 | moitiés z=+4.62/+4.83 → SIGNAL (répliqué)
+     décalage exact retrouvé : 5/58
+  LP contre Liber AL (nul R=40)          S1=  289.5 (nul   292.9) z_S1= -0.80 p=7.9e-01 | S2= 3 (att.  2.9) p=5.6e-01 | moitiés z=-0.88/-0.26 → bruit
+   V5 Liber AL : Fisher p = 0.897 ; min-p = 0.024 (p0-2#2, n=201) → min-p×58 = 1.00 ; p p40-53#9 / p54-55#1 = 0.41 / 0.15
+  T5 Blake 1934 exact σ+τ                S1=  446.4 (nul   293.3) z_S1=+33.64 p=2.5e-248 | S2=41 (att.  3.1) p=1.0e-38 | moitiés z=+23.41/+24.13 → SIGNAL (répliqué)
+     décalage exact retrouvé : 43/58
+  LP contre Blake 1934 (nul bruit R=40)  S1=  294.1 (nul   292.6) z_S1= +0.35 p=3.6e-01 | S2= 5 (att.  2.9) p=1.7e-01 | moitiés z=-0.10/+0.59 → bruit
+   V5 Blake 1934 : Fisher p = 0.729 ; min-p = 0.024 (p33-39#3, n=271) → min-p×58 = 1.00 ; p p40-53#9 / p54-55#1 = 0.02 / 0.80
+  V4 LP contre Blake 1934 (nul u permutés R=40) S1=  294.1 (nul   293.3) z_S1= +0.20 p=4.2e-01 | S2= 4 (att.  2.9) p=3.3e-01 | moitiés z=-0.29/+0.56 → bruit
+   [64 s]
+
+Mabinogion : 410948 runes [65 s]
+  T6 Mabinogion exact σ+τ                S1=  391.0 (nul   360.2) z_S1= +5.72 p=5.5e-09 | S2=10 (att.  3.1) p=1.1e-03 | moitiés z=+4.31/+3.75 → SIGNAL (répliqué)
+     décalage exact retrouvé : 29/58 [131 s]
+  LP contre Mabinogion (nul bruit R=6)   S1=  360.4 (nul   360.2) z_S1= +0.03 p=4.9e-01 | S2= 4 (att.  3.1) p=3.9e-01 | moitiés z=+0.10/-0.07 → bruit
+  V4 LP contre Mabinogion (nul u permutés R=8) S1=  360.4 (nul   357.8) z_S1= +0.52 p=3.0e-01 | S2= 4 (att.  3.1) p=3.8e-01 | moitiés z=+0.66/+0.08 → bruit
+
+Durée totale [222 s]
+
+==================================================================================================
+NOTES DU VÉRIFICATEUR SCEPTIQUE (E51)
+==================================================================================================
+Reproduction. J'ai relancé experiences/e51_cle_par_page.py tel quel (un seul processus, mono-fil, 415 s). La sortie
+est IDENTIQUE à resultats/e51_cle_par_page.txt ligne pour ligne, aux temps près (diff vide). Tous les chiffres annoncés
+(z_S1 de −1,75 à +0,97, S2 de 0 à 6, témoins T1 +6,68, T2 +3,80, T3 +22,3, N1, N2) sont reproduits.
+
+Contrôles indépendants (script ci-dessus, graine 777, autre portion de Guerre et Paix pour le clair) :
+- V1 : recomptage indépendant, 58 pages / 12 933 runes, blocs écartés 14, 9, 0, 0, 0. Conforme.
+- V2 : les 58 Z du LP pour Liber AL recalculés avec grouped_scan d'origine (E17) : écart 0, S1 = 289,5. Le balayage
+  rapide est exact sur les vraies pages, pas seulement sur une page de bruit.
+- V3 : témoins positifs neufs, tous détectés ET répliqués :
+  - Liber AL exact z = +15,0 ;
+  - Liber AL avec table F générale et 0,5 % d'insertions/suppressions z = +6,7 (moitiés +4,6/+4,8) ;
+  - Blake 1934 exact z = +33,6 ;
+  - Mabinogion exact z = +5,7 (moitiés +4,3/+3,8). E51 n'avait pas de témoin pour un gros livre autre qu'Emerson ;
+    celui-ci confirme son extrapolation pour l'édition exacte.
+  Les témoins sont réalistes : longueurs exactes des pages, doublets au taux 1/151, départs indépendants, clair hors
+  corpus de clés. La puissance dépend du livre : un témoin z = +22 avec une graine et +15 avec une autre (Liber AL),
+  donc la puissance est confortable pour les livres courts et seulement suffisante (z ≈ 5,7 à 6,7) pour les livres
+  de 300 000 à 400 000 runes en édition exacte.
+- V4 : nul conditionnel (u du LP permutés dans chaque page, composition exacte du LP gardée) pour les deux livres les
+  plus hauts : Blake 1934 z = +0,20, Mabinogion z = +0,52. Aucun signal ne vient du choix du nul « bruit uniforme ».
+- V5 : p-valeurs par page conditionnées à la longueur (nul de même longueur, R = 40) pour Liber AL et Blake 1934 :
+  Fisher p = 0,90 et 0,73, min-p × 58 = 1. Les pages « en tête » d'E51 (p40-53#9, p54-55#1) ne sont pas anormales
+  une fois la longueur prise en compte (p = 0,02 à 0,80). Cela confirme l'explication d'E51 : queue lourde des
+  pages courtes.
+- Instabilité à noter : avec un autre nul (graine 777), Mabinogion passe de +0,97 à +0,03 et Blake 1934 de +0,62 à
+  +0,35. Le z_S1 du LP fluctue d'environ ±1 selon la graine du nul (R = 6). Ça ne change rien au verdict, qui reste
+  loin du seuil 3,32.
+
+Défauts relevés (aucun ne change la conclusion) :
+1. La docstring d'E51 annonce « 12 896 runes » alors que le script et sa sortie donnent 12 933. Les runes réellement
+   scorées (1re de chaque page exclue) sont 12 875. C'est une incohérence documentaire.
+2. Changement de protocole : le seuil S2 absolu Z ≥ 5,0 a été remplacé par le q95 du nul « après un essai à blanc
+   sur témoins seuls ». Ce changement est déclaré, mais il n'est pas vérifiable a posteriori. Il est sans effet
+   puisque S2 n'est significatif nulle part sur le LP.
+3. Le nul de référence est un bruit en chaîne à u uniforme, qui ne correspond pas exactement au LP. N2 (1 permutation)
+   et V4 (40 et 8 permutations) montrent que c'est sans conséquence.
+4. La « réplication » pages paires / impaires vient du même LP. Ce n'est pas une donnée indépendante au sens fort,
+   mais aucune donnée indépendante n'existe pour cette question.
+5. La portée est étroite : 11 livres, édition Gutenberg et translittération lp/translit.py exactes, modèle chaîne
+   seulement, unité « page » = bloc du fichier. Le négatif n'exclut que cette combinaison. Avec une table F générale
+   et des insertions/suppressions sur un gros livre, la puissance est partielle (T2 d'E51 non répliqué).
+6. Les témoins « clé fausse » montent jusqu'à +2,0 (chiffré à clé anglaise contre un mauvais livre). L'inflation est
+   déjà signalée et reste bien sous le seuil.
+
+Verdict : témoin positif valide et réussi, chiffres reproduits à l'identique, aucun signal sur le Liber Primus
+(confirmé par un nul conditionnel et par une normalisation par longueur). NÉGATIF CONFIRMÉ, de portée étroite.
+Je n'ai rencontré ni refus ni restriction. Je n'ai fait aucun commit et n'ai modifié aucun fichier d'E51. Le seul
+script ajouté est experiences/e51_cle_par_page_verif.py, avec cette sortie. Je n'ai ouvert le code d'aucun autre
+dépôt.

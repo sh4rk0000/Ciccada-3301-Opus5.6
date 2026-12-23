@@ -1,0 +1,71 @@
+E52 — clé-livre continue d'une section à l'autre (sections longues → alignement ; sections courtes vérifiées)
+Paramètres fixés d'avance : fenêtres 100, dérive interne ±4/±64, frontière ±128 (λ=4.0), 50 chemins, tronçons 50 (dérive ±2, λ=1.5), δ contigu ±32, δ saut ±512 (5 meilleurs chemins), 100 permutations ; seuils z_AB ≥ 5.5, z_S ≥ 6.0 (contigu), z_S ≥ 6.5 (saut).
+Découpage : p0-2=729, p3-7=1145, p8-14=1729, p15-22=1903, p23-26=1021, p27-32=1433, p33-39=1680, p40-53=3008, p54-55=308 ; total 12956 runes ; longues 9753 runes.
+
+  Emerson 2944       LP=306927  TH_NG=311402  SANS_DIGR=325238  LATIN26=325238
+  Liber AL           LP=21929  TH_NG=22201  SANS_DIGR=23516  LATIN26=23516
+  Blake 45315        LP=18531  TH_NG=18808  SANS_DIGR=19888  LATIN26=19888
+  Blake 1934         LP=21189  TH_NG=21527  SANS_DIGR=22704  LATIN26=22704
+  Mabinogion 5160    LP=410948  TH_NG=414890  SANS_DIGR=439056  LATIN26=439056
+[2 s]
+
+== Témoins positifs : faux LP (même découpage), clair anglais, clé Emerson continue, doublets 1/151
+   « long » = bon chemin (±25) avec z_AB ≥ 5.5 ; « S » = z_S contigu (puis saut) du bon chemin, trouvé si ≥ seuil ET δ final à ±6 de l'état vrai ; « faux max » = plus grand z_S des autres chemins.
+  [0,2 % ins./suppr., clé continue] rép 0: bon chemin rang 0, z_AB=10.7 ; p0-2 z=31.1✓/saut 30.4✓ (δ vrai -2) ; p3-7 z=32.2✓/saut 45.2✓ (δ vrai +0) ; p23-26 z=38.4✓/saut 43.8✓ (δ vrai -1) ; p54-55 z=19.0✓/saut 13.5✓ (δ vrai -1) ; faux max z_S 5.3  [27 s]
+  [0,2 % ins./suppr., clé continue] rép 1: bon chemin rang 0, z_AB=12.3 ; p0-2 z=23.8✓/saut 28.8✓ (δ vrai -2) ; p3-7 z=24.8✓/saut 28.3✓ (δ vrai +0) ; p23-26 z=31.1✓/saut 38.9✓ (δ vrai +4) ; p54-55 z=18.8✓/saut 22.9✓ (δ vrai -2) ; faux max z_S 3.5  [54 s]
+  [0,2 % ins./suppr., clé continue] rép 2: bon chemin rang 0, z_AB=12.0 ; p0-2 z=26.5✓/saut 30.2✓ (δ vrai +1) ; p3-7 z=35.9✓/saut 49.2✓ (δ vrai +1) ; p23-26 z=32.9✓/saut 42.3✓ (δ vrai +1) ; p54-55 z=19.1✓/saut 17.0✓ (δ vrai +0) ; faux max z_S 3.0  [81 s]
+  [0,2 % + petits sauts 0-30 aux frontières] rép 0: bon chemin rang 0, z_AB=12.4 ; p0-2 z=3.2✗/saut 44.1✓ (δ vrai -40) ; p3-7 z=26.3✓/saut 31.5✓ (δ vrai -12) ; p23-26 z=31.7✓/saut 50.6✓ (δ vrai +26) ; p54-55 z=17.6✓/saut 19.0✓ (δ vrai +12) ; faux max z_S 3.2  [110 s]
+  [0,2 % + petits sauts 0-30 aux frontières] rép 1: bon chemin rang 0, z_AB=12.4 ; p0-2 z=1.8✗/saut 27.8✓ (δ vrai -41) ; p3-7 z=41.1✓/saut 38.1✓ (δ vrai -11) ; p23-26 z=27.8✓/saut 32.3✓ (δ vrai +21) ; p54-55 z=15.8✓/saut 16.2✓ (δ vrai +23) ; faux max z_S 4.1  [141 s]
+  [0,2 % + grands sauts 50-400 aux frontières] rép 0: bon chemin rang 9, z_AB=1.3 ; p0-2 z=1.4✗ (δ vrai -488) ; p3-7 z=-0.4✗ (δ vrai -164) ; p23-26 z=1.7✗ (δ vrai +375) ; p54-55 z=0.4✗ (δ vrai +897) ; faux max z_S 4.3  [170 s]
+  [0,2 % + grands sauts 50-400 aux frontières] rép 1: bon chemin rang 0, z_AB=12.3 ; p0-2 z=-0.2✗/saut 0.6✗ (δ vrai -685) ; p3-7 z=3.2✗/saut 38.6✓ (δ vrai -396) ; p23-26 z=1.2✗/saut 28.3✓ (δ vrai -240) ; p54-55 z=2.0✗/saut 15.4✓ (δ vrai +53) ; faux max z_S 4.5  [198 s]
+  [translittération TH_NG + 0,2 %] rép 0: bon chemin rang 0, z_AB=13.3 ; p0-2 z=32.1✓/saut 41.8✓ (δ vrai +2) ; p3-7 z=38.0✓/saut 54.5✓ (δ vrai +0) ; p23-26 z=37.5✓/saut 43.9✓ (δ vrai +1) ; p54-55 z=18.9✓/saut 21.7✓ (δ vrai +0) ; faux max z_S 3.5  [222 s]
+  [translittération TH_NG + 0,2 %] rép 1: bon chemin rang 0, z_AB=12.9 ; p0-2 z=31.0✓/saut 44.0✓ (δ vrai +0) ; p3-7 z=33.5✓/saut 40.3✓ (δ vrai +0) ; p23-26 z=38.1✓/saut 48.8✓ (δ vrai +1) ; p54-55 z=18.3✓/saut 20.4✓ (δ vrai +0) ; faux max z_S 4.5  [244 s]
+  [table générale F[k](p) + 0,2 %] rép 0: bon chemin rang 0, z_AB=12.4 ; p0-2 z=24.0✓/saut 27.1✓ (δ vrai -1) ; p3-7 z=31.0✓/saut 34.4✓ (δ vrai +0) ; p23-26 z=33.5✓/saut 38.8✓ (δ vrai +3) ; p54-55 z=18.3✓/saut 19.2✓ (δ vrai +2) ; faux max z_S 4.3  [268 s]
+  [table générale F[k](p) + 0,2 %] rép 1: bon chemin rang 0, z_AB=11.8 ; p0-2 z=27.7✓/saut 30.9✓ (δ vrai -1) ; p3-7 z=35.7✓/saut 37.9✓ (δ vrai +0) ; p23-26 z=25.6✓/saut 31.4✓ (δ vrai +1) ; p54-55 z=19.3✓/saut 24.1✓ (δ vrai +0) ; faux max z_S 4.4  [297 s]
+
+  Résumé des témoins positifs (réussites / répétitions) :
+    0,2 % ins./suppr., clé continue              long 3/3 ; contigu : p0-2 3/3, p3-7 3/3, p23-26 3/3, p54-55 3/3 ; saut : p0-2 3/3, p3-7 3/3, p23-26 3/3, p54-55 3/3
+    0,2 % + petits sauts 0-30 aux frontières     long 2/2 ; contigu : p0-2 0/2, p3-7 2/2, p23-26 2/2, p54-55 2/2 ; saut : p0-2 2/2, p3-7 2/2, p23-26 2/2, p54-55 2/2
+    0,2 % + grands sauts 50-400 aux frontières   long 1/2 ; contigu : p0-2 0/2, p3-7 0/2, p23-26 0/2, p54-55 0/2 ; saut : p0-2 0/2, p3-7 1/2, p23-26 1/2, p54-55 1/2
+    translittération TH_NG + 0,2 %               long 2/2 ; contigu : p0-2 2/2, p3-7 2/2, p23-26 2/2, p54-55 2/2 ; saut : p0-2 2/2, p3-7 2/2, p23-26 2/2, p54-55 2/2
+    table générale F[k](p) + 0,2 %               long 2/2 ; contigu : p0-2 2/2, p3-7 2/2, p23-26 2/2, p54-55 2/2 ; saut : p0-2 2/2, p3-7 2/2, p23-26 2/2, p54-55 2/2
+
+== Bruit : chaînes uniformes (doublets 1/151) de même découpage, contre Emerson (4 translittérations)
+  chiffré de bruit 0 fait  [397 s]
+  chiffré de bruit 1 fait  [498 s]
+  chiffré de bruit 2 fait  [586 s]
+  z_AB         : 600 valeurs, moyenne -0.04, écart-type 0.98, max 4.18, P(≥ 4) = 0.0017, nombre ≥ seuil 5.5 : 0
+  z_S contigu  : 2400 valeurs, moyenne -0.05, écart-type 1.03, max 5.52, P(≥ 4) = 0.0013, nombre ≥ seuil 6.0 : 0
+  z_S saut     : 240 valeurs, moyenne -0.10, écart-type 1.03, max 3.62, P(≥ 4) = 0.0000, nombre ≥ seuil 6.5 : 0
+
+== Témoin négatif réaliste : faux LP à clé Mabinogion continue (0,2 %), testé contre Emerson et contre le bon livre
+  rép 0: contre Emerson z_AB max 3.5, z_S max 3.2 ; contre Mabinogion : rang 0, z_AB 11.7, z_S p0-2 28.8, p3-7 33.9, p23-26 33.6, p54-55 20.3  [617 s]
+  rép 1: contre Emerson z_AB max 4.4, z_S max 3.8 ; contre Mabinogion : rang 0, z_AB 12.2, z_S p0-2 33.6, p3-7 42.2, p23-26 42.3, p54-55 17.5  [651 s]
+
+== Liber Primus (9 sections concaténées dans l'ordre), 5 livres × 4 translittérations ; ≤ 1000 z_AB (seuil 5.5), ≤ 4000 z_S contigus (seuil 6.0), ≤ 400 z_S saut (seuil 6.5)
+  Emerson 2944    /LP        z_AB max 3.64 (départ 260464) ; z_S max contigu : p0-2 2.8, p3-7 2.7, p23-26 2.8, p54-55 3.6 ; saut : p0-2 2.1, p3-7 1.9, p23-26 1.1, p54-55 0.4  [681 s]
+  Emerson 2944    /TH_NG     z_AB max 1.58 (départ 145492) ; z_S max contigu : p0-2 1.6, p3-7 1.9, p23-26 2.9, p54-55 2.3 ; saut : p0-2 1.2, p3-7 1.4, p23-26 0.4, p54-55 0.5  [708 s]
+  Emerson 2944    /SANS_DIGR z_AB max 3.30 (départ 110444) ; z_S max contigu : p0-2 2.5, p3-7 1.7, p23-26 2.2, p54-55 2.2 ; saut : p0-2 1.1, p3-7 -0.2, p23-26 1.6, p54-55 1.5  [730 s]
+  Emerson 2944    /LATIN26   z_AB max 2.58 (départ 208292) ; z_S max contigu : p0-2 2.6, p3-7 2.9, p23-26 2.1, p54-55 3.6 ; saut : p0-2 1.9, p3-7 2.2, p23-26 0.3, p54-55 1.7  [750 s]
+  Liber AL        /LP        z_AB max 3.54 (départ 2554) ; z_S max contigu : p0-2 4.2, p3-7 1.7, p23-26 2.7, p54-55 4.2 ; saut : p0-2 0.2, p3-7 1.8, p23-26 0.2, p54-55 1.5  [761 s]
+  Liber AL        /TH_NG     z_AB max 2.21 (départ 8732) ; z_S max contigu : p0-2 1.6, p3-7 2.2, p23-26 1.7, p54-55 1.5 ; saut : p0-2 0.5, p3-7 1.6, p23-26 1.0, p54-55 0.1  [770 s]
+  Liber AL        /SANS_DIGR z_AB max 2.32 (départ 1285) ; z_S max contigu : p0-2 2.4, p3-7 3.4, p23-26 1.5, p54-55 2.6 ; saut : p0-2 1.8, p3-7 2.1, p23-26 1.0, p54-55 1.0  [780 s]
+  Liber AL        /LATIN26   z_AB max 2.39 (départ 3542) ; z_S max contigu : p0-2 1.3, p3-7 3.9, p23-26 1.5, p54-55 2.5 ; saut : p0-2 1.5, p3-7 0.6, p23-26 1.5, p54-55 1.0  [791 s]
+  Blake 45315     /LP        z_AB max 2.43 (départ 1106) ; z_S max contigu : p0-2 1.6, p3-7 2.3, p23-26 0.8, p54-55 1.1 ; saut : p0-2 0.8, p3-7 2.0, p23-26 1.0, p54-55 0.9  [799 s]
+  Blake 45315     /TH_NG     z_AB max 1.97 (départ 4845) ; z_S max contigu : p0-2 2.4, p3-7 1.5, p23-26 2.5, p54-55 1.8 ; saut : p0-2 1.4, p3-7 1.6, p23-26 3.2, p54-55 1.8  [808 s]
+  Blake 45315     /SANS_DIGR z_AB max 2.46 (départ 6040) ; z_S max contigu : p0-2 1.5, p3-7 1.5, p23-26 0.9, p54-55 1.6 ; saut : p0-2 0.5, p3-7 2.3, p23-26 1.5, p54-55 1.2  [817 s]
+  Blake 45315     /LATIN26   z_AB max 2.03 (départ 370) ; z_S max contigu : p0-2 3.2, p3-7 3.4, p23-26 0.9, p54-55 2.2 ; saut : p0-2 1.7, p3-7 -0.7, p23-26 0.5, p54-55 0.7  [826 s]
+  Blake 1934      /LP        z_AB max 2.75 (départ 4151) ; z_S max contigu : p0-2 1.7, p3-7 2.4, p23-26 2.5, p54-55 2.6 ; saut : p0-2 0.2, p3-7 1.1, p23-26 2.0, p54-55 1.4  [837 s]
+  Blake 1934      /TH_NG     z_AB max 0.35 (départ 5570) ; z_S max contigu : p0-2 1.8, p3-7 3.4, p23-26 2.4, p54-55 1.2 ; saut : p0-2 2.0, p3-7 -0.4, p23-26 3.7, p54-55 -0.2  [845 s]
+  Blake 1934      /SANS_DIGR z_AB max 1.46 (départ 9316) ; z_S max contigu : p0-2 2.5, p3-7 3.6, p23-26 0.7, p54-55 1.1 ; saut : p0-2 -0.3, p3-7 0.1, p23-26 1.0, p54-55 0.5  [852 s]
+  Blake 1934      /LATIN26   z_AB max 2.42 (départ 99) ; z_S max contigu : p0-2 2.2, p3-7 2.8, p23-26 1.7, p54-55 0.9 ; saut : p0-2 0.4, p3-7 1.5, p23-26 0.5, p54-55 1.8  [860 s]
+  Mabinogion 5160 /LP        z_AB max 3.50 (départ 235319) ; z_S max contigu : p0-2 1.9, p3-7 1.8, p23-26 2.6, p54-55 2.2 ; saut : p0-2 1.9, p3-7 2.4, p23-26 0.8, p54-55 0.7  [876 s]
+  Mabinogion 5160 /TH_NG     z_AB max 3.58 (départ 76665) ; z_S max contigu : p0-2 1.9, p3-7 2.2, p23-26 2.1, p54-55 3.0 ; saut : p0-2 -0.4, p3-7 1.2, p23-26 1.0, p54-55 0.9  [893 s]
+  Mabinogion 5160 /SANS_DIGR z_AB max 3.47 (départ 30456) ; z_S max contigu : p0-2 4.0, p3-7 3.3, p23-26 2.4, p54-55 1.9 ; saut : p0-2 1.5, p3-7 -0.1, p23-26 1.3, p54-55 0.8  [912 s]
+  Mabinogion 5160 /LATIN26   z_AB max 3.80 (départ 99242) ; z_S max contigu : p0-2 2.1, p3-7 2.1, p23-26 2.3, p54-55 2.9 ; saut : p0-2 0.6, p3-7 0.3, p23-26 1.4, p54-55 1.0  [935 s]
+  LP z_AB         : 620 valeurs, moyenne -0.07, écart-type 1.01, max 3.80, P(≥ 4) = 0.0000
+  LP z_S contigu  : 2480 valeurs, moyenne -0.13, écart-type 1.04, max 4.19, P(≥ 4) = 0.0008
+  LP z_S saut     : 400 valeurs, moyenne -0.17, écart-type 1.07, max 3.70, P(≥ 4) = 0.0000
+  Dépassements de seuil : 0
+
+Durée totale : 935 s

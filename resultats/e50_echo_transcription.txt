@@ -1,0 +1,174 @@
+E50 — L'écho intra-mot à distance 5 résiste-t-il à une transcription indépendante ?
+=================================================================================================
+PROTOCOLE — écrit le 23/12/2026 AVANT de calculer la moindre statistique d'écho sur une autre transcription.
+Honnêteté : avant d'écrire ce protocole, j'avais déjà aligné les transcriptions (étape d'exploration) et vu que les
+différences avec relikd sont très peu nombreuses (≤ 1 rune et ≤ 5 coupures de mots par transcription). Aucune
+statistique d'écho, aucun z, aucune répartition par page ou par rune n'avait été calculé sur aucune transcription
+dans cette session. Les familles de runes confusables ci-dessous sont fixées sur la seule forme des glyphes.
+
+1. Données (lues comme DONNÉES, jamais comme code) :
+   R  = transcription de relikd (sources/LiberPrayground/pages), référence d'E45 ;
+   M  = « master » de la communauté (rtkd/iddqd, liber-primus__transcription--master.txt) : transcription d'origine
+        (2014), qui sert de comparaison principale ;
+   T  = Taiiwo/cicada (cicada-library), fichier cicada/liber_primus.txt ;
+   V2 = mortlach/RuneDecrypterPrime, liber-primus__transcription--master-v2.txt (version révisée) ;
+   PV = pnotisdev/cicada3301, work/ref/lp_verified.txt (« vérifiée ») ;
+   S  = scream314/cicada3301, liber_primus.md (mise en page propre : une ligne par phrase).
+   Conventions de lecture : runes Unicode ; séparateurs de mots = tout caractère qui n'est ni une rune, ni une
+   espace, ni une marque de fin de ligne (« / ») ou de page (« % ») ; les balises [..] de V2 sont retirées (une balise
+   [dot_..] compte comme séparateur) ; dans S, un retour à la ligne est une fin de phrase, donc un séparateur.
+   Avertissement : ces transcriptions ne sont PAS indépendantes au sens fort ; toutes descendent probablement du
+   « master » de 2014. relikd dit avoir revérifié chaque rune sur les images. Une erreur systématique commune à
+   toutes ne peut pas être vue ici ; seuls les tests 4 (signatures d'artefact) s'adressent à ce cas.
+
+2. Alignement : pour chaque section non résolue de R, on localise la section dans l'autre flux de runes (ancres de 25
+   runes, sinon difflib), puis on l'aligne (difflib, sans « autojunk »). On liste toutes les différences de runes
+   (substitution, insertion, suppression) et de coupures de mots, avec la page (d'après les « % » du master).
+   Témoin positif de l'alignement : on plante dans R 20 substitutions entre runes confusables, 3 insertions,
+   3 suppressions, 10 coupures ajoutées et 10 coupures retirées ; l'alignement doit les retrouver TOUTES (exigence 100 %).
+
+3. Critère principal (repris d'E45 sans changement) : sur chaque version distincte (mêmes runes ET mêmes mots
+   comptent pour une), 22 statistiques E_in(2..12), E_out(2..12), nul de Metropolis à doublets fixés par section,
+   B = 10 000, graine 4501, max-T unilatéral. L'écho « tient » sur une version ssi p_adj(E_in(5)) < 0,01.
+   Contrôle de reproduction : sur R, on doit retrouver E45 à l'identique (104 / 72,5, z = +3,76, p_adj = 0,0110).
+   Décision « artefact des différences connues » fixée d'avance : l'écho est imputé aux différences de transcription
+   si, sur au moins une autre version, z_in(5) < 2,0 OU |E_in(5)(version) − E_in(5)(R)| ≥ 10.
+   Borne déterministe rapportée aussi : nombre de paires intra-mot à d = 5 qui touchent une position différente.
+
+4. Signatures d'un artefact de transcription (sur R ; nul de Metropolis B = 10 000 du point 3, mêmes échantillons) :
+   familles confusables (forme des glyphes, fixées avant tout calcul) :
+     F1 ᚩ ᚪ ᚫ (O, A, AE : hampe + 1 ou 2 barbes) ; F2 ᚢ ᚣ (U, Y = U barré) ; F3 ᛖ ᛗ ᛞ (E, M, D : deux hampes
+     reliées) ; F4 ᛝ ᛟ (NG, OE : losange, avec ou sans jambes) ; F5 ᚻ ᛡ (H, IA) ; F6 ᛁ ᚾ ᛚ (I, N, L : une hampe
+     + petit trait) ; F7 ᛉ ᛠ (X, EA) ; F8 ᚦ ᚹ ᛒ (TH, W, B : boucles).
+   D1 « quasi-échos » : paires intra-mot à d = 5 avec c_i ≠ c_{i−5} mais dans la même famille. Une erreur qui fabrique
+      des échos en lisant une rune comme sa voisine à 5 positions vide cette case : signature = DÉFICIT.
+      Seuil : z(D1) ≤ −2,33 (p unilatéral ≤ 0,01, p empirique du nul).
+   D2 échos portés par des runes HORS familles confusables : si l'excès y persiste (z(D2) ≥ +2,0), une confusion
+      de glyphes ne peut pas l'expliquer (indicateur, pas un test d'artefact).
+   D3 concentration par page : X² = Σ_p (O_p − E_p)² / E_p sur les échos intra-mot d = 5 par page (E_p = moyenne
+      nulle), p empirique contre le même X² calculé sur le nul. Seuil : p ≤ 0,01.
+   D4 échos dont la paire (i−5, i) enjambe une fin de ligne : excès (p empirique ≤ 0,01) = signature d'une erreur de
+      recopie aux raccords de lignes.
+   Artefact « signé » si au moins un des tests D1, D3, D4 passe après Holm à 0,01 sur ces 3 tests.
+   Témoins pour D1 (faux chiffrés en chaîne sur Guerre et Paix, 9 sections de mêmes tailles que le LP, 10 répliques,
+   nul recalibré B = 500) :
+     TN  (négatif) : chaîne c_i = c_{i−1} + Δ, Δ uniforme 1..28, doublets au taux 86/12 956 ;
+     TM  (négatif réaliste) : TN + 2 % de substitutions aléatoires à l'intérieur des familles (erreurs de lecture non
+         contextuelles) — sous le nul par permutation, de telles erreurs NE doivent PAS créer d'écho à d = 5 ;
+     TC  (positif réaliste) : TN + erreur CONTEXTUELLE : quand c_i et c_{i−5} sont dans le même mot, différents mais de
+         la même famille, le « transcripteur » écrit c_i = c_{i−5} avec probabilité 0,4 (≈ 30 échos ajoutés, l'ordre de
+         l'excès du LP). Exigences : TC détecté par D1 (z ≤ −2,33) dans ≥ 80 % des répliques ; TN et TM ≤ 10 %.
+
+5. Budget : un seul processus, numpy ; < 20 minutes ; aucune autre ressource.
+
+
+####################################################################################################
+RÉSULTATS (exécution du script, après le protocole)
+####################################################################################################
+
+====================================================================================================
+1. Transcriptions publiques lues comme données
+====================================================================================================
+   M   rtkd/iddqd                       commit f2267b0  sha256 e21743ccd9a07f38   54478 octets, 15933 runes
+   T   cicada-solvers/cicada-library    commit 8974594  sha256 f408585f34cbc7cc   54358 octets, 15933 runes
+   V2  mortlach/RuneDecrypterPrime      commit d148b1e  sha256 431202b7e38df136   57236 octets, 15933 runes
+   PV  pnotisdev/cicada3301             commit 15200c6  sha256 5eb929d9864e4bc6   54478 octets, 15933 runes
+   S   scream314/cicada3301             commit 10733fe  sha256 0f7545d470f2056b  137957 octets, 15938 runes
+   pages : 0 à 55 (master : 55 pages portant des runes ; la section p40-53 n'en a que 13 dans le master, les numéros au-delà de p40 sont donc approximatifs)
+
+====================================================================================================
+2. Alignement sur relikd : témoin positif, puis liste complète des différences
+====================================================================================================
+témoin : 36 différences plantées (subst, coupures +/−, ins, del) ; retrouvées 36/36 ; fausses alertes 0
+exigence 100 % : OK
+
+Différences avec relikd (sections non résolues ; position = indice de rune dans la section) :
+  M : 0 différence(s)
+  T : 0 différence(s)
+  V2 : 3 différence(s)
+      p3-7    pos  381 (page 4) coupure en plus : ᛚᛏᛗᛉᛁ|ᚹᛄᛋᛟᛗ
+      p15-22  pos 1535 (page 21) coupure en plus : ᚩᛁᛈᚫᚩ|ᚣᛡᚣᛗᚷ
+      p40-53  pos  449 (page 41) coupure en plus : ᛁᛝᛉᛚᛄ|ᚳᛖᚣᚢᛝ
+  PV : 0 différence(s)
+  S : 6 différence(s)
+      p3-7    pos  381 (page 4) coupure en plus : ᛚᛏᛗᛉᛁ|ᚹᛄᛋᛟᛗ
+      p15-22  pos 1231 (page 20) coupure en moins : ᛄᛒᛗᛇᛈ|ᛄᚢᛒᚷᛁ
+      p15-22  pos 1535 (page 21) coupure en plus : ᚩᛁᛈᚫᚩ|ᚣᛡᚣᛗᚷ
+      p23-26  pos  385 (page 24) substitution ᚫ(AE) → ᚪ(A) ; contexte ᛒᚱᚪᚢᚣ[ᚫ]ᚢᛟᛠᚪᚣ
+      p33-39  pos  555 (page 35) coupure en plus : ᚷᚹᛚᛈᛖ|ᛏᛄᛉᛝᛚ
+      p40-53  pos  449 (page 41) coupure en plus : ᛁᛝᛉᛚᛄ|ᚳᛖᚣᚢᛝ
+
+====================================================================================================
+3. Statistique pré-enregistrée d'E45 recalculée sur chaque version distincte
+====================================================================================================
+versions distinctes (runes ET mots identiques regroupés) :
+   R = M = T = PV
+   V2
+   S
+
+R = M = T = PV : 12956 runes, 2896 mots, doublets 86, paires intra d=5 2105 ; nul B = 10000, acceptation 0.816, 61 s
+   z intra : 2:-0.20 3:+0.98 4:+1.92 5:+3.76 6:-1.91 7:+1.00 8:-0.93 9:-0.76 10:-0.66 11:-0.18 12:-0.60
+   z inter : 2:-0.89 3:-1.23 4:-0.34 5:+0.06 6:+1.07 7:-0.03 8:-0.18 9:+0.90 10:-0.07 11:-3.04 12:-0.46
+   E_in(5) = 104 / 72.5, z = +3.76, p_adj = 0.0110 → ne tient pas (seuil 0.01) ; z_out(5) = +0.06  [62 s]
+
+V2 : 12956 runes, 2899 mots, doublets 86, paires intra d=5 2105 ; nul B = 10000, acceptation 0.816, 37 s
+   z intra : 2:-0.19 3:+0.99 4:+1.92 5:+3.76 6:-1.91 7:+1.00 8:-0.93 9:-0.76 10:-0.66 11:-0.18 12:-0.60
+   z inter : 2:-0.90 3:-1.23 4:-0.34 5:+0.06 6:+1.07 7:-0.03 8:-0.18 9:+0.90 10:-0.07 11:-3.04 12:-0.46
+   E_in(5) = 104 / 72.5, z = +3.76, p_adj = 0.0110 → ne tient pas (seuil 0.01) ; z_out(5) = +0.06  [99 s]
+
+S : 12956 runes, 2899 mots, doublets 86, paires intra d=5 2106 ; nul B = 10000, acceptation 0.816, 34 s
+   z intra : 2:-0.20 3:+0.98 4:+1.91 5:+3.76 6:-1.92 7:+1.00 8:-0.93 9:-0.76 10:-0.66 11:-0.19 12:-0.60
+   z inter : 2:-0.90 3:-1.15 4:-0.28 5:+0.06 6:+1.08 7:-0.03 8:-0.23 9:+0.90 10:-0.02 11:-3.04 12:-0.46
+   E_in(5) = 104 / 72.5, z = +3.76, p_adj = 0.0107 → ne tient pas (seuil 0.01) ; z_out(5) = +0.06  [133 s]
+
+Contrôle de reproduction d'E45 sur R : E_in(5) = 104, z = +3.76, p_adj = 0.0110 → IDENTIQUE à E45
+   V2         : ΔE_in(5) = +0, Δz = +0.00 → pas d artefact
+   S          : ΔE_in(5) = +0, Δz = -0.00 → pas d artefact
+Borne déterministe : paires intra-mot d = 5 (de R) touchant une position différente :
+   M   : aucune position différente → 0 paire
+   T   : aucune position différente → 0 paire
+   V2  : 6 positions → 0 paires intra d=5 touchées, dont 0 échos dans R (excès d'E45 ≈ 32 paires)
+   PV  : aucune position différente → 0 paire
+   S   : 11 positions → 0 paires intra d=5 touchées, dont 0 échos dans R (excès d'E45 ≈ 32 paires)
+
+====================================================================================================
+4. Signatures d'un artefact de transcription commun à toutes les versions (sur R, même nul B = 10 000)
+====================================================================================================
+   D1 quasi-échos (même famille, ≠)       obs   79  attendu   81.7  z = -0.30  p(≥) = 0.6343  p(≤) = 0.4077
+   D2 échos hors familles                 obs   33  attendu   21.6  z = +2.47  p(≥) = 0.0123  p(≤) = 0.9929
+      échos dans familles                 obs   71  attendu   50.9  z = +2.86  p(≥) = 0.0052  p(≤) = 0.9967
+   D4 échos enjambant une fin de ligne    obs   32  attendu   15.8  z = +4.13  p(≥) = 0.0000  p(≤) = 1.0000
+   D3 concentration par page : X² = 95.2 (nul : moyenne 53.1, 99e centile 87.6) ; p = 0.0045
+   pages les plus en excès (page LP inférée : obs / attendu, z) : p16 6/1.6 z=+3.6, p51 3/0.5 z=+3.5, p9 6/1.8 z=+3.3, p13 4/1.2 z=+2.5, p36 4/1.5 z=+2.2, p22 3/1.0 z=+2.1
+   pages en déficit : p24 0/1.5 z=-1.3, p0 0/1.5 z=-1.2, p30 0/1.2 z=-1.1, p19 0/1.1 z=-1.1
+   excès total +31.5 ; porté par les 5 pages les plus en excès : +16.5 ; nombre de pages en excès / en déficit : 31 / 24
+   Holm (D1, D3, D4) : 0.4077, 0.0090, 0.0000 → artefact signé : OUI
+   D2 (indicateur) : z = +2.47 → l excès persiste hors runes confusables
+   échos par famille (obs) : ᚩᚪᚫ:11, ᚢᚣ:5, ᛖᛗᛞ:10, ᛝᛟ:11, ᚻᛡ:6, ᛁᚾᛚ:11, ᛉᛠ:7, ᚦᚹᛒ:10, hors familles : 33
+   (post hoc) fins de ligne relikd / master : 585 / 585, identiques : oui
+   (post hoc) part des paires intra d=5 enjambant une ligne : 0.219 ; échos enjambant : 32/104 (attendu à excès uniforme 22.7) ; binomiale P(X ≥ 32) = 0.0217
+   (post hoc) taux d'écho : paires enjambant 32/460 = 0.070 ; autres 72/1645 = 0.044 ; uniforme sous le nul ≈ 0,034
+   (post hoc) position de la fin de ligne dans la paire (1 = juste après c_(i−5)) : échos [6, 7, 5, 5, 9] ; toutes paires [94, 105, 86, 85, 90]
+[134 s]
+
+====================================================================================================
+5. Témoins pour la signature D1 (faux chiffrés en chaîne sur de l'anglais, nul recalibré B = 500)
+====================================================================================================
+   TN : D1 détecte (z ≤ −2,33) 0/10 ; z(D1) médian -0.39 ; z_in(5) médian -0.03   [155 s]
+   TM : D1 détecte (z ≤ −2,33) 1/10 ; z(D1) médian -0.33 ; z_in(5) médian +0.28   [171 s]
+   TC : D1 détecte (z ≤ −2,33) 10/10 ; z(D1) médian -3.85 ; z_in(5) médian +3.15 ; échos ajoutés médian 27   [188 s]
+   exigences (TC ≥ 80 %, TN et TM ≤ 10 %) : remplies
+
+====================================================================================================
+6. VERDICT
+====================================================================================================
+Témoin d'alignement : OK ; reproduction d'E45 sur R : identique.
+   R = M = T = PV         E_in(5) = 104 / 72.5  z = +3.76  p_adj = 0.0110  → ne tient pas
+   V2                     E_in(5) = 104 / 72.5  z = +3.76  p_adj = 0.0110  → ne tient pas
+   S                      E_in(5) = 104 / 72.5  z = +3.76  p_adj = 0.0107  → ne tient pas
+Artefact des différences connues entre transcriptions (critère 3) : NON.
+Signature d'un artefact commun (D1, D3, D4, Holm 0,01) : OUI (témoins D1 valides).
+Limite : aucune transcription publique trouvée n'est indépendante au sens fort (toutes ont les mêmes runes que relikd à une rune près) ;
+une erreur commune non contextuelle ne peut de toute façon pas créer d'écho sous ce nul par permutation (témoin TM) ;
+une erreur contextuelle commune laisserait la signature D1 (témoin TC).
+Durée totale : 188 s
