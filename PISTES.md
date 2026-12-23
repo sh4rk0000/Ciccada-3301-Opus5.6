@@ -75,3 +75,8 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
   brutal possible pendant une écriture ; sinon restaurer la copie de sauvegarde), puis relancer la même commande :
   PYTHONIOENCODING=utf-8 ~/cicada-venv/bin/python -m experiences.e25_gpu --lot 20000 --duree 72000
   Entre-temps, les réveils automatiques n'ont rien à relancer ici.
+- 23/12 : deuxième plantage du pilote NVIDIA ; balayage repris sur le processeur seul (CUDA_VISIBLE_DEVICES=, --bloc 512),
+  mêmes scores. Livres absents du cache epub trouvés dans l'arborescence du miroir : correctif e539598 + option --reessayer
+  (à utiliser après la fin du lot, avec accord). Rapport à 3 000 livres : 0 confirmé, 23 échecs, 671 à vérifier ; nouveaux
+  candidats p54-55 (Recent Developments in European Thought 8,24 ; Stories from the Odyssey 8,04) → E27 : bruit
+  (−1,756 et −1,749, égaux au hasard du même livre).
