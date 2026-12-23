@@ -1,1 +1,1 @@
-E53 — résumé : 188 textes balayés (410 clés trop courtes), dépassements de seuil : 1 ; z_AB max 4.74 (seuil 5,5), z_S contigu max 7.07 (seuil 6,0), z_S saut max 4.24 (seuil 6,5).
+E53 — résumé : 188 textes balayés (410 clés trop courtes), dépassements de seuil : 1 ; z_AB max 4.74 (seuil 5,5), z_S contigu max 7.07 (seuil 6,0), z_S saut max 4.24 (seuil 6,5). Seul dépassement : artefact (clé hexadécimale dégénérée, z_AB 2,47 sur les sections longues).

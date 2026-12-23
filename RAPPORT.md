@@ -349,7 +349,10 @@ l'édition et la translittération exactes testées** ; ils sont plus étroits q
   sauts aux frontières) : z_AB max 3,80, z_S max 4,19 ; une vraie clé donnerait z_S ≈ 15 à 50, **y compris sur p54-55**
   (≈ 18), enfin couverte. **Négatif.**
 - **E53 détecteur continu (E52) sur tout le corpus local** : 188 textes, translittérations LP et LATIN26 ; z_AB max 4.74
-  (seuil 5,5), z_S max 7.07 (seuil 6,0), z_S saut max 4.24 (seuil 6,5) ; 1 dépassement. **Négatif, sections courtes comprises.**
+  (seuil 5,5), z_S max 7.07 (seuil 6,0), z_S saut max 4.24 (seuil 6,5) ; 1 dépassement, qui est un artefact : z_S = 7,07 sur p0-2 pour un message signé de Cicada composé
+  surtout d'hexadécimal (clé dégénérée à faible entropie, déjà écartée comme non textuelle par E44), avec z_AB = 2,47
+  seulement sur les sections longues, donc sans alignement réel ; pic isolé parmi ≈ 186 000 valeurs. **Négatif, sections
+  courtes comprises.**
 
 ## Bilan
 
