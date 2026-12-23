@@ -89,3 +89,6 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
   E27 : bruit). Nouveau pic des sections vérifiables : The Witch-cult in Western Europe (p0-2, z 8,59, IoC 1,098 = bruit).
   Rappel §26 : ce balayage est « rigide » (édition exacte) ; E49 applique le détecteur tolérant aux textes locaux.
 - 23/12, ≈ 14 h UTC : vague 3 (E50-E52, 6 agents, 0,8 M jetons) et E49 (367 textes, détecteur tolérant) : aucun signal.
+- 23/12, ≈ 14 h 10 UTC : agents mis en PAUSE à la demande. E54 (autoclé sur le clair en chaîne, carte de dépendance
+  u_i / u_{i+L}, L ≤ 3000) arrêté après un témoin positif réussi (L = 50 retrouvé, z = 6,74) : à reprendre (Liber Primus non
+  testé). E53 (balayage du détecteur continu E52 sur 367 textes) : calcul local, pas un agent, encore en cours.

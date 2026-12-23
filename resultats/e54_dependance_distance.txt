@@ -1,0 +1,14 @@
+### EN PAUSE (23/12, à la demande) — expérience INCOMPLÈTE : un seul témoin positif fait, Liber Primus PAS encore testé, pas vérifiée par un sceptique. ###
+E54 — autoclé sur le clair en chaîne : dépendance entre u_i et u_{i+L}, L = 1..3000
+Protocole fixé d'avance : χ² 28×28, nul par permutation intra-section (doublets et marge conservés), max-T sur (brut|compressé) × L, α = 0.05, N_L ≥ 200, B = 100 (témoins) / 200 (LP).
+
+================ TÉMOINS POSITIFS (Guerre et Paix en runes, σ, τ aléatoires, doublets 1/151)
+
+--- TÉMOIN : u_i = σ(p_i) + τ(p_(i-50))
+    5605 tests (brut + compressé, N_L ≥ 200), B = 100 permutations, seuil max-T 5 % : z > 4.63
+    brut      : L testés = 2804 (L ≤ 2804), z max =   6.74 à L =   50 ; moyenne -0.01, é.-t. 1.02, > seuil : 1
+    compresse : L testés = 2801 (L ≤ 2801), z max =   5.45 à L =   50 ; moyenne -0.02, é.-t. 0.99, > seuil : 1
+    => max-T : z = 6.74 à L = 50 (brut), p_maxT = 0.0099
+    z au vrai L = 50 : brut 6.74, compressé 5.45 ; RETROUVÉ
+    [37 s]
+    [total 37 s]
