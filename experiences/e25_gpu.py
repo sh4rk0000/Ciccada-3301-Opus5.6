@@ -104,6 +104,7 @@ def main():
     ap.add_argument('--fenetre', type=int, default=800)
     ap.add_argument('--bloc', type=int, default=2048, help='décalages par bloc (mémoire ≈ bloc × fenêtre × 12 octets)')
     ap.add_argument('--tout', action='store_true', help='après les livres prioritaires, tous les livres anglais')
+    ap.add_argument('--reessayer', action='store_true', help='retenter aussi les livres abandonnés après 3 échecs')
     a = ap.parse_args()
     W = a.fenetre
     if a.test:
@@ -114,6 +115,8 @@ def main():
     state = json.load(open(STATE)) if os.path.exists(STATE) else {'faits': [], 'confirmes': []}
     state.setdefault('echecs', {})          # téléchargements ratés : réessayés (3 essais au plus)
     state.setdefault('a_verifier', [])      # z > 6 sans fenêtre suivante disponible
+    if a.reessayer:
+        state['echecs'] = {g: 0 for g in state['echecs']}
     done = set(state['faits']) | {int(g) for g, n in state['echecs'].items() if n >= 3}
     books = [(g, t) for _, g, t in catalog()]
     if a.tout:

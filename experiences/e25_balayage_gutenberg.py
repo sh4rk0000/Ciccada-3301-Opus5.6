@@ -53,16 +53,29 @@ def catalog():
     return rows
 
 
+def mirror_urls(gid):
+    """Adresses à essayer, dans l'ordre : le cache epub, puis l'arborescence classique du miroir
+    (1271 → 1/2/7/1271/1271-0.txt), où se trouvent des livres absents du cache (404 constatés)."""
+    d = str(gid)
+    tree = '/'.join(d[:-1]) if len(d) > 1 else '0'
+    base = f'https://gutenberg.pglaf.org/{tree}/{d}'
+    return [f'https://gutenberg.pglaf.org/cache/epub/{gid}/pg{gid}.txt',
+            f'{base}/{d}-0.txt', f'{base}/{d}.txt', f'{base}/{d}-8.txt']
+
+
 def download(gid):
     os.makedirs(CACHE, exist_ok=True)
     path = os.path.join(CACHE, f'g25_{gid}.txt')
-    url = f'https://gutenberg.pglaf.org/cache/epub/{gid}/pg{gid}.txt'
-    r = subprocess.run(['curl', '-sS', '-L', '-f', '--max-time', '120', '-o', path, url], capture_output=True)
-    time.sleep(1.5)
-    if r.returncode != 0 or not os.path.exists(path):
+    txt = None
+    for url in mirror_urls(gid):
+        r = subprocess.run(['curl', '-sS', '-L', '-f', '--max-time', '120', '-o', path, url], capture_output=True)
+        time.sleep(1.5)
+        if r.returncode == 0 and os.path.exists(path):
+            txt = open(path, encoding='utf-8', errors='ignore').read()
+            os.remove(path)
+            break
+    if txt is None:
         return None
-    txt = open(path, encoding='utf-8', errors='ignore').read()
-    os.remove(path)
     m1 = re.search(r'\*\*\* ?START OF.*?\*\*\*', txt)
     m2 = re.search(r'\*\*\* ?END OF', txt)
     return txt[m1.end() if m1 else 0: m2.start() if m2 else len(txt)]
