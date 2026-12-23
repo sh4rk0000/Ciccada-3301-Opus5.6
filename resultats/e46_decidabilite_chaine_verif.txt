@@ -1,0 +1,68 @@
+E46 — VÉRIFICATION SCEPTIQUE (« La clé-livre en chaîne est-elle décidable ? »)
+================================================================================
+Vérificateur : agent sceptique. Aucun fichier de l'agent E46 modifié ; aucun commit ; aucun code d'un autre dépôt
+ouvert. Restriction ou refus rencontré : aucun. Calcul : relance complète (468 s) + contrôle (36 s), un seul
+processus, total ≈ 8,5 min.
+
+1. REPRODUCTION
+- Relance intégrale de experiences/e46_decidabilite_chaine.py (graine 4646) : TOUS les chiffres de
+  resultats/e46_decidabilite_chaine.txt sont reproduits à la décimale près (T+i : −24,6 / −186,7 ; T+d : A(σ) 0,00,
+  −1 260,0 ; T− : 1 544,6 ; A : −189,2, A 0,64→0,93, écart −436,3, −1 447,7 ; C : −2 376,3, écart +0,0 ;
+  A' : −333,6, écart +0,0). Seule la durée change (468 s contre 567 s : charge de la machine).
+- Le décompte de « 918 voisins » est exact (324 + 324 + 108 + 162).
+- Réserve : les limites de temps (limite_s, reste()) rendent le script dépendant de la vitesse de la machine ;
+  ici sans effet car chaque montée s'arrête après 1 balayage.
+
+2. TÉMOINS
+- T+d (τ connu, σ inconnu, départ aléatoire) : ÉCHEC (A(σ) 0,00 → 0,00). C'est le témoin positif de la
+  décidabilité. Il échoue : la procédure n'a donc AUCUNE puissance pour trouver un point haut loin de la
+  vérité, même dans le cas facile.
+- T+i (n = 600, « indécidable ») : ÉCHEC (aucun point faux au-dessus de la vérité). La prémisse « n = 600 est
+  indécidable » n'a d'ailleurs jamais été validée : à n = 600 avec une clé anglaise, la vérité est elle aussi un
+  maximum local strict (marge 24,6 nats).
+- T− : réussi, mais il ne teste que la séparation anglais/bruit de la vraisemblance, pas la question posée.
+=> La règle (1) n'est PAS satisfaite : les deux témoins positifs échouent. Le verdict « DÉCIDABLE » n'est donc
+   pas validé, et l'auteur le reconnaît lui-même dans ses réserves.
+
+3. TENTATIVES DE RÉFUTATION
+a) La règle de verdict est asymétrique. « DÉCIDABLE » exige seulement qu'une recherche FAIBLE ne trouve rien
+   au-dessus de la vérité, et que le départ proche revienne. Or T+d montre que cette recherche ne trouve rien du
+   tout loin de la vérité : « aucun point faux au-dessus » est une absence de preuve, pas une preuve. Un maximum
+   local strict ne dit rien du maximum GLOBAL. Le libellé « DÉCIDABLE » est trompeur : il faut lire NON TRANCHÉ.
+b) Condition A, départ proche : l'agent écrit que la montée « revient à la vérité ». C'est FAUX. Le point final
+   est 436 nats SOUS la vérité (L5 : −1 309), avec τ 0,86 et 75 % du clair correct. Il n'est classé « VRAI »
+   (A ≥ 0,90) que parce que A ne mesure que les 6 lettres explorées. Le retour exact n'a lieu qu'en C et A'.
+c) Le « bassin ≈ 4 coordonnées sur 57 » est mesuré dans un sous-espace favorable. Les 4 perturbations tombent
+   exactement parmi les 12 coordonnées que la montée explore, et les 45 autres restent EXACTES. Ce n'est pas
+   une mesure du bassin dans l'espace complet.
+d) Modèles de langue et passages viennent du même livre (Guerre et Paix, 70/30). C'est favorable à la
+   décidabilité, donc cela biaise une conclusion « décidable » vers l'optimisme : le script ne le signale que
+   comme renforçant un éventuel « indécidable ».
+e) Fuite et LP : le Liber Primus n'est pas utilisé ; aucun doublet ni artefact du LP n'entre en jeu. Pas de
+   signal sur le LP, donc pas de tests multiples à corriger de ce côté.
+f) CONTRÔLE AJOUTÉ (seuil fixé avant exécution), avec une clé UNIFORME (masque jetable, σ et τ en principe
+   non identifiables) et le reste identique (σ, τ adverses, même vraisemblance) :
+     n = 600  : 83 voisins sur 324 > L(vrai) (64 > +3), meilleur +40,8 nats ; départ proche m = 4 : A 0,65 → 0,16,
+                et il finit 66 nats AU-DESSUS de la vérité. C'est un point « faux » au-dessus de la vérité.
+     n = 3000 : 0 voisin sur 162 > L(vrai), meilleur −3,4 nats (sur 3 lettres). La vérité reste un maximum local
+                « strict » même sans anglais dans la clé. Ce n'est pas tout à fait non identifiable : τ n'est pas
+                injectif, donc τ(k) n'est pas parfaitement uniforme.
+   Lecture : la recherche PEUT trouver un point faux au-dessus de la vérité quand il en existe près d'elle. Le
+   test de maximum local discrimine donc en partie : marge 189 à 334 nats avec une clé anglaise, contre ≈ 3 nats
+   sans anglais. Mais à n = 3 000, « maximum local strict » est vrai même dans le cas témoin quasi non
+   identifiable : ce critère, à lui seul, ne prouve pas la décidabilité. Ce contrôle confirme que la
+   vraisemblance a une courbure locale réelle autour de la vérité. Il ne dit rien du maximum global.
+
+4. VERDICT
+- Chiffres : REPRODUITS.
+- Témoin positif : NON VALIDÉ (T+d et T+i échouent).
+- Signal : aucun signal n'est revendiqué sur le LP (signal = false), ce qui est cohérent. La revendication
+  scientifique « la clé-livre en chaîne semble DÉCIDABLE / l'échec d'E35 tient à la recherche » n'est PAS
+  établie. Il faut la reclasser en NON TRANCHÉ : la vérité est un pic local net, de 189 à 2 376 nats, et
+  aucun maximum global n'est démontré.
+- À corriger dans toute synthèse : (i) remplacer « DÉCIDABLE » par « NON TRANCHÉ (pic local strict, maximum
+  global non testé) » ; (ii) en A, le départ proche ne revient PAS à la vérité (−436 nats) ; (iii) le bassin
+  « 4 coordonnées » n'a été mesuré que dans le sous-espace exploré.
+- Reste valable : la clé-livre en chaîne ne peut pas être écartée par des statistiques globales. Le prochain pas
+  utile est bien de rendre T+d réussissable (τ connu → σ retrouvé depuis un départ aléatoire) avant toute
+  tentative de cassage.

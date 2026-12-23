@@ -1,0 +1,139 @@
+E43 — VÉRIFICATION SCEPTIQUE du « détecteur de clé-livre tolérant aux décalages »
+Script : experiences/e43_cle_livre_tolerante_verif.py (importe E43 sans le modifier ; un seul processus, 329 s).
+Seuil de décision repris d'E43 (z_AB ≥ 5,5), fixé avant le LP. Aucun refus ni restriction rencontré, aucun commit.
+
+VERDICT : le NÉGATIF d'E43 est CONFIRMÉ (aucun signal ; rien à réfuter côté signal). Les chiffres LP sont reproduits
+à l'identique. En revanche la PORTÉE de l'exclusion est SURESTIMÉE : la puissance annoncée « 4/4 à 0,2 % » repose sur
+4 répétitions et tombe à 5/8 sur une graine indépendante ; il faut lire « puissance ≈ 60-75 % par section ».
+
+1. Reproduction (V1)
+   - detect() est déterministe : les 100 couples (section, livre, translittération) donnent exactement les z_AB max
+     d'E43 (écart max 0,0 après arrondi) ; 22 252 chemins, moyenne −0,04, écart-type 0,99, max 4,46
+     (Mabinogion/LP sur p8-14), 0 au-dessus de 5,5. L'en-tête d'E43 annonce 30 000 tests ; le vrai nombre est
+     22 252 (déjà signalé par l'agent ; sans effet sur la conclusion, le Bonferroni est même plus favorable).
+
+2. Recherche d'un signal caché / artefact
+   - Aucun chemin ≥ 5,5 sur le LP ; la distribution est N(0,1) ; le max 4,46 sur ≈ 22 000 tirages est le niveau
+     attendu (≈ 4,1-4,5). Rien à corriger pour tests multiples, rien de choisi a posteriori.
+   - Doublets : les positions à Δc = 0 sont exclues de u (valid) ; les témoins et le bruit portent des doublets
+     au taux 1/151 ; pas d'artefact. Fuite : o_vrai n'est utilisé que pour noter les témoins, jamais par detect().
+   - Le nul par renommage de u (moitié B) est bien calibré : bruit à 1 800 runes (moy. −0,06, é.-t. 0,99, max 3,56),
+     à 1 000 runes (−0,05 ; 0,99 ; max 3,37) ; clé Mabinogion contre Emerson ET Blake 45315 à 1 800 runes :
+     max 4,27 sur 24 couples (E43 n'étalonnait qu'à 1 400 et contre Emerson seul).
+
+3. Témoins positifs plus exigeants (V2, graine indépendante 20261223 ; « OK » strict = bon chemin à ±25 avec
+   z_AB ≥ 5,5 ET aucun autre candidat ≥ 5,5)
+   a) chaîne GÉNÉRALE s = 1 + F[p,k] (table arbitraire, pas σ+τ), exacte, 1 400 : 2/4 strict ; une répétition a
+      bon chemin 8,2 mais un autre candidat à 5,6 (vraisemblablement un chemin qui rejoint le bon alignement par
+      un saut de ±64, non vérifié ; détection quand même), une vraie ratée (bon chemin 4,0). ≈ 3/4.
+   b) σ+τ, 0,2 % d'indels, 1 400, 8 répétitions : 5/8 (z du bon chemin 10,0 ; absent ; 5,5− ; 4,5 ; 9,7 ; 6,2 ;
+      10,3 ; 7,6). E43 annonçait 4/4. Cumul 9/12 ≈ 75 % (IC95 % ≈ 47-91 %).
+   c) clé NON consommée aux doublets (règle non testée par E43) : 3/4 → le détecteur absorbe en partie ce cas.
+   d) clé Liber AL (petit livre), 0,2 % : 4/4.
+   e) 1 % d'indels à 1 800 runes : 2/4 (comme E43 à 1 400).
+   Le témoin positif d'E43 est donc réaliste et réussit, mais sa puissance a été lue sur trop peu de répétitions.
+
+4. Sections courtes (V4) : à 1 000 runes, édition exacte 0/4, 0,2 % 2/4 → E43 avait raison de ne pas couvrir
+   p3-7 et p23-26 ; le détecteur y est à peu près aveugle.
+
+5. Portions du LP non couvertes par E43 (V5, seuil 5,5 inchangé, 15 743 chemins supplémentaires)
+   - E43 tronque chaque section à NMAX = 1 800 runes : la fin de p40-53 (runes 1 800 à 3 008, soit 40 % de la
+     section) et 103 runes de p15-22 n'étaient PAS testées, ce que la conclusion d'E43 ne dit pas.
+   - Fin de p40-53 (1 208 runes), p3-7, p23-26 × 5 livres × 4 translittérations : max 4,29, moyenne −0,03,
+     é.-t. 0,99, 0 au-dessus de 5,5. Négatif, mais de faible puissance (cf. point 4).
+
+6. Défauts relevés dans E43 (aucun n'invalide le négatif)
+   - Puissance surestimée : « exclusion pour 0,2 % (puissance 4/4) » → plutôt ≈ 60-75 % par section ; avec 5
+     sections indépendantes par livre, rater toutes reste improbable (< 1 % si la puissance est 60 %), ce qui
+     sauve la conclusion PAR LIVRE, pas par section.
+   - « 4 translittérations » : SANS_DIGR et LATIN26 ont le même découpage (une étiquette par lettre latine) ;
+     SANS_DIGR n'est que LATIN26 avec quelques lettres fusionnées (le témoin LATIN26 sort à 6,9-9,2 en
+     SANS_DIGR). ≈ 3 tests réellement distincts. (NB : la ligne « étiquettes égales à 2 % » de mon script compare
+     des codes d'alphabets différents et n'a pas de sens ; la remarque correcte est celle-ci.)
+   - Couverture du LP : première 1 800 runes seulement (corrigé ici pour p40-53) ; en-tête « 30 000 tests »
+     inexact (22 252).
+   - Seuls le modèle en chaîne et des indels uniformes isolés sont testés ; des blocs > 64 runes rapprochés ou
+     une clé non alignée rune pour rune (saut systématique, clé par mot) restent hors portée.
+
+Conclusion : signal_confirme = non (il n'y en avait pas) ; négatif propre reproduit ; portée à réviser à la
+baisse (puissance ≈ 75 % à 0,2 %, ≈ 50 % à 1 %, ≈ 75 % pour une chaîne générale ; sections < 1 200 runes non
+couvertes efficacement).
+
+======================================================================================================
+SORTIE BRUTE DU SCRIPT DE VÉRIFICATION
+======================================================================================================
+E43 — vérification sceptique (seuil z_AB ≥ 5.5 repris d'E43, fixé avant le LP)
+
+  Remarque : SANS_DIGR et LATIN26 ont la même longueur (même découpage) ; le partage en groupes de LATIN26 raffine celui de SANS_DIGR (étiquettes égales à 2%), donc 4 translittérations ≈ 3 tests indépendants.
+[2 s]
+
+== V1 — reproduction de la phase Liber Primus d'E43
+  p8-14   meilleur couple : Mabinogion 5160/LP z_AB = 4.46  [31 s]
+  p15-22  meilleur couple : Blake 1934/SANS_DIGR z_AB = 3.79  [63 s]
+  p27-32  meilleur couple : Mabinogion 5160/LP z_AB = 3.98  [89 s]
+  p33-39  meilleur couple : Emerson 2944/LP z_AB = 3.85  [117 s]
+  p40-53  meilleur couple : Emerson 2944/TH_NG z_AB = 3.79  [146 s]
+  22252 chemins (E43 : 22252) ; moyenne -0.04, écart-type 0.99, max 4.46 (E43 : 4,46) ; au-dessus de 5,5 : 0
+  Couples comparés à la sortie d'E43 : 100 ; écart max sur le z_AB max arrondi : 0.0
+
+== V2 — témoins positifs plus exigeants (réussite stricte : bon chemin ≥ 5,5 et aucun faux ≥ 5,5)
+  a) chaîne générale F[p,k], exacte, 1400 rép 0: bon chemin z_AB = 7.0, faux max = 4.1 → OK  [149 s]
+  a) chaîne générale F[p,k], exacte, 1400 rép 1: bon chemin z_AB = 8.2, faux max = 5.6 → raté  [151 s]
+  a) chaîne générale F[p,k], exacte, 1400 rép 2: bon chemin z_AB = 4.0, faux max = 4.8 → raté  [152 s]
+  a) chaîne générale F[p,k], exacte, 1400 rép 3: bon chemin z_AB = 9.1, faux max = 3.0 → OK  [154 s]
+  ⇒ a) chaîne générale F[p,k], exacte, 1400 : 2/4
+  b) σ+τ, 0,2 % indels, 1400 rép 0: bon chemin z_AB = 10.0, faux max = 2.9 → OK  [156 s]
+  b) σ+τ, 0,2 % indels, 1400 rép 1: bon chemin z_AB = absent, faux max = 3.9 → raté  [158 s]
+  b) σ+τ, 0,2 % indels, 1400 rép 2: bon chemin z_AB = 5.5, faux max = 3.7 → raté  [160 s]
+  b) σ+τ, 0,2 % indels, 1400 rép 3: bon chemin z_AB = 4.5, faux max = 3.2 → raté  [163 s]
+  b) σ+τ, 0,2 % indels, 1400 rép 4: bon chemin z_AB = 9.7, faux max = 4.1 → OK  [165 s]
+  b) σ+τ, 0,2 % indels, 1400 rép 5: bon chemin z_AB = 6.2, faux max = 3.9 → OK  [166 s]
+  b) σ+τ, 0,2 % indels, 1400 rép 6: bon chemin z_AB = 10.3, faux max = 4.1 → OK  [168 s]
+  b) σ+τ, 0,2 % indels, 1400 rép 7: bon chemin z_AB = 7.6, faux max = 4.0 → OK  [170 s]
+  ⇒ b) σ+τ, 0,2 % indels, 1400 : 5/8
+  c) clé non consommée aux doublets, 1400 rép 0: bon chemin z_AB = 9.8, faux max = 2.6 → OK  [172 s]
+  c) clé non consommée aux doublets, 1400 rép 1: bon chemin z_AB = 0.9, faux max = 3.6 → raté  [174 s]
+  c) clé non consommée aux doublets, 1400 rép 2: bon chemin z_AB = 9.4, faux max = 3.5 → OK  [176 s]
+  c) clé non consommée aux doublets, 1400 rép 3: bon chemin z_AB = 7.5, faux max = 3.0 → OK  [179 s]
+  ⇒ c) clé non consommée aux doublets, 1400 : 3/4
+  d) clé Liber AL, 0,2 % indels, 1400 rép 0: bon chemin z_AB = 9.2, faux max = 3.4 → OK  [180 s]
+  d) clé Liber AL, 0,2 % indels, 1400 rép 1: bon chemin z_AB = 9.8, faux max = 3.0 → OK  [181 s]
+  d) clé Liber AL, 0,2 % indels, 1400 rép 2: bon chemin z_AB = 6.8, faux max = 3.4 → OK  [182 s]
+  d) clé Liber AL, 0,2 % indels, 1400 rép 3: bon chemin z_AB = 10.6, faux max = 2.7 → OK  [183 s]
+  ⇒ d) clé Liber AL, 0,2 % indels, 1400 : 4/4
+  e) σ+τ, 1 % indels, 1800 rép 0: bon chemin z_AB = 8.9, faux max = 4.4 → OK  [186 s]
+  e) σ+τ, 1 % indels, 1800 rép 1: bon chemin z_AB = 7.7, faux max = 3.0 → OK  [188 s]
+  e) σ+τ, 1 % indels, 1800 rép 2: bon chemin z_AB = absent, faux max = 3.9 → raté  [191 s]
+  e) σ+τ, 1 % indels, 1800 rép 3: bon chemin z_AB = absent, faux max = 4.3 → raté  [194 s]
+  ⇒ e) σ+τ, 1 % indels, 1800 : 2/4
+
+== V3 — témoins négatifs à 1 800 runes
+  clé Mabinogion, rép 0, contre Emerson 2944 : 3.3, 2.5, 2.5, 2.4  [205 s]
+  clé Mabinogion, rép 0, contre Blake 45315 : 3.4, 2.5, 2.7, 4.3  [210 s]
+  clé Mabinogion, rép 1, contre Emerson 2944 : 3.3, 3.3, 3.0, 3.4  [221 s]
+  clé Mabinogion, rép 1, contre Blake 45315 : 3.2, 2.9, 2.4, 3.4  [224 s]
+  clé Mabinogion, rép 2, contre Emerson 2944 : 3.3, 3.3, 3.0, 3.6  [235 s]
+  clé Mabinogion, rép 2, contre Blake 45315 : 3.5, 3.0, 2.6, 2.8  [238 s]
+  Mabinogion contre mauvais livres : max 4.27 sur 24 couples
+  bruit 1800 × 4 contre Emerson/LP : 1200 chemins, moyenne -0.06, écart-type 0.99, max 3.56  [249 s]
+
+== V4 — longueur 1 000 runes (p3-7 : 1145, p23-26 : 1021)
+  bruit : 1200 chemins, moyenne -0.05, écart-type 0.99, max 3.37
+  1000 runes exacte rép 0: bon chemin 2.2, faux max 3.2 → raté
+  1000 runes exacte rép 1: bon chemin 3.4, faux max 3.3 → raté
+  1000 runes exacte rép 2: bon chemin 4.4, faux max 3.8 → raté
+  1000 runes exacte rép 3: bon chemin -1.2, faux max 3.2 → raté
+  ⇒ 1000 runes exacte : 0/4  [259 s]
+  1000 runes 0,2 % indels rép 0: bon chemin 5.4, faux max 3.0 → raté
+  1000 runes 0,2 % indels rép 1: bon chemin 2.3, faux max 2.7 → raté
+  1000 runes 0,2 % indels rép 2: bon chemin 6.3, faux max 3.2 → OK
+  1000 runes 0,2 % indels rép 3: bon chemin 7.9, faux max 3.8 → OK
+  ⇒ 1000 runes 0,2 % indels : 2/4  [265 s]
+
+== V5 — portions du LP non couvertes par E43 (seuil 5,5 inchangé)
+  p40-53[1800:]  (1208 runes) : Emerson 2944/LP 2.8 | Emerson 2944/TH_NG 2.9 | Emerson 2944/SANS_DIGR 3.8 | Emerson 2944/LATIN26 3.5 | Liber AL/LP 2.7 | Liber AL/TH_NG 2.1 | Liber AL/SANS_DIGR 3.4 | Liber AL/LATIN26 3.1 | Blake 45315/LP 2.7 | Blake 45315/TH_NG 3.3 | Blake 45315/SANS_DIGR 3.2 | Blake 45315/LATIN26 3.0 | Blake 1934/LP 2.5 | Blake 1934/TH_NG 3.1 | Blake 1934/SANS_DIGR 3.0 | Blake 1934/LATIN26 2.2 | Mabinogion 5160/LP 2.8 | Mabinogion 5160/TH_NG 2.6 | Mabinogion 5160/SANS_DIGR 2.9 | Mabinogion 5160/LATIN26 2.9  [289 s]
+  p3-7           (1145 runes) : Emerson 2944/LP 2.3 | Emerson 2944/TH_NG 2.8 | Emerson 2944/SANS_DIGR 2.9 | Emerson 2944/LATIN26 2.8 | Liber AL/LP 2.9 | Liber AL/TH_NG 2.6 | Liber AL/SANS_DIGR 3.4 | Liber AL/LATIN26 3.4 | Blake 45315/LP 4.1 | Blake 45315/TH_NG 2.1 | Blake 45315/SANS_DIGR 3.8 | Blake 45315/LATIN26 3.6 | Blake 1934/LP 3.2 | Blake 1934/TH_NG 3.2 | Blake 1934/SANS_DIGR 3.1 | Blake 1934/LATIN26 3.0 | Mabinogion 5160/LP 3.1 | Mabinogion 5160/TH_NG 4.0 | Mabinogion 5160/SANS_DIGR 2.9 | Mabinogion 5160/LATIN26 2.7  [311 s]
+  p23-26         (1021 runes) : Emerson 2944/LP 2.5 | Emerson 2944/TH_NG 3.1 | Emerson 2944/SANS_DIGR 2.7 | Emerson 2944/LATIN26 3.1 | Liber AL/LP 3.6 | Liber AL/TH_NG 3.5 | Liber AL/SANS_DIGR 3.8 | Liber AL/LATIN26 3.4 | Blake 45315/LP 2.9 | Blake 45315/TH_NG 3.1 | Blake 45315/SANS_DIGR 2.7 | Blake 45315/LATIN26 3.0 | Blake 1934/LP 4.3 | Blake 1934/TH_NG 3.0 | Blake 1934/SANS_DIGR 2.8 | Blake 1934/LATIN26 3.3 | Mabinogion 5160/LP 3.0 | Mabinogion 5160/TH_NG 3.0 | Mabinogion 5160/SANS_DIGR 3.0 | Mabinogion 5160/LATIN26 3.0  [329 s]
+  15743 chemins : moyenne -0.03, écart-type 0.99, max 4.29 ; au-dessus de 5,5 : 0
+
+Durée totale : 329 s

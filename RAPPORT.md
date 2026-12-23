@@ -316,6 +316,24 @@ exige un alignement rune pour rune parfait. Avec 0,2 à 1 % d'insertions ou de s
 une autre translittération, il échoue. **Les négatifs E17-E25, E37 et le balayage Gutenberg (E25) ne valent donc que pour
 l'édition et la translittération exactes testées** ; ils sont plus étroits que ce que ce rapport annonçait.
 
+## 27. Deuxième vague E43-E48 (6 agents + 6 sceptiques) — aucun signal
+
+(Synthèse : `resultats/e43_e48_synthese.txt`.)
+- **E43 détecteur de clé-livre tolérant** (fenêtres de 100 runes, dérive suivie par Viterbi, décision sur deux moitiés
+  indépendantes) : retrouve une clé-livre avec 0,2 % d'insertions/suppressions (≈ 75 %) ou une autre translittération, là où
+  le détecteur rigide d'E17 en rate 15 sur 16. Sur 5 livres prioritaires (Liber AL, Emerson, deux Blake, Mabinogion) et
+  5 sections : 22 252 chemins, z max 4,46 (seuil 5,5). **Négatif**, à puissance moyenne ; presque aveugle sous 1 000 runes.
+- **E44 ancre ᛞᛄᚢ•ᛒᛖᛁ** : 477 textes (25 M runes), clé repartant d'un point libre à chaque section : z max 5,18 contre ≈ 30
+  attendu pour une vraie clé (édition exacte ; ≈ 5/8 avec 0,1 % d'erreurs). **Négatif.**
+- **E45 écho intra-mot à distance 5**, protocole fixé d'avance : z = +3,76, p_adj = 0,011 pour un seuil de 0,01 (0,0077 avec
+  une autre graine). Absent des pages résolues. **À la frontière : curiosité, pas un signal** (pas de données indépendantes).
+- **E46 décidabilité de la clé-livre en chaîne** : la vraie solution est un maximum local strict, mais une clé uniforme aussi ;
+  témoins en échec → **non tranché**.
+- **E47 familles restantes et p54-55** : K3b déjà couverte par les tests (doublets = trous) ; variante « clé non consommée »
+  négative sur 4 textes ; p54-55 reste presque aveugle. **Négatif.**
+- **E48 latin et français** : chiffres historiques (E11), flux « page 56 » avec interruptions (E15), clés sans secret (E16)
+  exclus aussi pour un clair latin ou français (27 témoins sur 27). **Négatif.**
+
 ## Bilan
 
 **Ce qui est établi.** Le chiffré des pages non résolues ne présente aucune structure : runes uniformes,

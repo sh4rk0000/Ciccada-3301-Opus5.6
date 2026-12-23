@@ -1,0 +1,53 @@
+VÉRIFICATION SCEPTIQUE — E47 (familles K3b, K2/K9 d'E40, angle mort p54-55)
+Vérificateur indépendant. Fichiers de l'agent non modifiés. Aucun commit. Aucun code d'autre dépôt ouvert.
+Script de contrôle tenu hors du dépôt (brouillon). Un seul processus à la fois ; calcul total ≈ 10 min.
+Aucun refus ni restriction rencontré.
+
+1. REPRODUCTION
+  Relance complète de experiences/e47_familles_e40_et_p54.py (graine 4747) : 504 s, un seul processus.
+  diff avec resultats/e47_familles_e40_et_p54.txt : seules les durées diffèrent. Tous les chiffres (z, p,
+  puissances, seuils, rangs, candidats) sont reproduits à l'identique.
+
+2. TÉMOINS
+  A1 : réalistes (clair Guerre et Paix, clé Emerson, σ/τ aléatoires, événements 1/151 et ×3). Détecteur adapté
+       retrouve le décalage exact (z 7,8–12,1) ; négatif z max 5,1. OK.
+       Affirmation « E17 M2 masquait déjà les doublets » : CONFIRMÉE (series() d'E17 : valid = d != 0).
+  A2 : témoins puissants (z 10–251 sur le bon contexte), négatifs |z| ≤ 1,44. OK.
+  B1 : puissance moyenne (W2 4–7/12, W3 7–9/12), reconnue par l'agent. RÉSERVE : les témoins « Guerre et Paix »
+       tirent le clair dans le même corpus (REF) que celui qui sert à estimer les profils P(case|lettre) ;
+       seuls les témoins Emerson sont réellement indépendants (12/12, 4/12, 7/12). L'affirmation « textes
+       indépendants des profils » est donc à moitié inexacte. Sans effet sur le négatif LP.
+  C  : puissance mesurée honnêtement (z au vrai décalage contre le 99e centile du max de famille ; rang 1/4
+       témoins). Témoin S1 additif peu réaliste (taux de doublets ≈ 1/29 au lieu de 1/151), sans conséquence
+       puisque le modèle additif est de toute façon exclu par les doublets du LP.
+
+3. DÉFAUT TROUVÉ : vérification « fenêtre suivante » de A1 fausse en mode « non consommé »
+  Le code vérifie à l'offset o + W. En mode « clé non consommée », la clé n'a avancé que de W − (nb de doublets
+  de la 1re fenêtre) : l'offset est faux, et un VRAI positif échoue à la vérification. Contrôle sur témoins K3b :
+    trous     z=10.3 : IoC(o+W)=1.78 (bon)          | nonconso z=8.6 : IoC(o+W)=1.04, IoC(o+W−nd)=1.73
+    trous     z=11.2 : IoC(o+W)=1.84 (bon)          | nonconso z=8.2 : IoC(o+W)=1.09, IoC(o+W−nd)=1.80
+    trous     z= 8.4 : IoC(o+W)=1.73 (bon)          | nonconso z=8.8 : IoC(o+W)=1.06, IoC(o+W−nd)=1.87
+  => les verdicts « non reproduit » des deux candidats nonconso (p15-22, p23-26) n'étaient PAS valides tels
+     qu'écrits (le critère n'avait pas de témoin positif pour ce mode).
+  Re-vérification corrigée (offsets o+W−k, k = 0..10, max pris généreusement) :
+    p0-2   trous    pg2944 o=151541 : max IoC 1.24
+    p15-22 nonconso pg1934 o=3357   : max IoC 1.07
+    p23-26 nonconso pg1934 o=15843  : max IoC 1.13
+  Tous restent loin de 1,4 (vrai positif ≈ 1,7–1,9) : candidats RÉFUTÉS, conclusion inchangée.
+
+4. TESTS MULTIPLES (A1)
+  Nul propre : 10 chaînes aléatoires × 4 textes × 2 modes = 80 scans : z max 5,08 ± 0,56, max 6,63 ;
+  fraction > 6,0 = 3,7 % → 2,7 dépassements attendus sur les 72 scans LP ; observé 4 (compatible, Poisson
+  P(≥4) ≈ 0,29). Le candidat non vérifiable p54-55 (z = 6,29) est sous le max nul observé (6,63) : bruit.
+  Le seuil A1 z > 6,0 n'était pas corrigé pour 72 scans ; il ne sert qu'au tri, sans incidence ici.
+
+5. CHOIX A POSTERIORI (C)
+  V2 choisie après V1 : admis par l'agent. Sans incidence : le LP est non significatif sous les deux
+  (p54-55 : p = 0,68 et 0,65 ; plus petit p hors p54-55 = 0,040 non corrigé, sur 8×2 tests). Pas de fuite
+  détectée : la famille de décalages ne dépend que des livres ; nuls calibrés sur chaînes aléatoires.
+
+6. VERDICT
+  Chiffres reproduits exactement. Témoins valides (réserves mineures : B1 WP non indépendant ; puissance B1 et C
+  modeste, C s'effondre avec 0,5 % d'écart d'édition, ce que l'agent dit). Défaut réel dans la vérification
+  A1 en mode non consommé (offset), corrigé ici sans changer le résultat. AUCUN signal : négatif confirmé,
+  de portée étroite (textes, édition et translittération testés).

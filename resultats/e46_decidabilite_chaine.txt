@@ -1,0 +1,74 @@
+E46 — décidabilité de la clé-livre en chaîne (σ, τ inconnues) : le vrai (σ, τ) est-il le maximum global ?
+==============================================================================================================
+Restriction ou refus rencontré : aucun. Un seul processus ; numpy + torch CPU (1 fil). Liber Primus non utilisé.
+Modèles 4-grammes et 5-grammes appris sur 1651356 runes en     3 s.
+
+TÉMOINS
+(T+i) indécidabilité détectable : n = 600 (trop court), σ, τ adverses
+
+--- T+i n=600 : n = 600, σ, τ adverses ---
+  χ² unigrammes de u = 55 (27 ddl) ; L(vrai) = -1908.3 nats (faisceau -1908.3, log-prob du vrai couple (p, k) -1982.2) ; L5(vrai) = -2019.2 ; décodage au vrai σ, τ : p correct 0.88   [    4 s]
+  (i) maximum local ? 324 voisins à une coordonnée : 0 > L(vrai), 0 > L(vrai) + 3 ; meilleur voisin − vrai = -24.6 nats   [   12 s]
+  (ii) départ proche (m = 4) : A 0.68 → 0.49 (σ 0.58, τ 0.39) ; L -2154.7 → -2094.9 (vrai -1908.3, écart -186.7) ; L5 − L5(vrai) = -570.7 ; p correct 0.24 ; 337 évaluations, 1 balayage(s) (arrêt : budget ou nombre de balayages)   [   19 s]
+  (iii) départ aléatoire 1    : A 0.20 → 0.15 (σ 0.00, τ 0.30) ; L -2225.9 → -2095.1 (vrai -1908.3, écart -186.8) ; L5 − L5(vrai) = -602.4 ; p correct 0.10 ; 337 évaluations, 1 balayage(s) (arrêt : budget ou nombre de balayages)   [   27 s]
+  → verdict (seuils fixés d'avance) : NON TRANCHÉ
+
+(T+d) décidabilité détectable : τ CONNU, σ inconnu (adverse), n = 3 000, départ aléatoire sur σ
+  départ aléatoire : A(σ) 0.00 → 0.00 ; L − L(vrai) = -1260.0 ; 337 évaluations, 2 balayage(s)   [   73 s]
+
+(T−) négatif : même σ, τ, 28 points (σ, τ) aléatoires évalués sur le vrai chiffré et sur u uniforme
+  vrai chiffré : L(vrai) = -11433.3 ; points aléatoires : médiane -13483.5, max -13034.8
+  u uniforme   : points aléatoires : médiane -13477.1, max -12977.9   [   83 s]
+
+CONDITIONS PRINCIPALES
+
+--- A : adverses n=3000 : n = 3000, σ, τ adverses ---
+  χ² unigrammes de u = 23 (27 ddl) ; L(vrai) = -11353.1 nats (faisceau -11353.1, log-prob du vrai couple (p, k) -11633.3) ; L5(vrai) = -9718.6 ; décodage au vrai σ, τ : p correct 0.92   [   85 s]
+  (i) maximum local ? 324 voisins à une coordonnée : 0 > L(vrai), 0 > L(vrai) + 3 ; meilleur voisin − vrai = -189.2 nats   [  135 s]
+  (ii) départ proche (m = 4) : A 0.64 → 0.93 (σ 1.00, τ 0.86) ; L -12852.0 → -11789.5 (vrai -11353.1, écart -436.3) ; L5 − L5(vrai) = -1308.9 ; p correct 0.75 ; 337 évaluations, 1 balayage(s) (arrêt : budget ou nombre de balayages)   [  197 s]
+  (iii) départ aléatoire 1    : A 0.15 → 0.21 (σ 0.26, τ 0.16) ; L -13498.7 → -12800.8 (vrai -11353.1, écart -1447.7) ; L5 − L5(vrai) = -3422.5 ; p correct 0.09 ; 337 évaluations, 1 balayage(s) (arrêt : budget ou nombre de balayages)   [  254 s]
+  → verdict (seuils fixés d'avance) : DÉCIDABLE (mais non cassé depuis un départ aléatoire)
+
+--- C : adverses n=12000 : n = 12000, σ, τ adverses ---
+  χ² unigrammes de u = 39 (27 ddl) ; L(vrai) = -44623.5 nats (faisceau -44623.5, log-prob du vrai couple (p, k) -45796.3) ; L5(vrai) = -38430.1 ; décodage au vrai σ, τ : p correct 0.92   [  260 s]
+  (i) maximum local ? 108 voisins à une coordonnée : 0 > L(vrai), 0 > L(vrai) + 3 ; meilleur voisin − vrai = -2376.3 nats   [  338 s]
+  (ii) départ proche (m = 4) : A 0.69 → 1.00 (σ 1.00, τ 1.00) ; L -50290.8 → -44623.5 (vrai -44623.5, écart +0.0) ; L5 − L5(vrai) = +0.0 ; p correct 0.92 ; 337 évaluations, 1 balayage(s) (arrêt : budget ou nombre de balayages)   [  508 s]
+  → verdict (seuils fixés d'avance) : DÉCIDABLE (mais non cassé depuis un départ aléatoire)
+
+RÉPLICATION (données indépendantes : autres passages, autres σ, τ)
+
+--- A' : adverses n=3000 (réplique) : n = 3000, σ, τ adverses ---
+  χ² unigrammes de u = 32 (27 ddl) ; L(vrai) = -11317.4 nats (faisceau -11317.4, log-prob du vrai couple (p, k) -11841.2) ; L5(vrai) = -10018.0 ; décodage au vrai σ, τ : p correct 0.86   [  509 s]
+  (i) maximum local ? 162 voisins à une coordonnée : 0 > L(vrai), 0 > L(vrai) + 3 ; meilleur voisin − vrai = -333.6 nats   [  525 s]
+  (ii) départ proche (m = 4) : A 0.71 → 1.00 (σ 1.00, τ 1.00) ; L -12599.2 → -11317.4 (vrai -11317.4, écart +0.0) ; L5 − L5(vrai) = +0.0 ; p correct 0.86 ; 337 évaluations, 1 balayage(s) (arrêt : budget ou nombre de balayages)   [  567 s]
+  → verdict (seuils fixés d'avance) : DÉCIDABLE (mais non cassé depuis un départ aléatoire)
+
+RÉCAPITULATIF DES VERDICTS
+  T+i n=600                         : NON TRANCHÉ
+  T+d (τ connu)                     : σ NON retrouvé
+  T− écart L(vrai) − max(bruit)     : 1544.6
+  A : adverses n=3000               : DÉCIDABLE (mais non cassé depuis un départ aléatoire)
+  C : adverses n=12000              : DÉCIDABLE (mais non cassé depuis un départ aléatoire)
+  A' : adverses n=3000 (réplique)   : DÉCIDABLE (mais non cassé depuis un départ aléatoire)
+Temps total :   567 s
+
+INTERPRÉTATION (rédigée après l'exécution ; les verdicts ci-dessus sont ceux de la règle fixée d'avance)
+------------------------------------------------------------------------------------------------------------
+- Le vrai (σ, τ) est un MAXIMUM LOCAL STRICT dans les 4 conditions (n = 600, 3 000 ×2, 12 000) : 0 voisin à une
+  coordonnée sur 918 testés le dépasse ; le meilleur voisin est sous la vérité de 25 nats (n = 600), 189 et 334 nats
+  (n = 3 000), 2 376 nats (n = 12 000, lettres les plus fréquentes seulement).
+- Bassin d'attraction de la montée coordonnée : depuis 4 coordonnées fréquentes faussées, retour à la vérité à
+  n = 3 000 (A = 0,93 puis 1,00 sur la réplique) et exactement à n = 12 000 ; divergence à n = 600 (A 0,68 → 0,49).
+  Le bassin grandit avec n, mais reste minuscule (≈ 4 coordonnées sur 57) : paysage « en aiguille ».
+- Aucun point FAUX au-dessus de la vérité n'a été trouvé : les départs aléatoires plafonnent à −187 nats (n = 600) et
+  −1 448 nats (n = 3 000) sous la vérité ; écart L(vrai) − max(bruit) = 1 545 nats à n = 3 000.
+- LIMITES (importantes) : la recherche est faible (1 balayage sur 12 coordonnées, les 45 autres restant aléatoires
+  depuis un départ aléatoire, faute de temps de calcul sur une machine partagée) ; le témoin T+d (τ connu) ÉCHOUE et
+  le témoin T+i (n = 600) n'a pas produit de point faux au-dessus de la vérité. On ne peut donc PAS affirmer que le
+  vrai (σ, τ) est le maximum GLOBAL : on peut seulement dire qu'aucune indécidabilité n'a été observée, que la
+  vérité est un pic local strict très au-dessus de tout ce qu'une recherche locale atteint, et que le pic se
+  « referme » sur la vérité depuis 4 coordonnées faussées dès n = 3 000.
+- Conclusion de travail : la clé-livre en chaîne paraît DÉCIDABLE au sens statistique à n = 3 000 et 12 000
+  (l'échec d'E35 est un problème de recherche, pas d'identifiabilité), mais elle est difficile à calculer : il faut
+  atterrir à ≤ 4 coordonnées fréquentes de la vérité. Elle ne peut toujours pas être écartée par des statistiques
+  globales (IoC, S3, E33) : seul un cassage réussi pourrait l'exclure ou la confirmer.

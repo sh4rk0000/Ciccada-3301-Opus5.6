@@ -84,3 +84,4 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
   clé-livre valables seulement pour l'édition exacte). Pistes suivantes classées par la synthèse : (1) détecteur clé-livre
   tolérant aux insertions/suppressions et aux translittérations ; (2) ᛞᛄᚢ•ᛒᛖᛁ comme ancre locale ; (3) test pré-enregistré
   de l'écho intra-mot à distance 5 ; (4) décidabilité de la clé-livre en chaîne ; (5) familles K3b/K2/K9 et angle mort p54-55.
+- 23/12 : vague 2 (E43-E48, 13 agents, 1,7 M jetons) : aucun signal. E43 = détecteur clé-livre tolérant (à étendre à plus de textes) ; E45 écho d=5 à la frontière (p_adj 0,011).

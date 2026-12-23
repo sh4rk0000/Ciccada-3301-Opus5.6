@@ -1,0 +1,114 @@
+SYNTHÈSE DE LA DEUXIÈME VAGUE (E43 à E48)
+
+Je n'ai rien modifié dans le dépôt, je n'ai fait aucun commit et je n'ai lancé aucun calcul. J'ai relu resultats/e30_e41_synthese.txt et repéré la section 26 de RAPPORT.md. Je n'ai rencontré moi-même ni refus ni restriction. Les agents en ont signalé une seule : E45 n'a pas pu récupérer de transcription indépendante (gh api a renvoyé 403, l'URL brute a renvoyé 404).
+
+== 1. Une ligne par piste (hypothèse | témoin | résultat | verdict du sceptique) ==
+
+E43 Clé-livre tolérante aux décalages.
+- Hypothèse : la clé est un livre prioritaire (Emerson, Liber AL, deux Blake, Mabinogion), combiné en chaîne σ(p)+τ(k). L'édition ou la translittération diffère un peu de celle testée : 0,2 à 1 % d'insertions ou suppressions, ou digrammes TH_NG, SANS_DIGR ou LATIN26.
+- Témoin : chiffré en chaîne de 1 400 runes. Le détecteur rigide d'E17 en retrouve 1 sur 16 dès qu'il y a la moindre tolérance. E43 en retrouve 4/4 en édition exacte, 4/4 à 0,2 %, 2/4 à 1 %, 4/4 en TH_NG et 3/4 en LATIN26 + 0,2 %. Sur le bruit, z_AB suit une loi N(0,1). Une clé fausse mais réaliste monte au plus à 4,3.
+- Résultat : 22 252 chemins sur 5 sections. Max z_AB = 4,46, aucun au-dessus du seuil 5,5.
+- Sceptique : négatif reproduit (100 couples sur 100 identiques). Trois corrections :
+  - la puissance est surestimée : environ 75 % à 0,2 %, 2/4 si la chaîne est une table F[p,k] générale, presque nulle à environ 1 000 runes ;
+  - chaque section était tronquée à 1 800 runes. Le sceptique a complété la fin de p40-53, puis p3-7 et p23-26 : max 4,29, aucun au-dessus du seuil, mais cette partie a peu de puissance ;
+  - les 4 translittérations ne font qu'environ 3 tests distincts.
+
+E44 Ancre ᛞᛄᚢ•ᛒᛖᛁ, clé-livre qui repart d'un point libre à chaque section.
+- Hypothèse : le clair est le même aux deux occurrences de la paire, ce qui contraint le livre (5-gramme en chaîne M2, 6-gramme en additif M1). On balaie p27-32, puis on vérifie sur p54-55 aux o2 imposés par l'ancre. Corpus : 477 textes, 25,2 M runes.
+- Témoin : clair Guerre et Paix, hors du corpus de clés. En édition exacte, 10/10 (z2 de 28 à 37 pour un seuil de 5,96) et o2 retrouvé 10/10. Avec 0,05 à 0,3 % d'insertions ou suppressions, environ 5/10. Témoins négatifs : max 4,3.
+- Résultat : z2 max = 4,57 en M2 et 5,18 en M1. Aucun o1 significatif. p54-55 reste au niveau du bruit.
+- Sceptique : reproduit à l'identique, et le témoin durci (table F[p,k] générale, pipeline complet) donne 8/8. Il a ajouté un balayage sans ancre en M2 (49 M essais) : max 4,80, donc le négatif ne dépend pas de l'hypothèse du même clair. Correction : avec 0,1 % d'insertions ou suppressions, la puissance réelle est d'environ 5/8 sur p27-32, et l'étape p54-55 ne réussit que 3/8 depuis l'o1 trouvé (pas 7/10).
+
+E45 Écho intra-mot à distance 5 (c_i = c_{i−5}), test pré-enregistré.
+- Hypothèse : l'excès vu par la communauté (104 coïncidences pour 72,6 attendues) est réel et propre aux mots.
+- Méthode : 22 statistiques, nul de Metropolis à mots et doublets fixés, correction max-T, critère p_adj < 0,01.
+- Témoin : puissance 0,90 pour un effet planté dans 50 % des mots. Pour un effet de la taille de celui du LP, environ 0,3 (E45) ou 0,5 à 0,8 (sceptique). Témoins négatifs : 0/80.
+- Résultat : z = +3,76, p_adj = 0,0110. Le critère n'est pas atteint, de justesse. Les pages résolues et le clair anglais ne montrent aucun pic à d = 5.
+- Sceptique : reproduit exactement. C'est « à la frontière » : avec une autre graine, p_adj = 0,0077. Un nul plus strict (permutation à l'intérieur des mots) donne encore z = +3,4. Aucun artefact trouvé, mais l'hypothèse vient d'un choix a posteriori de la communauté et il n'existe aucune donnée indépendante : curiosité, pas un signal.
+
+E46 Décidabilité de la clé-livre en chaîne (synthétique, LP non utilisé).
+- Hypothèse : le vrai (σ, τ) est le maximum global d'une vraisemblance complète (4-grammes, faisceau).
+- Témoin : les deux témoins positifs échouent. T+d (τ connu, σ inconnu) n'est pas cassé depuis un départ aléatoire. T+i (n = 600) ne montre pas l'indécidabilité attendue. Le témoin négatif est valide.
+- Résultat : la vérité est un maximum local strict à n = 3 000 et à n = 12 000. Le bassin d'attraction est minuscule. Aucun point faux au-dessus de la vérité n'est trouvé.
+- Sceptique : témoin invalide, verdict à reclasser NON TRANCHÉ.
+  - Avec une clé uniforme (masque jetable), la vérité est elle aussi un maximum local strict à n = 3 000 : le critère ne prouve donc pas la décidabilité.
+  - Le « retour à la vérité » de la condition A est faux : la montée finit 436 nats sous la vérité.
+  - Les modèles de langue et les textes viennent du même livre, ce qui rend la conclusion trop optimiste.
+
+E47 Familles restantes d'E40 (K3b, K2/K9) et p54-55.
+- Hypothèses :
+  - (a) K3b : chaîne mod 28 avec doublets = trous, clé consommée ou non ;
+  - (b) K2/K9 : le doublet révèle des lettres rares ;
+  - (c) p54-55 avec une clé qui démarre en début de paragraphe (69 999 candidats).
+- Témoins : (a) z de 7,8 à 12 ; auto-synchronisant, z de 10 à 251 ; (b) puissance moyenne (4 à 9 sur 12) ; (c) puissance 0,62 en édition exacte, qui tombe à 0,03 avec 0,5 % d'insertions ou suppressions.
+- Résultats :
+  - les tests par regroupement d'E17 masquaient déjà les doublets, donc leurs négatifs couvrent K3b ;
+  - la variante « clé non consommée » est négative sur 4 textes ;
+  - auto-synchronisant : |z| ≤ 1,3 ;
+  - K2/K9 « rares uniquement » est incompatible avec le taux de doublets observé ; meilleur p du test de forme 0,053 ;
+  - p54-55 : p = 0,65 à 0,68.
+- Sceptique : reproduit octet pour octet. Un vrai défaut : la vérification du mode « non consommé » se faisait au décalage o+W au lieu de o+W−nd. Revérifiée avec le bon décalage, elle reste nulle (IoC ≤ 1,24). Autres remarques :
+  - 4 dépassements de z > 6 sur 72 balayages, pour environ 2,7 attendus sous le nul ;
+  - la version V2 a été choisie a posteriori ;
+  - les témoins « Guerre et Paix » de B1 ne sont pas indépendants des profils.
+  Négatif confirmé mais étroit.
+
+E48 Banc d'essai en latin et en français.
+- Hypothèse : E11, E15 et E16 ont échoué parce que le clair n'est pas en anglais.
+- Témoin : 27/27, avec des modèles appris sur un auteur et testés sur un autre, y compris une translittération alternative.
+- Résultat : 0 dépassement sur 75 cellules. Le LP reste au niveau du bruit, 0,6 à 0,9 log10/rune sous les seuils. Résultat annexe : le juge anglais donne déjà −1,31 à un clair latin et −1,15 à un clair français, contre environ −2,3 pour le bruit.
+- Sceptique : reproduit ligne à ligne. Les hypothèses E11 « interr. » sont détectées elles aussi. La remarque annexe tient aussi avec le juge en bigrammes. Le latin reste à la limite du seuil −1,35 du banc anglais.
+
+== 2. Signaux qui ont réellement survécu ==
+
+Aucun. Les six négatifs sont reproduits par leurs sceptiques, et aucun texte n'est lisible.
+
+Le seul point au-dessus du bruit est l'écho intra-mot d = 5 d'E45 (z ≈ 3,4 à 3,8, p_adj entre 0,008 et 0,011 selon la graine). Il échoue au critère pré-enregistré, il a été choisi a posteriori sur ces mêmes données et il n'est pas reproductible sans transcription indépendante. Il ne faut pas l'annoncer ; il pourra être retesté sur des données nouvelles. Les candidats z > 6 d'E47 (dont p54-55 Emerson, z = 6,29) sont compatibles avec le nul calibré (max 6,63).
+
+== 3. Ce que ces résultats changent à la portée des négatifs précédents ==
+
+1. La correction de méthode du §26 est confirmée et chiffrée. Le détecteur rigide d'E17 rate 15 témoins sur 16 dès 0,2 % d'insertions ou suppressions ou dès une autre translittération. Les négatifs clé-livre d'E17-E25 et d'E37 ne valent donc que pour l'édition et la translittération exactes.
+2. E43 rend une partie de leur portée à ces négatifs, mais seulement pour les 5 livres prioritaires et les 5 sections longues : tolérance jusqu'à environ 0,2 % (puissance d'environ 75 % par section, plus élevée par livre sur 5 sections), 3 familles de translittération, modèle σ+τ. La portée reste partielle à 1 % et pour une table F[p,k] générale. Les sections d'environ 1 000 runes ou moins restent presque non couvertes.
+3. E44 ajoute un négatif large mais rigide : aucun des 477 textes du corpus n'est la clé de p27-32, que la clé reparte d'un point libre ou non, en chaîne ou en additif, avec σ et τ quelconques, en édition exacte. Le balayage sans ancre du sceptique rend ce résultat indépendant de l'hypothèse « même clair aux deux occurrences ». Avec environ 0,1 % d'insertions ou suppressions, la clé échappe environ une fois sur trois.
+4. K3b ne rouvre rien. Les négatifs par regroupement couvraient déjà « trou, clé consommée ». La seule variante qui échappe à E17, « clé non consommée au doublet », n'est testée que sur environ 11 textes (E24 V4 et E47), pas sur le balayage Gutenberg d'E25. K2/K9 « le doublet ne révèle que des lettres rares » est quasiment exclu par le taux de doublets.
+5. La langue du clair n'explique pas les échecs d'E11, E15 et E16. Le juge anglais aurait déjà vu un clair latin ou français. Ces exclusions tiennent quelle que soit la langue, que E41 ne départage toujours pas.
+6. La clé-livre en chaîne reste ouverte et non tranchée. E46 ne démontre pas qu'elle est décidable, et l'échec d'E35 peut tenir à la recherche comme à l'identifiabilité. Aucune statistique globale (IoC, S3, classifieur E33) ne l'écarte.
+7. p54-55 reste l'angle mort principal. Elle n'est couverte qu'en édition exacte, avec une clé qui démarre en début de paragraphe (E47), ou via l'ancre depuis p27-32 (E44), et ce dernier test perd la clé avec une seule insertion ou suppression.
+8. L'écho d = 5 est désormais quantifié « à la frontière ». Les pages résolues montrent que ni les séparateurs ni la méthode ne le fabriquent ; un artefact de transcription reste possible.
+
+== 4. Les 5 pistes suivantes, classées ==
+
+1. Clé-livre tolérante avec départ libre par section, sur le grand corpus (fusion d'E43 et d'E44, façon « graine puis extension »).
+   - Graines : le filtre rapide d'E44 sur des fenêtres de 100 à 150 runes de chaque section longue, dans les 477 textes et ceux d'E37, plus des textes latins liés à Cicada (Agrippa, Vulgate, Boèce).
+   - Extension : la dérive Viterbi et le z_AB d'E43, avec la variante « clé non consommée » et sa vérification corrigée (o+W−nd).
+   - Statistique : z de Poisson ou nul empirique, Bonferroni sur la taille du corpus.
+   - Témoins : table F[p,k] générale, 0,1 à 1 % d'insertions ou suppressions, sections de 1 000 à 1 800 runes.
+   C'est la seule famille d'hypothèses que les négatifs actuels ne couvrent que de façon rigide.
+
+2. Rendre un cassage de la chaîne possible, puis l'appliquer.
+   - Critère d'abord : le témoin T+d doit réussir (τ connu, σ inconnu sur les 29 coordonnées, départ aléatoire), puis le témoin aveugle (σ et τ inconnus) à n = 3 000.
+   - Méthode : tempérage parallèle sur la vraisemblance complète, mouvements de blocs, initialisation par cribs de mots courts.
+   - Contrôles : modèles de langue tirés d'un corpus différent des textes témoins ; clé uniforme en témoin négatif, puisque le maximum local ne suffit pas.
+   Seule cette piste peut trancher la clé-livre en chaîne au-delà des corpus connus.
+
+3. Balayage Gutenberg d'E25 en variante « clé non consommée au doublet ». C'est un décalage d'un cran à chaque doublet, avec le détecteur décalé et la vérification à o+W−nd. C'est la seule variante K3b qui échappe aux négatifs existants, et elle coûte peu : on réutilise le code d'E25 et E47, avec un témoin K3b au taux 1/151.
+
+4. Couvrir les sections courtes, p54-55 en priorité.
+   - Clé continue sur plusieurs sections enchaînées, avec la coupe A/B entre sections (E43).
+   - Pour p54-55 : la famille « débuts de paragraphe, chapitre ou verset » combinée au détecteur à dérive.
+   - Témoin d'ancrage ᛞᛄᚢ•ᛒᛖᛁ (p54-55 vers p27-32) robuste à 0,1 % d'insertions ou suppressions. Aujourd'hui, ce test ne réussit que 3/8 depuis l'o1 trouvé.
+
+5. Transcription indépendante et test de l'écho d = 5 sur données nouvelles.
+   - Obtenir une transcription indépendante du LP. Cela demande l'accès GitHub, refusé en 403 dans la session E45, ou une autre source.
+   - Vérifier sur les images les 104 sites d'écho et les 86 doublets.
+   - Pré-enregistrer une famille étroite (bigrammes répétés à d = 5, rune ᛋ, doublets en 3e position des mots de 3 runes) avec un min-p et des attendus ≥ 5.
+   - Comparer par vraisemblance la chaîne pure aux modèles « règle locale E56w » et « clé de période 5 par mot ».
+   Sans données nouvelles, cette piste ne peut que rester descriptive : elle est classée dernière malgré son intérêt.
+
+Fichiers de référence (tous sous /home/user/Ciccada-3301-Opus5.6/) :
+- resultats/e43_cle_livre_tolerante.txt et resultats/e43_cle_livre_tolerante_verif.txt
+- resultats/e44_ancre_djubei.txt et resultats/e44_ancre_djubei_verif.txt
+- resultats/e45_echo_distance_5.txt et resultats/e45_echo_distance_5_verif.txt
+- resultats/e46_decidabilite_chaine.txt et resultats/e46_decidabilite_chaine_verif.txt
+- resultats/e47_familles_e40_et_p54.txt et resultats/e47_familles_e40_et_p54_verif.txt
+- resultats/e48_autres_langues_banc.txt et resultats/e48_autres_langues_banc_verif.txt

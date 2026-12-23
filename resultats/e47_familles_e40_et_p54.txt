@@ -1,0 +1,154 @@
+E47 — Familles K3b, K2/K9 d'E40 et angle mort p54-55
+12956 runes non résolues, 9 sections ; taux de doublets 0.664 %
+42 textes chargés [20 s]
+
+====================================================================================================
+PARTIE A1 — Regroupement E17 sous K3b : doublets = trous (clé consommée), u = 27, trous sans consommation
+====================================================================================================
+Témoins : clair Guerre et Paix (28 lettres), clé = Emerson (Self-Reliance) à un décalage aléatoire,
+σ, τ aléatoires, événements 1/151 (taux ×3 dans la 2e moitié des témoins pour durcir). z au maximum du balayage.
+témoin                                    trous z / écart     u=27 z / écart  non-conso z / écart
+  K3b taux 0.66 %, clé consommée          7.8 /      +0      8.1 /      +0        5.0 / +136741
+  K3b taux 0.66 %, clé non consommée      5.8 /  -39700      5.8 /  -39700        8.7 /      +0
+  K3b taux 0.66 %, clé consommée          9.7 /      +0      9.7 /      +0        5.8 /  +51523
+  K3b taux 0.66 %, clé non consommée      5.3 /   +7442      5.4 /   +7442       11.0 /      +0
+  K3b taux 1.99 %, clé consommée         12.0 /      +0     11.8 /      +0        5.8 /  -43569
+  K3b taux 1.99 %, clé non consommée      5.5 / -143946      5.4 / -143946        9.7 /      +0
+  K3b taux 1.99 %, clé consommée         12.1 /      +0     11.8 /      +0        6.1 / -103701
+  K3b taux 1.99 %, clé non consommée      5.9 / -116004      5.8 /  +32283        7.9 /      +0
+  témoin négatif (chaîne aléatoire, doublets 1/151), trous : z max = 5.1
+  (écart = décalage trouvé − vrai ; 0 = retrouvé exactement)
+
+Liber Primus : 9 sections, fenêtre des 400 premières runes, textes prioritaires courts ; seuil fixé z > 6.0, puis IoC regroupé > 1.4 sur la fenêtre suivante.
+  p0-2    trous: z max 6.29 (Emerson Self-Reliance) | nonconso: z max 5.74 (Emerson Self-Reliance)
+  p3-7    trous: z max 5.43 (Emerson Self-Reliance) | nonconso: z max 5.95 (Blake Songs)
+  p8-14   trous: z max 5.64 (Emerson Self-Reliance) | nonconso: z max 5.17 (Emerson Self-Reliance)
+  p15-22  trous: z max 5.88 (Emerson Self-Reliance) | nonconso: z max 6.94 (Blake Songs)
+  p23-26  trous: z max 5.86 (Emerson Self-Reliance) | nonconso: z max 6.17 (Blake Songs)
+  p27-32  trous: z max 5.71 (Blake Songs) | nonconso: z max 5.51 (Emerson Self-Reliance)
+  p33-39  trous: z max 5.58 (Emerson Self-Reliance) | nonconso: z max 5.30 (Liber AL)
+  p40-53  trous: z max 5.38 (Emerson Self-Reliance) | nonconso: z max 5.77 (Emerson Self-Reliance)
+  p54-55  trous: z max 5.75 (Emerson Self-Reliance) | nonconso: z max 6.29 (Emerson Self-Reliance)
+  candidats z > 6.0 : 4
+    p0-2 trous pg2944 o=151541 z=6.29 → IoC fenêtre suivante 1.043 (non reproduit)
+    p15-22 nonconso pg1934 o=3357 z=6.94 → IoC fenêtre suivante 0.948 (non reproduit)
+    p23-26 nonconso pg1934 o=15843 z=6.17 → IoC fenêtre suivante 1.035 (non reproduit)
+    p54-55 nonconso pg2944 o=75279 z=6.29 : section trop courte pour vérifier
+[161 s]
+
+====================================================================================================
+PARTIE A2 — Auto-synchronisant (E7) refait sur u = Δc − 1, doublets = trous
+====================================================================================================
+données                                                       c1       c2       c3       u1       u2   (z ; seuil fixé z > 3.0)
+TÉMOIN K3b auto-synchro, contexte c1                      251.35   165.76   131.46    30.19    49.85
+TÉMOIN K3b auto-synchro, contexte c2                        8.04    45.15    32.34     6.07     6.87
+TÉMOIN K3b auto-synchro, contexte c3                       -1.00     1.82    10.10    -2.18     1.89
+TÉMOIN K3b auto-synchro, contexte u1                       -0.57    44.74    24.17   241.36   148.20
+TÉMOIN K3b auto-synchro, contexte u2                       -0.64     1.26     9.23     8.21    51.23
+témoin négatif : chaîne aléatoire, doublets 1/151 #1        0.80     0.67    -0.10     0.67     1.44
+témoin négatif : chaîne aléatoire, doublets 1/151 #2        0.26     0.54     0.15    -0.84    -0.05
+LIBER PRIMUS (9 sections)                                   0.46    -0.62     0.03    -1.28    -0.53
+  détail LP (paires, coïncidences observées / attendues) : c1: 2847419 paires, 101949 / 101804.4; c2: 100596 paires, 3560 / 3596.4; c3: 3515 paires, 126 / 125.7; u1: 2916587 paires, 103873 / 104277.4; u2: 102478 paires, 3632 / 3663.7
+  dépassements du seuil sur le LP : aucun
+[164 s]
+
+====================================================================================================
+PARTIE B — K2/K9 : chaque doublet comme crib d'une lettre rare (ᚫ ᛄ ᛇ ᛠ ᛉ ᛡ)
+====================================================================================================
+B0 — Fréquences des lettres rares dans le clair (% ; Guerre et Paix / clair résolu du LP) :
+   ᚫ AE: 0.01/0.07  ᛄ J: 0.10/0.10  ᛇ EO: 0.07/0.00  ᛠ EA: 0.56/0.67  ᛉ X: 0.17/0.17  ᛡ IO: 0.43/0.54
+   taux de doublets du LP : 0.664 %, IC 95 % [0.532 ; 0.820] %
+   Si le doublet ne révélait QUE des lettres rares : P(doublet) = Σ π_L q_L ≤ max q_L = 0.56 % (ᛠ), atteint seulement si L(état) = ᛠ toujours, c.-à-d. le cas K6 que le
+   détecteur E2 rejette (LLR(ᛠ) < 0). Avec π uniforme sur les 6 rares : 0.224 % (1/447), hors IC. Un K2 au bon taux DOIT donc révéler aussi des lettres courantes
+   (K2 d'E40 : part des doublets sur une lettre rare = 30 % ; K9 : 18 %).
+
+B1 — Statistique S = Σ_doublets log P(case | lettre ~ w) / P(case) ; nul : 86 doublets replacés au hasard (par section) sur la structure de mots ; 4000 permutations ; rejet si p < 0.01/3.
+
+   témoin (loi des doublets / clair)                      W1             W2             W3   rejet (Bonferroni)
+   W1 rares uniformes / WP                       p méd 0.001    p méd 0.001    p méd 0.995   12/12
+   W1 rares uniformes / Emerson                  p méd 0.001    p méd 0.001    p méd 0.991   12/12
+   W2 K2 d'E40 / WP                              p méd 0.003    p méd 0.003    p méd 0.840   7/12
+   W2 K2 d'E40 / Emerson                         p méd 0.015    p méd 0.008    p méd 0.695   4/12
+   W3 K9 d'E40 / WP                              p méd 0.725    p méd 0.773    p méd 0.001   9/12
+   W3 K9 d'E40 / Emerson                         p méd 0.810    p méd 0.903    p méd 0.002   7/12
+   W0 nul (positions aléatoires) / WP            p méd 0.543    p méd 0.458    p méd 0.661   0/12
+   W0 nul (positions aléatoires) / Emerson       p méd 0.540    p méd 0.548    p méd 0.599   1/12
+
+   LIBER PRIMUS (86 doublets) : W1 rares uniformes : S = -59.74, p = 0.850 ; W2 K2 d'E40 : S = -4.55, p = 0.911 ; W3 K9 d'E40 : S = -0.87, p = 0.053
+   rejet du nul (p < 0.0033) : non
+
+====================================================================================================
+PARTIE B2 — Cribs de lettre rare dans les mots courts et confrontation avec ᛞᛄᚢ•ᛒᛖᛁ (descriptif)
+====================================================================================================
+Doublets dans des mots chiffrés de 1 à 3 runes : sous K2, le clair de la rune doublée serait une lettre rare ;
+P(L | case) selon W1 et mots anglais compatibles (les plus fréquents, orthographe LP) :
+  p0-2    rune   122 mot ᚦᛈ   (long. 2, pos. 0) : EA 0.50, X 0.35, J 0.14 | EA-T, EA-R, X-I, X-U, J-E
+  p3-7    rune   250 mot ᛝᚹᚳ  (long. 3, pos. 0) : EA 0.69, J 0.17, X 0.14 | EA-C-H, J-O-Y, EA-R-TH, EA-S-Y, EA-R-S
+  p3-7    rune   309 mot ᚷᚣ   (long. 2, pos. 0) : EA 0.50, X 0.35, J 0.14 | EA-T, EA-R, X-I, X-U, J-E
+  p8-14   rune  1266 mot ᛡᚫᚫ  (long. 3, pos. 2) : X 0.67, EA 0.31, IO 0.01 | I-D-EA, S-I-X, B-O-X, F-O-X, W-A-X
+  p15-22  rune  1472 mot ᚩᛉᛉ  (long. 3, pos. 2) : X 0.67, EA 0.31, IO 0.01 | I-D-EA, S-I-X, B-O-X, F-O-X, W-A-X
+  p23-26  rune   265 mot ᛉᚷᚷ  (long. 3, pos. 2) : X 0.67, EA 0.31, IO 0.01 | I-D-EA, S-I-X, B-O-X, F-O-X, W-A-X
+  p23-26  rune   817 mot ᛋᛋᛠ  (long. 3, pos. 1) : EA 0.99, X 0.01, IO 0.00 | H-EA-D, D-EA-R, N-EA-R, D-EA-TH, H-EA-R
+  p23-26  rune   859 mot ᚩᛖᛖ  (long. 3, pos. 2) : X 0.67, EA 0.31, IO 0.01 | I-D-EA, S-I-X, B-O-X, F-O-X, W-A-X
+  p27-32  rune  1342 mot ᚠᚩᚦ  (long. 3, pos. 0) : EA 0.69, J 0.17, X 0.14 | EA-C-H, J-O-Y, EA-R-TH, EA-S-Y, EA-R-S
+  p33-39  rune   425 mot ᚪᚠ   (long. 2, pos. 0) : EA 0.50, X 0.35, J 0.14 | EA-T, EA-R, X-I, X-U, J-E
+  p33-39  rune   671 mot ᚦᚦ   (long. 2, pos. 1) : EA 0.66, X 0.29, IO 0.03 | T-EA, S-EA, I-X, X-X, A-X
+  p33-39  rune   740 mot ᛏᚫᚢ  (long. 3, pos. 0) : EA 0.69, J 0.17, X 0.14 | EA-C-H, J-O-Y, EA-R-TH, EA-S-Y, EA-R-S
+  p33-39  rune   974 mot ᚱᛉᛉ  (long. 3, pos. 2) : X 0.67, EA 0.31, IO 0.01 | I-D-EA, S-I-X, B-O-X, F-O-X, W-A-X
+  p40-53  rune   972 mot ᛟᚩᛒ  (long. 3, pos. 0) : EA 0.69, J 0.17, X 0.14 | EA-C-H, J-O-Y, EA-R-TH, EA-S-Y, EA-R-S
+  p40-53  rune  1463 mot ᛖᛖᚹ  (long. 3, pos. 1) : EA 0.99, X 0.01, IO 0.00 | H-EA-D, D-EA-R, N-EA-R, D-EA-TH, H-EA-R
+  p40-53  rune  1959 mot ᛒᛈᛈ  (long. 3, pos. 2) : X 0.67, EA 0.31, IO 0.01 | I-D-EA, S-I-X, B-O-X, F-O-X, W-A-X
+  p40-53  rune  2019 mot ᚹᛡᛈ  (long. 3, pos. 0) : EA 0.69, J 0.17, X 0.14 | EA-C-H, J-O-Y, EA-R-TH, EA-S-Y, EA-R-S
+  p40-53  rune  2475 mot ᚹᚹᛈ  (long. 3, pos. 1) : EA 0.99, X 0.01, IO 0.00 | H-EA-D, D-EA-R, N-EA-R, D-EA-TH, H-EA-R
+  p40-53  rune  2734 mot ᛏᚣᚣ  (long. 3, pos. 2) : X 0.67, EA 0.31, IO 0.01 | I-D-EA, S-I-X, B-O-X, F-O-X, W-A-X
+  p54-55  rune   156 mot ᚷᚪᛇ  (long. 3, pos. 0) : EA 0.69, J 0.17, X 0.14 | EA-C-H, J-O-Y, EA-R-TH, EA-S-Y, EA-R-S
+
+Occurrences de ᛞᛄᚢ•ᛒᛖᛁ (indice global) et doublet le plus proche :
+  global 6555 (p27-32, rune 28) : doublet le plus proche à -13 runes (p27-32)
+  global 12950 (p54-55, rune 302) : doublet le plus proche à -11 runes (p54-55)
+  Doublets à ±10 runes des deux occurrences (crib compris) : 0. Sous K2/K9, l'absence de doublet
+  impose seulement p_i ≠ L(e_i) aux 12 positions (probabilité ≈ (1 − 1/151)^12 ≈ 0,92 sous toute hypothèse) : la confrontation n'apporte
+  AUCUNE information discriminante. Le crib relie K2/K9 au doublet seulement si un état est partagé, ce que
+  la chaîne interdit en position 0 (Δc_0 = 23 contre 9, E36).
+[187 s]
+
+====================================================================================================
+PARTIE C — p54-55 (308 runes) à décalages FIXÉS D'AVANCE (débuts de paragraphe), puissance réelle
+====================================================================================================
+Famille : 69999 décalages candidats (débuts de paragraphe de 40 livres Gutenberg en cache,
+  début du Liber AL, débuts des 9 sections du clair résolu) sur 15059979 positions possibles (réduction ×215). Modèles M1 (additif) et M2 (chaîne, trous).
+  V1 (pré-enregistrée) : z gaussien, max sur les préfixes 77/154/308 → 419994 statistiques.
+  V2 (révisée APRÈS V1 au vu du nul et des témoins seulement : le z gaussien a une queue lourde sur les petits
+  effectifs) : z de queue de Poisson, préfixe 308 seul → 139998 statistiques. Le LP n'a joué aucun rôle dans ce choix (V1 y était à p = 0,68).
+
+Nul V1 (200 chiffrés aléatoires en chaîne, doublets 1/151) : max famille 6.50 ± 0.65 ; 99e centile = 8.53 (Gumbel 8.54)
+  SEUIL FIXÉ p54-55 : z ≥ 8.53 ; sections longues (8 tests, Bonferroni, Gumbel) : z ≥ 9.59 ; balayage complet de toutes les positions (extrapolation) : ≈ 11.25
+
+Nul V2 (200 chiffrés aléatoires en chaîne, doublets 1/151) : max famille 4.83 ± 0.35 ; 99e centile = 6.20 (Gumbel 5.94)
+  SEUIL FIXÉ p54-55 : z ≥ 6.20 ; sections longues (8 tests, Bonferroni, Gumbel) : z ≥ 6.52 ; balayage complet de toutes les positions (extrapolation) : ≈ 7.43
+[531 s]
+
+scénario (40 témoins, clair Guerre et Paix)  V1 z méd  P(V1)  V2 z méd  P(V2)  P(V2, balayage complet)
+S1 additif, clé exacte                        7.74   0.33      6.84   0.68                     0.35
+S2 K3b chaîne, clé exacte                     7.46   0.15      6.62   0.62                     0.17
+S3 K3b, édition ≠ (0,5 % ins./sup.)           2.78   0.03      2.18   0.03                     0.03
+S4 K3b, édition ≠ (2 % ins./sup.)             1.48   0.00      0.66   0.00                     0.00
+S5 K3b, translit. sans EO/OE/AE/IO/IA         2.96   0.05      1.54   0.10                     0.05
+S6 K3b, translit. sans digrammes              0.24   0.00     -0.21   0.00                     0.00
+S7 additif, édition ≠ (0,5 %)                 4.71   0.05      4.14   0.25                     0.05
+  rang du vrai décalage dans la famille (4 témoins S2, V2) : [1, 1, 1, 1]
+[535 s]
+
+Liber Primus (seuils : p54-55 = 99e centile ; autres sections = Bonferroni sur 8) :
+  p0-2    V1 z max  5.89 (M1, pg1497@684319) p = 0.851 | V2 z max  4.98 (M1, pg1497@499189) p = 0.289
+  p3-7    V1 z max  6.64 (M2, pg10@36060) p = 0.318 | V2 z max  4.80 (M2, pg35895@64330) p = 0.468
+  p8-14   V1 z max  6.25 (M1, pg132@161265) p = 0.607 | V2 z max  4.61 (M2, pg1653@41312) p = 0.736
+  p15-22  V1 z max  6.12 (M1, pg14460@92457) p = 0.687 | V2 z max  4.97 (M1, pg1497@665405) p = 0.289
+  p23-26  V1 z max  5.34 (M2, pg4280@637939) p = 0.995 | V2 z max  4.80 (M1, pg10@1988579) p = 0.468
+  p27-32  V1 z max  5.73 (M2, pg10@1121394) p = 0.935 | V2 z max  4.54 (M2, pg68705@1442069) p = 0.821
+  p33-39  V1 z max  6.75 (M1, pg1322@92455) p = 0.284 | V2 z max  5.45 (M2, pg5160@8933) p = 0.040
+  p40-53  V1 z max  5.72 (M2, pg35895@15152) p = 0.940 | V2 z max  4.73 (M2, pg68705@1973) p = 0.562
+  p54-55  V1 z max  6.15 (M1, pg1497@703168) p = 0.677 | V2 z max  4.67 (M1, pg1497@799913) p = 0.647
+  candidats au-dessus du seuil : 0
+
+Durée totale : 549 s

@@ -1,0 +1,64 @@
+E43 — détecteur de clé-livre tolérant aux décalages
+Paramètres fixés d'avance : w=100, dérive ±4 (λ=1.5) et ±64 (λ=4.0), 300 chemins candidats, affinage ±4 par sous-fenêtres de 25, seuil de détection z_AB ≥ 5.5, ≤ 1800 runes par section.
+
+  Emerson 2944       LP=306927  TH_NG=311402  SANS_DIGR=325238  LATIN26=325238
+  Liber AL           LP=21929  TH_NG=22201  SANS_DIGR=23516  LATIN26=23516
+  Blake 45315        LP=18531  TH_NG=18808  SANS_DIGR=19888  LATIN26=19888
+  Blake 1934         LP=21189  TH_NG=21527  SANS_DIGR=22704  LATIN26=22704
+  Mabinogion 5160    LP=410948  TH_NG=414890  SANS_DIGR=439056  LATIN26=439056
+[3 s]
+
+== Témoins positifs : faux chiffré en chaîne de 1400 runes, clé = Emerson, σ, τ aléatoires, doublets 1/151
+   rigide = E17 tel quel (fenêtre 400, translittération LP, z > 6, IoC fenêtre suivante > 1,4, bon décalage ±2) ;
+   tolérant = le bon chemin (départ à ±25) a z_AB ≥ 5.5 dans la translittération de génération (*) ;
+   « zmax » = plus grand z_AB parmi tous les candidats.
+  [0 % (édition exacte)] rép 0: rigide z=12.3 (o=153469, vrai 153469) IoC suiv.=1.65 → TROUVÉ | tolérant → TROUVÉ ; LP*: bon chemin rang 0 z_AB=7.6 ; TH_NG: zmax=3.0 ; SANS_DIGR: zmax=3.2 ; LATIN26: zmax=3.4  [18 s]
+  [0 % (édition exacte)] rép 1: rigide z=7.9 (o=238617, vrai 238617) IoC suiv.=1.62 → TROUVÉ | tolérant → TROUVÉ ; LP*: bon chemin rang 0 z_AB=8.2 ; TH_NG: zmax=3.0 ; SANS_DIGR: zmax=3.4 ; LATIN26: zmax=3.8  [32 s]
+  [0 % (édition exacte)] rép 2: rigide z=8.6 (o=276506, vrai 276506) IoC suiv.=1.87 → TROUVÉ | tolérant → TROUVÉ ; LP*: bon chemin rang 0 z_AB=7.3 ; TH_NG: zmax=3.5 ; SANS_DIGR: zmax=2.9 ; LATIN26: zmax=3.3  [48 s]
+  [0 % (édition exacte)] rép 3: rigide z=7.2 (o=133143, vrai 133143) IoC suiv.=1.48 → TROUVÉ | tolérant → TROUVÉ ; LP*: bon chemin rang 0 z_AB=5.8 ; TH_NG: zmax=4.1 ; SANS_DIGR: zmax=4.4 ; LATIN26: zmax=3.1  [63 s]
+  [0,2 % ins./suppr.] rép 0: rigide z=5.6 (o=73369, vrai 204717) IoC suiv.=1.00 → manqué | tolérant → TROUVÉ ; LP*: bon chemin rang 0 z_AB=9.4 ; TH_NG: zmax=3.2 ; SANS_DIGR: zmax=2.4 ; LATIN26: zmax=4.0  [76 s]
+  [0,2 % ins./suppr.] rép 1: rigide z=5.5 (o=122660, vrai 217906) IoC suiv.=1.18 → manqué | tolérant → TROUVÉ ; LP*: bon chemin rang 0 z_AB=7.9 ; TH_NG: zmax=3.3 ; SANS_DIGR: zmax=3.1 ; LATIN26: zmax=3.0  [90 s]
+  [0,2 % ins./suppr.] rép 2: rigide z=12.3 (o=149148, vrai 149148) IoC suiv.=1.63 → TROUVÉ | tolérant → TROUVÉ ; LP*: bon chemin rang 0 z_AB=6.3 ; TH_NG: zmax=3.6 ; SANS_DIGR: zmax=4.0 ; LATIN26: zmax=3.6  [102 s]
+  [0,2 % ins./suppr.] rép 3: rigide z=5.7 (o=158111, vrai 139140) IoC suiv.=1.04 → manqué | tolérant → TROUVÉ ; LP*: bon chemin rang 0 z_AB=6.6 ; TH_NG: zmax=3.4 ; SANS_DIGR: zmax=3.0 ; LATIN26: zmax=2.6  [112 s]
+  [1 % ins./suppr.] rép 0: rigide z=9.1 (o=302387, vrai 302387) IoC suiv.=1.39 → manqué | tolérant → TROUVÉ ; LP*: bon chemin rang 0 z_AB=6.3 ; TH_NG: zmax=3.2 ; SANS_DIGR: zmax=2.8 ; LATIN26: zmax=3.1  [124 s]
+  [1 % ins./suppr.] rép 1: rigide z=5.4 (o=42004, vrai 171887) IoC suiv.=0.91 → manqué | tolérant → manqué ; LP*: bon chemin rang 0 z_AB=3.9 ; TH_NG: zmax=4.3 ; SANS_DIGR: zmax=3.1 ; LATIN26: zmax=3.1  [138 s]
+  [1 % ins./suppr.] rép 2: rigide z=5.5 (o=268663, vrai 41671) IoC suiv.=0.99 → manqué | tolérant → TROUVÉ ; LP*: bon chemin rang 0 z_AB=8.9 ; TH_NG: zmax=3.4 ; SANS_DIGR: zmax=3.0 ; LATIN26: zmax=3.0  [154 s]
+  [1 % ins./suppr.] rép 3: rigide z=5.7 (o=291341, vrai 182366) IoC suiv.=1.06 → manqué | tolérant → manqué ; LP*: bon chemin rang None z_AB=— ; TH_NG: zmax=3.9 ; SANS_DIGR: zmax=3.8 ; LATIN26: zmax=3.4  [176 s]
+  [translittération TH_NG] rép 0: rigide z=5.3 (o=201523, vrai 289902 en TH_NG) IoC suiv.=1.10 → manqué | tolérant → TROUVÉ ; LP: zmax=2.5 ; TH_NG*: bon chemin rang 0 z_AB=7.9 ; SANS_DIGR: zmax=3.1 ; LATIN26: zmax=3.9  [190 s]
+  [translittération TH_NG] rép 1: rigide z=6.2 (o=44710, vrai 183164 en TH_NG) IoC suiv.=1.00 → manqué | tolérant → TROUVÉ ; LP: zmax=3.2 ; TH_NG*: bon chemin rang 0 z_AB=6.2 ; SANS_DIGR: zmax=2.4 ; LATIN26: zmax=3.1  [202 s]
+  [translittération TH_NG] rép 2: rigide z=5.9 (o=209878, vrai 151962 en TH_NG) IoC suiv.=1.08 → manqué | tolérant → TROUVÉ ; LP: zmax=2.7 ; TH_NG*: bon chemin rang 0 z_AB=8.1 ; SANS_DIGR: zmax=2.8 ; LATIN26: zmax=2.6  [219 s]
+  [translittération TH_NG] rép 3: rigide z=5.5 (o=284696, vrai 95355 en TH_NG) IoC suiv.=0.96 → manqué | tolérant → TROUVÉ ; LP: zmax=5.2 ; TH_NG*: bon chemin rang 0 z_AB=7.6 ; SANS_DIGR: zmax=3.5 ; LATIN26: zmax=3.4  [234 s]
+  [translittération LATIN26 + 0,2 %] rép 0: rigide z=5.9 (o=31801, vrai 304922 en LATIN26) IoC suiv.=1.02 → manqué | tolérant → TROUVÉ ; LP: zmax=4.4 ; TH_NG: zmax=2.8 ; SANS_DIGR: zmax=7.1 ; LATIN26*: bon chemin rang 0 z_AB=6.7  [244 s]
+  [translittération LATIN26 + 0,2 %] rép 1: rigide z=5.4 (o=51487, vrai 188505 en LATIN26) IoC suiv.=1.06 → manqué | tolérant → TROUVÉ ; LP: zmax=3.5 ; TH_NG: zmax=3.0 ; SANS_DIGR: zmax=9.2 ; LATIN26*: bon chemin rang 0 z_AB=9.3  [255 s]
+  [translittération LATIN26 + 0,2 %] rép 2: rigide z=5.5 (o=256484, vrai 122941 en LATIN26) IoC suiv.=0.89 → manqué | tolérant → TROUVÉ ; LP: zmax=3.7 ; TH_NG: zmax=3.4 ; SANS_DIGR: zmax=6.9 ; LATIN26*: bon chemin rang 0 z_AB=7.3  [267 s]
+  [translittération LATIN26 + 0,2 %] rép 3: rigide z=5.6 (o=153428, vrai 106282 en LATIN26) IoC suiv.=1.10 → manqué | tolérant → manqué ; LP: zmax=4.1 ; TH_NG: zmax=3.9 ; SANS_DIGR: zmax=3.2 ; LATIN26*: bon chemin rang 90 z_AB=0.6  [278 s]
+
+  Résumé des témoins positifs (4 répétitions par condition) :
+    0 % (édition exacte)               rigide E17 : 4/4    tolérant E43 : 4/4 (dont 4 au rang 1)
+    0,2 % ins./suppr.                  rigide E17 : 1/4    tolérant E43 : 4/4 (dont 4 au rang 1)
+    1 % ins./suppr.                    rigide E17 : 0/4    tolérant E43 : 2/4 (dont 2 au rang 1)
+    translittération TH_NG             rigide E17 : 0/4    tolérant E43 : 4/4 (dont 4 au rang 1)
+    translittération LATIN26 + 0,2 %   rigide E17 : 0/4    tolérant E43 : 3/4 (dont 3 au rang 1)
+
+== Faux positifs : chiffrés de bruit (chaîne uniforme, doublets 1/151) contre Emerson, 4 translittérations
+  15 chiffrés × 4 translittérations × 300 candidats = 18000 valeurs de z_AB : moyenne -0.03, écart-type 0.99, max 4.08, P(z ≥ 4) = 0.0001 (N(0,1) : 0,00003) ; couples (chiffré, translittération) avec un z ≥ 5.5 : 0/60  [425 s]
+
+== Témoin négatif réaliste : chiffré en chaîne à clé = Mabinogion (vrai texte anglais), testé contre Emerson
+  rép 0: z_AB max contre Emerson (4 translitt.) = 3.2, 3.9, 3.8, 3.2 ; contre le bon livre (Mabinogion, LP) = 6.9, départ 225803 (vrai 225803)
+  rép 1: z_AB max contre Emerson (4 translitt.) = 4.3, 4.3, 4.2, 4.1 ; contre le bon livre (Mabinogion, LP) = 8.4, départ 255465 (vrai 255465)
+  rép 2: z_AB max contre Emerson (4 translitt.) = 3.7, 2.2, 2.7, 2.9 ; contre le bon livre (Mabinogion, LP) = 8.9, départ 166452 (vrai 166452)
+  rép 3: z_AB max contre Emerson (4 translitt.) = 2.6, 3.2, 3.6, 3.9 ; contre le bon livre (Mabinogion, LP) = 7.2, départ 193285 (vrai 193285)
+  rép 4: z_AB max contre Emerson (4 translitt.) = 3.6, 2.6, 3.0, 2.9 ; contre le bon livre (Mabinogion, LP) = 7.3, départ 87944 (vrai 87944)
+[490 s]
+
+== Liber Primus : 5 sections (≤ 1800 premières runes), 5 livres, 4 translittérations, 300 chemins : 30000 tests ; seuil fixé avant : z_AB ≥ 5.5 (Bonferroni gaussien : 0.0006 fausse alarme attendue)
+  p8-14   z_AB max : Emerson 2944/LP 2.9 | Emerson 2944/TH_NG 2.5 | Emerson 2944/SANS_DIGR 3.4 | Emerson 2944/LATIN26 3.0 | Liber AL/LP 2.1 | Liber AL/TH_NG 3.6 | Liber AL/SANS_DIGR 3.1 | Liber AL/LATIN26 2.6 | Blake 45315/LP 2.0 | Blake 45315/TH_NG 3.0 | Blake 45315/SANS_DIGR 3.3 | Blake 45315/LATIN26 3.0 | Blake 1934/LP 2.7 | Blake 1934/TH_NG 2.7 | Blake 1934/SANS_DIGR 2.4 | Blake 1934/LATIN26 3.0 | Mabinogion 5160/LP 4.5 | Mabinogion 5160/TH_NG 3.7 | Mabinogion 5160/SANS_DIGR 3.7 | Mabinogion 5160/LATIN26 3.7  [529 s]
+  p15-22  z_AB max : Emerson 2944/LP 3.3 | Emerson 2944/TH_NG 3.4 | Emerson 2944/SANS_DIGR 2.8 | Emerson 2944/LATIN26 3.5 | Liber AL/LP 2.6 | Liber AL/TH_NG 2.3 | Liber AL/SANS_DIGR 3.4 | Liber AL/LATIN26 3.3 | Blake 45315/LP 3.5 | Blake 45315/TH_NG 2.4 | Blake 45315/SANS_DIGR 3.5 | Blake 45315/LATIN26 2.8 | Blake 1934/LP 2.9 | Blake 1934/TH_NG 3.4 | Blake 1934/SANS_DIGR 3.8 | Blake 1934/LATIN26 2.6 | Mabinogion 5160/LP 2.5 | Mabinogion 5160/TH_NG 2.5 | Mabinogion 5160/SANS_DIGR 3.0 | Mabinogion 5160/LATIN26 2.6  [567 s]
+  p27-32  z_AB max : Emerson 2944/LP 3.4 | Emerson 2944/TH_NG 3.1 | Emerson 2944/SANS_DIGR 3.4 | Emerson 2944/LATIN26 3.0 | Liber AL/LP 2.5 | Liber AL/TH_NG 3.9 | Liber AL/SANS_DIGR 3.2 | Liber AL/LATIN26 3.0 | Blake 45315/LP 2.5 | Blake 45315/TH_NG 3.1 | Blake 45315/SANS_DIGR 3.0 | Blake 45315/LATIN26 2.7 | Blake 1934/LP 2.3 | Blake 1934/TH_NG 2.2 | Blake 1934/SANS_DIGR 3.6 | Blake 1934/LATIN26 2.5 | Mabinogion 5160/LP 4.0 | Mabinogion 5160/TH_NG 2.8 | Mabinogion 5160/SANS_DIGR 3.1 | Mabinogion 5160/LATIN26 2.9  [598 s]
+  p33-39  z_AB max : Emerson 2944/LP 3.9 | Emerson 2944/TH_NG 2.8 | Emerson 2944/SANS_DIGR 3.4 | Emerson 2944/LATIN26 3.5 | Liber AL/LP 2.5 | Liber AL/TH_NG 2.8 | Liber AL/SANS_DIGR 2.7 | Liber AL/LATIN26 3.3 | Blake 45315/LP 2.6 | Blake 45315/TH_NG 2.0 | Blake 45315/SANS_DIGR 2.4 | Blake 45315/LATIN26 2.9 | Blake 1934/LP 3.7 | Blake 1934/TH_NG 3.0 | Blake 1934/SANS_DIGR 3.3 | Blake 1934/LATIN26 3.5 | Mabinogion 5160/LP 2.9 | Mabinogion 5160/TH_NG 2.9 | Mabinogion 5160/SANS_DIGR 3.6 | Mabinogion 5160/LATIN26 3.1  [638 s]
+  p40-53  z_AB max : Emerson 2944/LP 3.1 | Emerson 2944/TH_NG 3.8 | Emerson 2944/SANS_DIGR 2.8 | Emerson 2944/LATIN26 2.8 | Liber AL/LP 3.3 | Liber AL/TH_NG 3.3 | Liber AL/SANS_DIGR 2.5 | Liber AL/LATIN26 3.0 | Blake 45315/LP 3.1 | Blake 45315/TH_NG 2.8 | Blake 45315/SANS_DIGR 3.0 | Blake 45315/LATIN26 3.0 | Blake 1934/LP 3.2 | Blake 1934/TH_NG 3.1 | Blake 1934/SANS_DIGR 3.1 | Blake 1934/LATIN26 3.5 | Mabinogion 5160/LP 3.2 | Mabinogion 5160/TH_NG 3.1 | Mabinogion 5160/SANS_DIGR 3.6 | Mabinogion 5160/LATIN26 2.8  [674 s]
+
+  22252 chemins testés sur le LP : z_AB moyenne -0.04, écart-type 0.99, max 4.46, P(z ≥ 4) = 0.0000 (bruit mesuré : max 4.08 sur 18000)
+  Chemins au-dessus du seuil z_AB ≥ 5.5 : 0
+
+Durée totale : 674 s

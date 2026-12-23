@@ -1,0 +1,114 @@
+E45 — VÉRIFICATION SCEPTIQUE de l'écho intra-mot à distance 5 (experiences/e45_echo_distance_5_verif.py)
+Fichiers de E45 non modifiés. Un seul processus, 155 s (+ ≈ 20 s de contrôle annexe sur la taille d'effet de T30).
+
+
+==========================================================================================
+V1. Recomptage indépendant de E_in(d) (boucle sur les mots)
+==========================================================================================
+E_in(d) : 2:252 3:181 4:131 5:104 6:32 7:30 8:10 9:5 10:2 11:1 12:0
+runes : 12956, mots : 2896
+paires intra d=5 : 2105 ; attendu uniforme 72.6 ; attendu Markov 72.6
+
+==========================================================================================
+V2. Reproduction du nul Metropolis de E45 (graine 4501, B = 10 000)
+==========================================================================================
+E_in(5) = 104 ; attendu 72.47 ; z = +3.76 ; p_adj max-T = 0.0110 ; bilatéral 0.0119 ; p brut = 0.0003  (40 s)
+NB : E45 calculait aussi des « extras » dans la même boucle ; la suite de nombres aléatoires du Metropolis
+     n'en dépend pas (les extras ne tirent pas de hasard), donc la reproduction doit être exacte.
+max-T restreint aux 19 statistiques d'attendu ≥ 5 (non pré-enregistré) : p_adj = 0.0049
+max-T sur E_in(2..8) seulement : p_adj = 0.0033
+[40 s]
+
+==========================================================================================
+V3. Nul strict : runes permutées dans chaque mot (composition des mots fixée, doublets par section fixés)
+==========================================================================================
+E_in(d) obs / attendu (z) : 2:252/276.8(-2.1) 3:181/176.4(+0.4) 4:131/117.5(+1.4) 5:104/76.5(+3.4) 6:32/46.0(-2.2) 7:30/26.4(+0.7) 8:10/14.2(-1.2) 9:5/7.4(-1.0) 10:2/3.2(-0.7) 11:1/1.2(-0.2) 12:0/0.3(-0.6)
+E_in(5) : p brut = 0.0000 ; max-T sur E_in(2..12) = 0.0120   (12 s)
+Total intra-mot (toutes d) : 748 contre 701.8 sous le nul de E45 (z = +1.87) — sous V3 ce total est presque invariant.
+[51 s]
+
+==========================================================================================
+V4. Les sites d'écho : mots répétés et concentration
+==========================================================================================
+104 échos dans 93 mots ; 93 mots distincts
+mots longs (≥ 6) dédoublonnés : 12956 runes ; E_in(5) = 104 / 72.5, z = +3.76, p brut = 0.0000, p_adj max-T = 0.0077
+échos par longueur de mot (obs) : [(6, 9), (7, 19), (8, 22), (9, 15), (10, 20), (11, 8), (12, 6), (13, 3), (14, 2)]
+échos portant ᛋ : 11 ; échos inclus dans un bigramme répété à d = 5 : 9
+[63 s]
+
+==========================================================================================
+V5. Témoins relancés (code de E45, 15 répliques, B = 500, graine 4520)
+==========================================================================================
+T0  : détection max-T 0/15, p brut < 0,01 : 0/15, z médian +0.50, excès médian +4.2  [91 s]
+T30 : détection max-T 12/15, p brut < 0,01 : 15/15, z médian +4.40, excès médian +33.5  [119 s]
+T40 : détection max-T 13/15, p brut < 0,01 : 15/15, z médian +4.88, excès médian +40.7  [155 s]
+
+Durée totale : 155 s
+
+==========================================================================================
+CONTRÔLE ANNEXE (petit calcul hors script, sans nul Metropolis : excès = E_in(5) − 2105×72,5/2105 pour chaque
+faux chiffré, même code de chiffrement que E45, 40 répliques par graine)
+==========================================================================================
+T30 : excès médian 30,6 / 28,0 / 29,8 / 30,7 selon la graine (écart-type entre répliques 10 à 12) ;
+T50 : 49,4 ; T0 : 1,9.
+
+==========================================================================================
+NOTES DU VÉRIFICATEUR
+==========================================================================================
+1. Chiffres reproduits. Le recomptage indépendant donne E_in(2..12) identiques (252, 181, 131, 104, 32, ...). Le nul
+   Metropolis relancé avec la même graine donne exactement 72,47, z = +3,76, p_adj = 0,0110 (bilatéral 0,0119),
+   p brut = 0,0003. Le nul de Markov analytique donne aussi 72,6. Les témoins sont reproduits qualitativement :
+   T0 0/15, T30 12/15, T40 13/15 avec max-T.
+
+2. Témoin positif : réaliste et réussi. Il s'agit d'un vrai clair anglais chiffré en chaîne, avec des doublets au taux
+   du LP, la même structure en sections et un nul recalibré sur chaque réplique. La règle plantée produit un excès
+   de la taille de celui du LP, sans signature triviale. Témoins négatifs (chaîne uniforme, clé-livre en chaîne) : 0 détection.
+   Réserve : la puissance « à la taille d'effet du LP » est mal estimée par E45. L'excès produit par une fraction
+   donnée varie beaucoup selon l'extrait anglais (écart-type ≈ 11). Le T30 de E45 (excès médian 24,5) est un tirage
+   plutôt bas : avec d'autres graines, T30 donne ≈ 30, et ma relance donne 33,5 avec 12/15 détections. À la taille de
+   l'effet du LP (≈ 31,5), la puissance est donc plutôt de 0,5 à 0,8, et non de 0,3 à 0,6. C'est cohérent avec le fait
+   que le LP lui-même tombe pile sur le seuil. Cela ne change pas le verdict.
+
+3. Fragilité Monte-Carlo du verdict binaire. Avec B = 10 000, l'erreur type de p_adj ≈ 0,011 vaut ≈ 0,001 : le
+   résultat est à un écart-type du seuil. Sur les mêmes données (V4 : la déduplication ne retire aucun mot, donc le
+   jeu est identique), une autre graine avec B = 3 000 donne p_adj = 0,0077, c'est-à-dire « tient ». Le « ne tient pas »
+   de E45 est donc correct au sens du protocole (graine fixée d'avance), mais il ne pèse rien en soi : le résultat
+   honnête est « p_adj ≈ 0,01, à la frontière ». Il est cohérent avec la valeur publiée par la communauté
+   ([ZZ] : p familial ≈ 0,0086 sur d = 2..12).
+   Le choix de 22 statistiques (E_out ajoutés), plutôt que des 11 statistiques intra-mot proposées par E39, était
+   pré-enregistré. Il est donc légitime, mais il pénalise le test. Les variantes a posteriori (max-T sur les
+   statistiques d'attendu ≥ 5 : 0,0049 ; sur E_in(2..8) : 0,0033 ; min-p : 0,0057) « passeraient ». Ce sont des
+   choix faits après coup : elles n'ont aucune valeur de décision.
+
+4. Recherche d'artefacts (pour réfuter) :
+   - Doublets : le nul les fixe par section. L'écho n'est pas dû au déficit de doublets (Markov 72,6 = Metropolis 72,5).
+   - Composition des mots (V3, nouveau) : en permutant les runes à l'intérieur de chaque mot (composition et
+     doublets fixés), E_in(5) reste à z = +3,4 (p brut < 1/4 000). Le max-T sur E_in(2..12) donne 0,012. L'excès
+     est donc propre à la distance 5, et non un excès général de répétitions dans certains mots. Le total intra-mot,
+     toutes distances confondues, n'est qu'à z = +1,9. Sous V3, d = 2 et d = 6 passent en déficit, ce qui est
+     mécanique (total fixé).
+   - Mots répétés : les 104 échos tombent dans 93 mots, tous distincts. Aucun mot de 6 runes ou plus ne se répète
+     dans le LP. Ce n'est pas un effet de recopie de mots.
+   - Les échos sont répartis sur les longueurs de mot 6 à 14, sans concentration suspecte.
+   - Fuite : sans objet (aucun paramètre ajusté sur le LP, nuls recalibrés).
+   Je ne trouve donc aucun artefact méthodologique qui expliquerait l'excès DESCRIPTIF (104 contre 72,5).
+
+5. Ce qui empêche de valider (et me fait considérer le signal comme NON confirmé) :
+   (a) la sélection a posteriori : la distance 5, le statut intra-mot, la rune ᛋ et les bigrammes ont été choisis
+       par la communauté après de très nombreux regards sur les mêmes 12 956 runes, en nombre inconnu
+       (probablement des centaines de statistiques). Un p brut de 0,0003 ne survit pas à quelques dizaines de
+       regards au seuil 0,01. Aucune correction faite sur les mêmes données ne peut compenser cela ;
+   (b) aucune donnée indépendante : la transcription indépendante n'est pas disponible. On note seulement que la
+       communauté [RA] obtient 102/2 073 contre 71,2 avec une base de paires légèrement différente, ce qui suggère
+       que l'effet ne dépend pas de détails de transcription. Ce n'est pas vérifiable ici ;
+   (c) le critère pré-enregistré n'est pas atteint (p_adj = 0,0110 ≥ 0,01). Le résultat se trouve toutefois à la
+       précision Monte-Carlo près du seuil.
+
+VERDICT DU VÉRIFICATEUR : chiffres reproduits exactement ; témoins positif et négatifs valides. Signal NON confirmé :
+le critère n'est pas atteint, le choix est a posteriori et il n'y a pas de données indépendantes. Je souscris à la
+conclusion « négatif propre, non réfutation », avec deux corrections :
+  (i) la puissance à la taille de l'effet du LP est plutôt de 0,5 à 0,8 ;
+  (ii) le verdict binaire est à la merci du bruit Monte-Carlo (p_adj = 0,0077 avec une autre graine).
+Point nouveau : l'excès descriptif résiste au nul « permutation dans le mot » (z = +3,4). Ce n'est pas un artefact
+de composition des mots, de doublets ni de mots répétés. Il reste une curiosité a posteriori, à ne pas annoncer.
+Aucun refus ni restriction rencontré pendant cette vérification (pas d'accès réseau tenté). Aucun commit.

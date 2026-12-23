@@ -1,0 +1,36 @@
+E48 — vérification sceptique (banc d'essai et attaques E11, E15, E16 en latin et en français)
+
+Relance : PYTHONIOENCODING=utf-8 python3 -m experiences.e48_autres_langues_banc (graine 4848), un seul processus,
+463 s (432 s annoncées). Sortie IDENTIQUE à resultats/e48_autres_langues_banc.txt à la durée près (diff ligne à ligne) :
+27/27 témoins retrouvés, 75 cellules, 0 dépassement. Fichiers de l'agent non modifiés ; aucun commit.
+
+Lecture du code
+- Hypothèses E11/E15/E16 importées des modules d'origine (pas de réimplémentation divergente).
+- Modèles appris sur un texte A, témoins tirés d'un texte B d'un autre auteur (pas de fuite : Emerson n'est pas dans le
+  corpus anglais de référence, Guerre et Paix) ; témoin « translittération alternative » réellement plus dur pour le
+  latin (IA, IO, AE, OE non fusionnés alors que le modèle les a appris fusionnés).
+- Témoins réalistes : taille réelle des sections ou 308 runes, structure de mots du texte, 40 % des ᚠ en interruptions
+  pour E15, règle et décalage tirés au hasard. Témoins négatifs : bruit de même structure par section, chiffré résolu.
+- Seuils : max du bruit de même structure + ½ écart témoin−bruit, calculés avant les scores du LP dans le code (je ne
+  peux pas prouver qu'il n'y a pas eu d'itération antérieure, mais c'est sans effet : le résultat est négatif et le LP
+  est AU NIVEAU du bruit, pas près du seuil ; n'importe quel seuil raisonnable donne la même conclusion).
+- Tests multiples : sans objet pour un négatif ; la marge (0,6-0,9 log10/rune) écrase la dispersion du max du bruit.
+
+Points faibles relevés (n'invalident pas le négatif)
+1. Le témoin E11 exclut les hypothèses « interr. » (saut des ᚠ) et les décalages simples, pourtant cherchées sur le LP.
+   Contrôle ajouté (script jetable, 1 200 runes) : latin chiffré par « Vigenère ᛁᚾᛋᛏᚪᚱ + interr. » → retrouvé 1er
+   (−1,10) ; français « Vigenère ᛞᛁᚢᛁᚾᛁᛏᚣ + atbash interr. » → 1er = la même sans « interr. » (−1,06), donc détecté
+   très au-dessus du bruit (≈ −2,2) même si l'étiquette exacte diffère. Couverture de détection confirmée.
+2. La « matrice croisée » d'E48 ne mesure que le juge TRIGRAMME anglais ; E15/E16 jugeaient par BIGRAMMES. Contrôle
+   ajouté (1 021 runes, 5 fenêtres) : juge bigramme anglais → clair latin −1,49, français −1,37, contre bruit ≈ −3,0
+   (clair anglais −1,27). L'affirmation annexe « le juge anglais aurait déjà vu un clair latin/français » tient aussi
+   pour les bigrammes.
+3. Le seuil −1,35 du banc : latin à −1,31 / −1,33 (alt.) sous le juge anglais, donc juste à la limite ; l'agent le
+   signale correctement. Pour un futur candidat latin, le banc anglais seul est fragile (recommandation : max des 3
+   modèles).
+4. Une seule réplique de bruit par section pour E15/E16 (seuil un peu bruité) ; sans effet vu l'écart.
+5. E15 non rejoué en anglais (couvert par E15) ; un seul texte d'apprentissage et un seul témoin par langue.
+
+Verdict : témoin positif valide et réaliste, chiffres reproduits exactement, aucun signal revendiqué et aucun à
+réfuter. Négatif propre confirmé, avec la portée annoncée (chiffres historiques, flux page 56, clés sans secret ;
+rien sur les clés secrètes). Aucun refus ni restriction rencontrés.

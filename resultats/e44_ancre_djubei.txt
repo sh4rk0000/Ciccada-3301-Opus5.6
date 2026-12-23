@@ -1,0 +1,95 @@
+E44 — La paire ᛞᛄᚢ•ᛒᛖᛁ comme ancre LOCALE pour une clé-livre qui repart d'un point quelconque à chaque section.
+
+Hypothèse testée. La clé est un livre (une lettre de clé par rune, translittération du LP), qui repart d'un point
+quelconque o_s à chaque section (o_s indépendants : c'est le cas que E36, partie C, ne couvrait pas — E36 imposait
+le même o à toutes les sections ou une clé continue). Le clair est le même aux deux occurrences de ᛞᛄᚢ•ᛒᛖᛁ
+(p27-32 runes 28-33 ; p54-55 runes 302-307).
+  * modèle chaîne (M2) c_i = c_{i-1} + 1 + ((σ(p_i) + τ(k_i)) mod 28) : les lettres de clé 1..5 de la paire sont
+    égales aux deux endroits et la lettre 0 diffère (E36, partie A). Si a = o1 + 29 et b = o2 + 303, le livre a
+    le même 5-gramme en a et en b, et livre[a-1] ≠ livre[b-1] ;
+  * modèle additif (M1) c = σ(p) + τ(k) : les 6 lettres sont égales : même 6-gramme en o1 + 28 et o2 + 302.
+
+Procédure (seuils fixés AVANT de regarder le Liber Primus, cf. constantes ci-dessous) :
+  Étape 0 — pour chaque livre, ensemble des o1 « compatibles avec l'ancre » (dépend du livre seul). Leur nombre
+            total N_tot sur le corpus fixe la correction de Bonferroni de l'étape 2.
+  Étape 1 — filtre rapide sur TOUTE la section p27-32 : on ne garde que les paires de positions (i, i+δ), δ ≤ D,
+            et l'on compte N1 = #{paires de même valeur chiffrée et même lettre de clé}, N0 = #{paires de même
+            lettre de clé}. Sous H0, N1 ≈ N0/m ; z1 binomial recalé sur la dispersion empirique du livre.
+            On garde les o1 compatibles avec z1 ≥ Z1.
+  Étape 2 — IoC regroupé EXACT (E17) sur p27-32 entier à chaque o1 retenu, z2 contre 2 000 décalages aléatoires
+            du même livre ; signal si z2 > seuil de Bonferroni (5 %) sur N_tot (les deux modèles cumulés).
+            L'étape 1 n'est qu'un filtre : la famille de tests est bien celle des N_tot o1 compatibles.
+  Étape 3 — vérification indépendante sur p54-55 (données disjointes) aux SEULS o2 fixés d'avance par le livre
+            (les b du même 5-gramme / 6-gramme que a) : IoC regroupé de p54-55, z3 contre 2 000 décalages
+            aléatoires, Bonferroni sur le nombre de o2 testés. Exécutée pour tout o1 signalé à l'étape 2, et, à
+            titre de contrôle descriptif, pour les 5 meilleurs o1 de chaque modèle.
+Témoins positifs (réalistes) : faux p27-32 et faux p54-55 de mêmes longueurs, clair = Guerre et Paix (relikd,
+  absent du corpus de clés), même clair de 6 runes planté aux deux occurrences de la paire, clé = un livre du corpus
+  à un couple (o1, o2) tiré au hasard parmi les couples compatibles, σ, τ aléatoires, doublets du LP (≈ 1/151)
+  reproduits ; le livre-clé est noyé parmi 5 autres livres, et les seuils sont ceux du corpus entier.
+  Témoin dégradé : même chose avec une clé tirée d'une « autre édition » (0,3 % d'insertions/suppressions).
+Témoin négatif : chiffré en chaîne aléatoire (doublets 1/151), même procédure sur les mêmes 6 livres.
+
+Paramètres fixés d'avance : D = 80, Z1 = 4.0, au plus 20000 candidats/livre/modèle, nul = 2000 décalages, α = 0.05 (Bonferroni)
+
+Corpus : 477 textes translittérés, 25,197,771 runes ; 118 fichiers < 2000 runes ignorés ; écartés car non textuels : ['cicada/Outguessing the welcome image yields a signed message (H = 3.08 bits)', 'cicada/he fifth onion contained the following (signed) messa (H = 2.77 bits)', 'cicada/onion 5 signed message.txt (H = 3.03 bits)']  [9 s]
+Étape 0 — o1 compatibles avec l'ancre (dépend des livres seuls) :
+  M1 : 24,419,637 o1 compatibles sur 24,514,707 positions (99.6%) ; o2 imposés par o1 : médiane 3, 90 % 57, 99 % 665, moyenne 36
+  M2 : 14,971,963 o1 compatibles sur 24,514,707 positions (61.1%) ; o2 imposés par o1 : médiane 8, 90 % 116, 99 % 1170, moyenne 74
+  → N_tot = 39,391,600 ; seuil de Bonferroni étape 2 : z2 > 5.96  [14 s]
+
+Témoins (le livre-clé noyé parmi 5 autres livres ; seuils du corpus entier) :
+  témoin positif M2 : clé e41/pg7205.txt o1 = 341627, o2 = 30782 ; meilleur : e41/pg7205.txt o1 = 341627, z1 = 12.0, z2 = 37.1 (seuil 5.96) → RETROUVÉ ; 2e meilleur z2 = 3.97  [22 s]
+      (z2 au vrai o1, sans filtre : 36.9)
+      étape 3 sur p54-55 : 6 o2 imposés ; meilleur o2 = 30782, z3 = 5.4, p empirique = 1.0e-05, × 6 = 0.000 → o2 RETROUVÉ
+  témoin positif M1 : clé pg26.txt o1 = 56944, o2 = 56670 ; meilleur : pg26.txt o1 = 56944, z1 = 13.1, z2 = 37.4 (seuil 5.96) → RETROUVÉ ; 2e meilleur z2 = 5.18  [28 s]
+      (z2 au vrai o1, sans filtre : 37.5)
+      étape 3 sur p54-55 : 1 o2 imposés ; meilleur o2 = 56670, z3 = 6.0, p empirique = 1.0e-05, × 1 = 0.000 → o2 RETROUVÉ
+  témoin positif M2 : clé pg5160.txt o1 = 76879, o2 = 72766 ; meilleur : pg5160.txt o1 = 76879, z1 = 10.4, z2 = 33.4 (seuil 5.96) → RETROUVÉ ; 2e meilleur z2 = 4.99  [39 s]
+      (z2 au vrai o1, sans filtre : 33.9)
+      étape 3 sur p54-55 : 65 o2 imposés ; meilleur o2 = 72766, z3 = 7.4, p empirique = 1.0e-05, × 65 = 0.001 → o2 RETROUVÉ
+  témoin positif M2 édition dégradée 0.3 % : clé pg4280.txt o1 = 596275, o2 = 543493 ; meilleur : pg1004.txt o1 = 22015, z1 = 4.4, z2 = 4.8 (seuil 5.96) → MANQUÉ ; 2e meilleur z2 = 4.34  [48 s]
+      (z2 au vrai o1, sans filtre : -0.5)
+  puissance (M2, 10 témoins par taux d'indels de l'« autre édition ») :
+    taux 0.00 % : z2 au vrai o1 médiane 35.6 (min 27.9) ; 10/10 au-dessus du seuil 5.96 ; étape 3 réussie 10/10  [54 s]
+    taux 0.05 % : z2 au vrai o1 médiane 8.1 (min 1.5) ; 5/10 au-dessus du seuil 5.96 ; étape 3 réussie 9/10  [60 s]
+    taux 0.10 % : z2 au vrai o1 médiane 13.3 (min 0.0) ; 5/10 au-dessus du seuil 5.96 ; étape 3 réussie 8/10  [66 s]
+    taux 0.30 % : z2 au vrai o1 médiane 7.4 (min -0.5) ; 5/10 au-dessus du seuil 5.96 ; étape 3 réussie 7/10  [71 s]
+  témoin négatif M2 (chiffré aléatoire, 6 livres) : 1,548,907 o1 compatibles, 123 retenus à l'étape 1, z2 max 3.79 (seuil 5.96) → rien  [79 s]
+  témoin négatif M1 (chiffré aléatoire, 6 livres) : 2,357,382 o1 compatibles, 239 retenus à l'étape 1, z2 max 4.32 (seuil 5.96) → rien  [84 s]
+
+Liber Primus, p27-32 entier (étapes 1-2) sur tout le corpus :
+  M2 : 14,971,963 o1 compatibles testés, 1,338 retenus à l'étape 1 (filtre 74 s, IoC exact 5 s)  [168 s]
+  M2 : 8 meilleurs z2 (seuil 5.96) :
+      z2 =   4.57  z1 =  4.01  pg10.txt  o1 = 1566631
+      z2 =   4.47  z1 =  4.12  pg4280.txt  o1 = 80515
+      z2 =   4.46  z1 =  4.60  pg68705.txt  o1 = 1461231
+      z2 =   4.43  z1 =  4.13  pg16643.txt  o1 = 126785
+      z2 =   4.40  z1 =  4.27  e37/archive.org_download_aleister-crowley-book-of-thoth_Alei  o1 = 14607
+      z2 =   4.35  z1 =  4.61  pg1004.txt  o1 = 75588
+      z2 =   4.34  z1 =  4.16  pg5160.txt  o1 = 130715
+      z2 =   4.33  z1 =  4.13  pg2500.txt  o1 = 86736
+  M2 : étape 3 sur p54-55 aux o2 imposés (1576 o2 au total ; Bonferroni : p empirique × 1576 < 0.05 ; une vraie clé exige AUSSI z2 > 5.96 sur p27-32) :
+      pg10.txt o1 = 1566631 (z2 = 4.57) : 1486 o2, z3 max = 4.54 (o2 = 2874623), p emp. = 1.1e-04, corrigé 0.173 → bruit
+      pg4280.txt o1 = 80515 (z2 = 4.47) : 2 o2, z3 max = 0.10 (o2 = 790720), p emp. = 4.4e-01, corrigé 1.000 → bruit
+      pg68705.txt o1 = 1461231 (z2 = 4.46) : 1 o2, z3 max = -0.01 (o2 = 718867), p emp. = 4.9e-01, corrigé 1.000 → bruit
+      pg16643.txt o1 = 126785 (z2 = 4.43) : 31 o2, z3 max = 1.72 (o2 = 297819), p emp. = 4.9e-02, corrigé 1.000 → bruit
+      e37/archive.org_download_aleister-crowley-book-of- o1 = 14607 (z2 = 4.40) : 56 o2, z3 max = 2.07 (o2 = 307500), p emp. = 2.5e-02, corrigé 1.000 → bruit
+  M1 : 24,419,637 o1 compatibles testés, 2,118 retenus à l'étape 1 (filtre 59 s, IoC exact 9 s)  [244 s]
+  M1 : 8 meilleurs z2 (seuil 5.96) :
+      z2 =   5.18  z1 =  4.59  pg1004.txt  o1 = 302726
+      z2 =   5.07  z1 =  4.21  pg10.txt  o1 = 2737725
+      z2 =   4.97  z1 =  4.11  pg10.txt  o1 = 2582434
+      z2 =   4.95  z1 =  4.15  pg19566.txt  o1 = 625210
+      z2 =   4.72  z1 =  4.09  e37/archive.org_download_in.ernet.dli.2015.93357_2015.93357.  o1 = 115412
+      z2 =   4.67  z1 =  4.23  e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred  o1 = 3923
+      z2 =   4.67  z1 =  4.22  pg1322.txt  o1 = 207729
+      z2 =   4.63  z1 =  4.46  pg19566.txt  o1 = 185148
+  M1 : étape 3 sur p54-55 aux o2 imposés (18 o2 au total ; Bonferroni : p empirique × 18 < 0.05 ; une vraie clé exige AUSSI z2 > 5.96 sur p27-32) :
+      pg1004.txt o1 = 302726 (z2 = 5.18) : 6 o2, z3 max = 0.60 (o2 = 155529), p emp. = 2.6e-01, corrigé 1.000 → bruit
+      pg10.txt o1 = 2737725 (z2 = 5.07) : 4 o2, z3 max = 2.22 (o2 = 831184), p emp. = 1.8e-02, corrigé 0.332 → bruit
+      pg10.txt o1 = 2582434 (z2 = 4.97) : 2 o2, z3 max = 1.51 (o2 = 2582160), p emp. = 7.1e-02, corrigé 1.000 → bruit
+      pg19566.txt o1 = 625210 (z2 = 4.95) : 2 o2, z3 max = -0.30 (o2 = 684880), p emp. = 6.0e-01, corrigé 1.000 → bruit
+      e37/archive.org_download_in.ernet.dli.2015.93357_2 o1 = 115412 (z2 = 4.72) : 4 o2, z3 max = -0.17 (o2 = 235085), p emp. = 5.5e-01, corrigé 1.000 → bruit
+
+Conclusion automatique : aucun o1 ne franchit le seuil de Bonferroni (négatif)  [249 s]

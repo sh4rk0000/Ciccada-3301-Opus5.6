@@ -1,0 +1,98 @@
+E48 — banc d'essai et attaques E11, E15, E16 avec des modèles de langue latin et français
+
+Textes (runes) :
+  anglais   apprentissage  2367689 runes ; témoin (texte B)  306956 runes (Gutenberg 2944) ; IoC du témoin 1.79, ᚠ : 2.7 %
+  latin     apprentissage   676179 runes ; témoin (texte B)  108419 runes (Gutenberg 23306) ; IoC du témoin 1.95, ᚠ : 1.1 %
+  français  apprentissage   520985 runes ; témoin (texte B)  190983 runes (Gutenberg 65434) ; IoC du témoin 2.30, ᚠ : 1.2 %
+  [    7 s]
+
+== 0. Banc : clair témoin (texte B) jugé par chaque modèle de trigrammes (log10/rune ; bruit ≈ −2,3)
+   clair \ modèle       anglais      latin   français     bruit (même structure)
+   anglais               -0.874     -1.546     -1.545     -2.272 -2.250 -2.252
+   anglais (alt.)        -0.930     -1.542     -1.529
+   latin                 -1.309     -0.825     -1.362     -2.292 -2.235 -2.227
+   latin (alt.)          -1.334     -0.957     -1.402
+   français              -1.153     -1.213     -0.809     -2.323 -2.252 -2.267
+   français (alt.)       -1.159     -1.196     -0.830
+   clair LP résolu        -0.862     -1.615     -1.625
+   chiffré résolu         -1.801     -2.030     -2.045   (témoin négatif)
+  [    7 s]
+
+== 1. E11 : 206 chiffres historiques de Cicada, jugés par trigrammes (anglais / latin / français)
+   témoin anglais   12 956 runes                : chiffré par « Vigenère ᛋᚻᚪᛞᚩᚹᛋ − atbash » → 1er = « Vigenère ᛋᚻᚪᛞᚩᚹᛋ − atbash » -0.868 ; bruit max -2.274 → RETROUVÉ
+   témoin anglais   308 runes                   : chiffré par « Vigenère ᛞᛁᚢᛁᚾᛁᛏᚣᚹᛁᚦᛁᚾ + atbash » → 1er = « Vigenère ᛞᛁᚢᛁᚾᛁᛏᚣᚹᛁᚦᛁᚾ + atbash » -0.876 ; bruit max -2.145 → RETROUVÉ
+   témoin anglais   12 956 runes, transl. alt.  : chiffré par « Vigenère ᚳᛁᚳᚪᛞᚪ − atbash » → 1er = « Vigenère ᚳᛁᚳᚪᛞᚪ − atbash » -0.939 ; bruit max -2.270 → RETROUVÉ
+   témoin latin     12 956 runes                : chiffré par « Vigenère ᛈᚪᚱᚪᛒᛚᛖ − » → 1er = « Vigenère ᛈᚪᚱᚪᛒᛚᛖ − » -0.829 ; bruit max -2.213 → RETROUVÉ
+   témoin latin     308 runes                   : chiffré par « Vigenère ᚩᛒᛋᚳᚢᚱᚪ − » → 1er = « Vigenère ᚩᛒᛋᚳᚢᚱᚪ − » -0.823 ; bruit max -2.098 → RETROUVÉ
+   témoin latin     12 956 runes, transl. alt.  : chiffré par « Vigenère ᛈᚪᚱᚪᛒᛚᛖ + atbash » → 1er = « Vigenère ᛈᚪᚱᚪᛒᛚᛖ + atbash » -0.931 ; bruit max -2.210 → RETROUVÉ
+   témoin français  12 956 runes                : chiffré par « Vigenère ᛏᚩᛏᛁᛖᚾᛏ + atbash » → 1er = « Vigenère ᛏᚩᛏᛁᛖᚾᛏ + atbash » -0.813 ; bruit max -2.224 → RETROUVÉ
+   témoin français  308 runes                   : chiffré par « Vigenère ᛗᚩᛒᛁᚢᛋ + atbash » → 1er = « Vigenère ᛗᚩᛒᛁᚢᛋ + atbash » -0.856 ; bruit max -2.120 → RETROUVÉ
+   témoin français  12 956 runes, transl. alt.  : chiffré par « Vigenère ᚳᚪᛒᚪᛚ + » → 1er = « Vigenère ᚳᚪᛒᚪᛚ + » -0.832 ; bruit max -2.223 → RETROUVÉ
+  [   14 s]
+   Seuils fixés avant le LP : combiné = max bruit + ½(témoin 12 956 − bruit) ; par section = max bruit de la section + ½(témoin 308 − bruit 308)
+   anglais   combiné : meilleur « atbash+décalage 4 » -2.269 ; bruit max -2.273 ; seuil -1.570 → bruit
+      par section (meilleur/seuil) : p0-2 -2.21/-1.55 ; p3-7 -2.22/-1.58 ; p8-14 -2.24/-1.60 ; p15-22 -2.24/-1.62 ; p23-26 -2.23/-1.60 ; p27-32 -2.23/-1.60 ; p33-39 -2.24/-1.61 ; p40-53 -2.25/-1.62 ; p54-55 -2.17/-1.54
+   latin     combiné : meilleur « décalage 11 » -2.215 ; bruit max -2.212 ; seuil -1.519 → bruit
+      par section (meilleur/seuil) : p0-2 -2.14/-1.54 ; p3-7 -2.15/-1.54 ; p8-14 -2.19/-1.55 ; p15-22 -2.18/-1.54 ; p23-26 -2.17/-1.53 ; p27-32 -2.19/-1.55 ; p33-39 -2.19/-1.55 ; p40-53 -2.19/-1.56 ; p54-55 -2.11/-1.49
+   français  combiné : meilleur « atbash+décalage 18 » -2.221 ; bruit max -2.221 ; seuil -1.515 → bruit
+      par section (meilleur/seuil) : p0-2 -2.17/-1.52 ; p3-7 -2.18/-1.55 ; p8-14 -2.19/-1.55 ; p15-22 -2.19/-1.58 ; p23-26 -2.18/-1.54 ; p27-32 -2.19/-1.55 ; p33-39 -2.20/-1.57 ; p40-53 -2.20/-1.57 ; p54-55 -2.15/-1.49
+  [   15 s]
+
+== 2. E15 : flux « page 56 » avec interruptions inconnues (Viterbi), jugé par bigrammes
+   témoin anglais   1 021 runes                : décalage  29 → « q−1 (page 56) − » décalage  29 score -1.269 ; bruit -2.716 → RETROUVÉ
+   témoin anglais   308 runes                  : décalage 147 → « q−1 (page 56) − » décalage 147 score -1.255 ; bruit -2.619 → RETROUVÉ
+   témoin anglais   1 021 runes, transl. alt.  : décalage 179 → « q−1 (page 56) − » décalage 179 score -1.340 ; bruit -2.696 → RETROUVÉ
+   témoin latin     1 021 runes                : décalage 134 → « q−1 (page 56) − » décalage 134 score -1.233 ; bruit -2.863 → RETROUVÉ
+   témoin latin     308 runes                  : décalage 148 → « q−1 (page 56) − » décalage 148 score -1.241 ; bruit -2.769 → RETROUVÉ
+   témoin latin     1 021 runes, transl. alt.  : décalage 165 → « q−1 (page 56) − » décalage 165 score -1.266 ; bruit -2.843 → RETROUVÉ
+   témoin français  1 021 runes                : décalage  84 → « q−1 (page 56) − » décalage  84 score -1.133 ; bruit -3.057 → RETROUVÉ
+   témoin français  308 runes                  : décalage 160 → « q−1 (page 56) − » décalage 160 score -1.130 ; bruit -2.977 → RETROUVÉ
+   témoin français  1 021 runes, transl. alt.  : décalage 139 → « q−1 (page 56) − » décalage 139 score -1.145 ; bruit -3.043 → RETROUVÉ
+  [   58 s]
+   Seuil par section = meilleur score de la même recherche sur un bruit de même structure + marge (½ écart témoin−bruit, la plus petite des deux tailles)
+   latin     p0-2 -2.81/-2.10 ; p3-7 -2.85/-2.12 ; p8-14 -2.90/-2.15 ; p15-22 -2.90/-2.13 ; p23-26 -2.86/-2.10 ; p27-32 -2.88/-2.15 ; p33-39 -2.91/-2.13 ; p40-53 -2.91/-2.17 ; p54-55 -2.79/-1.89
+  [  243 s]
+   français  p0-2 -2.97/-2.09 ; p3-7 -3.05/-2.16 ; p8-14 -3.06/-2.17 ; p15-22 -3.10/-2.17 ; p23-26 -3.03/-2.12 ; p27-32 -3.07/-2.16 ; p33-39 -3.11/-2.15 ; p40-53 -3.08/-2.18 ; p54-55 -2.94/-1.98
+  [  425 s]
+
+== 3. E16 : 168 clés calculables sans secret (additives), jugées par bigrammes
+   témoin anglais   1 021 runes                : « Π premiers / remise mot / c−k / source chiffré » → « Π premiers / remise mot / c−k / source chiffré » -1.262 (100 % du clair) ; bruit -2.933 → RETROUVÉ
+   témoin anglais   308 runes                  : « Σ indices / remise section / c−k / source chiffré » → « Σ indices / remise section / c−k / source chiffré » -1.255 (100 % du clair) ; bruit -2.791 → RETROUVÉ
+   témoin anglais   1 021 runes, transl. alt.  : « Σ premiers + rang / remise mot / c+k / source chiffré » → « Σ premiers + rang / remise mot / c+k / source chiffré » -1.357 (100 % du clair) ; bruit -2.917 → RETROUVÉ
+   témoin latin     1 021 runes                : « Σ premiers / remise phrase / c−k / source clair / atbash » → « Σ premiers / remise phrase / c−k / source clair / atbash » -1.212 (100 % du clair) ; bruit -3.076 → RETROUVÉ
+   témoin latin     308 runes                  : « mot en cours / remise phrase / c+k / source clair » → « Σ premiers / remise mot / c+k / source clair » -1.190 (100 % du clair) ; bruit -3.015 → RETROUVÉ
+   témoin latin     1 021 runes, transl. alt.  : « mot en cours / remise phrase / c+k / source chiffré » → « Σ premiers / remise mot / c+k / source chiffré » -1.332 (100 % du clair) ; bruit -3.080 → RETROUVÉ
+   témoin français  1 021 runes                : « mot précédent / remise phrase / c−k / source clair / atbash » → « mot précédent / remise phrase / c−k / source clair / atbash » -1.152 (100 % du clair) ; bruit -3.281 → RETROUVÉ
+   témoin français  308 runes                  : « Σ indices / remise section / c−k / source clair / atbash » → « Σ indices / remise section / c−k / source clair / atbash » -1.151 (100 % du clair) ; bruit -3.177 → RETROUVÉ
+   témoin français  1 021 runes, transl. alt.  : « mot précédent / remise phrase / c−k / source clair » → « mot précédent / remise phrase / c−k / source clair » -1.104 (100 % du clair) ; bruit -3.215 → RETROUVÉ
+  [  427 s]
+   latin     p0-2 -3.09/-2.15 ; p3-7 -3.04/-2.19 ; p8-14 -3.12/-2.22 ; p15-22 -3.10/-2.23 ; p23-26 -3.06/-2.15 ; p27-32 -3.09/-2.22 ; p33-39 -3.10/-2.22 ; p40-53 -3.14/-2.23 ; p54-55 -2.97/-2.06
+   français  p0-2 -3.23/-2.20 ; p3-7 -3.27/-2.26 ; p8-14 -3.30/-2.29 ; p15-22 -3.30/-2.31 ; p23-26 -3.27/-2.23 ; p27-32 -3.25/-2.27 ; p33-39 -3.27/-2.27 ; p40-53 -3.32/-2.31 ; p54-55 -3.14/-2.22
+   anglais   p0-2 -2.89/-2.09 ; p3-7 -2.93/-2.10 ; p8-14 -2.96/-2.17 ; p15-22 -2.97/-2.20 ; p23-26 -2.92/-2.15 ; p27-32 -2.95/-2.19 ; p33-39 -2.94/-2.19 ; p40-53 -2.99/-2.22 ; p54-55 -2.86/-2.04
+  [  432 s]
+
+== 4. Bilan : 75 cellules (attaque × langue × section ou combiné) testées
+   Aucun dépassement du seuil fixé d'avance : aucune vérification à faire.
+
+Durée totale 432 s
+
+== Conclusion (rédigée après l'exécution ci-dessus ; commande : PYTHONIOENCODING=utf-8 python3 -m experiences.e48_autres_langues_banc)
+- Les 27 témoins positifs (3 langues × 3 attaques × {taille de section, 308 runes, translittération alternative}) sont
+  tous retrouvés, avec le bon chiffre et le bon décalage, et des modèles appris sur un AUTRE auteur que le témoin :
+  E11 −0,82 à −0,94 contre −2,1 à −2,3 pour le bruit ; E15 −1,13 à −1,34 contre −2,6 à −3,1 ; E16 −1,10 à −1,36
+  contre −2,8 à −3,3.
+- Liber Primus : 0 dépassement sur 75 cellules (E11 combiné et par section, E15 et E16 par section ; latin, français,
+  et l'anglais pour référence en E11 et E16). Tous les meilleurs scores sont au niveau du meilleur score du bruit de
+  même structure, à environ 0,6-0,9 log10/rune sous les seuils. Aucune vérification n'était donc à faire.
+- Matrice croisée (section 0) : le juge ANGLAIS du banc donne déjà −1,31 à un clair latin et −1,15 à un clair français,
+  contre ≈ −2,3 pour le bruit. Les attaques E11, E15 et E16 d'origine auraient donc déjà fait ressortir un clair latin ou
+  français très au-dessus du bruit. Le latin est juste au-dessus du seuil −1,35 du banc, le français nettement au-dessus.
+  Ce test confirme ces négatifs ; il ne dévoile rien de nouveau.
+- Portée : ces chiffres « historiques » et ces clés sans secret sont exclus quelle que soit la langue du clair (anglais,
+  latin ou français, translittération du LP ou variante sans ᛠ ᛇ ᛡ ᚫ ᛟ). Cela ne dit rien des clés secrètes (clé-livre en
+  chaîne, flux pseudo-aléatoire inconnu), qui restent l'hypothèse ouverte. La langue du clair reste non départagée,
+  mais elle n'est pas la raison des échecs passés de ces trois attaques.
+- Limites : l'anglais n'a pas été rejoué en E15 (déjà fait par E15, avec le même code) ; le nombre d'interruptions n'est
+  pas plafonné, comme dans E15 ; le critère des phrases premières (E9) et la paire ᛞᛄᚢ•ᛒᛖᛁ du banc ne dépendent pas de
+  la langue, donc ils n'ont pas été rejoués ; textes en cache d'E41 (Gutenberg 33849, 23306, 13846, 65434, 2944) ;
+  aucun nouveau téléchargement ; aucun refus ni aucune restriction rencontrés.

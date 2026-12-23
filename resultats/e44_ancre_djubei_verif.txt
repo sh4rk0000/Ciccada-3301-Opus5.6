@@ -1,0 +1,121 @@
+E44 — vérification sceptique de « la paire ᛞᛄᚢ•ᛒᛖᛁ comme ancre locale pour une clé-livre ».
+
+On réutilise les fonctions d'E44 (import, sans modification du fichier) et l'on ajoute des contrôles que l'agent
+n'a pas faits. Seuils fixés AVANT de regarder le Liber Primus : ceux d'E44 (Z1 = 4, Bonferroni α = 5 %), et pour
+le balayage « sans ancre » (V2) un Bonferroni recalculé sur TOUTES les positions des deux modèles.
+
+  V1  Témoins plus exigeants, passant par TOUT le pipeline (filtre z1 ≥ 4 compris) :
+      - chiffre en chaîne GÉNÉRAL : s = F[p, k], table arbitraire (une permutation indépendante de la clé par
+        lettre claire, réduite dans 1..28), pas la forme σ(p) + τ(k) du témoin d'E44 ;
+      - livre-clé tiré parmi TOUS les livres de plus de 20 000 runes (E44 ne prenait que des livres > 300 000) ;
+      - 8 témoins exacts + 8 témoins « autre édition » à 0,1 % d'indels, chacun noyé parmi 5 leurres :
+        on compte la réussite RÉELLE (filtre + seuil, bon livre, o1 à ±20), et non le z2 au vrai o1 (E44
+        contournait le filtre) ; l'étape 3 part de l'o1 TROUVÉ.
+  V2  Balayage M2 SANS l'ancre : l'ancre écarte 39 % des o1 en chaîne ; si l'hypothèse « même clair aux deux
+      occurrences » est fausse, la clé pourrait s'y trouver. On refait étapes 1-2 sur toutes les positions.
+  V3  Témoin négatif M1 réaliste (chiffré en CHAÎNE aléatoire avec doublets 1/151, analysé en additif ;
+      E44 utilisait des runes uniformes, sans le déficit de doublets du LP).
+  V4  Les deux meilleurs o1 du LP (M2 pg10, M1 pg1004) : test sur moitiés de p27-32 (une vraie clé donne
+      z ≈ 20 sur chaque moitié), et contrôle de l'ancre elle-même.
+
+Corpus : 477 textes, 25,197,771 runes  [14 s]
+Seuil E44 recalculé : N_tot = 39,391,600, z2 > 5.96 ; sans ancre : 49,029,414 essais, z2 > 5.99  [19 s]
+
+V1 — témoins chaîne GÉNÉRALE (table F arbitraire), livre-clé parmi 126 livres > 20 000 runes, pipeline complet (filtre compris) :
+  M2 indels 0.0 % : clé e37/raw.githubusercontent.co (L =    36623) z2 au vrai o1 =  35.6, meilleur du pipeline = 34.0 (o1 trouvé − vrai = 0) → RETROUVÉ ; étape 3 : 13 o2, z3 = 7.2, p×n = 0.0001 → OK  [23 s]
+  M2 indels 0.0 % : clé e37/archive.org_download_aaq (L =   135785) z2 au vrai o1 =  30.3, meilleur du pipeline = 31.3 (o1 trouvé − vrai = 0) → RETROUVÉ ; étape 3 : 2 o2, z3 = 7.0, p×n = 0.0000 → OK  [34 s]
+  M2 indels 0.0 % : clé e37/raw.githubusercontent.co (L =    26394) z2 au vrai o1 =  28.7, meilleur du pipeline = 30.0 (o1 trouvé − vrai = 0) → RETROUVÉ ; étape 3 : 2 o2, z3 = 6.5, p×n = 0.0001 → OK  [37 s]
+  M2 indels 0.0 % : clé pg58585.txt                  (L =    47502) z2 au vrai o1 =  34.1, meilleur du pipeline = 34.6 (o1 trouvé − vrai = 0) → RETROUVÉ ; étape 3 : 57 o2, z3 = 5.7, p×n = 0.0006 → OK  [40 s]
+  M2 indels 0.0 % : clé e37/raw.githubusercontent.co (L =    36090) z2 au vrai o1 =  30.1, meilleur du pipeline = 29.4 (o1 trouvé − vrai = 0) → RETROUVÉ ; étape 3 : 7 o2, z3 = 4.7, p×n = 0.0003 → OK  [43 s]
+  M2 indels 0.0 % : clé e37/raw.githubusercontent.co (L =   136312) z2 au vrai o1 =  33.7, meilleur du pipeline = 34.6 (o1 trouvé − vrai = 0) → RETROUVÉ ; étape 3 : 2 o2, z3 = 10.8, p×n = 0.0000 → OK  [45 s]
+  → M2 indels 0.0 % : pipeline 6/6, étape 3 6/6
+  M1 indels 0.0 % : clé e41/pg7204.txt               (L =   310006) z2 au vrai o1 =  34.1, meilleur du pipeline = 34.5 (o1 trouvé − vrai = 0) → RETROUVÉ ; étape 3 : 144 o2, z3 = 8.2, p×n = 0.0014 → OK  [47 s]
+  M1 indels 0.0 % : clé e37/raw.githubusercontent.co (L =   124134) z2 au vrai o1 =  34.8, meilleur du pipeline = 27.4 (o1 trouvé − vrai = 0) → RETROUVÉ ; étape 3 : 2 o2, z3 = 7.0, p×n = 0.0000 → OK  [50 s]
+  → M1 indels 0.0 % : pipeline 2/2, étape 3 2/2
+  M2 indels 0.1 % : clé pg5160.txt                   (L =   410948) z2 au vrai o1 =  30.5, meilleur du pipeline = 30.5 (o1 trouvé − vrai = 0) → RETROUVÉ ; étape 3 : 18 o2, z3 = 5.6, p×n = 0.0004 → OK  [54 s]
+  M2 indels 0.1 % : clé pg19566.txt                  (L =   754463) z2 au vrai o1 =   1.4, meilleur du pipeline = 22.1 (o1 trouvé − vrai = -1) → RETROUVÉ ; étape 3 : 75 o2, z3 = 3.0, p×n = 0.2475 → manqué  [62 s]
+  M2 indels 0.1 % : clé pg3800.txt                   (L =   365761) z2 au vrai o1 =  21.3, meilleur du pipeline = 21.3 (o1 trouvé − vrai = 0) → RETROUVÉ ; étape 3 : 14 o2, z3 = 9.8, p×n = 0.0001 → OK  [69 s]
+  M2 indels 0.1 % : clé e37/raw.githubusercontent.co (L =    34968) z2 au vrai o1 =  10.8, meilleur du pipeline = 10.5 (o1 trouvé − vrai = 0) → RETROUVÉ ; étape 3 : 8 o2, z3 = 7.3, p×n = 0.0003 → OK  [74 s]
+  M2 indels 0.1 % : clé pg2944.txt                   (L =   306927) z2 au vrai o1 =   2.5, meilleur du pipeline = 4.5 (o1 trouvé − vrai = 110253) → MANQUÉ  [76 s]
+  M2 indels 0.1 % : clé e37/raw.githubusercontent.co (L =    39164) z2 au vrai o1 =   1.3, meilleur du pipeline = 4.5 → MANQUÉ  [80 s]
+  M2 indels 0.1 % : clé pg13725.txt                  (L =   270105) z2 au vrai o1 =   2.1, meilleur du pipeline = 19.8 (o1 trouvé − vrai = 1) → RETROUVÉ ; étape 3 : 77 o2, z3 = 2.2, p×n = 1.0000 → manqué  [88 s]
+  M2 indels 0.1 % : clé pg29433.txt                  (L =    64410) z2 au vrai o1 =   1.1, meilleur du pipeline = 4.5 → MANQUÉ  [95 s]
+  → M2 indels 0.1 % : pipeline 5/8, étape 3 3/8
+
+V3 — témoin négatif M1 réaliste (chaîne aléatoire, doublets 1/151, analysée en additif), 6 livres :
+  rép. 0: 3,063,807 o1, 253 retenus, z2 max 5.03 (seuil 5.96)  [102 s]
+  rép. 1: 3,063,807 o1, 241 retenus, z2 max 4.40 (seuil 5.96)  [110 s]
+
+V4 — meilleurs o1 du LP rapportés par E44, test par moitiés de p27-32 (vraie clé : z ≈ 20 chacune) :
+  M2 pg10.txt o1 = 1566631 : z moitié 1 = 5.43, moitié 2 = 1.45
+  M1 pg1004.txt o1 = 302726 : z moitié 1 = 2.52, moitié 2 = 3.43
+  ancre : c1[27] = 0, c2[301] = 14 (différents → lettre de clé 0 différente en chaîne) ; p54-55 finit sur la paire (n = 308, paire en 302..307)
+
+V2 — LP, modèle chaîne M2, étapes 1-2 sur TOUTES les positions (sans l'ancre) :
+  2,191 retenus à l'étape 1 ; 8 meilleurs z2 (seuil sans ancre 5.99) :  [181 s]
+      z2 =   4.80  e41/pg3680.txt                                          o1 =    38064  HORS ancre
+      z2 =   4.66  pg5160.txt                                              o1 =   103511  HORS ancre
+      z2 =   4.64  e37/archive.org_download_aleister-crowley-book-of-thoth o1 =    14607  compatible
+      z2 =   4.64  pg4280.txt                                              o1 =    80515  compatible
+      z2 =   4.57  pg10.txt                                                o1 =  1534319  HORS ancre
+      z2 =   4.57  pg16643.txt                                             o1 =   126785  compatible
+      z2 =   4.52  pg10.txt                                                o1 =  1566631  compatible
+      z2 =   4.50  e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_s o1 =    74663  HORS ancre
+  → aucun o1 au-dessus du seuil (négatif étendu aux o1 hors ancre)
+
+Durée totale [181 s]
+
+================================================================================================================
+NOTES DU VÉRIFICATEUR SCEPTIQUE (E44 — ancre ᛞᛄᚢ•ᛒᛖᛁ, clé-livre à départ libre par section)
+================================================================================================================
+Fichiers d'E44 non modifiés. Calcul total de la vérification : relance E44 (≈ 5 min) + ce script (≈ 3 min, lancé deux
+fois, cf. ci-dessous) ≈ 11 min, un seul processus à la fois. Aucun refus ni restriction rencontré (seule gêne :
+le script d'E44 exige PYTHONPATH=. pour trouver `lp`). Aucun commit.
+
+1. Reproduction. `PYTHONPATH=. python experiences/e44_ancre_djubei.py` redonne resultats/e44_ancre_djubei.txt À
+   L'IDENTIQUE (diff vide hors durées) : N_tot = 39 391 600, seuil 5,96, 61,1 % / 99,6 % d'o1 compatibles, o2
+   médians 8 / 3, témoins z2 = 33,4 à 37,4, LP z2 max 4,57 (M2) et 5,18 (M1), étape 3 descriptive au bruit.
+   → chiffres reproduits.
+
+2. Témoin positif. Réaliste sur l'essentiel (clair anglais hors corpus de clés, σ, τ aléatoires, doublets 1/151,
+   clé noyée parmi des leurres, seuils du corpus entier). Je l'ai durci (V1) : table F[p, k] arbitraire au lieu de
+   σ(p) + τ(k), livres-clés de 20 000 à 750 000 runes (E44 : > 300 000 seulement), pipeline COMPLET (filtre z1 ≥ 4
+   compris). Résultat : 8/8 en édition exacte, z2 = 27 à 35, o2 retrouvé 8/8 → le test a bien la puissance annoncée
+   pour l'édition exacte.
+   Remarque d'honnêteté sur ma propre vérification : une première version de V1 tirait les permutations dans le
+   mauvais axe (F non injective en p, donc indéchiffrable) et gonflait z2 à 60-80 ; corrigée, les z2 retombent au
+   niveau d'E44. Seule la version corrigée est rapportée ci-dessus.
+
+3. Signal. Aucun signal n'est revendiqué ; je n'en trouve aucun :
+   - LP z2 max 4,57 / 5,18 pour ≈ 15 / 24 M essais : niveau du bruit (et les témoins négatifs filtrés atteignent
+     3,8 à 5,1 sur ≈ 2-3 M o1, V3 inclus avec un chiffré en chaîne à doublets rares analysé en additif).
+   - V4 : les deux meilleurs o1 du LP ne tiennent pas sur les moitiés de p27-32 (5,4 / 1,5 et 2,5 / 3,4 ; une vraie
+     clé donne ≈ 20 sur chaque moitié).
+   - V2 : l'ancre écartait 39 % des o1 en chaîne. Sans l'ancre (toutes les positions, Bonferroni sur 49 M essais,
+     seuil 5,99), z2 max = 4,80 → le négatif sur p27-32 en M2 ne dépend PAS de l'hypothèse « même clair aux deux
+     occurrences ». (En M1 l'ancre n'écarte que 0,4 % des o1 : même conclusion.)
+
+4. Défauts et réserves (aucun ne crée de signal ; certains affaiblissent des affirmations secondaires d'E44) :
+   a) Tableau de puissance d'E44 sous indels : mesuré au VRAI o1, en contournant le filtre. Ce n'est pas la
+      puissance du pipeline. Avec indels, le meilleur alignement est souvent décalé de ±1 (V1 : z2 ≈ 1-2 au vrai
+      o1 mais 20-22 au o1 voisin, que le pipeline retrouve). Puissance réelle mesurée ici à 0,1 % : 5/8 (E44 :
+      5/10 au vrai o1). Ordre de grandeur confirmé, mais par une mesure différente.
+   b) Affirmation « l'étape 3 sur p54-55 est déjà robuste (7/10 à 0,3 %) » : SURESTIMÉE. E44 lançait l'étape 3
+      depuis le VRAI o1. Depuis l'o1 trouvé par le pipeline, à 0,1 % d'indels : 3/8 seulement (les o2 imposés par un
+      o1 décalé ne sont plus les bons). Et l'étape 3 n'a de toute façon de sens que si l'étape 2 a trouvé o1.
+   c) L'énoncé « aucun des 477 textes n'est la clé de p27-32 » vaut pour l'édition et la translittération exactes
+      (déjà dit par E44) et pour l'hypothèse « une rune de clé par rune », sans saut sur les doublets ni sur les
+      séparateurs. Avec ≈ 1 indel par 1 000 runes, environ 1 fois sur 3 la clé échapperait.
+   d) Témoin négatif M1 d'E44 en runes uniformes (sans le déficit de doublets du LP) : moins réaliste ; refait en
+      V3 avec un chiffré en chaîne à doublets rares → z2 max 5,03, toujours sous le seuil. Sans conséquence.
+   e) Seuil z2 de Bonferroni tiré d'une queue normale (μ, σ sur 2 000 décalages). Pour un négatif, c'est sans
+      effet : le maximum observé est bien en dessous, et une vraie clé est à z ≈ 30.
+   f) Le modèle M2 suppose f(p, ·) injective pour imposer l'égalité des lettres de clé 1..5 ; avec la réduction
+      mod 28, une paire de lettres de clé peut collisionner : l'ancre peut exclure à tort une infime fraction
+      d'o1. V2 (sans ancre) rend ce point sans objet pour p27-32.
+   g) Pas de fuite : le clair des témoins (Guerre et Paix, relikd) n'est pas dans sources/textes (pas de pg2600) ;
+      le chiffré du LP n'intervient qu'aux étapes LP ; les seuils sont des constantes du script.
+
+VERDICT : témoin positif valide (et robuste à un chiffre en chaîne général et à des livres courts), chiffres
+reproduits à l'identique, aucun signal (négatif confirmé, et étendu aux o1 hors ancre). Négatif propre pour
+l'édition exacte ; les affirmations sur la robustesse de l'étape 3 aux indels sont à retirer ou à corriger.
