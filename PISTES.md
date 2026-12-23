@@ -92,3 +92,5 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
 - 23/12, ≈ 14 h 10 UTC : agents mis en PAUSE à la demande. E54 (autoclé sur le clair en chaîne, carte de dépendance
   u_i / u_{i+L}, L ≤ 3000) arrêté après un témoin positif réussi (L = 50 retrouvé, z = 6,74) : à reprendre (Liber Primus non
   testé). E53 (balayage du détecteur continu E52 sur 367 textes) : calcul local, pas un agent, encore en cours.
+- 23/12, ≈ 14 h 05 UTC : réveils automatiques (tâche planifiée « Liber Primus : semaine autonome ») MIS EN PAUSE pour
+  économiser le quota de la personne. À réactiver seulement sur sa demande.
