@@ -1,4 +1,0 @@
-E53 partie 2/3 : 199 fichiers ; seuils z_AB ≥ 5.5, z_S ≥ 6.0, z_S saut ≥ 6.5
-cicada/OutGuessed message from rune table.txt	clé trop courte
-cicada/book code pastebin.txt	clé trop courte
-cicada/he fifth onion contained the following (signed) message.txt	LP: zAB 2.47 zS 7.07 saut 1.00 | LATIN26: zAB 1.68 zS 4.22 saut 2.43	[874 s]  <<< DÉPASSEMENT : LP z_S p0-2 7.07 départ 3458291
