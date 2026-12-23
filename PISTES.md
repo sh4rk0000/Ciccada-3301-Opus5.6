@@ -85,3 +85,6 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
   tolérant aux insertions/suppressions et aux translittérations ; (2) ᛞᛄᚢ•ᛒᛖᛁ comme ancre locale ; (3) test pré-enregistré
   de l'écho intra-mot à distance 5 ; (4) décidabilité de la clé-livre en chaîne ; (5) familles K3b/K2/K9 et angle mort p54-55.
 - 23/12 : vague 2 (E43-E48, 13 agents, 1,7 M jetons) : aucun signal. E43 = détecteur clé-livre tolérant (à étendre à plus de textes) ; E45 écho d=5 à la frontière (p_adj 0,011).
+- 23/12, 13 h 26 locale : rapport PC à 4 002 livres : 0 confirmé, 863 à vérifier (top 5 de p54-55 inchangé, déjà passés à
+  E27 : bruit). Nouveau pic des sections vérifiables : The Witch-cult in Western Europe (p0-2, z 8,59, IoC 1,098 = bruit).
+  Rappel §26 : ce balayage est « rigide » (édition exacte) ; E49 applique le détecteur tolérant aux textes locaux.
