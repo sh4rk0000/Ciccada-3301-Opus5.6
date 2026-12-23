@@ -98,3 +98,6 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
   « Test session »), les tâches planifiées NE PEUVENT PLUS la réveiller : les réveils toutes les 3 h ne tournaient donc
   probablement plus. La reprise se fera quand la personne écrira (prévue vers 15 h 40, heure de Paris, après le reset du
   quota) : réactiver alors les agents, reprendre E54 (en pause), intégrer E53.
+- 23/12, 15 h 20 locale : rapport PC à 5 002 livres : 0 confirmé, 25 échecs, 1 100 à vérifier (top 5 p54-55 inchangé).
+  Nouveaux pics vérifiables (Scraps of Biography 8,63 ; Elias Hicks 8,53) : IoC de vérification 1,07 et 0,98 = bruit.
+  Fin estimée entre 4 h 30 et 6 h 30 (≈ 530 livres/h).
