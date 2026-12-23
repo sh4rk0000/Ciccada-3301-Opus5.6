@@ -348,6 +348,8 @@ l'édition et la translittération exactes testées** ; ils sont plus étroits q
 - **E52 clé-livre continue d'une section à l'autre** (5 livres prioritaires, 4 translittérations, 0,2 % d'erreurs,
   sauts aux frontières) : z_AB max 3,80, z_S max 4,19 ; une vraie clé donnerait z_S ≈ 15 à 50, **y compris sur p54-55**
   (≈ 18), enfin couverte. **Négatif.**
+- **E53 détecteur continu (E52) sur tout le corpus local** : 188 textes, translittérations LP et LATIN26 ; z_AB max 4.74
+  (seuil 5,5), z_S max 7.07 (seuil 6,0), z_S saut max 4.24 (seuil 6,5) ; 1 dépassement. **Négatif, sections courtes comprises.**
 
 ## Bilan
 

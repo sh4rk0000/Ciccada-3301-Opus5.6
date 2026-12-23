@@ -1,0 +1,201 @@
+E53 partie 2/3 : 199 fichiers ; seuils z_AB ≥ 5.5, z_S ≥ 6.0, z_S saut ≥ 6.5
+cicada/OutGuessed message from rune table.txt	clé trop courte
+cicada/book code pastebin.txt	clé trop courte
+cicada/he fifth onion contained the following (signed) message.txt	LP: zAB 2.47 zS 7.07 saut 1.00 | LATIN26: zAB 1.68 zS 4.22 saut 2.43	[874 s]  <<< DÉPASSEMENT : LP z_S p0-2 7.07 départ 3458291
+cicada/troll message from feb 15 2012.txt	clé trop courte
+e37/archive.org_download_aleister-crowley-liber-777_Aleister_20Crowley_20-_20Liber_20777_djvu.txt	LP: zAB 2.33 zS 3.21 saut 2.49 | LATIN26: zAB 2.05 zS 3.64 saut 1.97	[900 s]
+e37/archive.org_download_zenfleshzenbonespaulrepspenguin1972_524_G_Zen_20Flesh_20Zen_20Bones_20Paul_20Reps_20Penguin_201972_djvu.txt	clé trop courte
+e37/raw.githubusercontent.com_drwasho_Cyphernomicon_HEAD_03-Cypherpunks_03-Cypherpunks.md	LP: zAB 1.26 zS 2.73 saut 1.86 | LATIN26: zAB 2.12 zS 2.22 saut 2.07	[915 s]
+e37/raw.githubusercontent.com_drwasho_Cyphernomicon_HEAD_06-The-Need-For-Strong-Crypto_06-The-Need-For-Strong-Crypto.md	LP: zAB 0.21 zS 2.72 saut 1.61 | LATIN26: zAB 2.50 zS 1.85 saut 2.75	[924 s]
+e37/raw.githubusercontent.com_drwasho_Cyphernomicon_HEAD_09-Policy_09-Policy.md	LP: zAB 2.13 zS 2.13 saut 2.71 | LATIN26: zAB 3.44 zS 3.38 saut 2.51	[949 s]
+e37/raw.githubusercontent.com_drwasho_Cyphernomicon_HEAD_12-Digital-Cash_12-Digital-Cash.md	LP: zAB 3.00 zS 2.90 saut 1.81 | LATIN26: zAB 2.16 zS 2.76 saut 0.96	[968 s]
+e37/raw.githubusercontent.com_drwasho_Cyphernomicon_HEAD_15-Reputations-and-Credentials_15-Reputations-and-Credentials.md	clé trop courte
+e37/raw.githubusercontent.com_drwasho_Cyphernomicon_HEAD_18-Loose-Ends_18-Loose-Ends.md	LP: zAB 1.59 zS 1.94 saut 4.11 | LATIN26: zAB 1.64 zS 0.85 saut 3.11	[975 s]
+e37/raw.githubusercontent.com_goldmonkey21_doxer_HEAD_christiantexts_thomas-gospel_thomas-layton_christian.txt	LP: zAB 1.93 zS 2.62 saut 2.66 | LATIN26: zAB 3.58 zS 2.42 saut 1.09	[989 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg01.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg04.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg07.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg10.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg13.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg16.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg19.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg22.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg25.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg28.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg31.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg34.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg37.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg40.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg43.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg46.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_glg_glg49.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_mzb_mzb00.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_mzb_mzb03.md	LP: zAB 2.46 zS 3.61 saut 1.46 | LATIN26: zAB 2.67 zS 3.63 saut 3.15	[1012 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_mzb_mzb06.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_pageidx.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_zfa02.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_zfa05.md	LP: zAB 0.71 zS 2.86 saut 2.23 | LATIN26: zAB 1.09 zS 1.83 saut 1.81	[1021 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_zfa08.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_zfa11.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_zfa14.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_zfa17.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_zfa20.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_bud_zfa_zfa23.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_herm_hermes1.md	LATIN26: zAB -0.04 zS 0.93 saut 0.61	[1022 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_herm_hermes12.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_herm_hermes3.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_herm_hermes6.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_herm_hermes9.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_pageidx.md	LP: zAB -0.52 zS 0.64 saut -0.40 | LATIN26: zAB -0.52 zS 1.26 saut 0.53	[1024 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps002.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps005.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps008.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps011.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps014.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps017.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps020.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps023.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps026.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps029.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps032.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps035.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps038.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps041.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps044.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps047.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps050.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps053.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps056.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps059.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps062.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps065.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps068.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps071.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps074.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps077.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps080.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps083.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps086.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps089.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps092.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps095.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps098.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps101.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps104.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps107.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps110.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps113.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps116.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps119.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps122.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps125.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps128.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps131.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps134.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps137.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps140.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps143.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps146.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps149.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_ps_ps152.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_chr_thomas.md	LP: zAB 1.00 zS 3.91 saut 2.05 | LATIN26: zAB 2.88 zS 2.64 saut 1.18	[1040 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_coz_coz02.md	LP: zAB 1.91 zS 3.65 saut 2.35 | LATIN26: zAB 1.81 zS 1.83 saut 3.47	[1055 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_coz_coz05.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_coz_coz08.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_pridisc.md	LP: zAB 2.84 zS 3.38 saut 0.98 | LATIN26: zAB 2.67 zS 3.13 saut 2.49	[1082 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_pym_pym01.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_pym_pym04.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_pym_pym07.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_pym_pym10.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_pym_pym13.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_pym_pym16.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_eso_taz.md	LP: zAB 3.16 zS 2.92 saut 1.23 | LATIN26: zAB 2.94 zS 3.58 saut 1.29	[1114 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvgloss.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune01.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune04.md	LP: zAB 0.96 zS 1.98 saut 1.99 | LATIN26: zAB 1.71 zS 3.10 saut 1.98	[1128 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune07.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune10.md	LP: zAB 0.39 zS 0.70 saut 0.84 | LATIN26: zAB 1.38 zS 1.96 saut 1.67	[1136 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune13.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune16.md	LATIN26: zAB -1.41 zS 1.20 saut 1.34	[1137 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune19.md	LP: zAB 1.02 zS 1.28 saut 3.16 | LATIN26: zAB -0.03 zS 1.65 saut 2.59	[1146 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune22.md	LP: zAB -0.38 zS 1.32 saut 1.54 | LATIN26: zAB 2.10 zS 3.61 saut 2.04	[1153 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune25.md	LP: zAB 0.86 zS 2.05 saut 1.96 | LATIN26: zAB 1.32 zS 2.95 saut 1.96	[1170 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune28.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune31.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune34.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune37.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune40.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune43.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune46.md	LP: zAB 1.92 zS 2.45 saut 2.35 | LATIN26: zAB 0.36 zS 2.42 saut 1.48	[1183 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvrune49.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_neu_kveng_kvtoc.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr10.md	LP: zAB 1.75 zS 3.97 saut 3.22 | LATIN26: zAB 1.56 zS 2.02 saut 1.68	[1197 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr13.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr16.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr19.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr21.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr24.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr27.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr3.md	LP: zAB 0.88 zS 2.40 saut 2.46 | LATIN26: zAB 1.70 zS 2.30 saut 2.07	[1210 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr5.md	LP: zAB -1.07 zS 2.47 saut 1.13 | LATIN26: zAB 0.53 zS 1.85 saut 1.98	[1216 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_418_aetyr8.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_aba.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_app5.md	LP: zAB -0.03 zS 3.48 saut 2.20 | LATIN26: zAB 0.37 zS 1.83 saut 1.49	[1222 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_chap10.md	LP: zAB 0.02 zS 2.54 saut 1.18 | LATIN26: zAB 0.67 zS 2.26 saut 1.79	[1229 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_chap13.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_chap16-1.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_chap18.md	LP: zAB 3.90 zS 3.18 saut 2.89 | LATIN26: zAB 1.45 zS 5.91 saut 1.20	[1252 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_chap20.md	LP: zAB 1.62 zS 1.66 saut 2.36 | LATIN26: zAB 2.88 zS 2.57 saut 1.50	[1265 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_chap5.md	LP: zAB 0.93 zS 2.03 saut 2.27 | LATIN26: zAB 1.78 zS 1.61 saut 1.02	[1277 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_chap8.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aba_hymn.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aleph_4.md	LP: zAB 2.21 zS 2.88 saut 1.78 | LATIN26: zAB 2.03 zS 3.95 saut 2.55	[1295 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_aleph_7.md	LP: zAB 2.49 zS 2.33 saut 3.17 | LATIN26: zAB 1.51 zS 2.75 saut 3.31	[1312 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_gulf.md	LP: zAB 3.56 zS 3.03 saut 2.97 | LATIN26: zAB 2.44 zS 3.69 saut 4.06	[1329 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib10.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib11.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib13.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib150.md	LP: zAB 1.94 zS 2.14 saut 1.21 | LATIN26: zAB 1.64 zS 3.10 saut 4.21	[1347 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib16.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib185.md	LP: zAB 1.05 zS 1.68 saut 0.69 | LATIN26: zAB 2.54 zS 2.16 saut 0.82	[1353 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib2.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib207.md	LATIN26: zAB -1.30 zS 1.16 saut 1.42	[1354 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib2261.md	LP: zAB 4.74 zS 2.72 saut 1.57 | LATIN26: zAB 1.88 zS 3.85 saut 2.17	[1364 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib25.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib30.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib33.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib341.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib370.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib41.md	LP: zAB 1.66 zS 1.55 saut 1.93 | LATIN26: zAB 1.48 zS 2.66 saut 2.15	[1375 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib451.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib5.md	LP: zAB 1.94 zS -0.84 saut 0.17 | LATIN26: zAB 1.29 zS 0.50 saut 0.17	[1378 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib536.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib570.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib633.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib66.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib7.md	LP: zAB 3.41 zS 2.54 saut 1.41 | LATIN26: zAB 2.66 zS 2.76 saut 2.01	[1393 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib78.md	LP: zAB 3.12 zS 2.98 saut 1.69 | LATIN26: zAB 1.93 zS 3.11 saut 2.10	[1417 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib811.md	LP: zAB 3.36 zS 2.20 saut 1.85 | LATIN26: zAB 1.81 zS 2.48 saut 1.83	[1432 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib831.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib868.md	clé trop courte
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib913.md	LATIN26: zAB 1.69 zS 1.41 saut 2.56	[1434 s]
+e37/raw.githubusercontent.com_jonnyg23_mahabrain_HEAD_sacred_obsidian_vault_oto_lib963.md	LP: zAB 3.58 zS 3.20 saut 1.97 | LATIN26: zAB 3.67 zS 2.93 saut 0.72	[1459 s]
+e41/pg14529.txt	LP: zAB 2.43 zS 3.03 saut 2.00 | LATIN26: zAB 2.18 zS 1.91 saut 3.74	[1475 s]
+e41/pg3680.txt	LP: zAB 2.05 zS 4.14 saut 2.47 | LATIN26: zAB 1.79 zS 3.88 saut 4.02	[1507 s]
+e41/pg65434.txt	LP: zAB 1.93 zS 3.42 saut 1.77 | LATIN26: zAB 2.14 zS 3.91 saut 1.67	[1532 s]
+e41/pg9700.txt	LP: zAB 1.86 zS 2.83 saut 2.19 | LATIN26: zAB 3.17 zS 4.19 saut 2.32	[1568 s]
+pg10.txt	LP: zAB 2.45 zS 3.74 saut 2.63 | LATIN26: zAB 1.99 zS 2.42 saut 1.75	[1731 s]
+pg132.txt	LP: zAB 2.18 zS 2.94 saut 1.90 | LATIN26: zAB 1.91 zS 3.67 saut 2.83	[1751 s]
+pg14209.txt	LP: zAB 2.44 zS 3.30 saut 2.87 | LATIN26: zAB 2.66 zS 2.56 saut 2.72	[1767 s]
+pg1497.txt	LP: zAB 2.52 zS 3.12 saut 1.70 | LATIN26: zAB 2.45 zS 2.60 saut 1.66	[1816 s]
+pg16643.txt	LP: zAB 2.86 zS 2.42 saut 3.78 | LATIN26: zAB 2.42 zS 2.59 saut 3.45	[1840 s]
+pg1998.txt	LP: zAB 2.49 zS 3.30 saut 2.21 | LATIN26: zAB 2.31 zS 4.03 saut 1.79	[1868 s]
+pg216.txt	LP: zAB 3.19 zS 3.36 saut 1.47 | LATIN26: zAB 2.37 zS 2.76 saut 1.61	[1877 s]
+pg26.txt	LP: zAB 1.44 zS 2.90 saut 1.95 | LATIN26: zAB 3.56 zS 3.18 saut 1.90	[1902 s]
+pg2944.txt	LP: zAB 3.64 zS 3.64 saut 2.06 | LATIN26: zAB 2.58 zS 3.62 saut 2.22	[1924 s]
+pg3800.txt	LP: zAB 2.35 zS 3.58 saut 1.12 | LATIN26: zAB 3.11 zS 2.20 saut 1.58	[1946 s]
+pg45315.txt	LP: zAB 2.43 zS 2.27 saut 1.95 | LATIN26: zAB 2.03 zS 3.40 saut 1.75	[1951 s]
+pg5160.txt	LP: zAB 3.50 zS 2.59 saut 2.41 | LATIN26: zAB 3.80 zS 2.93 saut 1.36	[1977 s]
+pg58585.txt	LP: zAB 3.63 zS 3.87 saut 1.81 | LATIN26: zAB 2.55 zS 2.72 saut 2.22	[1984 s]
+pg68705.txt	LP: zAB 3.09 zS 3.82 saut 1.36 | LATIN26: zAB 2.72 zS 3.96 saut 4.24	[2064 s]
+fini en 2064 s
