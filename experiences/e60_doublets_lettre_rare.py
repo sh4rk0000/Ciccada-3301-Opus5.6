@@ -200,8 +200,37 @@ def balayer(liste, sortie):
         fh.write(f'fini en {time.time() - t0:.0f} s ; {n_hits} texte(s) en dépassement\n')
 
 
+def gutenberg(debut, fin, sortie):
+    """E60 seul sur les rangs [debut, fin) du classement d'E25 (livres re-téléchargés poliment, jamais gardés)."""
+    from experiences.e25_balayage_gutenberg import catalog, download
+    t0, n_hits = time.time(), 0
+    with open(sortie, 'a', encoding='utf-8') as fh:
+        for rang, (_, gid, title) in enumerate(catalog()[debut:fin], start=debut):
+            txt = download(gid)
+            if not txt:
+                fh.write(f'{rang}\t{gid}\téchec téléchargement\n')
+                continue
+            tr = translits(txt)
+            parts, hits = [], []
+            for t in ('LP', 'LATIN26'):
+                k = tr[t].astype(np.int64)
+                if k.size < NTOT + 10:
+                    continue
+                res = analyse(D_LP, k)
+                if res:
+                    parts.append(f'{t}: {resume(res)}')
+                    hits += [f'{t} {h}' for h in verdict(res)[0]]
+            flag = ('\t<<< DÉPASSEMENT : ' + ' ; '.join(hits)) if hits else ''
+            n_hits += bool(hits)
+            fh.write(f'{rang}\t{gid}\t' + (' | '.join(parts) or 'trop court') + flag + '\n')
+            fh.flush()
+        fh.write(f'rangs [{debut}, {fin}) finis en {time.time() - t0:.0f} s ; {n_hits} dépassement(s)\n')
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'temoin':
         temoin()
+    elif sys.argv[1] == 'gutenberg':
+        gutenberg(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4])
     else:
         balayer(sys.argv[2], sys.argv[3])
