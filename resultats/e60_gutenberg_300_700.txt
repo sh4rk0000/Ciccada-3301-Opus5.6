@@ -1,0 +1,1 @@
+300	35690	LP: meilleure lettre ᛉ (0.13 %) : continu m=5 log10p=-1.0 ; section m=3 log10p=-0.7 | LATIN26: meilleure lettre ᚪ (1.42 %) : continu m=8 log10p=0.0 ; section m=5 log10p=-0.5
