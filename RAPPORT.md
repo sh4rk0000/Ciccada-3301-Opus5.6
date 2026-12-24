@@ -370,6 +370,18 @@ le miroir pglaf), avec les translittérations LP et LATIN26, soit 572 mesures. L
 z_S max 5,52 (seuil 6,0), avec z_AB = 3,68 seulement ; z_AB max 4,84 (seuil 5,5). **Aucun dépassement.** Une vraie clé
 avec 0,2 % d'erreurs donnerait z_S ≈ 15 à 50. (`resultats/e55_resume.txt`)
 
+## 31. Autres traductions et éditions hors Gutenberg — E57 (agent ; négatif)
+
+Une autre traduction est une clé entièrement différente : les négatifs précédents ne la couvraient pas. 135 candidats
+(132 téléchargés depuis terebess.hu et archive.org, poliment ; sacred-texts, hermetic.com et wikisource refusent),
+130 analysés par le détecteur continu tolérant d'E52 (LP et LATIN26) : 61 traductions du Tao Te King (dont Crowley,
+Waley, Feng & English, Mitchell, Lau, Mair, Bynner, Blakney), 19 textes zen (13 versions du Mumonkan, Blue Cliff Record,
+Huang Po, sutras), Gita, Upanishads, Dhammapada, Zarathoustra, Marc Aurèle, éditions OCR de Crowley (Book of Lies 1913,
+Book of the Law…), Évangile de Thomas (3 versions) et bibliothèque de Nag Hammadi, Corpus Hermeticum, Hénoch, Agrippa,
+Barrett, Blake (Jerusalem), Whitman 1855, Sepher Yetzirah (3), Mabinogion (Ellis & Lloyd). z_AB max 4,60, z_S max 4,92 ;
+**aucun dépassement**. Limites : éditions annotées (notes intercalées non tolérées), OCR anciens très bruités, traductions
+sous droits absentes (Copenhaver, Easwaran, Mascaro…). (`resultats/e57_resume.txt`, `resultats/e57_manifeste.tsv`)
+
 ## Bilan (état au 24/12/2026, après 55 expériences)
 
 **En une phrase.** Aucune page n'a été déchiffrée. Le travail a surtout établi, avec des contrôles, comment le
@@ -394,7 +406,7 @@ chiffre se comporte et ce qu'il n'est pas.
 - le saut de clé, la « lettre fantôme », une clé qui redémarre (mot, phrase, ligne, page, chapitre) ;
 - une transposition **après** chiffrement ; l'autoclé sur le clair à un seul lag L ≲ 1 000 (E54) ;
 - les clés-livres, pour les textes testés : ≈ 5 000 livres Gutenberg (détecteur rigide, PC), 367 textes locaux (détecteur
-  tolérant E43), 188 + 286 textes (détecteur continu E52 : E53, E55), dont le Liber AL, Crowley, Blake, Emerson,
+  tolérant E43), 188 + 286 textes et 130 traductions hors Gutenberg (détecteur continu E52 : E53, E55, E57), dont le Liber AL, Crowley, Blake, Emerson,
   le Mabinogion, Gibson, l'Évangile de Thomas et le Kalevala.
 
 **Limite à garder en tête.** Ces exclusions de clé-livre ne valent que pour une édition proche de celle testée (≲ 0,2 %

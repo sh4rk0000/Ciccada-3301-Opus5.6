@@ -1,0 +1,77 @@
+E57 — Autres traductions et éditions HORS Gutenberg, détecteur de clé-livre continu et tolérant (E52)
+=====================================================================================================
+
+Pourquoi : un négatif « clé-livre » ne vaut que pour l'édition testée (RAPPORT §26) ; une autre traduction est un
+tout autre texte-clé. Le corpus local et Gutenberg n'ont en général qu'une traduction par œuvre. E57 teste des
+traductions/éditions absentes du corpus local, pour des œuvres liées aux thèmes du Liber Primus.
+Script : experiences/e57_editions_hors_gutenberg.py (telecharger ; balayer PART NPARTS, un seul processus).
+Manifeste : resultats/e57_manifeste.tsv (nom, famille, titre, traduction/édition, URL, lettres, état).
+Résultats : resultats/e57_editions_hors_gutenberg_part{0..3}.txt (format d'E55).
+Textes : sources/textes/e57/ (non suivi par git) ; pages brutes : sources/e57_brut/.
+
+Sources (une requête à la fois, ≥ 1,6 s d'écart, agent générique) :
+  - terebess.hu : 63 traductions anglaises du Tao Te Ching (pages HTML ; Legge exclu, déjà local) et les PDF zen
+    (Mumonkan : Yamada texte seul et livre complet, Blyth, Blyth/Morse, Sekida, J. C. Cleary, Addiss, Aitken,
+    Shibayama, Seung Sahn/Lynch, Ishii, page comparative Shimomissé ; Sutra du Diamant, Sutra de l'Estrade,
+    Three Zen Sutras, The Psychedelic Experience de Leary) ;
+  - archive.org (fichiers OCR *_djvu.txt) : tout le reste.
+  sacred-texts.com et hermetic.com répondent 403, en.wikisource.org 429 : non utilisés (pas de contournement).
+
+Candidats : 135 ; téléchargés : 132 ; échecs : 3 (Chuang Tzu trad. Lin Yutang, Hermetica trad. Copenhaver,
+Gita trad. Radhakrishnan : pas de texte OCR public). Trop courts (< 20 000 lettres) : 4 (Tao : Henricks/Guodian
+14 312, Ludd 19 935, Tai Yi 9 986, Red Pine 180 = page retirée) ; Henricks et Ludd couvrent quand même les
+12 956 runes et ont été analysés ; Tai Yi et Red Pine : « clé trop courte ». Analysés : 130 textes × 2
+translittérations (LP, LATIN26), ≈ 25,2 millions de lettres.
+
+Par famille (max sur LP et LATIN26) :
+  Tao Te Ching  63 (61 analysés)  max z_AB 4,47 (Addiss & Lombardo, LP)        max z_S 4,92 (Chang, LP)
+  Zen           19                max z_AB 4,07 (Mumonkan Blyth/Morse, LP)     max z_S 4,23 (Yamada complet, LATIN26)
+  Inde          12 (11)           max z_AB 4,53 (Gita, Shankara/Sastri, LP)    max z_S 4,49 (Upanishads Müller 2, LATIN26)
+                (Gita : Telang SBE 8, Besant 1896, Besant & Das 1905, Judge, Prabhupada 1972, Shankara/Sastri ;
+                 Upanishads : Hume 1921, Müller SBE 1 et 15 ; Dhammapada : Wagiswara & Saunders 1912, Narada)
+  Philosophie    7                max z_AB 3,82 (Marc Aurèle, Jackson, LP)    max z_S 4,80 (Zarathoustra Tille 1908, LATIN26)
+                (Zarathoustra : Tille 1896 et 1908 ; Marc Aurèle : Jackson 1906, Gataker 1749, éd. 1900, éd. 1906, Hammond)
+  Crowley        5                max z_AB 3,60 (Book of the Law, OCR, LP)     max z_S 3,23 (Confessions vol. 1)
+                (Book of Lies 1913, Book of the Law, Magick Without Tears, Eight Lectures on Yoga, Confessions vol. 1)
+  Taoïsme        4 (3)            max z_AB 3,72 (Chuang Tzu, Giles 1889)       max z_S 3,65 (Yi King, Legge)
+                (Chuang Tzu : Giles 1889, Watson ; Yi King : Legge SBE 16)
+  Gnose          4                max z_AB 3,95 (Thomas, SpiritQuest, LP)      max z_S 4,84 (Nag Hammadi Library, Robinson, LP)
+                (Thomas : Scholars Version Patterson–Meyer, SpiritQuest 2014, Hamer 2015 [commentaire, postérieur au LP] ;
+                 Nag Hammadi Library in English, 3e éd. 1988)
+  Hermétisme     4 (3)            max z_AB 4,05 (Divine Pymander 1650, LATIN26) max z_S 3,95 (Hermetica Scott vol. 3)
+                (Scott vol. 3 1926, Chambers 1882, Everard 1650 OCR)
+  Hénoch         4                max z_AB 3,49                                max z_S 3,79
+                (Laurence 1883, Charles 1893, Charles 1912, 2 Hénoch Morfill 1896)
+  Occultisme     4                max z_AB 3,75 (Agrippa éd. 1898)             max z_S 3,54
+                (Agrippa : Three Books 1651 et 1898, Fourth Book 1655 ; Barrett, The Magus 1801)
+  Poésie         4                max z_AB 3,99 (Blake, éd. Sampson 1913)      max z_S 4,03 (Jerusalem 1904)
+                (Blake : Jerusalem 1877 et 1904, Poetical Works 1913 ; Whitman, Leaves of Grass 1855)
+  Kabbale        3                max z_AB 4,60 (Mordell 1914, LATIN26)        max z_S 3,68
+                (Sepher Yetzirah : Westcott 1893, Kaplan 1997, Mordell 1914)
+  Celtique       2                max z_AB 3,13                                max z_S 3,71
+                (Mabinogion, Ellis & Lloyd 1929, 2 vol.)
+
+Maxima globaux : z_AB 4,60 (Sepher Yetzirah, Mordell, LATIN26) ; z_S 4,92 (Tao, trad. Chang, LP).
+Seuils fixés d'avance : z_AB ≥ 5,5 ; z_S contigu ≥ 6,0 ; z_S saut ≥ 6,5.
+DÉPASSEMENTS : AUCUN. Les maxima sont dans le bruit attendu pour ≈ 260 couples (texte, translittération)
+(E52 : Liber Primus sur 5 livres, z_AB max 3,80 et z_S max 4,19 ; une vraie clé donne z_AB ≈ 11–13 et
+z_S ≈ 15–50). Aucune vérification de cohérence n'était donc nécessaire.
+
+Conclusion : aucune de ces 130 traductions/éditions n'est la clé courante des pages non résolues, sous le modèle
+en chaîne u = σ(p) + τ(k) et à la tolérance d'E52 (≈ 0,2 % d'erreurs d'édition, sauts aux frontières de sections).
+
+Limites :
+  - OCR (archive.org, PDF) : introductions, notes, en-têtes de page, numéros et bruit d'OCR intercalés dans le
+    corps du texte. E52 tolère ≈ 0,2 % d'erreurs ponctuelles et des sauts aux frontières de sections, PAS des
+    notes intercalées au milieu d'une section : pour les éditions annotées (Blyth, Aitken, Shibayama, Scott,
+    Prabhupada, Shankara, SBE…), le négatif est plus faible que pour un texte propre. Quelques OCR anciens très
+    bruités (Divine Pymander 1650, Hermetica Scott vol. 3, Agrippa 1651 en graphie ancienne) sont peu fiables.
+  - Les pages terebess du Tao contiennent un peu de paratexte (titre, source, parfois notes ou caractères chinois,
+    retirés à la translittération) ; le corps du texte est contigu.
+  - Couverture partielle : les traductions sous droits non publiées en ligne (Hermetica Copenhaver, Gita
+    Radhakrishnan/Easwaran/Mascaro, Zarathoustra Kaufmann/Hollingdale, Mumonkan Aitken propre, Blue Cliff Record
+    Cleary…) manquent ou ne sont présentes qu'en OCR annoté. sacred-texts.com (403) n'a pas pu être utilisé
+    directement (le miroir GitHub l'avait été en E37).
+  - Thomas/Hamer (2015) est postérieur au Liber Primus (2014) et ne pouvait pas servir de clé ; Thomas/SpiritQuest
+    (2014) est contemporain. Leur test ne coûte rien ; les autres sont des œuvres antérieures (scans parfois récents).
+  - Seulement les translittérations LP et LATIN26 (comme E55) ; seulement le modèle en chaîne d'E52.
