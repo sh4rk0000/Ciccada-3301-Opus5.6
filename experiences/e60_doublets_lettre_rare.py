@@ -74,13 +74,24 @@ def densite(kl):
 
 def meilleur(d, kl, lam):
     """(m, o, log10 p ajusté) au décalage le plus improbable, l'attendu e(o) = Σ d_i λ(o+i) tenant compte des grappes
-    de la lettre dans la clé (chiffres romains, noms propres…), avec correction de Bonferroni sur les L décalages."""
-    m = corr(d, kl)
-    e = np.maximum(corrf(d, lam), 1e-6)
-    lp = poisson.logsf(m - 1, e) / np.log(10)
-    o = int(np.argmin(lp))
-    return int(m[o]), o, float(min(0.0, lp[o] + np.log10(m.size)))
-
+    de la lettre dans la clé (chiffres romains, noms propres…), avec correction de Bonferroni sur les L décalages.
+    Calcul creux exact (E62) : m(o) = histogramme des différences j − i (j occurrence dans la clé, i doublet) ;
+    p évalué seulement aux décalages où m ≥ 2 (ailleurs le p ajusté vaut 0 en log10, bien loin des seuils)."""
+    dpos = np.flatnonzero(d)
+    L = kl.size - d.size + 1
+    if dpos.size == 0 or L <= 0:
+        return 0, 0, 0.0
+    kpos = np.flatnonzero(kl)
+    diff = (kpos[None, :] - dpos[:, None]).ravel()
+    diff = diff[(diff >= 0) & (diff < L)]
+    m = np.bincount(diff, minlength=L)
+    cand = np.flatnonzero(m >= 2)
+    if cand.size == 0:
+        return int(m.max()), int(np.argmax(m)), 0.0
+    e = np.maximum(lam[cand[:, None] + dpos[None, :]].sum(axis=1), 1e-6)
+    lp = poisson.logsf(m[cand] - 1, e) / np.log(10)
+    j = int(np.argmin(lp))
+    return int(m[cand[j]]), int(cand[j]), float(min(0.0, lp[j] + np.log10(L)))
 
 
 def analyse(D, k):

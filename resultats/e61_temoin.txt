@@ -1,0 +1,14 @@
+E61 témoin : Emerson, 234 événements testés par livre
+  vrai « bigramme ᚪᚱ » (0.67 %) erreurs 0.0 : 86 doublets ; 234 évén. ; meilleur bigramme ᚪᚱ (0.67 %) : continu m=86 log10p=-132.4 ; section m=21 log10p=-28.7 ; DÉTECTÉ  [4 s]
+  vrai « bigramme ᚪᚱ » (0.67 %) erreurs 0.002 : 95 doublets ; 234 évén. ; meilleur bigramme ᚪᚱ (0.67 %) : continu m=22 log10p=-17.3 ; section m=14 log10p=-15.0 ; DÉTECTÉ  [8 s]
+  vrai « bigramme ᚾᛖ » (0.64 %) erreurs 0.0 : 83 doublets ; 234 évén. ; meilleur bigramme ᚾᛖ (0.64 %) : continu m=83 log10p=-134.8 ; section m=18 log10p=-27.5 ; DÉTECTÉ  [12 s]
+  vrai « bigramme ᚾᛖ » (0.64 %) erreurs 0.002 : 86 doublets ; 234 évén. ; meilleur bigramme ᚾᛖ (0.64 %) : continu m=21 log10p=-17.8 ; section m=11 log10p=-14.0 ; DÉTECTÉ  [17 s]
+  vrai « bigramme ᚱᚪ » (0.64 %) erreurs 0.0 : 80 doublets ; 234 évén. ; meilleur bigramme ᚱᚪ (0.64 %) : continu m=80 log10p=-127.0 ; section m=17 log10p=-24.4 ; DÉTECTÉ  [21 s]
+  vrai « bigramme ᚱᚪ » (0.64 %) erreurs 0.002 : 71 doublets ; 234 évén. ; meilleur bigramme ᚱᚪ (0.64 %) : continu m=25 log10p=-24.2 ; section m=22 log10p=-24.0 ; DÉTECTÉ  [25 s]
+  vrai « lettre doublée (toutes) » (2.91 %) erreurs 0.0 : 367 doublets ; 234 évén. ; meilleur lettre doublée (toutes) (2.91 %) : continu m=367 log10p=-inf ; section m=89 log10p=-92.3 ; DÉTECTÉ  [104 s]
+  vrai « lettre doublée (toutes) » (2.91 %) erreurs 0.002 : 342 doublets ; 234 évén. ; meilleur lettre doublée (toutes) (2.91 %) : continu m=152 log10p=-113.1 ; section m=49 log10p=-31.6 ; DÉTECTÉ  [175 s]
+  bruit 0 : 234 évén. ; meilleur bigramme ᚱᚣ (0.25 %) : continu m=6 log10p=-1.4 ; section m=2 log10p=0.0 ; ok
+  bruit 1 : 234 évén. ; meilleur bigramme ᛚᛖ (0.59 %) : continu m=8 log10p=-1.2 ; section m=7 log10p=-2.2 ; ok
+  bruit 2 : 234 évén. ; meilleur bigramme ᛁᛋ (1.25 %) : continu m=11 log10p=-2.0 ; section m=4 log10p=0.0 ; ok
+  bruit 3 : 234 évén. ; meilleur bigramme ᚾᚪ (0.54 %) : continu m=9 log10p=-2.5 ; section m=4 log10p=-0.1 ; ok
+  (Emerson contre le vrai LP : 234 évén. ; meilleur bigramme ᛁᛏ (0.88 %) : continu m=10 log10p=-1.5 ; section m=4 log10p=0.0 ; rien)
