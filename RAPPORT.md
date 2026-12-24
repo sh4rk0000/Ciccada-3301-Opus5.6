@@ -363,27 +363,56 @@ Liber Primus : z max 3,90 à L = 60, p_maxT = 0,48, seuil 4,56 ; reproduit par l
 p = 0,41). **Autoclé pure à un seul lag exclue pour L ≲ 1 000** ; restent ouverts les lags ≳ 1 500, une autoclé diluée
 à 50 % ou plus, et les combinaisons de plusieurs lags (invisibles pour un test sur des paires).
 
-## Bilan
+## 30. Détecteur continu sur 286 livres Gutenberg prioritaires — E55 (négatif)
 
-**Ce qui est établi.** Le chiffré des pages non résolues ne présente aucune structure : runes uniformes,
-aucune période jusqu'à 2 000, aucune dépendance aux mots, aux lignes, ni aux m ≤ 3 runes précédentes. Il se
-comporte comme un **masque jetable**, avec une seule anomalie : un doublet n'est autorisé qu'environ une
-fois sur 151, indépendamment du clair (E1-E3). Cela impose une clé **dépendante du chiffré** ; le modèle
-« en chaîne » c_i = c_{i−1} + s_i est le seul de ceux testés qui reproduit toute l'empreinte.
+Le détecteur continu tolérant d'E52 a été appliqué aux 300 premiers livres du classement d'E25 (286 téléchargés depuis
+le miroir pglaf), avec les translittérations LP et LATIN26, soit 572 mesures. Les seuils sont repris d'E52 et E53.
+z_S max 5,52 (seuil 6,0), avec z_AB = 3,68 seulement ; z_AB max 4,84 (seuil 5,5). **Aucun dépassement.** Une vraie clé
+avec 0,2 % d'erreurs donnerait z_S ≈ 15 à 50. (`resultats/e55_resume.txt`)
 
-**Ce qui est exclu** (chaque fois avec témoin positif) : les chiffres historiques de Cicada (206 variantes,
-plus les flux « page 56 » avec n'importe quel sous-ensemble d'interruptions),
-27 familles de clés mathématiques, les clés périodiques ≤ 2 000, les chiffres auto-synchronisants m ≤ 3,
-le saut de clé sur collision, la « lettre fantôme », une clé qui redémarre par mot, phrase, ligne, page ou chapitre, ou qui reste constante sur un mot, une phrase ou une ligne,
-les clés calculables sans secret à partir du texte (sommes cumulées, gématrie des mots).
+## Bilan (état au 24/12/2026, après 55 expériences)
 
-**Ce qui n'est PAS exclu** : une clé tirée d'un texte (livre) combinée en chaîne avec des substitutions
-choisies (E10, E10b, E10c : décidable en théorie, mais seulement en cassant la clé), sauf pour les dix textes
-liés à Cicada testés directement en E17-E18, dont le Liber AL (exclus pour l'édition et la translittération exactes testées seulement, cf. §26) ; ou toute clé pseudo-aléatoire inconnue. Le livre est probablement indéchiffrable
-**sans la clé**.
+**En une phrase.** Aucune page n'a été déchiffrée. Le travail a surtout établi, avec des contrôles, comment le
+chiffre se comporte et ce qu'il n'est pas.
 
-**Deux leviers pour la suite.**
-1. La paire de mots ᛞᛄᚢ•ᛒᛖᛁ répétée (début de p27-32, fin du livre) : anomalie réelle (p < 0,0005),
-   inexpliquée, la meilleure piste de crib.
-2. Les sommes de phrases premières du clair de Cicada (z = 8,7) : un critère de validation indépendant,
-   intégré au banc d'essai `lp/banc.py` pour juger toute future hypothèse de clé.
+**Ce qui est établi.**
+- Les 12 956 runes non résolues (9 sections) se comportent comme un **masque jetable** : runes uniformes (IoC 1,00),
+  aucune période jusqu'à 2 000, aucune dépendance aux mots, aux lignes, ni aux m ≤ 3 runes précédentes.
+- Une seule anomalie, forte et homogène : **trop peu de doublets** (86 au lieu de 447, environ 1 sur 151 de ce qu'on
+  attend), indépendamment du clair et de la place dans le mot (E1-E3, E34).
+- Cela impose une clé qui **dépend du chiffré**. Le modèle « en chaîne » c_i = c_{i−1} + s_i, où un doublet est une
+  position interdite, est le seul des modèles testés qui reproduit toute l'empreinte (E33). Le modèle additif simple est
+  exclu par les doublets.
+- Les pages résolues sont reproduites rune pour rune (`verifier_pages_resolues.py`). Le banc d'essai `lp/banc.py` juge
+  toute hypothèse : modèle de trigrammes, test ᛞᛄᚢ•ᛒᛖᛁ, et **sommes de phrases premières** (z = 8,7 dans le clair
+  connu, un critère de validation indépendant).
+
+**Ce qui est exclu** (chaque fois avec un témoin positif, puis un sceptique) :
+- les chiffres historiques de Cicada (206 variantes, flux « page 56 » avec interruptions), en anglais, latin et français ;
+- 27 familles de clés mathématiques, ≈ 8 700 flux pseudo-aléatoires et hachages (MT, PCG, MD5/SHA, graines Cicada) ;
+- les clés périodiques ≤ 2 000, l'auto-synchronisation m ≤ 3, la rétroaction à distance L ≤ 3 000 ;
+- le saut de clé, la « lettre fantôme », une clé qui redémarre (mot, phrase, ligne, page, chapitre) ;
+- une transposition **après** chiffrement ; l'autoclé sur le clair à un seul lag L ≲ 1 000 (E54) ;
+- les clés-livres, pour les textes testés : ≈ 5 000 livres Gutenberg (détecteur rigide, PC), 367 textes locaux (détecteur
+  tolérant E43), 188 + 286 textes (détecteur continu E52 : E53, E55), dont le Liber AL, Crowley, Blake, Emerson,
+  le Mabinogion, Gibson, l'Évangile de Thomas et le Kalevala.
+
+**Limite à garder en tête.** Ces exclusions de clé-livre ne valent que pour une édition proche de celle testée (≲ 0,2 %
+d'erreurs avec les détecteurs tolérants, édition exacte avec le rigide) et pour les translittérations essayées (§26).
+
+**Ce qui reste ouvert.**
+1. Une clé-livre combinée en chaîne avec des substitutions σ, τ choisies, **dans une autre édition ou un autre texte**.
+   C'est l'hypothèse la plus naturelle restante. Casser la clé sans connaître le texte n'est pas tranché (E35, E46).
+2. Une clé pseudo-aléatoire inconnue. Elle est indéchiffrable sans la graine.
+3. Les autoclés à lag ≳ 1 500, diluées, ou à plusieurs lags.
+4. Deux curiosités sans explication :
+   - la paire de mots **ᛞᛄᚢ•ᛒᛖᛁ** répétée (p < 0,0005), la meilleure piste de crib ;
+   - l'**écho intra-mot à distance 5** (z = 3,76, p_adj = 0,011 pour un seuil de 0,01), identique dans les cinq
+     transcriptions publiques, qui descendent toutes du même original.
+
+**Pistes pour la suite.**
+- **Finir le balayage Gutenberg du PC** (≈ 5 000 sur 12 861 livres faits, état sauvegardé, reprise avec `--reessayer`),
+  puis passer les meilleurs candidats au détecteur continu tolérant (E52).
+- Ajouter des textes hors Gutenberg liés à Cicada, dans plusieurs éditions, au corpus des détecteurs tolérants.
+- Obtenir une **transcription vraiment indépendante** depuis les images d'origine, pour trancher l'écho à distance 5.
+- Garder le banc `lp/banc.py` comme juge de toute nouvelle idée. Une vraie solution doit passer les sommes premières.

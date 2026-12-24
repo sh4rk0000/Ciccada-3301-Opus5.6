@@ -109,7 +109,7 @@ sur 12 861, état sauvegardé sur le PC, reprise possible avec --reessayer). Les
 cette session : on enchaîne UNE tâche à la fois, chacune lancée à la fin de la précédente, à rythme tranquille
 (un agent et son sceptique au plus, raisonnement medium). Liste :
 1. [FAIT, négatif] Reprendre E54 (autoclé sur le clair en chaîne, carte de dépendance u_i / u_{i+L}, L ≤ 3000) avec son sceptique.
-2. [EN COURS] E55 : détecteur continu tolérant (E52) sur les ≈ 300 premiers livres prioritaires du catalogue Gutenberg
+2. [FAIT, négatif : 286 livres, 0 dépassement, z_S max 5,52] E55 : détecteur continu tolérant (E52) sur les ≈ 300 premiers livres prioritaires du catalogue Gutenberg
    (classement d'E25), téléchargés poliment depuis le miroir pglaf, calcul local sur 3 cœurs (peu de quota).
-3. [À FAIRE] État des lieux pour le retour : réécrire le Bilan de RAPPORT.md en une synthèse claire et courte
+3. [FAIT, 24/12] État des lieux pour le retour : réécrire le Bilan de RAPPORT.md en une synthèse claire et courte
    (ce qui est établi, exclu, ouvert, et les pistes), puis s'arrêter et attendre la personne.

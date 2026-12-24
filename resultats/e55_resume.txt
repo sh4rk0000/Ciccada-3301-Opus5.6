@@ -1,0 +1,15 @@
+E55 — détecteur continu tolérant (E52) sur les livres prioritaires du catalogue Gutenberg (classement E25)
+=========================================================================================================
+Livres : 300 visés, 286 téléchargés (miroir pglaf, poliment) et 286 balayés (3 parties, ≈ 70 min chacune).
+Translittérations : LP et LATIN26 → 572 mesures (livre × translittération).
+Seuils fixés d'avance (repris d'E52/E53) : z_AB ≥ 5,5 ; z_S ≥ 6,0 (contigu) ; z_S ≥ 6,5 (saut).
+
+Résultat : 0 dépassement.
+  z_S max  = 5,52 (pg29449, LATIN26), avec z_AB = 3,68 seulement : pas d'alignement réel
+  z_S suivants : 5,39 (pg46480), 5,02 (pg61725), 4,97, 4,96…
+  z_AB max = 4,84 (pg54260, LP), avec z_S = 4,01
+Puissance (E52) : une vraie clé avec 0,2 % d'insertions/suppressions donne z_S ≈ 15 à 50, p54-55 comprise (≈ 18).
+
+Conclusion : NÉGATIF. Aucun des 286 livres prioritaires n'est la clé, dans la limite habituelle (édition proche
+de celle testée, erreurs ≲ 0,2 %, translittération LP ou LATIN26, clé consommée en continu).
+Détail : resultats/e55_gutenberg_continu_part{0,1,2}.txt
