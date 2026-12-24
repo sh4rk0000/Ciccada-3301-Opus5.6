@@ -1,0 +1,14 @@
+E56 — vérification des dépassements (rangs 300-1080)
+=====================================================
+Trois livres franchissent le seuil pré-enregistré z_S ≥ 6,0 (sections courtes), tous avec un z_AB du chemin ≈ 0 :
+  rang 856, pg34825 « She Buildeth Her House », LP, z_S p23-26 = 6,31 (z_AB 1,45)
+  rang 915, pg38103 « Trial of C. B. Reynolds For Blasphemy », LATIN26, z_S p3-7 = 6,75 (z_AB −1,31)
+  rang 950, pg39268 « The Eliminator; or, Skeleton Keys to Sacerdotal Secrets », LATIN26, z_S p3-7 = 6,92 (z_AB 0,02)
+Recalcul avec 400 nouvelles permutations (autre graine) : 5,76 ; 7,08 ; 6,90.
+Passages de clé alignés sur p3-7 : sans rapport entre eux (plaidoirie d'un procès ; commentaire de Matthieu 1-2),
+prose ordinaire, aucun texte commun.
+Verdict : ARTEFACTS de tests multiples. Chaque livre donne ≈ 400 valeurs de z_S (50 chemins × 4 sections × 2
+translittérations) ; ≈ 700 livres → ≈ 280 000 valeurs ; E53 avait déjà vu 7,07 sur ≈ 186 000. Le seuil 6,0 était
+calibré pour ≈ 4 000 tests (E52). Une vraie clé donne z_S ≥ 14 (minimum de tous les témoins d'E58, notes comprises)
+et un z_AB élevé. Critère d'échelle pour la suite du balayage (AJOUTÉ APRÈS COUP, justifié par les témoins) :
+« candidat sérieux » si z_S ≥ 10, ou z_S ≥ 6 avec z_AB du chemin ≥ 3 ; les autres dépassements sont listés et classés.
