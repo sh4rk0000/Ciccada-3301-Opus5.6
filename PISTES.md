@@ -101,3 +101,15 @@ Si la machine a été recyclée : `./setup_sources.sh`, puis `pip install numpy 
 - 23/12, 15 h 20 locale : rapport PC à 5 002 livres : 0 confirmé, 25 échecs, 1 100 à vérifier (top 5 p54-55 inchangé).
   Nouveaux pics vérifiables (Scraps of Biography 8,63 ; Elias Hicks 8,53) : IoC de vérification 1,07 et 0,98 = bruit.
   Fin estimée entre 4 h 30 et 6 h 30 (≈ 530 livres/h).
+
+## Mode vacances (à partir du 24/12)
+
+La personne est en vacances jusqu'à la fin de la semaine ; le PC est éteint (balayage Gutenberg arrêté vers 5 000 livres
+sur 12 861, état sauvegardé sur le PC, reprise possible avec --reessayer). Les tâches planifiées ne peuvent pas réveiller
+cette session : on enchaîne UNE tâche à la fois, chacune lancée à la fin de la précédente, à rythme tranquille
+(un agent et son sceptique au plus, raisonnement medium). Liste :
+1. [EN COURS] Reprendre E54 (autoclé sur le clair en chaîne, carte de dépendance u_i / u_{i+L}, L ≤ 3000) avec son sceptique.
+2. [À FAIRE] E55 : détecteur continu tolérant (E52) sur les ≈ 300 premiers livres prioritaires du catalogue Gutenberg
+   (classement d'E25), téléchargés poliment depuis le miroir pglaf, calcul local sur 3 cœurs (peu de quota).
+3. [À FAIRE] État des lieux pour le retour : réécrire le Bilan de RAPPORT.md en une synthèse claire et courte
+   (ce qui est établi, exclu, ouvert, et les pistes), puis s'arrêter et attendre la personne.
