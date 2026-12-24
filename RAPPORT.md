@@ -415,6 +415,23 @@ tests exacts publics) ne peut voir ce modèle.** L'information existe pourtant (
 clé → loi de c était connu), mais il faudrait chercher conjointement le profil et l'alignement, ce sur quoi E35 a
 échoué. **Hypothèse ouverte et hors de portée des balayages.** (`resultats/e59_additif_saut.txt`)
 
+## 34. Les doublets marquent-ils une lettre rare de la clé ? — E60 (test nouveau, indépendant de σ, τ ; négatif)
+
+Les écarts entre doublets successifs sont corrélés (r = +0,38, p = 0,0005 par permutation, ce qui reproduit le
+résultat d'un projet public) : les longs écarts se suivent, par exemple 1 seul doublet sur les ≈ 1 100 runes des pages
+41-45. Idée : si le doublet est l'« événement de clé » d'E3, le plus simple est « la lettre de clé vaut ℓ », pour une
+lettre rare (≈ 0,66 %, entre ᛠ et ᛝ en anglais) : rune nulle insérée. Les lettres rares se groupent dans un texte, ce
+qui expliquerait la corrélation. **Test direct** : les 86 positions de doublets doivent coïncider avec les occurrences
+de ℓ dans le texte-clé (corrélation par FFT, tous décalages, toutes les lettres de fréquence 0,1 à 3 %, LP entier et
+sections longues séparément). Témoins : 11/12 détectés (jusqu'à 0,5 % d'erreurs d'édition, p jusqu'à 10⁻²⁰⁰) ; bruit
+0/6 ; environ 1 s par livre.
+Premier passage sur le corpus local : 3 « dépassements » (Hénoch de Charles, Gita SBE, pg67792), tous sur la lettre X,
+dans des zones de **chiffres romains** groupés, alignés sur la grappe de doublets des pages 27-32 : la loi de Poisson
+à fréquence globale ne tient pas quand les deux suites sont en grappes. **Version 2** : l'attendu en chaque décalage
+utilise la densité locale de ℓ dans la clé (±250 lettres) ; témoins inchangés, les trois artefacts retombent à
+log10 p ≈ 0. Corpus local (480 textes, dont les 130 traductions d'E57) : **0 dépassement**, meilleur log10 p = −3,4
+sur 2 342 mesures. Intégré au balayage E56 à partir du rang 700. (`resultats/e60_corpus_local.txt`)
+
 ## Bilan (état au 24/12/2026, après 55 expériences)
 
 **En une phrase.** Aucune page n'a été déchiffrée. Le travail a surtout établi, avec des contrôles, comment le
