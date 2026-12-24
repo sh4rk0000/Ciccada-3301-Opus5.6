@@ -8,6 +8,8 @@ Critère « candidat sérieux » (E56, justifié par les témoins d'E58) : E52 z
 z_AB ≥ 5,5 ; E60/E61 : seuils d'E60. Les autres dépassements de seuil sont listés (colonne « à classer »).
   python3 -m experiences.e62_pipeline_unifie temoin            # rapide contre standard, puissance et temps
   python3 -m experiences.e62_pipeline_unifie DEBUT FIN [NPROC]  # rangs du classement d'E25
+Options par variables d'environnement : E62_TESTS=E61 (sous-ensemble de E52,E60,E61, ex. rattrapage d'E61 sur des
+rangs déjà balayés) et E62_OUT=chemin (fichier de résultats distinct, avec sa propre reprise).
 """
 import os
 import sys
@@ -24,7 +26,8 @@ import experiences.e52_cle_continue_sections as E52
 import experiences.e60_doublets_lettre_rare as E60
 import experiences.e61_doublets_evenement_cle as E61
 
-OUT = os.path.join(HERE, 'resultats', 'e62_pipeline.tsv')
+OUT = os.environ.get('E62_OUT') or os.path.join(HERE, 'resultats', 'e62_pipeline.tsv')
+TESTS = set(os.environ.get('E62_TESTS', 'E52,E60,E61').split(','))
 TRS = ('LP', 'LATIN26')
 RAPIDE = dict(K_PATHS=20, NPERM_S=50)
 
@@ -63,18 +66,18 @@ def teste(args):
         k = tr[t]
         if k.size < E52.NTOT + 200:
             continue
-        res = E52.analyse(LP, Cle(k), saut=False)   # le mode saut n'était pas exploité par E56 (≈ 60 % de short_z)
+        res = E52.analyse(LP, Cle(k), saut=False) if 'E52' in TESTS else None  # saut inexploité par E56
         if res:
             s, se, cl = e52_resume(res)
             line.append(f'E52 {t}: {s}')
             serieux += [f'E52 {t} {x}' for x in se]
             classer += [f'E52 {t} {x}' for x in cl]
         k64 = k.astype(np.int64)
-        r60 = E60.analyse(E60.D_LP, k64)
+        r60 = E60.analyse(E60.D_LP, k64) if 'E60' in TESTS else None
         if r60:
             line.append(f'E60 {t}: {E60.resume(r60)}')
             serieux += [f'E60 {t} {h}' for h in E60.verdict(r60)[0]]
-        r61 = E61.analyse(E60.D_LP, k64)
+        r61 = E61.analyse(E60.D_LP, k64) if 'E61' in TESTS else None
         if r61:
             line.append(f'E61 {t}: {E61.resume(r61)}')
             serieux += [f'E61 {t} {h}' for h in E61.verdict(r61)]
@@ -98,7 +101,7 @@ def main(debut, fin, nproc=4):
     faits = deja_faits()
     todo = [(debut + i, gid, title.replace('\t', ' ').replace('\n', ' '))
             for i, (_, gid, title) in enumerate(catalog()[debut:fin]) if gid not in faits]
-    print(f'E62 rangs [{debut}, {fin}) : {len(todo)} livres', flush=True)
+    print(f'E62 rangs [{debut}, {fin}) : {len(todo)} livres, tests {sorted(TESTS)} -> {OUT}', flush=True)
     sem = threading.BoundedSemaphore(2 * nproc)
     fh = open(OUT, 'a', encoding='utf-8')
     t0, n, ns = time.time(), 0, 0
