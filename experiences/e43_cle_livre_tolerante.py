@@ -135,23 +135,34 @@ def window_scores(u, valid, cle, wins, L, p):
     """s_j(o) pour o ∈ [0, L), pour chaque fenêtre j : tableau (J, L) float32."""
     k = cle.k
     S = np.empty((len(wins), L), dtype=np.float32)
+    bcache = {}
     for j, (s0, s1) in enumerate(wins):
         idx = np.arange(s0, s1)[valid[s0:s1]]
-        A = np.zeros(L, dtype=np.int16)
         uu = u[idx]
-        for v in np.unique(uu):
-            pos = idx[uu == v]
+        groupes = [idx[uu == v] for v in np.unique(uu)]
+        npaires = sum(g.size * (g.size - 1) // 2 for g in groupes)
+        # accumulation sur octets (2,5 × plus rapide) quand aucun compteur ne peut dépasser 255 ; résultat identique
+        A = np.zeros(L, dtype=np.uint8 if npaires <= 255 else np.int16)
+        eq = np.empty(L, dtype=bool)
+        eqv = eq.view(np.uint8)
+        for pos in groupes:
             for x in range(pos.size):
                 a = pos[x]
                 ka = k[a:a + L]
                 for y in range(x + 1, pos.size):
                     b = pos[y]
-                    A += (ka == k[b:b + L])
-        # B : paires à clé égale dans la fenêtre (positions invalides comprises, effet ≈ 1 %)
-        B = np.zeros(L, dtype=np.float64)
-        for g in range(29):
-            ng = (cle.cs[g, s1:s1 + L] - cle.cs[g, s0:s0 + L]).astype(np.float64)
-            B += ng * (ng - 1) / 2
+                    np.equal(ka, k[b:b + L], out=eq)
+                    np.add(A, eqv, out=A, casting='unsafe')
+        # B : paires à clé égale dans la fenêtre (positions invalides comprises, effet ≈ 1 %). B ne dépend que de la
+        # largeur w = s1 − s0 et de la position s0 + o : calculé une fois par largeur sur toute la clé (identique).
+        w = s1 - s0
+        if w not in bcache:
+            Bw = np.zeros(cle.k.size + 1 - w, dtype=np.int64)
+            for g in range(29):
+                ng = cle.cs[g, w:] - cle.cs[g, :cle.k.size + 1 - w]
+                Bw += ng * (ng - 1) // 2
+            bcache[w] = Bw.astype(np.float64)
+        B = bcache[w][s0:s0 + L]
         S[j] = (A - p * B) / np.sqrt(p * B + 1.0)
     return S
 
@@ -248,7 +259,7 @@ def affine(idx, uu, offs, k, fu):
         for b in range(nb):
             sl = slice(b * SUB, min((b + 1) * SUB, idx.size))
             ub = uu[sl]
-            np.add.at(cnt, (lab[sl], ub), -1)
+            cnt -= np.bincount(lab[sl] * 28 + ub, minlength=812).reshape(29, 28)   # = np.add.at(…, −1), plus rapide
             ck_rest = cnt.sum(axis=1)
             cand = k[pos[sl][None, :] + shifts[:, None]].astype(np.int64)     # (9, taille)
             # gain corrigé de la loi marginale de u (sinon l'affinage favorise les valeurs fréquentes de u,
@@ -259,7 +270,7 @@ def affine(idx, uu, offs, k, fu):
                 changed += 1
             cur[b] = best - DREF
             lab[sl] = cand[best]
-            np.add.at(cnt, (lab[sl], ub), 1)
+            cnt += np.bincount(lab[sl] * 28 + ub, minlength=812).reshape(29, 28)
         if not changed:
             break
     return lab

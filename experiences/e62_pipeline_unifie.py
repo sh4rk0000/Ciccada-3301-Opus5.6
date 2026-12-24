@@ -2,7 +2,7 @@
 
 Tests par livre (translittérations LP et LATIN26) :
   - E52 (clé-livre continue tolérante, modèle en chaîne), en configuration RAPIDE validée par témoins (mode temoin) ;
-  - E60 (doublets = lettre rare de la clé, v2 densité locale) ;
+  - E60 (doublets = lettre rare de la clé, v2 densité locale), sur les 4 translittérations depuis le rang 3200 ;
   - E61 (doublets = bigramme ou lettre doublée de la clé).
 Critère « candidat sérieux » (E56, justifié par les témoins d'E58) : E52 z_S ≥ 10, ou z_S ≥ 6 avec z_AB ≥ 3, ou
 z_AB ≥ 5,5 ; E60/E61 : seuils d'E60. Les autres dépassements de seuil sont listés (colonne « à classer »).
@@ -29,6 +29,7 @@ import experiences.e61_doublets_evenement_cle as E61
 OUT = os.environ.get('E62_OUT') or os.path.join(HERE, 'resultats', 'e62_pipeline.tsv')
 TESTS = set(os.environ.get('E62_TESTS', 'E52,E60,E61').split(','))
 TRS = ('LP', 'LATIN26')
+TRS_E60 = ('TH_NG', 'SANS_DIGR')   # translittérations supplémentaires pour E60 seul (≈ 1 s chacune, depuis le rang 3200)
 RAPIDE = dict(K_PATHS=20, NPERM_S=50)
 
 
@@ -81,6 +82,15 @@ def teste(args):
         if r61:
             line.append(f'E61 {t}: {E61.resume(r61)}')
             serieux += [f'E61 {t} {h}' for h in E61.verdict(r61)]
+    if 'E60' in TESTS:
+        for t in TRS_E60:
+            k = tr[t]
+            if k.size < E52.NTOT + 200:
+                continue
+            r60 = E60.analyse(E60.D_LP, k.astype(np.int64))
+            if r60:
+                line.append(f'E60 {t}: {E60.resume(r60)}')
+                serieux += [f'E60 {t} {h}' for h in E60.verdict(r60)[0]]
     corps = ' | '.join(line) if line else 'clé trop courte'
     flag = ('\t<<< CANDIDAT : ' + ' ; '.join(serieux)) if serieux else ''
     flag += ('\tà classer : ' + ' ; '.join(classer)) if classer else ''
