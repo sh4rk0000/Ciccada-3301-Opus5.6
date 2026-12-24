@@ -18,3 +18,15 @@ Rangs 700-1080 (suite) :
   rangs 1041 (pg45305) et 1055 (pg45843) : E60 version 1 (chargée au début de la tranche), lettre X, log10 p −17 et −15.
     Recalcul avec E60 version 2 (densité locale) : log10 p = 0,0 / −0,3 / −0,3 / −0,4 → artefacts de chiffres romains.
   Les tranches suivantes utilisent E60 version 2.
+
+Rangs 1080-1460 (377 livres) :
+  rang 1442, pg8027 « The Bible, King James version, Book 27: Daniel », LATIN26, z_AB = 5,98 (départ 13356),
+  z_S des sections courtes du même chemin : 0,82 / 1,39 / 0,84 / 0,15.
+  Recalcul avec 2 000 permutations neuves (graines 77000 et 99000) : z_AB = 5,06 et 5,10 (le jeu fixe de
+  permutations avait gonflé la valeur). Même résultat sur Daniel extrait d'une autre édition (pg10) : même texte,
+  même chemin décalé de l'en-tête (−101) ; ceci ne discrimine rien, les lettres sont identiques.
+  Discriminant : les témoins de vraie clé (E58, E62) donnent TOUS z_S ≥ 16 sur le bon chemin, alors que leur z_AB
+  varie de 1,4 à 10,9 ; le bruit va jusqu'à z_AB 4. Ici z_S ≤ 1,4 sur le chemin même → pas une clé.
+  Verdict : ARTEFACT (queue de la distribution de z_AB sur ≈ 46 000 chemins testés depuis E55).
+  Conséquence : E62 continue de SIGNALER un z_AB ≥ 5,5 (prudence), mais la vérification décisive est le z_S
+  des sections courtes sur le même chemin (≥ 10 attendu pour une vraie clé).
