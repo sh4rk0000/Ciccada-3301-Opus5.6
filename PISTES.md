@@ -113,3 +113,10 @@ cette session : on enchaîne UNE tâche à la fois, chacune lancée à la fin de
    (classement d'E25), téléchargés poliment depuis le miroir pglaf, calcul local sur 3 cœurs (peu de quota).
 3. [FAIT, 24/12] État des lieux pour le retour : réécrire le Bilan de RAPPORT.md en une synthèse claire et courte
    (ce qui est établi, exclu, ouvert, et les pistes), puis s'arrêter et attendre la personne.
+
+### Suite (demande du 24/12 : « continue beaucoup, il faut avancer »)
+4. [EN COURS] E56 : détecteur continu tolérant (E52) sur TOUT le catalogue Gutenberg prioritaire (≈ 12 500 livres,
+   rangs 300 → 12 861), en flux (téléchargement poli, test, suppression), 3 cœurs, tranches de 400 livres (≈ 1 h 30) :
+   `python3 -m experiences.e56_gutenberg_flux DEBUT FIN`. Résultats cumulés : `resultats/e56_gutenberg_flux.tsv`.
+5. [EN COURS] E57 (agent) : autres éditions et TRADUCTIONS hors Gutenberg des textes liés à Cicada (Tao Te King,
+   Évangile de Thomas, Corpus Hermeticum, koans zen, Crowley, Emerson, Blake…), même détecteur, 1 cœur.
