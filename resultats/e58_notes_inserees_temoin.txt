@@ -1,0 +1,1 @@
+E58 témoin : clé du chiffreur = texte nettoyé, 0,2 % d'erreurs ; détecteur sur nettoyé vs brut
