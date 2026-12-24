@@ -120,3 +120,4 @@ cette session : on enchaîne UNE tâche à la fois, chacune lancée à la fin de
    `python3 -m experiences.e56_gutenberg_flux DEBUT FIN`. Résultats cumulés : `resultats/e56_gutenberg_flux.tsv`.
 5. [FAIT, négatif : 130 textes, z_AB max 4,60, z_S max 4,92] E57 (agent) : autres éditions et TRADUCTIONS hors Gutenberg des textes liés à Cicada (Tao Te King,
    Évangile de Thomas, Corpus Hermeticum, koans zen, Crowley, Emerson, Blake…), même détecteur, 1 cœur.
+6. [FAIT] E58 : notes insérées dans la clé ([Footnote…]) : z_S reste ≥ 14 avec le texte brut → négatifs valides.

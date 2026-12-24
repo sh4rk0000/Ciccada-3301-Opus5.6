@@ -382,6 +382,17 @@ Barrett, Blake (Jerusalem), Whitman 1855, Sepher Yetzirah (3), Mabinogion (Ellis
 **aucun dépassement**. Limites : éditions annotées (notes intercalées non tolérées), OCR anciens très bruités, traductions
 sous droits absentes (Copenhaver, Easwaran, Mascaro…). (`resultats/e57_resume.txt`, `resultats/e57_manifeste.tsv`)
 
+## 32. Notes insérées dans le texte-clé — E58 (témoin ; les négatifs tiennent)
+
+122 des 286 livres d'E55 contiennent des notes, illustrations ou manchettes insérées en ligne ([Footnote …], jusqu'à 33 %
+du texte). Un chiffreur qui tape la clé depuis un livre imprimé les aurait sautées. Témoin : clé du chiffreur = texte
+nettoyé (0,2 % d'erreurs), 6 livres très annotés × 3 départs, détecteur E52 sur le texte nettoyé ou BRUT (comme dans
+les balayages). Nettoyé : z_AB 10,5 à 13,3, z_S 29 à 50. Brut : z_AB tombe sous 5,5 dans 5 essais sur 18, mais **z_S
+reste entre 14 et 49 dans les 18** (seuil 6,0). **Une vraie clé aurait donc été signalée dans tous les cas** : les
+négatifs E53, E55, E56, E57 valent aussi pour les livres annotés. Leçon : un dépassement de z_S avec z_AB faible n'est
+pas un artefact par principe ; c'est son ampleur qui tranche (E53 : 7,07 sur une clé hexadécimale dégénérée, contre ≥ 14
+pour une vraie clé). (`resultats/e58_notes_inserees_temoin.txt`)
+
 ## Bilan (état au 24/12/2026, après 55 expériences)
 
 **En une phrase.** Aucune page n'a été déchiffrée. Le travail a surtout établi, avec des contrôles, comment le
