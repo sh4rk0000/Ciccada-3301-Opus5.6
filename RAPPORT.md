@@ -354,6 +354,15 @@ l'édition et la translittération exactes testées** ; ils sont plus étroits q
   seulement sur les sections longues, donc sans alignement réel ; pic isolé parmi ≈ 186 000 valeurs. **Négatif, sections
   courtes comprises.**
 
+## 29. Autoclé sur le clair en chaîne — E54 (négatif)
+
+Hypothèse u_i = σ(p_i) + τ(p_{i−L}) (la clé est la lettre du clair L positions plus tôt) : u_i et u_{i+L} dépendent alors
+de la même lettre, quelles que soient σ et τ. Protocole figé avant de voir le LP (χ² 28×28, nul par permutation
+intra-section, max-T sur L = 1..3000). Témoins détectés à L = 1, 7, 50, 500 (z de 7 à 10) et 1 000 (de justesse).
+Liber Primus : z max 3,90 à L = 60, p_maxT = 0,48, seuil 4,56 ; reproduit par le sceptique (réimplémentation : 3,96,
+p = 0,41). **Autoclé pure à un seul lag exclue pour L ≲ 1 000** ; restent ouverts les lags ≳ 1 500, une autoclé diluée
+à 50 % ou plus, et les combinaisons de plusieurs lags (invisibles pour un test sur des paires).
+
 ## Bilan
 
 **Ce qui est établi.** Le chiffré des pages non résolues ne présente aucune structure : runes uniformes,

@@ -1,14 +1,185 @@
-### EN PAUSE (23/12, à la demande) — expérience INCOMPLÈTE : un seul témoin positif fait, Liber Primus PAS encore testé, pas vérifiée par un sceptique. ###
+E54 — dépendance à distance fixe entre incréments (autoclé sur le CLAIR en chaîne), L = 1..3000
+Exécution complète du 24/12/2026 (un seul processus, numpy mono-fil, 497 s). Code : experiences/e54_dependance_distance.py
+(protocole écrit et figé le 23/12, avant tout chargement du Liber Primus ; la version du 23/12 n'avait fait qu'un témoin).
+
+RÉSUMÉ (rédigé après coup ; les chiffres viennent de la sortie brute ci-dessous)
+  * Liber Primus : z_max = 3,90 (compressé, L = 60), p_maxT = 0,478 sur 5 596 tests (2 systèmes × L ≤ ~2 800,
+    N_L ≥ 200). AUCUN SIGNAL : z = 3,90 est la valeur typique du maximum de 5 596 z sous le nul (seuil max-T
+    5 % : z > 4,56 avec B = 200). Moitiés disjointes au meilleur L : χ² 839 et 824 pour ≈ 729 attendus (é.-t. ≈ 38), soit +2,9 et
+    +2,5 é.-t. chacune. L'excès est donc réparti également, mais ce n'est PAS une confirmation indépendante : L = 60 a
+    été choisi sur la réunion des deux moitiés, ce qui biaise les deux vers le haut. Descriptif, sans effet sur le
+    verdict ; une réplication exigerait des données neuves (inexistantes, cf. E50).
+  * Témoin négatif (chaîne à clé uniforme, doublets 1/151) : p_maxT = 0,059 et 0,455 → aucun faux positif.
+  * Témoins positifs retrouvés (p_maxT = 1/101, minimum possible, et argmax au vrai L) : autoclé L = 1, 7, 50, 500 ;
+    insertion L = 500 (système compressé). L = 2 : détecté (p = 1/101) mais l'argmax tombe à L = 1 → « MANQUÉ »
+    selon le critère fixé d'avance. Cause : z est plafonné à B/√(B+1) ≈ 9,95 par la standardisation échangeable
+    (B = 100) ; L = 1 et L = 2 sont tous deux saturés (9,73 contre 9,65), et la dépendance des bigrammes anglais
+    crée aussi une dépendance réelle à L = 1. Défaut de localisation seulement, sans effet sur la détection ni sur
+    le verdict LP (qui n'utilise que p_maxT).
+  * Témoins MANQUÉS (limites de puissance, à retenir) :
+      - autoclé L = 2000 : p = 0,22. Seule la section de 3 008 runes donne des paires intra-section (N ≈ 1 000) :
+        trop peu. Le test est donc AVEUGLE aux lags ≳ 1 500 environ (N_L de quelques centaines à ~1 500).
+      - autoclé mélangée à 50 % avec un flux uniforme (L = 7 et 50) : p = 0,12 et 0,72. L'effet (∝ (1−mix)²) passe
+        sous le seuil ; la puissance n'est assurée que pour une autoclé « pure » ou presque.
+      - deux lags (7, 50) : p = 0,15, z ≈ 0 aux vrais L. Attendu : u_i et u_{i+7} partagent p_i, mais chacun contient
+        en plus deux autres lettres indépendantes dont la somme mod 28 est presque uniforme ; une statistique par
+        PAIRES ne voit pas une dépendance d'ordre 3. Cette variante n'est PAS couverte.
+  * Recouvrement avec E32 : la variante (Δc | Δc) d'E32 mesurait déjà une forme de dépendance entre u_i et u_{i−L}
+    (coïncidences conditionnelles) ; E54 la teste directement par χ² 28×28 avec nul par permutation et max-T, et
+    surtout avec un témoin réaliste d'autoclé sur le CLAIR. Les deux sont négatifs.
+  * Défaut mineur de la vérification descriptive : pour les L supérieurs à la demi-longueur des sections, les
+    moitiés n'ont aucune paire (N = 0). Sans effet sur le verdict.
+
+CONCLUSION : une autoclé sur le clair en chaîne à lag unique, pure (u_i = σ(p_i) + τ(p_{i−L}), σ, τ quelconques), est
+exclue pour L ≤ ~1 000 environ (témoins à 1, 2, 7, 50, 500 détectés ; puissance non mesurée entre 500 et 2000). Ne sont
+PAS exclus : lags ≳ 1 500, autoclé diluée par un flux aléatoire (≥ 50 %), deux lags ou plus, ou autoclé croisant les
+frontières de section avec un lag long.
+
+======================================================================== SORTIE BRUTE
 E54 — autoclé sur le clair en chaîne : dépendance entre u_i et u_{i+L}, L = 1..3000
 Protocole fixé d'avance : χ² 28×28, nul par permutation intra-section (doublets et marge conservés), max-T sur (brut|compressé) × L, α = 0.05, N_L ≥ 200, B = 100 (témoins) / 200 (LP).
 
 ================ TÉMOINS POSITIFS (Guerre et Paix en runes, σ, τ aléatoires, doublets 1/151)
 
---- TÉMOIN : u_i = σ(p_i) + τ(p_(i-50))
-    5605 tests (brut + compressé, N_L ≥ 200), B = 100 permutations, seuil max-T 5 % : z > 4.63
-    brut      : L testés = 2804 (L ≤ 2804), z max =   6.74 à L =   50 ; moyenne -0.01, é.-t. 1.02, > seuil : 1
-    compresse : L testés = 2801 (L ≤ 2801), z max =   5.45 à L =   50 ; moyenne -0.02, é.-t. 0.99, > seuil : 1
-    => max-T : z = 6.74 à L = 50 (brut), p_maxT = 0.0099
-    z au vrai L = 50 : brut 6.74, compressé 5.45 ; RETROUVÉ
-    [37 s]
+--- TÉMOIN : u_i = σ(p_i) + τ(p_(i-1))
+    5605 tests (brut + compressé, N_L ≥ 200), B = 100 permutations, seuil max-T 5 % : z > 4.55
+    brut      : L testés = 2804 (L ≤ 2804), z max =   9.92 à L =    1 ; moyenne  0.03, é.-t. 1.07, > seuil : 5
+    compresse : L testés = 2801 (L ≤ 2801), z max =   9.92 à L =    1 ; moyenne  0.04, é.-t. 1.08, > seuil : 5
+    => max-T : z = 9.92 à L = 1 (brut), p_maxT = 0.0099
+    z au vrai L = 1 : brut 9.92, compressé 9.92 ; RETROUVÉ
+    [36 s]
     [total 37 s]
+
+--- TÉMOIN : u_i = σ(p_i) + τ(p_(i-2))
+    5597 tests (brut + compressé, N_L ≥ 200), B = 100 permutations, seuil max-T 5 % : z > 4.31
+    brut      : L testés = 2805 (L ≤ 2805), z max =   9.72 à L =    1 ; moyenne  0.04, é.-t. 1.05, > seuil : 6
+    compresse : L testés = 2792 (L ≤ 2792), z max =   9.73 à L =    1 ; moyenne  0.03, é.-t. 1.07, > seuil : 6
+    => max-T : z = 9.73 à L = 1 (compresse), p_maxT = 0.0099
+    z au vrai L = 2 : brut 9.65, compressé 9.64 ; MANQUÉ
+    [41 s]
+    [total 77 s]
+
+--- TÉMOIN : u_i = σ(p_i) + τ(p_(i-7))
+    5596 tests (brut + compressé, N_L ≥ 200), B = 100 permutations, seuil max-T 5 % : z > 4.50
+    brut      : L testés = 2805 (L ≤ 2805), z max =   7.49 à L =    7 ; moyenne  0.04, é.-t. 1.00, > seuil : 2
+    compresse : L testés = 2791 (L ≤ 2791), z max =   7.41 à L =    7 ; moyenne -0.03, é.-t. 1.00, > seuil : 2
+    => max-T : z = 7.49 à L = 7 (brut), p_maxT = 0.0099
+    z au vrai L = 7 : brut 7.49, compressé 7.41 ; RETROUVÉ
+    [37 s]
+    [total 114 s]
+
+--- TÉMOIN : u_i = σ(p_i) + τ(p_(i-50))
+    5593 tests (brut + compressé, N_L ≥ 200), B = 100 permutations, seuil max-T 5 % : z > 4.36
+    brut      : L testés = 2805 (L ≤ 2805), z max =   7.00 à L =   50 ; moyenne  0.01, é.-t. 0.99, > seuil : 1
+    compresse : L testés = 2788 (L ≤ 2788), z max =   3.88 à L =    1 ; moyenne  0.04, é.-t. 0.98, > seuil : 0
+    => max-T : z = 7.00 à L = 50 (brut), p_maxT = 0.0099
+    z au vrai L = 50 : brut 7.00, compressé 2.41 ; RETROUVÉ
+    [39 s]
+    [total 153 s]
+
+--- TÉMOIN : u_i = σ(p_i) + τ(p_(i-500))
+    5590 tests (brut + compressé, N_L ≥ 200), B = 100 permutations, seuil max-T 5 % : z > 4.54
+    brut      : L testés = 2806 (L ≤ 2806), z max =   7.02 à L =  500 ; moyenne  0.04, é.-t. 1.01, > seuil : 1
+    compresse : L testés = 2784 (L ≤ 2784), z max =   4.27 à L = 2451 ; moyenne  0.01, é.-t. 0.97, > seuil : 0
+    => max-T : z = 7.02 à L = 500 (brut), p_maxT = 0.0099
+    z au vrai L = 500 : brut 7.02, compressé -1.37 ; RETROUVÉ
+    [37 s]
+    [total 190 s]
+
+--- TÉMOIN : u_i = σ(p_i) + τ(p_(i-2000))
+    5593 tests (brut + compressé, N_L ≥ 200), B = 100 permutations, seuil max-T 5 % : z > 4.35
+    brut      : L testés = 2806 (L ≤ 2806), z max =   3.42 à L = 2408 ; moyenne  0.03, é.-t. 1.00, > seuil : 0
+    compresse : L testés = 2787 (L ≤ 2787), z max =   4.07 à L =  471 ; moyenne  0.01, é.-t. 0.99, > seuil : 0
+    => max-T : z = 4.07 à L = 471 (compresse), p_maxT = 0.2178
+    z au vrai L = 2000 : brut -0.63, compressé 2.06 ; MANQUÉ
+    [34 s]
+    [total 225 s]
+
+--- TÉMOIN DUR : autoclé L = 7 mélangée à 50 % avec un flux uniforme
+    5588 tests (brut + compressé, N_L ≥ 200), B = 100 permutations, seuil max-T 5 % : z > 4.42
+    brut      : L testés = 2804 (L ≤ 2804), z max =   4.27 à L = 2215 ; moyenne  0.02, é.-t. 1.02, > seuil : 0
+    compresse : L testés = 2784 (L ≤ 2784), z max =   3.43 à L = 1063 ; moyenne -0.01, é.-t. 0.98, > seuil : 0
+    => max-T : z = 4.27 à L = 2215 (brut), p_maxT = 0.1188
+    z au vrai L = 7 : brut 1.33, compressé 1.28 ; MANQUÉ
+    [34 s]
+
+--- TÉMOIN DUR : autoclé L = 50 mélangée à 50 % avec un flux uniforme
+    5591 tests (brut + compressé, N_L ≥ 200), B = 100 permutations, seuil max-T 5 % : z > 4.41
+    brut      : L testés = 2806 (L ≤ 2806), z max =   3.67 à L = 1340 ; moyenne  0.00, é.-t. 1.00, > seuil : 0
+    compresse : L testés = 2785 (L ≤ 2785), z max =   3.38 à L = 1785 ; moyenne  0.04, é.-t. 0.99, > seuil : 0
+    => max-T : z = 3.67 à L = 1340 (brut), p_maxT = 0.7228
+    z au vrai L = 50 : brut 2.41, compressé 1.67 ; MANQUÉ
+    [34 s]
+
+--- TÉMOIN : deux lags u_i = σ(p_i) + τ1(p_(i-7)) + τ2(p_(i-50))
+    5596 tests (brut + compressé, N_L ≥ 200), B = 100 permutations, seuil max-T 5 % : z > 4.34
+    brut      : L testés = 2805 (L ≤ 2805), z max =   4.16 à L = 2568 ; moyenne -0.02, é.-t. 1.01, > seuil : 0
+    compresse : L testés = 2791 (L ≤ 2791), z max =   3.56 à L =  547 ; moyenne -0.01, é.-t. 1.01, > seuil : 0
+    => max-T : z = 4.16 à L = 2568 (brut), p_maxT = 0.1485
+    [35 s]
+
+--- TÉMOIN : autoclé L = 500, doublets = nulles insérées (système compressé attendu)
+    5596 tests (brut + compressé, N_L ≥ 200), B = 100 permutations, seuil max-T 5 % : z > 4.49
+    brut      : L testés = 2805 (L ≤ 2805), z max =   3.61 à L = 1503 ; moyenne  0.00, é.-t. 1.00, > seuil : 0
+    compresse : L testés = 2791 (L ≤ 2791), z max =   6.47 à L =  500 ; moyenne  0.02, é.-t. 1.01, > seuil : 1
+    => max-T : z = 6.47 à L = 500 (compresse), p_maxT = 0.0099
+    z au vrai L = 500 : brut -0.43, compressé 6.47 ; RETROUVÉ
+    [34 s]
+    [total 362 s]
+
+================ TÉMOINS NÉGATIFS (chaîne à clé uniforme, doublets 1/151)
+
+--- TÉMOIN NÉGATIF n° 1
+    5585 tests (brut + compressé, N_L ≥ 200), B = 100 permutations, seuil max-T 5 % : z > 4.47
+    brut      : L testés = 2802 (L ≤ 2802), z max =   3.50 à L = 1268 ; moyenne  0.01, é.-t. 1.01, > seuil : 0
+    compresse : L testés = 2783 (L ≤ 2783), z max =   4.55 à L =  710 ; moyenne  0.00, é.-t. 0.99, > seuil : 1
+    => max-T : z = 4.55 à L = 710 (compresse), p_maxT = 0.0594
+    [33 s]
+
+--- TÉMOIN NÉGATIF n° 2
+    5597 tests (brut + compressé, N_L ≥ 200), B = 100 permutations, seuil max-T 5 % : z > 4.37
+    brut      : L testés = 2804 (L ≤ 2804), z max =   3.60 à L = 1949 ; moyenne -0.01, é.-t. 1.00, > seuil : 0
+    compresse : L testés = 2793 (L ≤ 2793), z max =   3.81 à L = 2324 ; moyenne  0.01, é.-t. 1.01, > seuil : 0
+    => max-T : z = 3.81 à L = 2324 (compresse), p_maxT = 0.4554
+    [34 s]
+    [total 429 s]
+
+================ BILAN DES TÉMOINS
+    autoclé L=1        z_max =    9.92 à L =    1 (brut), p_maxT = 0.0099
+    autoclé L=2        z_max =    9.73 à L =    1 (compresse), p_maxT = 0.0099
+    autoclé L=7        z_max =    7.49 à L =    7 (brut), p_maxT = 0.0099
+    autoclé L=50       z_max =    7.00 à L =   50 (brut), p_maxT = 0.0099
+    autoclé L=500      z_max =    7.02 à L =  500 (brut), p_maxT = 0.0099
+    autoclé L=2000     z_max =    4.07 à L =  471 (compresse), p_maxT = 0.2178
+    mix50 L=7          z_max =    4.27 à L = 2215 (brut), p_maxT = 0.1188
+    mix50 L=50         z_max =    3.67 à L = 1340 (brut), p_maxT = 0.7228
+    deux lags (7,50)   z_max =    4.16 à L = 2568 (brut), p_maxT = 0.1485 ; z brut à L=7 : -0.14, à L=50 : -1.61, à L=43 : -0.84
+    insertion L=500    z_max =    6.47 à L =  500 (compresse), p_maxT = 0.0099
+    négatif 1          z_max =    4.55 à L =  710 (compresse), p_maxT = 0.0594
+    négatif 2          z_max =    3.81 à L = 2324 (compresse), p_maxT = 0.4554
+
+================ LIBER PRIMUS (9 sections non résolues)
+    12956 runes, 12861 incréments u valides
+
+--- LIBER PRIMUS
+    5596 tests (brut + compressé, N_L ≥ 200), B = 200 permutations, seuil max-T 5 % : z > 4.56
+    brut      : L testés = 2807 (L ≤ 2807), z max =   3.55 à L = 2174 ; moyenne -0.02, é.-t. 0.98, > seuil : 0
+    compresse : L testés = 2789 (L ≤ 2789), z max =   3.90 à L =   60 ; moyenne -0.00, é.-t. 0.99, > seuil : 0
+    => max-T : z = 3.90 à L = 60 (compresse), p_maxT = 0.4776
+    [68 s]
+
+    Dix meilleurs (z, système, L, N_L) ; χ² des moitiés disjointes (attendu sans dépendance ≈ 729) :
+    z =  3.90  compresse L =   60  N = 12321   χ² moitié 1 =  839.4 (N=5873)   χ² moitié 2 =  824.0 (N=5908)
+    z =  3.59  compresse L = 1760  N =  1361   χ² moitié 1 =    0.0 (N=0)   χ² moitié 2 =    0.0 (N=0)
+    z =  3.55  brut      L = 2174  N =   827   χ² moitié 1 =    0.0 (N=0)   χ² moitié 2 =    0.0 (N=0)
+    z =  3.45  compresse L =  920  N =  5393   χ² moitié 1 =  765.1 (N=600)   χ² moitié 2 =  740.5 (N=601)
+    z =  3.30  brut      L =  366  N =  9585   χ² moitié 1 =  794.5 (N=3334)   χ² moitié 2 =  789.3 (N=3369)
+    z =  3.22  brut      L = 1774  N =  1346   χ² moitié 1 =    0.0 (N=0)   χ² moitié 2 =    0.0 (N=0)
+    z =  3.22  brut      L = 2743  N =   264   χ² moitié 1 =    0.0 (N=0)   χ² moitié 2 =    0.0 (N=0)
+    z =  3.22  compresse L = 2725  N =   264   χ² moitié 1 =    0.0 (N=0)   χ² moitié 2 =    0.0 (N=0)
+    z =  3.18  brut      L = 1521  N =  2206   χ² moitié 1 =    0.0 (N=0)   χ² moitié 2 =    0.0 (N=0)
+    z =  3.14  compresse L = 1517  N =  2199   χ² moitié 1 =    0.0 (N=0)   χ² moitié 2 =    0.0 (N=0)
+
+    VERDICT LP : aucun signal (p_maxT = 0.4776, seuil α = 0.05)
+
+Durée totale : 497 s

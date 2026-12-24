@@ -1,0 +1,52 @@
+VÉRIFICATION SCEPTIQUE d'E54 (dépendance u_i / u_{i+L}, autoclé sur le clair en chaîne), 24/12/2026
+Code de vérification : experiences/e54_dependance_distance_verif.py (réimplémentation indépendante, graine 5454).
+Fichiers de l'agent E54 lus et exécutés, NON modifiés. Aucun commit. Un seul processus à la fois, numpy mono-fil.
+Calcul total : 534 s (relance E54) + 202 s (vérification) ≈ 12 min. (Une première relance a échoué
+immédiatement faute de PYTHONPATH=. : aucun calcul perdu à part l'import.)
+
+1. REPRODUCTION EXACTE
+   Relance de experiences/e54_dependance_distance.py tel quel (graine 54) : la sortie brute est IDENTIQUE, ligne à ligne,
+   à celle de resultats/e54_dependance_distance.txt (seule la durée diffère : 534 s contre 497 s). Tous les chiffres
+   annoncés sont donc reproduits : LP z max = 3,90 (compressé, L = 60), p_maxT = 0,4776, 5 596 tests, seuil z > 4,56 ;
+   témoins positifs L = 1, 7, 50, 500, insertion 500 retrouvés (p = 1/101) ; L = 2 détecté mais non localisé ;
+   L = 2000, mix 50 % (7, 50), deux lags (7, 50) manqués ; négatifs p = 0,059 et 0,455.
+
+2. RELECTURE DU CODE
+   - Protocole cohérent avec le docstring ; le LP n'est chargé qu'après tous les témoins dans main().
+   - Nul par permutation intra-section : conserve marge par section et positions des doublets ; correct pour H0
+     « u échangeables dans la section ». Standardisation échangeable (observé inclus) : correcte, conservatrice.
+   - Paires traversant les frontières de section correctement écartées (code DUMP) ; doublets exclus dans le
+     système brut (code 28 retiré de la table 28×28).
+   - Témoin positif réaliste : vrai anglais en runes, σ, τ aléatoires (perm. de 29 mod 28), doublets « trous » à
+     1/151, mêmes longueurs de sections ; le modèle de chiffre est exactement l'hypothèse testée.
+   - Défauts mineurs (sans effet sur le verdict) : contrôle des moitiés vide (N = 0) pour L > demi-section, déjà
+     signalé ; plafond de z ≈ 9,95 à B = 100 qui fait « manquer » la localisation de L = 2 (critère trop strict,
+     pas un défaut de détection) ; un seul réplicat par témoin, donc puissance estimée grossièrement ; négatif n° 1
+     à p = 0,059 proche de α (calibration vérifiée sur 3 négatifs seulement, cf. ci-dessous).
+   - Le fichier resultats/e54_dependance_distance.txt était suivi par git (version partielle du 23/12) et a été
+     réécrit par l'agent : conforme à la consigne (écrire resultats/NOM.txt), mais l'ancienne version n'existe plus
+     que dans le commit 214fe4f.
+
+3. VÉRIFICATION INDÉPENDANTE (seuils fixés avant de recharger le LP : α = 0,05 max-T, même famille, B = 100/200)
+   Témoins positifs aux trous de puissance d'E54 (autoclé pure, doublets trous 1/151) :
+     L = 60   : z = 7,99 au vrai L, p_maxT = 0,0099 → détecté et localisé (le LP au même L : z = 3,96 seulement)
+     L = 1000 : z = 4,78 au vrai L (seuil 4,31), p_maxT = 0,0099 → détecté de justesse (un seul réplicat)
+     L = 1500 : z = 0,02 au vrai L, p_maxT = 0,60 → NON détecté (aveugle, comme annoncé pour ≳ 1 500)
+   Témoin négatif (clé uniforme) : p_maxT = 0,33 (famille L ≤ 500 : 0,39) → pas de faux positif.
+   LP (réimplémentation, autres permutations) : z max = 3,96 à L = 60 (compressé), p_maxT = 0,413 (B = 200),
+     seuil z > 4,53 → aucun signal, conforme à E54 (p = 0,478).
+   Contrôles descriptifs sur le LP (non pré-enregistrés comme tests de décision) :
+     - famille restreinte L ≤ 500 : p_maxT = 0,085 (> 0,05). Choisie après avoir vu que le max était à L = 60 :
+       biaisée vers le bas, et pourtant non significative.
+     - L = 60 : brut χ² = 779,8 (z = 1,29), compressé χ² = 876,5 (z = 3,96). Le système brut, celui où un vrai
+       témoin d'autoclé à trous donne le plus fort z, ne voit rien.
+     - L = 60 compressé par section : l'excès vient surtout de la section 7 (χ² = 860 pour N = 2 929) ; les autres
+       sont dans le bruit (659 à 766). Pas de structure homogène attendue d'une autoclé sur tout le livre.
+
+4. VERDICT DU VÉRIFICATEUR
+   Témoin positif réaliste et réussi ; chiffres reproduits à l'identique ; aucun signal dans le LP (confirmé par une
+   implémentation indépendante). Le pic L = 60 (z ≈ 3,9) est le maximum attendu de ~5 600 z sous H0 : réfuté comme
+   signal. Conclusion d'E54 acceptée, avec la portée suivante : autoclé pure à lag unique exclue pour L ≲ 1 000
+   (puissance mesurée à 1, 7, 50, 60, 500, 1 000 ; marginale à 1 000), NON exclue pour L ≳ 1 500, autoclé diluée
+   (≥ 50 %), multi-lags, lag croisant les frontières de section.
+Rien n'a été refusé ; aucun autre dépôt consulté.

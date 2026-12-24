@@ -108,8 +108,8 @@ La personne est en vacances jusqu'à la fin de la semaine ; le PC est éteint (b
 sur 12 861, état sauvegardé sur le PC, reprise possible avec --reessayer). Les tâches planifiées ne peuvent pas réveiller
 cette session : on enchaîne UNE tâche à la fois, chacune lancée à la fin de la précédente, à rythme tranquille
 (un agent et son sceptique au plus, raisonnement medium). Liste :
-1. [EN COURS] Reprendre E54 (autoclé sur le clair en chaîne, carte de dépendance u_i / u_{i+L}, L ≤ 3000) avec son sceptique.
-2. [À FAIRE] E55 : détecteur continu tolérant (E52) sur les ≈ 300 premiers livres prioritaires du catalogue Gutenberg
+1. [FAIT, négatif] Reprendre E54 (autoclé sur le clair en chaîne, carte de dépendance u_i / u_{i+L}, L ≤ 3000) avec son sceptique.
+2. [EN COURS] E55 : détecteur continu tolérant (E52) sur les ≈ 300 premiers livres prioritaires du catalogue Gutenberg
    (classement d'E25), téléchargés poliment depuis le miroir pglaf, calcul local sur 3 cœurs (peu de quota).
 3. [À FAIRE] État des lieux pour le retour : réécrire le Bilan de RAPPORT.md en une synthèse claire et courte
    (ce qui est établi, exclu, ouvert, et les pistes), puis s'arrêter et attendre la personne.
