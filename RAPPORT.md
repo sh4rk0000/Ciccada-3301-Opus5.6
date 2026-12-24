@@ -432,6 +432,25 @@ utilise la densité locale de ℓ dans la clé (±250 lettres) ; témoins inchan
 log10 p ≈ 0. Corpus local (480 textes, dont les 130 traductions d'E57) : **0 dépassement**, meilleur log10 p = −3,4
 sur 2 342 mesures. Intégré au balayage E56 à partir du rang 700. (`resultats/e60_corpus_local.txt`)
 
+## 35. Doublets = événement de la clé (bigramme, lettre doublée) — E61 ; pipeline unifié — E62 (négatif)
+
+**Idée (généralise E60).** Si le chiffreur évite les doublets sauf quand la clé présente un événement particulier
+(un bigramme donné, ou une lettre répétée), alors les 86 doublets du LP tombent aux positions de cet événement dans
+la clé, à un décalage près, quels que soient σ et τ. E61 teste, pour chaque livre et chaque translittération, tous les
+bigrammes de fréquence 0,1-3 % (≈ 230 événements), la lettre doublée (toutes lettres) et chaque lettre doublée
+séparément, avec le nul d'E60 v2 (densité locale de l'événement, Poisson, Bonferroni sur les décalages ; seuils
+log10 p < −12 en continu, ou deux sections longues < −9 cohérentes). Calcul exact creux (histogramme des différences
+de positions) : 4 s par translittération au lieu d'une minute.
+**Témoins** (`resultats/e61_temoin.txt`) : 8/8 vrais événements détectés, y compris avec 0,2 % d'erreurs d'édition
+(log10 p de −17 à −113) ; bruit 0/4 (meilleur −2,5) ; Emerson contre le vrai LP : −1,5.
+**Corpus local** (590 textes, `resultats/e61_corpus_local.txt`) : **0 dépassement**, meilleure valeur −4,2.
+**E62.** Pour aller plus vite, chaque livre du catalogue est désormais téléchargé UNE fois et passe E52 (configuration
+rapide : 20 chemins, 50 permutations, sans mode saut ; témoins 6/6, z_S 16-38, bruit 0/4, 1,6 × plus rapide), E60 et
+E61, sur 4 cœurs. Les rangs 300-1460, balayés avant E61, sont rattrapés avec `E62_TESTS=E61`.
+**Vérification E56, rang 1442** (Daniel, Bible King James, LATIN26, z_AB 5,98) : 5,1 avec 2 000 permutations neuves,
+z_S ≤ 1,4 sur le même chemin alors que toute vraie clé témoin donne z_S ≥ 16 → artefact
+(`resultats/e56_verif_depassements.txt`).
+
 ## Bilan (état au 24/12/2026, après 55 expériences)
 
 **En une phrase.** Aucune page n'a été déchiffrée. Le travail a surtout établi, avec des contrôles, comment le

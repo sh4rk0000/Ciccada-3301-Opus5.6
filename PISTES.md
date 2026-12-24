@@ -122,5 +122,9 @@ cette session : on enchaîne UNE tâche à la fois, chacune lancée à la fin de
    Évangile de Thomas, Corpus Hermeticum, koans zen, Crowley, Emerson, Blake…), même détecteur, 1 cœur.
 7. [FAIT, négatif] E59 : clé-livre additive avec retirage : puissance nulle des détecteurs à coïncidences (budget d'information).
 8. [EN COURS] E60 : doublets = lettre rare de la clé. Corpus local négatif (v2) ; intégré à E56 depuis le rang 700 ;
-   À FAIRE : repasser E60 sur les rangs 0-700 (re-téléchargement léger, E60 seul ≈ 2 s par livre).
+   Rangs 300-700 repassés (0 dépassement, meilleur −2,9) ; rangs 0-300 couverts par le corpus local.
+9. [FAIT, négatif sur le corpus local : 590 textes, meilleur −4,2] E61 : doublets = bigramme ou lettre doublée de la clé.
+   À FAIRE : rattrapage sur les rangs Gutenberg 300-1460 (`E62_TESTS=E61 E62_OUT=resultats/e61_gutenberg.tsv`).
+10. [EN COURS] E62 : pipeline unifié (E52 rapide + E60 + E61, 4 cœurs) qui remplace E56 à partir du rang 1460 :
+   `python3 -m experiences.e62_pipeline_unifie DEBUT FIN 4`. Résultats : `resultats/e62_pipeline.tsv`.
 6. [FAIT] E58 : notes insérées dans la clé ([Footnote…]) : z_S reste ≥ 14 avec le texte brut → négatifs valides.
