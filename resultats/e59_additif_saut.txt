@@ -1,0 +1,26 @@
+E59 — Clé-livre en modèle ADDITIF avec saut de clé sur collision (retirage q ≈ 0,81) : puissance des détecteurs
+=============================================================================================================
+Modèle : c_i = σ(p_i) + τ(k_j) mod 29 ; si c_i = c_{i−1}, avec proba q = 0,81, la clé avance d'un cran et on rechiffre.
+Empreinte : doublets ≈ 0,75 % (LP : 0,66 %), Δc uniforme, c uniforme : indiscernable du modèle en chaîne sur le chiffré.
+Avec une clé-livre, ≈ 2,8 % des lettres de clé sont sautées (en avant seulement), aux positions de collision.
+
+1) Témoin empirique (python3 -m experiences.e59_additif_saut temoin) : fenêtres de 50 runes, score de coïncidences
+   d'E43 sur c, programmation dynamique sur la dérive (−2..+6 par fenêtre), clé Emerson, 0,2 % d'erreurs d'édition.
+   Bruit (6 chiffrés de même empreinte) : score 330,7 ± 3,7.
+   Vraie clé (4 faux LP) : z = −0,1 ; −0,7 ; −0,5 ; +1,4 ; état final faux 3 fois sur 4.  → PUISSANCE NULLE.
+
+2) Budget d'information (pourquoi) :
+   - signal des coïncidences locales (paires à même lettre de clé à distance ≤ 36, sans connaître σ, τ) :
+     ≈ 0,025 nat par rune, soit ≈ 300 nats sur 12 956 runes (moins après pertes dues aux sauts) ;
+   - entropie des positions de saut (taux 0,028 par rune) : ≈ 0,13 nat par rune, soit ≈ 1 700 nats ;
+   - en fenêtres (table calculée) : signal total 70 à 155 nats, entropie du chemin 85 à 570 nats, et les fenêtres
+     longues perdent l'alignement à l'intérieur (dérive ≈ W/36).
+   Le bruit trouve donc toujours un chemin meilleur que le vrai. Aucun détecteur « à coïncidences » (les nôtres :
+   E17, E43, E52 ; ni les tests exacts des projets publics de 2026) ne peut voir ce modèle.
+   En principe l'information existe : avec le profil (lettre de clé → loi de c) connu, ≈ 0,5 nat par rune, soit
+   ≈ 6 800 nats > 1 700. Mais il faut chercher conjointement le profil 29×29 et l'alignement : c'est le problème
+   sur lequel E35 a échoué (même en modèle en chaîne sans sauts).
+
+Conclusion : l'hypothèse « clé-livre additive + retirage sur collision + σ, τ adverses » reste OUVERTE et hors de portée
+des balayages de textes. Les décodeurs publics qui tolèrent ce saut supposent la combinaison standard de Cicada
+(σ, τ = identité), déjà exclue par la loi des runes (E10 : χ² = 672).

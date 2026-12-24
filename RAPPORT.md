@@ -393,6 +393,28 @@ négatifs E53, E55, E56, E57 valent aussi pour les livres annotés. Leçon : un 
 pas un artefact par principe ; c'est son ampleur qui tranche (E53 : 7,07 sur une clé hexadécimale dégénérée, contre ≥ 14
 pour une vraie clé). (`resultats/e58_notes_inserees_temoin.txt`)
 
+## 33. Lecture de deux projets publics de 2026, et une lacune : le modèle additif avec retirage — E59
+
+Deux projets publics, consultés pour la bibliographie seulement (pas de code repris) : RETSAM3301/cicada3301
+(registre des attaques exclues : générateurs de bibliothèques sur 2^32 graines, ≈ 200 textes en clé courante,
+« pads » publics) et RiskAverseTech/cicada-ioc (licence MIT, pause au 01/11/2026 : 1,24 milliard de tests
+pré-enregistrés, tous nuls). **Aucune page résolue en 2026.** Points utiles :
+- leurs tests de clé-livre sont EXACTS (une différence d'édition de cinq runes fait passer la vraie clé sous leur
+  seuil) : nos détecteurs tolérants (E43, E52, E53-E58) les complètent sans les doubler ;
+- ils retrouvent nos curiosités : écho intra-mot à distance 5 (102 contre 71), plus un écho à distance 6 (relation
+  affine, 77 contre 44), et une autocorrélation des écarts entre doublets successifs (r = +0,38, p ≈ 0,001) ;
+- ils expliquent le déficit de doublets par un **retirage** : clé additive c = p + k, et si c_i = c_{i−1}, la clé est
+  retirée environ 81 % du temps. Sur le chiffré, c'est indiscernable de notre modèle en chaîne (E3 : même classe).
+
+**E59.** Avec une clé-livre, ce retirage fait sauter une lettre de clé ≈ 2,8 % du temps (en avant seulement). E10b
+n'excluait la clé-livre additive que par le déficit de doublets, que le retirage reproduit. Témoin : notre score
+de coïncidences, avec une dérive suivie par programmation dynamique, a une **puissance nulle** (z de −0,7 à +1,4).
+Budget d'information : le signal local des coïncidences, sans σ, τ, vaut ≈ 300 nats sur le LP, et l'entropie des
+positions de saut ≈ 1 700 nats ; le bruit l'emporte toujours. **Aucun détecteur à coïncidences (ni les nôtres, ni les
+tests exacts publics) ne peut voir ce modèle.** L'information existe pourtant (≈ 6 800 nats si le profil lettre de
+clé → loi de c était connu), mais il faudrait chercher conjointement le profil et l'alignement, ce sur quoi E35 a
+échoué. **Hypothèse ouverte et hors de portée des balayages.** (`resultats/e59_additif_saut.txt`)
+
 ## Bilan (état au 24/12/2026, après 55 expériences)
 
 **En une phrase.** Aucune page n'a été déchiffrée. Le travail a surtout établi, avec des contrôles, comment le
@@ -428,6 +450,7 @@ d'erreurs avec les détecteurs tolérants, édition exacte avec le rigide) et po
    C'est l'hypothèse la plus naturelle restante. Casser la clé sans connaître le texte n'est pas tranché (E35, E46).
 2. Une clé pseudo-aléatoire inconnue. Elle est indéchiffrable sans la graine.
 3. Les autoclés à lag ≳ 1 500, diluées, ou à plusieurs lags.
+3 bis. Une clé-livre **additive avec retirage sur collision** (E59) : indétectable par les balayages de textes.
 4. Deux curiosités sans explication :
    - la paire de mots **ᛞᛄᚢ•ᛒᛖᛁ** répétée (p < 0,0005), la meilleure piste de crib ;
    - l'**écho intra-mot à distance 5** (z = 3,76, p_adj = 0,011 pour un seuil de 0,01), identique dans les cinq
