@@ -54,7 +54,9 @@ def teste(args):
         res = E60.analyse(E60.D_LP, k)
         if res:
             line.append(f'E60 {t}: {E60.resume(res)}')
-            hits += [f'E60 {t} {h}' for h in E60.verdict(res)]
+            v, ecartes = E60.verdict(res, E60.D_LP, k)
+            hits += [f'E60 {t} {h}' for h in v]
+            line += [f'E60 {t} {h}' for h in ecartes]
     corps = ' | '.join(line) if line else 'clé trop courte'
     flag = ('\t<<< DÉPASSEMENT : ' + ' ; '.join(hits)) if hits else ''
     return f'{rang}\t{gid}\t{title}\t{corps}{flag}\n'

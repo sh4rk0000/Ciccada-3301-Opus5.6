@@ -10,7 +10,9 @@ doit coïncider avec l'indicatrice K_ℓ[o + i] du texte-clé pour un décalage 
   - mode CONTINU : un seul o pour tout le LP (clé continue) ;
   - mode SECTION : chaque section longue (≥ 1 900 runes) a son propre o (tolérant aux sauts entre sections et aux
     erreurs d'édition qui s'accumulent) ; statistique = nombre de doublets alignés au meilleur o, comparé à la loi
-    du maximum sous le nul (Poisson(n_d f_ℓ) sur L décalages, calculée exactement : p = 1 − F(m−1)^L).
+    du maximum sous le nul. Version 2 (après le corpus local, où trois « dépassements » venaient de zones de chiffres
+    romains, X groupés contre la grappe de doublets des pages 27-32) : l'attendu en chaque décalage utilise la DENSITÉ
+    LOCALE de ℓ dans la clé (±250 lettres) au lieu de sa fréquence globale ; p de Poisson, Bonferroni sur les décalages.
 Lettres testées : toutes celles de fréquence 0,1 % à 3 % dans le texte (≈ 10 lettres). Correction pour le nombre de
 lettres et de textes : seuil fixé d'avance p_sec < 1e-9 dans au moins 2 sections longues avec des o cohérents
 (|o_s − o_s'| ≤ 400), ou p_continu < 1e-12.
@@ -45,20 +47,40 @@ def doublets(secs):
 D_LP = doublets(SECS)
 
 
-def corr(d, kl):
-    """m(o) = Σ_i d_i kl[o + i] pour o = 0 .. len(kl) − len(d)."""
-    n, L = d.size, kl.size
+def corrf(d, x):
+    """Σ_i d_i x[o + i] pour o = 0 .. len(x) − len(d) (flottant, par FFT)."""
+    n, L = d.size, x.size
     size = 1 << int(np.ceil(np.log2(n + L)))
-    m = np.fft.irfft(np.fft.rfft(kl.astype(np.float64), size) * np.conj(np.fft.rfft(d.astype(np.float64), size)), size)
-    return np.rint(m[:L - n + 1]).astype(np.int64)
+    m = np.fft.irfft(np.fft.rfft(x.astype(np.float64), size) * np.conj(np.fft.rfft(d.astype(np.float64), size)), size)
+    return m[:L - n + 1]
 
 
-def logp_max(m, lam, L):
-    """log10 de P(max sur L décalages ≥ m) sous Poisson(lam) indépendants (approximation)."""
-    sf = poisson.sf(m - 1, lam)
-    if sf <= 0:
-        return -300.0
-    return float(np.log10(max(-np.expm1(L * np.log1p(-min(sf, 1 - 1e-16))), 1e-300)))
+def corr(d, kl):
+    """m(o) = Σ_i d_i kl[o + i] (entier)."""
+    return np.rint(corrf(d, kl)).astype(np.int64)
+
+
+HW = 250    # demi-largeur de la densité locale
+
+
+def densite(kl):
+    """Densité locale de la lettre dans la clé (moyenne glissante sur ±HW lettres, plancher = fréquence/4)."""
+    cs = np.concatenate([[0], np.cumsum(kl, dtype=np.float64)])
+    i = np.arange(kl.size)
+    a, b = np.maximum(0, i - HW), np.minimum(kl.size, i + HW + 1)
+    lam = (cs[b] - cs[a]) / (b - a)
+    return np.maximum(lam, kl.mean() / 4)
+
+
+def meilleur(d, kl, lam):
+    """(m, o, log10 p ajusté) au décalage le plus improbable, l'attendu e(o) = Σ d_i λ(o+i) tenant compte des grappes
+    de la lettre dans la clé (chiffres romains, noms propres…), avec correction de Bonferroni sur les L décalages."""
+    m = corr(d, kl)
+    e = np.maximum(corrf(d, lam), 1e-6)
+    lp = poisson.logsf(m - 1, e) / np.log(10)
+    o = int(np.argmin(lp))
+    return int(m[o]), o, float(min(0.0, lp[o] + np.log10(m.size)))
+
 
 
 def analyse(D, k):
@@ -72,30 +94,30 @@ def analyse(D, k):
         kl = (k == l)
         if kl.size < NTOT + 10:
             continue
-        mc = corr(D, kl)
-        o = int(np.argmax(mc))
-        cont = (int(mc[o]), o, float(logp_max(mc[o], D.sum() * f, mc.size)))
+        lam = densite(kl)
+        cont = meilleur(D, kl, lam)
         secs = []
         for i in LONGUES:
             d = D[STARTS[i]:STARTS[i] + SECS[i].size]
-            ms = corr(d, kl)
-            os_ = int(np.argmax(ms))
-            secs.append((int(ms[os_]), os_ - int(STARTS[i]), float(logp_max(ms[os_], d.sum() * f, ms.size))))
+            mm, oo, pp = meilleur(d, kl, lam)
+            secs.append((mm, oo - int(STARTS[i]), pp))
         out.append((l, f, cont, secs))
     return out
 
 
-def verdict(res):
+def verdict(res, D=None, k=None):
     hits = []
     for l, f, cont, secs in res:
+        h = []
         if cont[2] < -12:
-            hits.append(f'{RUNES[l]} continu m={cont[0]} log10p={cont[2]:.1f}')
+            h.append(f'{RUNES[l]} continu m={cont[0]} log10p={cont[2]:.1f}')
         good = [s for s in secs if s[2] < -9]
         for a in range(len(good)):
             for b in range(a + 1, len(good)):
                 if abs(good[a][1] - good[b][1]) <= 400:
-                    hits.append(f'{RUNES[l]} sections cohérentes {good[a]} {good[b]}')
-    return hits
+                    h.append(f'{RUNES[l]} sections cohérentes {good[a]} {good[b]}')
+        hits += h
+    return [x for x in hits if not x.startswith('(')], [x for x in hits if x.startswith('(')]
 
 
 def resume(res):
@@ -135,16 +157,16 @@ def temoin():
             D, st = faux_D(em, l, rate)
             res = analyse(D, em)
             print(f'  vrai ℓ={RUNES[l]} erreurs {rate:.3f} : {int(D.sum())} doublets ; {resume(res)} ; '
-                  f'verdict {"DÉTECTÉ" if verdict(res) else "raté"}  [{time.time() - t0:.0f} s]', flush=True)
+                  f'verdict {"DÉTECTÉ" if verdict(res, D, em)[0] else "raté"}  [{time.time() - t0:.0f} s]', flush=True)
     for r in range(6):
         D = np.zeros(NTOT, bool)
         D[RNG.choice(NTOT, int(D_LP.sum()), replace=False)] = True
         for s0 in STARTS:
             D[s0] = False
         res = analyse(D, em)
-        print(f'  bruit {r} : {resume(res)} ; verdict {"FAUX POSITIF" if verdict(res) else "ok"}', flush=True)
+        print(f'  bruit {r} : {resume(res)} ; verdict {"FAUX POSITIF" if verdict(res, D, em)[0] else "ok"}', flush=True)
     res = analyse(D_LP, em)
-    print(f'  (Emerson contre le vrai LP : {resume(res)} ; verdict {verdict(res) or "rien"})')
+    print(f'  (Emerson contre le vrai LP : {resume(res)} ; verdict {verdict(res, D_LP, em)[0] or "rien"})')
 
 
 def balayer(liste, sortie):
@@ -159,7 +181,7 @@ def balayer(liste, sortie):
             except Exception as e:
                 fh.write(f'{path}\terreur {e}\n')
                 continue
-            parts, hits = [], []
+            parts, hits, notes = [], [], []
             for t in ('LP', 'LATIN26'):
                 k = tr[t].astype(np.int64)
                 if k.size < NTOT + 10:
@@ -167,9 +189,12 @@ def balayer(liste, sortie):
                 res = analyse(D_LP, k)
                 if res:
                     parts.append(f'{t}: {resume(res)}')
-                    hits += [f'{t} {h}' for h in verdict(res)]
+                    v, ecartes = verdict(res, D_LP, k)
+                    hits += [f'{t} {h}' for h in v]
+                    notes += [f'{t} {h}' for h in ecartes]
             flag = ('\t<<< DÉPASSEMENT : ' + ' ; '.join(hits)) if hits else ''
             n_hits += bool(hits)
+            flag += ('\t' + ' ; '.join(notes)) if notes else ''
             fh.write(f'{os.path.relpath(path)}\t' + (' | '.join(parts) or 'trop court') + flag + '\n')
             fh.flush()
         fh.write(f'fini en {time.time() - t0:.0f} s ; {n_hits} texte(s) en dépassement\n')
