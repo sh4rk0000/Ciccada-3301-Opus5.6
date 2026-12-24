@@ -3,6 +3,7 @@
 Suite d'E55 (les 300 premiers livres du classement d'E25). Le balayage rigide du PC (E25) ne vaut que pour l'édition
 exacte (RAPPORT §26). Ici, chaque livre est téléchargé (miroir pglaf, un à la fois, 1,5 s d'écart), testé par
 E52.analyse avec les translittérations LP et LATIN26, puis supprimé. Seuils d'E52 fixés d'avance, inchangés.
+Depuis le rang 700, chaque livre passe aussi le test E60 (doublets = lettre rare de la clé).
 Reprise possible : les livres déjà présents dans le fichier de résultats, ou déjà testés en E53/E55, sont sautés.
   python3 -m experiences.e56_gutenberg_flux DEBUT FIN [NPROC]   # rangs [DEBUT, FIN) du classement d'E25
 """
@@ -16,6 +17,7 @@ from experiences.e17_cle_livre_regroupee import CACHE, HERE
 from experiences.e25_balayage_gutenberg import catalog, download
 from experiences.e43_cle_livre_tolerante import translits, Cle
 import experiences.e52_cle_continue_sections as E52
+import experiences.e60_doublets_lettre_rare as E60
 
 OUT = os.path.join(HERE, 'resultats', 'e56_gutenberg_flux.tsv')
 TRS = ('LP', 'LATIN26')
@@ -44,6 +46,15 @@ def teste(args):
             for n, (z, _, _) in d['zs'].items():
                 if z >= E52.T_S:
                     hits.append(f'{t} z_S {n} {z:.2f} (z_AB du chemin {d["zab"]:.2f}) départ {d["start"]}')
+    # E60 (ajouté à partir du rang 700) : doublets = positions d'une lettre rare de la clé
+    for t in TRS:
+        k = tr[t].astype('int64')
+        if k.size < E60.NTOT + 10:
+            continue
+        res = E60.analyse(E60.D_LP, k)
+        if res:
+            line.append(f'E60 {t}: {E60.resume(res)}')
+            hits += [f'E60 {t} {h}' for h in E60.verdict(res)]
     corps = ' | '.join(line) if line else 'clé trop courte'
     flag = ('\t<<< DÉPASSEMENT : ' + ' ; '.join(hits)) if hits else ''
     return f'{rang}\t{gid}\t{title}\t{corps}{flag}\n'
