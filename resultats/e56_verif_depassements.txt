@@ -12,3 +12,9 @@ translittérations) ; ≈ 700 livres → ≈ 280 000 valeurs ; E53 avait déjà 
 calibré pour ≈ 4 000 tests (E52). Une vraie clé donne z_S ≥ 14 (minimum de tous les témoins d'E58, notes comprises)
 et un z_AB élevé. Critère d'échelle pour la suite du balayage (AJOUTÉ APRÈS COUP, justifié par les témoins) :
 « candidat sérieux » si z_S ≥ 10, ou z_S ≥ 6 avec z_AB du chemin ≥ 3 ; les autres dépassements sont listés et classés.
+
+Rangs 700-1080 (suite) :
+  rang 1035, pg45005, LP, z_S p23-26 = 7,35 (z_AB −0,41) : même classe (z_S < 10, z_AB < 3) → artefact de tests multiples.
+  rangs 1041 (pg45305) et 1055 (pg45843) : E60 version 1 (chargée au début de la tranche), lettre X, log10 p −17 et −15.
+    Recalcul avec E60 version 2 (densité locale) : log10 p = 0,0 / −0,3 / −0,3 / −0,4 → artefacts de chiffres romains.
+  Les tranches suivantes utilisent E60 version 2.
