@@ -33,6 +33,7 @@ TESTS = set(os.environ.get('E62_TESTS', 'E52,E60,E61').split(','))
 TRS = ('LP', 'LATIN26')
 TRS_E60 = ('TH_NG', 'SANS_DIGR')   # translittérations supplémentaires pour E60 seul (≈ 1 s chacune, depuis le rang 3200)
 RAPIDE = dict(K_PATHS=20, NPERM_S=50)
+MORCEAU = 2_000_000   # longueur max. de clé passée d'un coup à E52 (≈ 0,8 Go par tableau J × L en float32)
 
 
 def regle_rapide():
@@ -69,7 +70,14 @@ def teste(args):
         k = tr[t]
         if k.size < E52.NTOT + 200:
             continue
-        res = E52.analyse(LP, Cle(k), saut=False) if 'E52' in TESTS else None  # saut inexploité par E56
+        res = None
+        if 'E52' in TESTS:   # saut inexploité par E56 ; clés énormes découpées (mémoire J × L), chevauchement NTOT + 5000
+            res = []
+            pas = MORCEAU - E52.NTOT - 5000
+            for a in range(0, max(1, k.size - E52.NTOT - 5000), pas):
+                for d in E52.analyse(LP, Cle(k[a:a + MORCEAU]), saut=False):
+                    d['start'] += a
+                    res.append(d)
         if res:
             s, se, cl = e52_resume(res)
             line.append(f'E52 {t}: {s}')
