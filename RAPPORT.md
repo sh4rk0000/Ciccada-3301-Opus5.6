@@ -446,7 +446,12 @@ de positions) : 4 s par translittération au lieu d'une minute.
 **Corpus local** (590 textes, `resultats/e61_corpus_local.txt`) : **0 dépassement**, meilleure valeur −4,2.
 **E62.** Pour aller plus vite, chaque livre du catalogue est désormais téléchargé UNE fois et passe E52 (configuration
 rapide : 20 chemins, 50 permutations, sans mode saut ; témoins 6/6, z_S 16-38, bruit 0/4, 1,6 × plus rapide), E60 et
-E61, sur 4 cœurs (≈ 10 s par livre contre 18 s pour E56). Rangs 1460-1840 : 380 livres, 0 candidat.
+E61, sur 4 cœurs (≈ 10 s par livre contre 18 s pour E56). Rangs 1460-3200 : 1740 livres, 0 candidat ; un seul
+« à classer » (rang 2928, z_S 6,07 avec z_AB −1,18, profil des artefacts de tests multiples).
+Accélération à résultats identiques (vérifiée sur deux livres × deux translittérations) : dans `window_scores`, le
+terme B ne dépend que de la largeur de fenêtre et de la position, il est calculé une fois par largeur (5 × plus
+rapide) ; l'affinage utilise `bincount` au lieu de `add.at`. Depuis le rang 3200, E60 passe aussi sur les
+translittérations TH_NG et SANS_DIGR.
 Les rangs 300-1460, balayés avant E61, ont été rattrapés avec `E62_TESTS=E61` : 1157 livres, 0 candidat, meilleur
 log10 p = −4,3 (`resultats/e61_gutenberg.tsv`).
 **Vérification E56, rang 1442** (Daniel, Bible King James, LATIN26, z_AB 5,98) : 5,1 avec 2 000 permutations neuves,
