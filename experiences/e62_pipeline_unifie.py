@@ -10,6 +10,8 @@ z_AB ≥ 5,5 ; E60/E61 : seuils d'E60. Les autres dépassements de seuil sont li
   python3 -m experiences.e62_pipeline_unifie DEBUT FIN [NPROC]  # rangs du classement d'E25
 Options par variables d'environnement : E62_TESTS=E61 (sous-ensemble de E52,E60,E61, ex. rattrapage d'E61 sur des
 rangs déjà balayés) et E62_OUT=chemin (fichier de résultats distinct, avec sa propre reprise).
+E62_CATALOGUE=etendu : les livres anglais du catalogue Gutenberg ABSENTS du classement prioritaire d'E25 (≈ 49 000),
+par numéro croissant (les classiques ont les petits numéros) ; les rangs se rapportent alors à cette liste.
 """
 import os
 import sys
@@ -97,6 +99,18 @@ def teste(args):
     return f'{rang}\t{gid}\t{title}\t{corps}{flag}\n'
 
 
+def catalogue():
+    if os.environ.get('E62_CATALOGUE') != 'etendu':
+        return catalog()
+    import csv
+    from experiences.e25_balayage_gutenberg import CATALOG
+    prio = {g for _, g, _ in catalog()}
+    rows = [(0, int(r['Text#']), r['Title'][:60]) for r in csv.DictReader(open(CATALOG, encoding='utf-8'))
+            if r['Type'] == 'Text' and r['Language'] == 'en' and int(r['Text#']) not in prio]
+    rows.sort(key=lambda t: t[1])
+    return rows
+
+
 def deja_faits():
     faits = set()
     if os.path.exists(OUT):
@@ -110,7 +124,7 @@ def deja_faits():
 def main(debut, fin, nproc=4):
     faits = deja_faits()
     todo = [(debut + i, gid, title.replace('\t', ' ').replace('\n', ' '))
-            for i, (_, gid, title) in enumerate(catalog()[debut:fin]) if gid not in faits]
+            for i, (_, gid, title) in enumerate(catalogue()[debut:fin]) if gid not in faits]
     print(f'E62 rangs [{debut}, {fin}) : {len(todo)} livres, tests {sorted(TESTS)} -> {OUT}', flush=True)
     sem = threading.BoundedSemaphore(2 * nproc)
     fh = open(OUT, 'a', encoding='utf-8')
