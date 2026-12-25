@@ -30,3 +30,8 @@ Rangs 1080-1460 (377 livres) :
   Verdict : ARTEFACT (queue de la distribution de z_AB sur ≈ 46 000 chemins testés depuis E55).
   Conséquence : E62 continue de SIGNALER un z_AB ≥ 5,5 (prudence), mais la vérification décisive est le z_S
   des sections courtes sur le même chemin (≥ 10 attendu pour une vraie clé).
+
+E62, rangs 1460-10950 : 0 candidat ; « à classer » tous de profil z_S 6,0-6,9 avec z_AB ≤ 2,23.
+  Le plus proche du critère, rang 10415, pg46176 « The Knights of the Round Table », LATIN26, z_S p23-26 = 6,85
+  (z_AB 2,23) : configuration standard 6,23 ; 400 permutations neuves (graines 5100, 6100) : 6,14 et 5,80.
+  Une vraie clé donne z_S ≥ 16 → artefact de tests multiples.
