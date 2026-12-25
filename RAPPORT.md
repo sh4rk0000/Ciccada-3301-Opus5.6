@@ -448,6 +448,10 @@ de positions) : 4 s par translittération au lieu d'une minute.
 rapide : 20 chemins, 50 permutations, sans mode saut ; témoins 6/6, z_S 16-38, bruit 0/4, 1,6 × plus rapide), E60 et
 E61, sur 4 cœurs (≈ 10 s par livre contre 18 s pour E56). Rangs 1460-3200 : 1740 livres, 0 candidat ; un seul
 « à classer » (rang 2928, z_S 6,07 avec z_AB −1,18, profil des artefacts de tests multiples).
+**Fin du balayage du catalogue prioritaire (rangs 3200-12861, E62)** : 0 candidat ; ≈ 20 « à classer », tous de profil
+z_S 6,0-7,4 avec z_AB ≤ 2,23 (le plus proche, pg46176, retombe à 5,8-6,2 avec 400 permutations neuves). Avec E55
+(rangs 0-300) et E56 (300-1460), **tout le catalogue d'E25 (12 861 livres) est passé au détecteur continu tolérant**,
+et presque tout aussi à E60/E61 (`resultats/e62_pipeline.tsv`, `resultats/e56_gutenberg_flux.tsv`).
 Accélération à résultats identiques (vérifiée sur deux livres × deux translittérations) : dans `window_scores`, le
 terme B ne dépend que de la largeur de fenêtre et de la position, il est calculé une fois par largeur (5 × plus
 rapide) ; l'affinage utilise `bincount` au lieu de `add.at`. Depuis le rang 3200, E60 passe aussi sur les
