@@ -52,3 +52,10 @@ E62, rangs 1460-10950 : 0 candidat ; « à classer » tous de profil z_S 6,0-6,9
     - 400 nouvelles permutations, graine 5200 : 6,27 ;
     - 400 nouvelles permutations, graine 6200 : 6,05.
   Verdict : artefact. Une vraie clé donne z_S ≥ 16.
+
+## E64 : tentative d'accélération d'E60/E61, abandonnée
+Le but était d'éviter de repasser sur toute la clé pour chaque événement.
+Les sorties étaient identiques à l'ancien code (18 cas : 6 livres × 3 translittérations), mais le calcul était bien plus lent :
+  - 10 fois plus lent avec le tri des différences ;
+  - encore 8 à 15 fois plus lent avec l'histogramme, à cause de la densité évaluée par recherche dichotomique sur la matrice des candidats × doublets.
+Le code d'origine est déjà quasi optimal pour ce calcul. Fichier supprimé.
