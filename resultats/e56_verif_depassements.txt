@@ -45,3 +45,10 @@ E62, rangs 1460-10950 : 0 candidat ; « à classer » tous de profil z_S 6,0-6,9
   Le catalogue E25 est donc entièrement couvert, à part les 17 livres sans version texte.
 - E63, rangs 1800–2078 : 0 candidat. 2 cas « à classer », au niveau du bruit (z_AB ≤ 0,6) :
   1800 pg2488 Twenty Thousand Leagues, z_S p3-7 6,63 ; 1880 pg2590 Guy Mannering, z_S p54-55 6,19.
+- E63, rangs 2079–7547 : 0 candidat. Cas « à classer », tous avec z_S entre 6,0 et 6,9 et z_AB ≤ 1,14, sauf un :
+  6965 pg10345 Domestic Manners of the Americans, LATIN26, z_S p3-7 7,70 (z_AB 0,11).
+  Vérification au même départ, 288601 :
+    - configuration standard : 6,91 ;
+    - 400 nouvelles permutations, graine 5200 : 6,27 ;
+    - 400 nouvelles permutations, graine 6200 : 6,05.
+  Verdict : artefact. Une vraie clé donne z_S ≥ 16.
