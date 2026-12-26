@@ -40,3 +40,8 @@ E62, rangs 1460-10950 : 0 candidat ; « à classer » tous de profil z_S 6,0-6,9
 - 17 des 19 livres restants du catalogue d'E25 : aucune version texte sur Gutenberg (404 sur cache/epub et sur les miroirs -0/-8) ; ce sont surtout des livres de mathématiques. Ils ne sont pas testables, couverture close.
 - E63 (anglais, hors catalogue E25), rangs 0–493 : 494 livres, 26 clés trop courtes, 2 échecs de téléchargement, 0 candidat.
   1 cas « à classer » : rang 71, pg97 Flatland, LATIN26, z_S p54-55 6,46 avec z_AB −0,16. C'est un niveau de bruit : une vraie clé donne z_S ≥ 16.
+- pg4500 (Œuvres complètes de Meredith) et pg5600 (Romans historiques d'Ebers), environ 14,6 M caractères chacun :
+  testés en 22 morceaux de 1,5 M caractères avec 80 k de chevauchement, en 509 s ; 0 candidat, aucun cas « à classer ».
+  Le catalogue E25 est donc entièrement couvert, à part les 17 livres sans version texte.
+- E63, rangs 1800–2078 : 0 candidat. 2 cas « à classer », au niveau du bruit (z_AB ≤ 0,6) :
+  1800 pg2488 Twenty Thousand Leagues, z_S p3-7 6,63 ; 1880 pg2590 Guy Mannering, z_S p54-55 6,19.
