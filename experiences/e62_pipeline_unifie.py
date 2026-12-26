@@ -108,6 +108,9 @@ def teste(args):
 
 
 def catalogue():
+    if os.environ.get('E62_CATALOGUE') == 'archive':
+        import experiences.e65_archive_thematique as E65
+        return E65.catalogue()
     if os.environ.get('E62_CATALOGUE') != 'etendu':
         return catalog()
     import csv
@@ -119,20 +122,27 @@ def catalogue():
     return rows
 
 
+def telecharge(gid):
+    if os.environ.get('E62_CATALOGUE') == 'archive':
+        import experiences.e65_archive_thematique as E65
+        return E65.download(gid)
+    return download(gid)
+
+
 def deja_faits():
     faits = set()
     if os.path.exists(OUT):
         for l in open(OUT, encoding='utf-8'):
             p = l.split('\t')
-            if len(p) > 2 and p[1].isdigit():
-                faits.add(int(p[1]))
+            if len(p) > 2:
+                faits.add(p[1])
     return faits
 
 
 def main(debut, fin, nproc=4):
     faits = deja_faits()
     todo = [(debut + i, gid, title.replace('\t', ' ').replace('\n', ' '))
-            for i, (_, gid, title) in enumerate(catalogue()[debut:fin]) if gid not in faits]
+            for i, (_, gid, title) in enumerate(catalogue()[debut:fin]) if str(gid) not in faits]
     print(f'E62 rangs [{debut}, {fin}) : {len(todo)} livres, tests {sorted(TESTS)} -> {OUT}', flush=True)
     sem = threading.BoundedSemaphore(2 * nproc)
     fh = open(OUT, 'a', encoding='utf-8')
@@ -141,7 +151,7 @@ def main(debut, fin, nproc=4):
     def gen():
         for rang, gid, title in todo:
             sem.acquire()
-            txt = download(gid)
+            txt = telecharge(gid)
             if not txt:
                 fh.write(f'{rang}\t{gid}\t{title}\téchec téléchargement\n')
                 fh.flush()
