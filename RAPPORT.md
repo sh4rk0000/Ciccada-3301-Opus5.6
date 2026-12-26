@@ -462,6 +462,31 @@ log10 p = −4,3 (`resultats/e61_gutenberg.tsv`).
 z_S ≤ 1,4 sur le même chemin alors que toute vraie clé témoin donne z_S ≥ 16 → artefact
 (`resultats/e56_verif_depassements.txt`).
 
+## 36. Catalogue Gutenberg étendu (E63), archive.org thématique (E65), autoclé à long lag (E66)
+
+- **E63** : même pipeline (E52 rapide + E60 + E61) sur les livres anglais de Gutenberg hors catalogue E25 (49 152 livres,
+  par numéro croissant). À ce jour, 8 446 livres sont faits, avec **0 candidat**.
+  Une quinzaine de cas sont « à classer », avec z_S de 6,0 à 7,7. Le plus haut, pg10345 (7,70), a été recalculé :
+  6,91 en configuration standard, puis 6,27 et 6,05 avec 400 nouvelles permutations. C'est un artefact, alors qu'une vraie
+  clé donne z_S ≥ 16.
+  Le catalogue E25 est clos : Meredith et Ebers (≈ 14,6 M caractères chacun) ont été testés en morceaux de 1,5 M. 17 livres
+  n'ont pas de version texte sur Gutenberg.
+- **E64** : réécriture d'E60/E61 pour aller plus vite. Les sorties étaient identiques, mais le calcul était 8 à 15 fois
+  plus lent. Abandonnée.
+- **E65** : 8 072 documents OCR anglais d'archive.org, sur 43 sujets proches de Cicada (occultisme, gnose, kabbale,
+  hermétisme, Thelema, bouddhisme zen, taoïsme, mythologies, runes, chiffres, Blake, Emerson, Nietzsche…). Les plus
+  téléchargés passent en premier.
+  Le nettoyage OCR retire les numéros de page et les titres courants, et recolle les mots coupés.
+  Les sites protégés contre les robots, ou dont le robots.txt l'interdit, sont exclus : Gutenberg Australia, la recherche
+  de Faded Page.
+  Le balayage est en cours.
+- **E66** : protocole d'E54, mais avec des paires qui traversent les sections (clé continue) et L = 1..10 000.
+  **Résultat non concluant** : les témoins positifs sont manqués (L = 1 500 : p_maxT 0,80 ; 3 000 : 0,066 ; 6 000 et 9 000 :
+  manqués), et le Liber Primus ne montre aucun signal (z max 4,35, p_maxT 0,28).
+  Le χ² sur 784 cases des paires (u_i, u_{i+L}) n'a pas la puissance voulue. La dépendance par une seule lettre du clair est
+  noyée par l'autre lettre qui entre dans chaque incrément, et la correction sur 20 000 tests relève le seuil à ≈ 4,5.
+  L'autoclé à long lag **reste donc ouverte** : elle est indétectable par des statistiques de paires.
+
 ## Bilan (état au 24/12/2026, après 55 expériences)
 
 **En une phrase.** Aucune page n'a été déchiffrée. Le travail a surtout établi, avec des contrôles, comment le

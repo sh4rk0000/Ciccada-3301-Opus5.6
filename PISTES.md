@@ -128,3 +128,6 @@ cette session : on enchaîne UNE tâche à la fois, chacune lancée à la fin de
 10. [EN COURS] E62 : pipeline unifié (E52 rapide + E60 + E61, 4 cœurs) qui remplace E56 à partir du rang 1460 :
    `python3 -m experiences.e62_pipeline_unifie DEBUT FIN 4`. Résultats : `resultats/e62_pipeline.tsv`.
 6. [FAIT] E58 : notes insérées dans la clé ([Footnote…]) : z_S reste ≥ 14 avec le texte brut → négatifs valides.
+11. [EN COURS] E63 : catalogue Gutenberg étendu (8 446 / 49 152 livres, 0 candidat), en pause au profit d'E65.
+12. [EN COURS] E65 : archive.org thématique (8 072 documents), `E62_CATALOGUE=archive E62_OUT=resultats/e65_archive.tsv`.
+13. [FAIT, non concluant] E66 : autoclé à long lag avec clé continue. Les témoins sont manqués, donc pas d'exclusion.

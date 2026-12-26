@@ -1,1 +1,91 @@
 E66 : autoclé sur le clair, clé continue entre sections, L = 1..10000
+
+--- TÉMOIN : autoclé L = 1500
+    20000 tests (brut + compressé, N_L ≥ 200), B = 60 permutations, seuil max-T 5 % : z > 4.58
+    brut      : L testés = 10000 (L ≤ 10000), z max =   3.78 à L = 6849 ; moyenne  0.02, é.-t. 1.00, > seuil : 0
+    compresse : L testés = 10000 (L ≤ 10000), z max =   3.56 à L = 7563 ; moyenne  0.02, é.-t. 1.00, > seuil : 0
+    => max-T : z = 3.78 à L = 6849 (brut), p_maxT = 0.8033
+    z au vrai L = 1500 : brut 3.66, compressé 0.59 ; MANQUÉ
+    [50 s]
+    [total 50 s]
+
+--- TÉMOIN : autoclé L = 3000
+    20000 tests (brut + compressé, N_L ≥ 200), B = 60 permutations, seuil max-T 5 % : z > 4.29
+    brut      : L testés = 10000 (L ≤ 10000), z max =   4.29 à L = 3000 ; moyenne -0.00, é.-t. 0.99, > seuil : 1
+    compresse : L testés = 10000 (L ≤ 10000), z max =   3.59 à L =  432 ; moyenne  0.01, é.-t. 0.99, > seuil : 0
+    => max-T : z = 4.29 à L = 3000 (brut), p_maxT = 0.0656
+    z au vrai L = 3000 : brut 4.29, compressé 1.33 ; MANQUÉ
+    [46 s]
+    [total 96 s]
+
+--- TÉMOIN : autoclé L = 6000
+    20000 tests (brut + compressé, N_L ≥ 200), B = 60 permutations, seuil max-T 5 % : z > 4.42
+    brut      : L testés = 10000 (L ≤ 10000), z max =   3.37 à L = 6832 ; moyenne  0.00, é.-t. 0.99, > seuil : 0
+    compresse : L testés = 10000 (L ≤ 10000), z max =   4.09 à L = 3792 ; moyenne -0.02, é.-t. 0.99, > seuil : 0
+    => max-T : z = 4.09 à L = 3792 (compresse), p_maxT = 0.2459
+    z au vrai L = 6000 : brut 0.59, compressé 0.87 ; MANQUÉ
+    [48 s]
+    [total 145 s]
+
+--- TÉMOIN : autoclé L = 9000
+    20000 tests (brut + compressé, N_L ≥ 200), B = 60 permutations, seuil max-T 5 % : z > 4.43
+    brut      : L testés = 10000 (L ≤ 10000), z max =   3.88 à L = 7892 ; moyenne  0.01, é.-t. 0.99, > seuil : 0
+    compresse : L testés = 10000 (L ≤ 10000), z max =   3.88 à L = 8746 ; moyenne  0.01, é.-t. 1.00, > seuil : 0
+    => max-T : z = 3.88 à L = 7892 (brut), p_maxT = 0.6230
+    z au vrai L = 9000 : brut -1.99, compressé -1.15 ; MANQUÉ
+    [46 s]
+    [total 191 s]
+
+--- TÉMOIN DUR : autoclé L = 4000 mélangée à 50 %
+    20000 tests (brut + compressé, N_L ≥ 200), B = 60 permutations, seuil max-T 5 % : z > 4.46
+    brut      : L testés = 10000 (L ≤ 10000), z max =   3.77 à L = 1759 ; moyenne  0.02, é.-t. 1.00, > seuil : 0
+    compresse : L testés = 10000 (L ≤ 10000), z max =   3.74 à L = 6252 ; moyenne  0.02, é.-t. 0.99, > seuil : 0
+    => max-T : z = 3.77 à L = 1759 (brut), p_maxT = 0.8033
+    z au vrai L = 4000 : brut -0.66, compressé -0.44 ; MANQUÉ
+    [46 s]
+
+--- TÉMOIN NÉGATIF n° 1
+    20000 tests (brut + compressé, N_L ≥ 200), B = 60 permutations, seuil max-T 5 % : z > 4.37
+    brut      : L testés = 10000 (L ≤ 10000), z max =   3.74 à L =  908 ; moyenne -0.01, é.-t. 1.00, > seuil : 0
+    compresse : L testés = 10000 (L ≤ 10000), z max =   3.80 à L = 4645 ; moyenne -0.02, é.-t. 0.99, > seuil : 0
+    => max-T : z = 3.80 à L = 4645 (compresse), p_maxT = 0.7869
+    [46 s]
+
+--- TÉMOIN NÉGATIF n° 2
+    20000 tests (brut + compressé, N_L ≥ 200), B = 60 permutations, seuil max-T 5 % : z > 4.49
+    brut      : L testés = 10000 (L ≤ 10000), z max =   4.40 à L = 4478 ; moyenne -0.01, é.-t. 0.98, > seuil : 0
+    compresse : L testés = 10000 (L ≤ 10000), z max =   4.04 à L = 3737 ; moyenne  0.01, é.-t. 0.99, > seuil : 0
+    => max-T : z = 4.40 à L = 4478 (brut), p_maxT = 0.0820
+    [49 s]
+
+================ BILAN DES TÉMOINS
+    autoclé L=1500   z_max =    3.78 à L =  6849 (brut), p_maxT = 0.8033
+    autoclé L=3000   z_max =    4.29 à L =  3000 (brut), p_maxT = 0.0656
+    autoclé L=6000   z_max =    4.09 à L =  3792 (compresse), p_maxT = 0.2459
+    autoclé L=9000   z_max =    3.88 à L =  7892 (brut), p_maxT = 0.6230
+    mix50 L=4000     z_max =    3.77 à L =  1759 (brut), p_maxT = 0.8033
+    négatif 1        z_max =    3.80 à L =  4645 (compresse), p_maxT = 0.7869
+    négatif 2        z_max =    4.40 à L =  4478 (brut), p_maxT = 0.0820
+
+================ LIBER PRIMUS
+
+--- LIBER PRIMUS (clé continue)
+    20000 tests (brut + compressé, N_L ≥ 200), B = 200 permutations, seuil max-T 5 % : z > 4.70
+    brut      : L testés = 10000 (L ≤ 10000), z max =   4.32 à L = 7688 ; moyenne -0.00, é.-t. 1.00, > seuil : 0
+    compresse : L testés = 10000 (L ≤ 10000), z max =   4.35 à L = 3550 ; moyenne -0.01, é.-t. 0.99, > seuil : 0
+    => max-T : z = 4.35 à L = 3550 (compresse), p_maxT = 0.2786
+    [150 s]
+    Dix meilleurs (z, système, L, N_L) :
+    z =  4.35  compresse L =  3550  N = 9311
+    z =  4.32  brut      L =  7688  N = 5199
+    z =  4.30  brut      L =  5303  N = 7534
+    z =  3.87  compresse L =    60  N = 12801
+    z =  3.75  compresse L =  7991  N = 4870
+    z =  3.66  compresse L =  6018  N = 6843
+    z =  3.65  compresse L =  8407  N = 4454
+    z =  3.64  brut      L =   800  N = 11978
+    z =  3.64  brut      L =  6690  N = 6178
+    z =  3.64  brut      L =  4352  N = 8469
+
+    VERDICT LP : aucun signal (p_maxT = 0.2786)
+Durée totale : 482 s
