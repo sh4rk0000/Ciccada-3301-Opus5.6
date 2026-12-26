@@ -1,0 +1,1 @@
+E66 : autoclé sur le clair, clé continue entre sections, L = 1..10000
