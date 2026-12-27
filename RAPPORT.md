@@ -465,7 +465,7 @@ z_S ≤ 1,4 sur le même chemin alors que toute vraie clé témoin donne z_S ≥
 ## 36. Catalogue Gutenberg étendu (E63), archive.org thématique (E65), autoclé à long lag (E66)
 
 - **E63** : même pipeline (E52 rapide + E60 + E61) sur les livres anglais de Gutenberg hors catalogue E25 (49 152 livres,
-  par numéro croissant). À ce jour, 8 446 livres sont faits, avec **0 candidat**.
+  par numéro croissant). À ce jour, 10 140 livres sont faits, avec **0 candidat**.
   Une quinzaine de cas sont « à classer », avec z_S de 6,0 à 7,7. Le plus haut, pg10345 (7,70), a été recalculé :
   6,91 en configuration standard, puis 6,27 et 6,05 avec 400 nouvelles permutations. C'est un artefact, alors qu'une vraie
   clé donne z_S ≥ 16.
@@ -479,7 +479,17 @@ z_S ≤ 1,4 sur le même chemin alors que toute vraie clé témoin donne z_S ≥
   Le nettoyage OCR retire les numéros de page et les titres courants, et recolle les mots coupés.
   Les sites protégés contre les robots, ou dont le robots.txt l'interdit, sont exclus : Gutenberg Australia, la recherche
   de Faded Page.
-  Le balayage est en cours.
+  **Terminé : 0 candidat.** Le catalogue a été parcouru en entier (8 068 entrées), mais 2 205 téléchargements avaient
+  échoué, dont *The Book of the Sacred Magic of Abra-Melin*. Ils ont été repris un par un (`e65_archive_thematique reprise`).
+  Le lien /download/ renvoyait parfois vers un miroir en panne (erreur 500), contourné par les serveurs « workable »
+  indiqués dans les métadonnées.
+  Classement des 2 205 échecs : 1 965 exemplaires en prêt restreint (non téléchargeables, laissés de côté), 69 sans texte,
+  12 trop gros (> 15 Mo), **159 récupérés puis analysés : 0 candidat** (Abra-Melin : z_AB 1,33, z_S 4,13).
+  Au total, environ 6 000 textes thématiques ont été réellement testés.
+  Les dépassements isolés ont été recalculés avec de nouvelles permutations. Ce sont tous des artefacts, détaillés dans
+  e56_verif_depassements.txt : Enochian (z_AB 5,35), Regardie (5,32), Synesius (5,36), z_S de 6,5 à 7,75 (SPR,
+  Debatable Land, Ghat Ramayan, History of the Supernatural, poèmes arthuriens…). Aucun ne dépasse 3 sur son propre
+  chemin, alors qu'une vraie clé donne z_S ≥ 16.
 - **E66** : protocole d'E54, mais avec des paires qui traversent les sections (clé continue) et L = 1..10 000.
   **Résultat non concluant** : les témoins positifs sont manqués (L = 1 500 : p_maxT 0,80 ; 3 000 : 0,066 ; 6 000 et 9 000 :
   manqués), et le Liber Primus ne montre aucun signal (z max 4,35, p_maxT 0,28).
