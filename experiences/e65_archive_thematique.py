@@ -129,7 +129,8 @@ def reprise():
     os.makedirs(CACHE, exist_ok=True)
     res = os.path.join(HERE, 'resultats', 'e65_archive.tsv')
     out = os.path.join(HERE, 'resultats', 'e65_reprise_classement.tsv')
-    vus = {l.split('\t')[0] for l in open(out, encoding='utf-8')} if os.path.exists(out) else set()
+    vus = {l.split('\t')[0] for l in open(out, encoding='utf-8')
+           if not l.rstrip('\n').endswith('\téchec téléchargement')} if os.path.exists(out) else set()
     echecs = [l.split('\t')[1] for l in open(res, encoding='utf-8')
               if l.count('\t') >= 3 and l.split('\t')[3].startswith('échec')]
     with open(out, 'a', encoding='utf-8') as fo:
@@ -154,7 +155,16 @@ def reprise():
                     if int(f.get('size', 0) or 0) > TAILLE_MAX:
                         etat = 'trop gros'
                     else:
-                        t = _get(f'https://archive.org/download/{ident}/' + urllib.parse.quote(f['name']))
+                        # /download/ redirige parfois vers un miroir en panne (erreur 500) : on essaie d'abord les
+                        # serveurs « workable » indiqués par les métadonnées, puis la redirection normale
+                        urls = [f'https://{h}{d.get("dir", "")}/' + urllib.parse.quote(f['name'])
+                                for h in d.get('workable_servers', []) if d.get('dir')]
+                        urls.append(f'https://archive.org/download/{ident}/' + urllib.parse.quote(f['name']))
+                        t = None
+                        for u in urls:
+                            t = _get(u)
+                            if t:
+                                break
                         if t:
                             open(os.path.join(CACHE, ident + '.txt'), 'w', encoding='utf-8').write(
                                 nettoie_ocr(t.decode('utf-8', errors='ignore')))
