@@ -59,3 +59,8 @@ Les sorties étaient identiques à l'ancien code (18 cas : 6 livres × 3 transli
   - 10 fois plus lent avec le tri des différences ;
   - encore 8 à 15 fois plus lent avec l'histogramme, à cause de la densité évaluée par recherche dichotomique sur la matrice des candidats × doublets.
 Le code d'origine est déjà quasi optimal pour ce calcul. Fichier supprimé.
+
+E65 rang 2207 « copy-of-enochian-vision-magick-lon-milo-duquette » (LATIN26) : z_AB 5.35 (sous le seuil 5.5), vérifié.
+  configuration standard : z_AB 5.35 (départ 287026), z_S max sur tous les chemins 2.83 ;
+  permutations neuves graines 7700 / 8800 (400) : z_AB 5.29 / 4.72, même départ ; z_S de ce chemin −0.26 à −0.86.
+  Verdict : artefact (une vraie clé donne z_S ≥ 16 sur son chemin).
