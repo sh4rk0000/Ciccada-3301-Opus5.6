@@ -111,6 +111,8 @@ def catalogue():
     if os.environ.get('E62_CATALOGUE') == 'archive':
         import experiences.e65_archive_thematique as E65
         return E65.catalogue()
+    if os.environ.get('E62_CATALOGUE') == 'langues':
+        return catalogue_langues()
     if os.environ.get('E62_CATALOGUE') != 'etendu':
         return catalog()
     import csv
@@ -122,10 +124,46 @@ def catalogue():
     return rows
 
 
+# E67 : la clé n'est peut-être pas un livre ANGLAIS. Le clair est en anglais, mais rien n'oblige la clé à l'être.
+# Livres Gutenberg dans d'autres langues, classés par proximité avec Cicada (latin, gallois, islandais, irlandais en tête),
+# puis les livres bilingues « en; xx » qu'E63 (Language == 'en' strict) n'a pas vus.
+LANGUES_PRIO = ['la', 'en; la', 'fr; la', 'cy', 'is', 'ga', 'el', 'de', 'de; en', 'fr', 'en; fr', 'nl', 'it', 'es', 'en; es',
+                'pt', 'sv', 'da', 'no', 'eo', 'en; eo', 'ca', 'fy', 'af', 'pl', 'cs', 'fi', 'hu', 'tl']
+
+
+def catalogue_langues():
+    import csv
+    from experiences.e25_balayage_gutenberg import CATALOG
+    rang = {l: i for i, l in enumerate(LANGUES_PRIO)}
+    rows = [(rang[r['Language']], int(r['Text#']), (r['Language'] + ' ' + r['Title'])[:60])
+            for r in csv.DictReader(open(CATALOG, encoding='utf-8'))
+            if r['Type'] == 'Text' and r['Language'] in rang]
+    rows.sort(key=lambda t: (t[0], t[1]))
+    return [(0, g, t) for _, g, t in rows]
+
+
+GREC = dict(zip('αβγδεζηθικλμνξοπρσςτυφχψω', ['A', 'B', 'G', 'D', 'E', 'Z', 'E', 'TH', 'I', 'K', 'L', 'M', 'N', 'X', 'O',
+                                                  'P', 'R', 'S', 'S', 'T', 'Y', 'PH', 'CH', 'PS', 'O']))
+LIGAT = {'ß': 'SS', 'æ': 'AE', 'Æ': 'AE', 'œ': 'OE', 'Œ': 'OE', 'ø': 'O', 'Ø': 'O', 'þ': 'TH', 'Þ': 'TH', 'ð': 'D',
+         'Ð': 'D', 'ł': 'L', 'Ł': 'L', 'ĳ': 'IJ'}
+
+
+def latinise(t):
+    """Accents retirés (é → E) plutôt que lettres perdues : une lettre supprimée décale la clé, ce que le détecteur
+    tolère mal à haute fréquence. Ligatures et lettres nordiques développées ; grec romanisé lettre à lettre."""
+    import unicodedata
+    t = ''.join(LIGAT.get(ch, ch) for ch in t)
+    t = ''.join(ch for ch in unicodedata.normalize('NFKD', t) if not unicodedata.combining(ch))
+    return ''.join(GREC.get(ch, ch) for ch in t.lower())
+
+
 def telecharge(gid):
     if os.environ.get('E62_CATALOGUE') == 'archive':
         import experiences.e65_archive_thematique as E65
         return E65.download(gid)
+    if os.environ.get('E62_CATALOGUE') == 'langues':
+        t = download(gid)
+        return latinise(t) if t else t
     return download(gid)
 
 
