@@ -70,3 +70,9 @@ E65 rang 2650 « RegardieIsraelTheTreeOfLife » (LP) : z_AB 5.32 (sous le seuil 
   permutations neuves graines 7700 / 8800 : z_AB 4.78 / 4.20 ; z_S du chemin entre −2.26 et 1.34. Verdict : artefact.
 E65 rang 2789 « TheFreemasonAndMasonicIllustrated… » (LATIN26) : z_S 6.16 avec z_AB 2.87 (hors critère), non revérifié
   (second téléchargement refusé) ; dans la plage du bruit (max ≈ 7.7).
+
+E65 rang 3265 « societyforpsychi00benn » (LATIN26) : résumé z_AB 3.32 / z_S 6.55 (maxima sur chemins DIFFÉRENTS, d'où
+  l'absence de drapeau). Standard : z_S max 5.22 (p23-26), z_AB de ce chemin 1.01 ; 400 permutations neuves
+  (graines 9100 / 9900) : 4.73 / 4.79. Verdict : artefact.
+E65 rang 3676 « debatablelandbe01owengoog » (LATIN26) : z_S 7.75 (z_AB 1.75). Standard : 7.19 (p23-26), z_AB du chemin
+  −1.07 ; 400 permutations neuves (9100 / 9900) : 5.80 / 5.88. Verdict : artefact (vraie clé ≥ 16).
