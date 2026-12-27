@@ -71,7 +71,10 @@ def liste():
 
 
 def catalogue():
-    return [(0, l.split('\t')[0], l.split('\t')[1]) for l in open(CAT, encoding='utf-8')]
+    rows = [(0, l.split('\t')[0], l.split('\t')[1]) for l in open(CAT, encoding='utf-8')]
+    if os.environ.get('E65_REPRISE'):    # seulement les documents récupérés dans le cache par la reprise
+        rows = [r for r in rows if os.path.exists(os.path.join(CACHE, r[1] + '.txt'))]
+    return rows
 
 
 def nettoie_ocr(t):
@@ -95,7 +98,13 @@ def nettoie_ocr(t):
     return '\n'.join(garde)
 
 
+CACHE = os.path.join(HERE, 'sources', 'e65_cache')
+
+
 def download(ident):
+    cache = os.path.join(CACHE, ident + '.txt')
+    if os.path.exists(cache):       # texte déjà récupéré par la reprise séquentielle (mode « reprise »)
+        return open(cache, encoding='utf-8').read() or None
     b = _get(f'https://archive.org/metadata/{ident}/files')
     if not b:
         return None
@@ -112,6 +121,54 @@ def download(ident):
     b = _get(f'https://archive.org/download/{ident}/' + urllib.parse.quote(f['name']))
     return nettoie_ocr(b.decode('utf-8', errors='ignore')) if b else None
 
+
+def reprise():
+    """Reprise SÉQUENTIELLE (un seul flux vers archive.org) des documents en « échec téléchargement » d'E65 : les
+    exemplaires en prêt restreint (access-restricted-item, fichiers privés) sont notés et laissés de côté ; les textes
+    publics sont mis en cache dans sources/e65_cache pour être analysés ensuite (E65_REPRISE=1)."""
+    os.makedirs(CACHE, exist_ok=True)
+    res = os.path.join(HERE, 'resultats', 'e65_archive.tsv')
+    out = os.path.join(HERE, 'resultats', 'e65_reprise_classement.tsv')
+    vus = {l.split('\t')[0] for l in open(out, encoding='utf-8')} if os.path.exists(out) else set()
+    echecs = [l.split('\t')[1] for l in open(res, encoding='utf-8')
+              if l.count('\t') >= 3 and l.split('\t')[3].startswith('échec')]
+    with open(out, 'a', encoding='utf-8') as fo:
+        for n, ident in enumerate(echecs):
+            if ident in vus:
+                continue
+            b = _get(f'https://archive.org/metadata/{ident}')
+            if not b:
+                etat = 'métadonnées indisponibles'
+            else:
+                try:
+                    d = json.loads(b)
+                except ValueError:
+                    d = {}
+                files = d.get('files', [])
+                txt = [f for f in files if f['name'].endswith('_djvu.txt')] or [f for f in files if f['name'].endswith('.txt')]
+                txt = [f for f in txt if not f.get('private')]
+                if not txt:
+                    etat = 'restreint' if str(d.get('metadata', {}).get('access-restricted-item')) == 'true' else 'pas de texte'
+                else:
+                    f = max(txt, key=lambda f: int(f.get('size', 0) or 0))
+                    if int(f.get('size', 0) or 0) > TAILLE_MAX:
+                        etat = 'trop gros'
+                    else:
+                        t = _get(f'https://archive.org/download/{ident}/' + urllib.parse.quote(f['name']))
+                        if t:
+                            open(os.path.join(CACHE, ident + '.txt'), 'w', encoding='utf-8').write(
+                                nettoie_ocr(t.decode('utf-8', errors='ignore')))
+                            etat = 'récupéré'
+                        else:
+                            etat = 'échec téléchargement'
+            fo.write(f'{ident}\t{etat}\n')
+            fo.flush()
+            if n % 100 == 0:
+                print(n, ident, etat, flush=True)
+
+
+if __name__ == '__main__' and sys.argv[1:2] == ['reprise']:
+    reprise()
 
 if __name__ == '__main__' and sys.argv[1:2] == ['liste']:
     liste()
