@@ -86,3 +86,8 @@ E65 rang 5383 « arthurenglishpo00mayngoog » (LP) : résumé z_AB 4.47 / z_S 6.
   5.57 (p3-7), z_AB du chemin −0.89 ; 400 permutations neuves : 5.46 / 5.32. Verdict : artefact.
 E65 rang 5592 « synesiushellene00crawgoog » (LP) : z_AB 5.36. Permutations neuves (7700 / 8800) : 4.32 / 5.00 ;
   z_S du chemin ≤ 2.08. Verdict : artefact.
+
+E67 rang 264 « pg34133, grec : Ποίος ήτον ο φονεύς του αδελφού μου » (LP, grec romanisé) : z_S 7.24 (z_AB 1.60).
+  Standard : 7.82 sur p54-55 (section courte de 308 runes, où le bruit monte le plus), z_AB du chemin −0.45 ;
+  400 permutations neuves (9100 / 9900) : 6.91 / 6.18. Verdict : artefact.
+E67 rang 60 « Omnia Opera Sancti Patricii » (LP) : z_AB 5.25, z_S 2.35, sous les seuils ; non revérifié.
