@@ -91,3 +91,8 @@ E67 rang 264 « pg34133, grec : Ποίος ήτον ο φονεύς του αδ�
   Standard : 7.82 sur p54-55 (section courte de 308 runes, où le bruit monte le plus), z_AB du chemin −0.45 ;
   400 permutations neuves (9100 / 9900) : 6.91 / 6.18. Verdict : artefact.
 E67 rang 60 « Omnia Opera Sancti Patricii » (LP) : z_AB 5.25, z_S 2.35, sous les seuils ; non revérifié.
+
+E67 rang 8967 « pg60569, it : Più che l'amore » (LP) : résumé z_AB 3.53 / z_S 7.10 (chemins différents). Standard : z_S
+  7.02 (p23-26), z_AB du chemin −0.65 ; 400 permutations neuves : 5.68 / 6.03. Verdict : artefact.
+E67 rang 9008 « pg62302, it : Scritti politici » (LP) : résumé z_AB 3.04 / z_S 7.64. Standard : 6.65 (p23-26), z_AB du
+  chemin −1.12 ; 400 permutations neuves : 5.93 / 5.49. Verdict : artefact.
