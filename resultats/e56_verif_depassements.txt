@@ -96,3 +96,5 @@ E67 rang 8967 « pg60569, it : Più che l'amore » (LP) : résumé z_AB 3.53 / z
   7.02 (p23-26), z_AB du chemin −0.65 ; 400 permutations neuves : 5.68 / 6.03. Verdict : artefact.
 E67 rang 9008 « pg62302, it : Scritti politici » (LP) : résumé z_AB 3.04 / z_S 7.64. Standard : 6.65 (p23-26), z_AB du
   chemin −1.12 ; 400 permutations neuves : 5.93 / 5.49. Verdict : artefact.
+E67 rang 9684 « pg47650, es : Prosas Profanas » (LP) : résumé z_AB 3.52 / z_S 6.71 (chemins différents). Standard : z_S
+  6.30 (p0-2), z_AB du chemin −1.43 ; 400 permutations neuves : 5.59 / 5.23. Verdict : artefact.
