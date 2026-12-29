@@ -98,3 +98,7 @@ E67 rang 9008 « pg62302, it : Scritti politici » (LP) : résumé z_AB 3.04 / z
   chemin −1.12 ; 400 permutations neuves : 5.93 / 5.49. Verdict : artefact.
 E67 rang 9684 « pg47650, es : Prosas Profanas » (LP) : résumé z_AB 3.52 / z_S 6.71 (chemins différents). Standard : z_S
   6.30 (p0-2), z_AB du chemin −1.43 ; 400 permutations neuves : 5.59 / 5.23. Verdict : artefact.
+
+E63 rang 15032 « pg23916 Blue Bonnet in Boston » (LATIN26) : résumé z_AB 3.28 / z_S 7.55 (chemins différents). Standard :
+  z_S 6.98 (p0-2 seulement), z_AB du chemin 0.17 ; 400 permutations neuves : 6.92 / 7.09. Stable mais dans la plage du
+  bruit (max ≈ 7.7), et sur une seule section, alors qu'une vraie clé continue donne z_S ≥ 16 sur toutes. Verdict : artefact.
