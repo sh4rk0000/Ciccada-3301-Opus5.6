@@ -497,6 +497,24 @@ z_S ≤ 1,4 sur le même chemin alors que toute vraie clé témoin donne z_S ≥
   noyée par l'autre lettre qui entre dans chaque incrément, et la correction sur 20 000 tests relève le seuil à ≈ 4,5.
   L'autoclé à long lag **reste donc ouverte** : elle est indétectable par des statistiques de paires.
 
+## 37. Clé-texte dans une autre langue que l'anglais — E67 (négatif)
+
+Le clair est en anglais, mais rien n'oblige la clé à l'être. Cicada aime le latin, et le Mabinogion vient du gallois.
+E63 ne retenait que les livres Gutenberg marqués exactement « en ». E67 passe **les 15 941 livres Gutenberg dans
+d'autres langues** au même pipeline (E52 rapide + E60 + E61, translittérations LP et LATIN26). L'ordre va du plus proche
+de Cicada au plus lointain :
+- latin (101), bilingues anglais-latin et français-latin, gallois (12), islandais (7), irlandais (6), grec (216) ;
+- puis allemand (2 451), français (4 221), néerlandais, italien, espagnol, portugais, langues scandinaves, espéranto,
+  catalan, finnois (3 698), hongrois…
+Préparation des textes : les accents sont retirés (é → E) plutôt que les lettres supprimées, car une lettre perdue décale
+la clé. Les ligatures et lettres nordiques sont développées (æ → AE, þ → TH, ð → D, ß → SS) et le grec est romanisé lettre
+à lettre.
+- **0 candidat.** 46 téléchargements ont échoué ; 246 textes sont trop courts pour servir de clé.
+- Les dépassements isolés ont été recalculés avec 400 nouvelles permutations. Ce sont tous des artefacts, avec un z_AB
+  négatif sur leur propre chemin : grec pg34133 (z_S 7,24, sur p54-55), italiens pg60569 et pg62302 (z_S 7,1 et 7,6),
+  espagnol pg47650 (z_S 6,7). Détails dans e56_verif_depassements.txt.
+- Comme en E63, la limite reste l'édition : la clé doit être ce texte-là, à moins de ≈ 1 % d'écart.
+
 ## Bilan (état au 24/12/2026, après 55 expériences)
 
 **En une phrase.** Aucune page n'a été déchiffrée. Le travail a surtout établi, avec des contrôles, comment le

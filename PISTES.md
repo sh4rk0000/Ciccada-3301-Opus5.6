@@ -131,7 +131,7 @@ cette session : on enchaîne UNE tâche à la fois, chacune lancée à la fin de
 11. [EN COURS] E63 : catalogue Gutenberg étendu (10 140 / 49 152 livres, 0 candidat).
 12. [FAIT] E65 : archive.org thématique. Environ 6 000 textes testés, plus 159 récupérés par la reprise ; 0 candidat. Les 1 965 exemplaires en prêt restreint sont inaccessibles.
 13. [FAIT, non concluant] E66 : autoclé à long lag avec clé continue. Les témoins sont manqués, donc pas d'exclusion.
-14. [EN COURS] E67 : la clé n'est peut-être pas un texte anglais. 15 941 livres Gutenberg dans d'autres langues, du plus
+14. [FAIT, négatif : 15 941 livres, 0 candidat] E67 : la clé n'est peut-être pas un texte anglais. 15 941 livres Gutenberg dans d'autres langues, du plus
     proche de Cicada au plus lointain : latin, gallois, islandais, irlandais, grec romanisé, allemand, français… Les
     livres bilingues « en; xx », écartés par E63, sont inclus. Accents retirés (é → E), ligatures et lettres nordiques
     développées (þ → TH, æ → AE). `E62_CATALOGUE=langues E62_OUT=resultats/e67_langues.tsv`.
