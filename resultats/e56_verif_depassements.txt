@@ -112,3 +112,5 @@ E63 rang 24016 « pg38569 Fifty-One Years of Victorian Life » (LATIN26) : CANDI
 E63 rang 25981 « pg41632 The Art of Entertaining » (LATIN26) : z_S 8.17 en config rapide (au-dessus du max de bruit observé
   jusque-là, 7.75), z_AB 1.63. Standard : 6.93 (p0-2), z_AB du chemin −0.47 ; 400 permutations neuves : 6.09 / 6.17.
   Verdict : artefact. Le pic venait du petit nombre de permutations du mode rapide.
+E63 rang 27345 « pg43795 Sketches of Central Asia » (LATIN26) : résumé z_AB 3.00 / z_S 7.27 (chemins différents). Standard :
+  z_S 7.20 (p23-26), z_AB du chemin −0.64 ; 400 permutations neuves : 5.62 / 5.75. Verdict : artefact.
