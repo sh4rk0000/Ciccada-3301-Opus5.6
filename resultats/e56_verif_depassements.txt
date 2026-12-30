@@ -114,3 +114,5 @@ E63 rang 25981 « pg41632 The Art of Entertaining » (LATIN26) : z_S 8.17 en con
   Verdict : artefact. Le pic venait du petit nombre de permutations du mode rapide.
 E63 rang 27345 « pg43795 Sketches of Central Asia » (LATIN26) : résumé z_AB 3.00 / z_S 7.27 (chemins différents). Standard :
   z_S 7.20 (p23-26), z_AB du chemin −0.64 ; 400 permutations neuves : 5.62 / 5.75. Verdict : artefact.
+E63 rang 33060 « pg53478 The Blackmore Country » (LATIN26) : résumé z_AB 3.55 / z_S 6.90 (chemins différents). Standard :
+  z_S 6.55 (p3-7), z_AB du chemin −0.24 ; 400 permutations neuves : 6.33 / 6.04. Verdict : artefact.
