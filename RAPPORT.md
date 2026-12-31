@@ -465,8 +465,8 @@ z_S ≤ 1,4 sur le même chemin alors que toute vraie clé témoin donne z_S ≥
 ## 36. Catalogue Gutenberg étendu (E63), archive.org thématique (E65), autoclé à long lag (E66)
 
 - **E63** : même pipeline (E52 rapide + E60 + E61) sur les livres anglais de Gutenberg hors catalogue E25 (49 152 livres,
-  par numéro croissant). **Terminé : 49 152 livres, 0 candidat retenu.** 145 téléchargements ont échoué et 1 453 textes
-  sont trop courts pour servir de clé.
+  par numéro croissant). **Terminé : 49 152 livres, 0 candidat retenu.** 146 téléchargements ont échoué (dont l'intégrale
+  de Mark Twain, pg3200, 16 Mo, dont les livres sont testés un par un) et 1 453 textes sont trop courts pour servir de clé.
   Deux lignes ont franchi le seuil « CANDIDAT » (z_AB ≥ 5,5) : pg38569 *Fifty-One Years of Victorian Life* (5,51) et
   pg54980 *The Country of Sir Walter Scott* (5,58). Avec 400 nouvelles permutations, elles retombent à 4,7-5,1, et aucune
   section ne répond sur leur chemin (z_S ≤ 1,3). Ce sont des artefacts du mode rapide.
