@@ -141,3 +141,6 @@ cette session : on enchaîne UNE tâche à la fois, chacune lancée à la fin de
     pages de la transcription) comme flux de clé, en octets mod 29 et en chiffres hexadécimaux ; modèles additif et en
     chaîne, clair = x − k, k − x ou x + k ; tous les décalages par FFT. Limite : fichiers peut-être pas identiques aux
     originaux ; MP3 « 761 » non disponible.
+16. [ABANDONNÉ] Éditions sacred-texts.com : le site répond désormais par un défi anti-robot Cloudflare (HTTP 403).
+    Ces protections sont respectées : pas de contournement. Une partie de ces textes a déjà été testée en E37 (méthode
+    E17), et leurs traductions du domaine public sont en général aussi sur Gutenberg (E25/E63).
