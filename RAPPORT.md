@@ -465,10 +465,14 @@ z_S ≤ 1,4 sur le même chemin alors que toute vraie clé témoin donne z_S ≥
 ## 36. Catalogue Gutenberg étendu (E63), archive.org thématique (E65), autoclé à long lag (E66)
 
 - **E63** : même pipeline (E52 rapide + E60 + E61) sur les livres anglais de Gutenberg hors catalogue E25 (49 152 livres,
-  par numéro croissant). À ce jour, 10 140 livres sont faits, avec **0 candidat**.
-  Une quinzaine de cas sont « à classer », avec z_S de 6,0 à 7,7. Le plus haut, pg10345 (7,70), a été recalculé :
-  6,91 en configuration standard, puis 6,27 et 6,05 avec 400 nouvelles permutations. C'est un artefact, alors qu'une vraie
-  clé donne z_S ≥ 16.
+  par numéro croissant). **Terminé : 49 152 livres, 0 candidat retenu.** 145 téléchargements ont échoué et 1 453 textes
+  sont trop courts pour servir de clé.
+  Deux lignes ont franchi le seuil « CANDIDAT » (z_AB ≥ 5,5) : pg38569 *Fifty-One Years of Victorian Life* (5,51) et
+  pg54980 *The Country of Sir Walter Scott* (5,58). Avec 400 nouvelles permutations, elles retombent à 4,7-5,1, et aucune
+  section ne répond sur leur chemin (z_S ≤ 1,3). Ce sont des artefacts du mode rapide.
+  Une trentaine de cas « à classer » ont un z_S de 6,0 à 8,2. Les plus hauts ont été recalculés : pg10345 (7,70 → 6,05),
+  pg41632 (8,17 → 6,1), pg67971 (8,15 → 6,3), pg23916, pg43795, pg53478. Ce sont tous des artefacts : leur z_AB vaut au plus 0,6
+  sur leur propre chemin, alors qu'une vraie clé donne z_S ≥ 16. Détails dans e56_verif_depassements.txt.
   Le catalogue E25 est clos : Meredith et Ebers (≈ 14,6 M caractères chacun) ont été testés en morceaux de 1,5 M. 17 livres
   n'ont pas de version texte sur Gutenberg.
 - **E64** : réécriture d'E60/E61 pour aller plus vite. Les sorties étaient identiques, mais le calcul était 8 à 15 fois
@@ -529,10 +533,10 @@ et pour chacune deux flux de clé : les octets réduits mod 29, et les chiffres 
 - Limites : les images de la transcription ne sont peut-être pas les fichiers d'origine octet pour octet ; le MP3 « 761 »
   n'est pas disponible ici ; une substitution inconnue entre octet et rune ne serait pas vue par ce test unigramme direct.
 
-## Bilan (état au 24/12/2026, après 55 expériences)
+## Bilan (état au 31/12/2026, après 68 expériences)
 
-**En une phrase.** Aucune page n'a été déchiffrée. Le travail a surtout établi, avec des contrôles, comment le
-chiffre se comporte et ce qu'il n'est pas.
+**En une phrase.** Aucune page n'a été déchiffrée. Le travail a établi, avec des contrôles, comment le chiffre se
+comporte, et il a exclu une très grande partie des clés-textes accessibles en ligne.
 
 **Ce qui est établi.**
 - Les 12 956 runes non résolues (9 sections) se comportent comme un **masque jetable** : runes uniformes (IoC 1,00),
@@ -546,33 +550,45 @@ chiffre se comporte et ce qu'il n'est pas.
   toute hypothèse : modèle de trigrammes, test ᛞᛄᚢ•ᛒᛖᛁ, et **sommes de phrases premières** (z = 8,7 dans le clair
   connu, un critère de validation indépendant).
 
-**Ce qui est exclu** (chaque fois avec un témoin positif, puis un sceptique) :
+**Ce qui est exclu** (chaque fois avec un témoin positif, puis une vérification des dépassements) :
 - les chiffres historiques de Cicada (206 variantes, flux « page 56 » avec interruptions), en anglais, latin et français ;
 - 27 familles de clés mathématiques, ≈ 8 700 flux pseudo-aléatoires et hachages (MT, PCG, MD5/SHA, graines Cicada) ;
 - les clés périodiques ≤ 2 000, l'auto-synchronisation m ≤ 3, la rétroaction à distance L ≤ 3 000 ;
 - le saut de clé, la « lettre fantôme », une clé qui redémarre (mot, phrase, ligne, page, chapitre) ;
 - une transposition **après** chiffrement ; l'autoclé sur le clair à un seul lag L ≲ 1 000 (E54) ;
-- les clés-livres, pour les textes testés : ≈ 5 000 livres Gutenberg (détecteur rigide, PC), 367 textes locaux (détecteur
-  tolérant E43), 188 + 286 textes et 130 traductions hors Gutenberg (détecteur continu E52 : E53, E55, E57), dont le Liber AL, Crowley, Blake, Emerson,
-  le Mabinogion, Gibson, l'Évangile de Thomas et le Kalevala.
+- les artefacts numériques du livre (hachage de p56, tableau, mise en page : E38) et les **octets des 80 images** de la
+  transcription (E68) ;
+- les **clés-textes**, avec le détecteur continu tolérant E52 complété par E60/E61, translittérations runique et latine,
+  en édition proche de celle testée :
 
-**Limite à garder en tête.** Ces exclusions de clé-livre ne valent que pour une édition proche de celle testée (≲ 0,2 %
-d'erreurs avec les détecteurs tolérants, édition exacte avec le rigide) et pour les translittérations essayées (§26).
+  | Corpus | Textes testés | Candidats après vérification |
+  |---|---|---|
+  | Gutenberg, catalogue prioritaire (E56/E62) | 12 861 | 0 |
+  | Gutenberg, reste du catalogue anglais (E63) | 49 152 | 0 |
+  | Gutenberg, autres langues (E67) | 15 941 | 0 |
+  | archive.org thématique (E65) | ≈ 6 000 + 159 repris | 0 |
+  | Corpus local et traductions hors Gutenberg (E53, E57) | 318 | 0 |
+
+  Au total, **environ 84 000 textes**, dont le Liber AL, Crowley, Blake, Emerson, le Mabinogion, Gibson, l'Évangile de
+  Thomas, le Kalevala, le Tao Te King et la plupart des textes religieux et ésotériques du domaine public.
+
+**Limite à garder en tête.** Ces exclusions ne valent que pour une édition proche de celle testée (≲ 1 % d'écart ; à 1 %,
+la puissance du détecteur tombe à 50 %) et pour les translittérations essayées (§26).
 
 **Ce qui reste ouvert.**
-1. Une clé-livre combinée en chaîne avec des substitutions σ, τ choisies, **dans une autre édition ou un autre texte**.
-   C'est l'hypothèse la plus naturelle restante. Casser la clé sans connaître le texte n'est pas tranché (E35, E46).
+1. Une clé-texte **dans une édition différente** (> 1 % d'écart), ou un texte **absent d'Internet** (livre papier, texte
+   écrit par Cicada). C'est l'hypothèse naturelle restante ; on ne peut pas casser la clé sans le texte (E35, E46).
 2. Une clé pseudo-aléatoire inconnue. Elle est indéchiffrable sans la graine.
-3. Les autoclés à lag ≳ 1 500, diluées, ou à plusieurs lags.
-3 bis. Une clé-livre **additive avec retirage sur collision** (E59) : indétectable par les balayages de textes.
-4. Deux curiosités sans explication :
+3. Les autoclés à lag ≳ 1 500, diluées, ou à plusieurs lags : indétectables par des statistiques de paires (E66).
+4. Une clé-texte **additive avec retirage sur collision** (E59) : indétectable par les balayages de textes.
+5. Deux curiosités sans explication :
    - la paire de mots **ᛞᛄᚢ•ᛒᛖᛁ** répétée (p < 0,0005), la meilleure piste de crib ;
    - l'**écho intra-mot à distance 5** (z = 3,76, p_adj = 0,011 pour un seuil de 0,01), identique dans les cinq
      transcriptions publiques, qui descendent toutes du même original.
 
 **Pistes pour la suite.**
-- **Finir le balayage Gutenberg du PC** (≈ 5 000 sur 12 861 livres faits, état sauvegardé, reprise avec `--reessayer`),
-  puis passer les meilleurs candidats au détecteur continu tolérant (E52).
-- Ajouter des textes hors Gutenberg liés à Cicada, dans plusieurs éditions, au corpus des détecteurs tolérants.
+- Les fichiers d'origine de Cicada (images d'origine octet pour octet, MP3 « 761 ») si une copie fiable est disponible ;
+  E68 se relance tel quel sur n'importe quel fichier.
 - Obtenir une **transcription vraiment indépendante** depuis les images d'origine, pour trancher l'écho à distance 5.
+- Les éditions papier ou rares des textes de Cicada, si quelqu'un peut les fournir en texte.
 - Garder le banc `lp/banc.py` comme juge de toute nouvelle idée. Une vraie solution doit passer les sommes premières.

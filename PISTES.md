@@ -128,7 +128,7 @@ cette session : on enchaîne UNE tâche à la fois, chacune lancée à la fin de
 10. [EN COURS] E62 : pipeline unifié (E52 rapide + E60 + E61, 4 cœurs) qui remplace E56 à partir du rang 1460 :
    `python3 -m experiences.e62_pipeline_unifie DEBUT FIN 4`. Résultats : `resultats/e62_pipeline.tsv`.
 6. [FAIT] E58 : notes insérées dans la clé ([Footnote…]) : z_S reste ≥ 14 avec le texte brut → négatifs valides.
-11. [EN COURS] E63 : catalogue Gutenberg étendu (10 140 / 49 152 livres, 0 candidat).
+11. [FAIT, négatif : 49 152 livres, 0 candidat retenu] E63 : catalogue Gutenberg étendu (2 dépassements z_AB vérifiés : artefacts).
 12. [FAIT] E65 : archive.org thématique. Environ 6 000 textes testés, plus 159 récupérés par la reprise ; 0 candidat. Les 1 965 exemplaires en prêt restreint sont inaccessibles.
 13. [FAIT, non concluant] E66 : autoclé à long lag avec clé continue. Les témoins sont manqués, donc pas d'exclusion.
 14. [FAIT, négatif : 15 941 livres, 0 candidat] E67 : la clé n'est peut-être pas un texte anglais. 15 941 livres Gutenberg dans d'autres langues, du plus
