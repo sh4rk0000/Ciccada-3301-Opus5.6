@@ -121,3 +121,5 @@ E63 rang 33930 « pg54980 The Country of Sir Walter Scott » (LATIN26) : CANDIDA
   Standard : z_AB 5.58 (départ 73154), z_S max sur tous les chemins 2.41 ; 400 permutations neuves (7700 / 8800) :
   z_AB 4.67 / 5.10 ; z_S de ce chemin entre −0.38 et 0.75. Verdict : artefact, même profil que pg38569 (seuil franchi
   seulement avec les permutations du mode rapide, aucune section ne répond).
+E63 rang 41946 « pg67971 Getting ready to be a mother » (LATIN26) : résumé z_AB 3.14 / z_S 8.15 (chemins différents). Standard :
+  z_S 7.40 (p23-26), z_AB du chemin 0.56 ; 400 permutations neuves : 6.31 / 6.37. Verdict : artefact.
