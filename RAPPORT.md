@@ -515,6 +515,20 @@ la clé. Les ligatures et lettres nordiques sont développées (æ → AE, þ �
   espagnol pg47650 (z_S 6,7). Détails dans e56_verif_depassements.txt.
 - Comme en E63, la limite reste l'édition : la clé doit être ce texte-là, à moins de ≈ 1 % d'écart.
 
+## 38. Les octets des fichiers du Liber Primus comme clé — E68 (négatif)
+
+Idée : Cicada cache souvent des données dans ses fichiers. La clé pourrait donc être lue dans les octets d'une image du
+livre plutôt que dans un texte. E68 prend les 80 images de la transcription de relikd (73 pages JPG et 7 images annexes),
+et pour chacune deux flux de clé : les octets réduits mod 29, et les chiffres hexadécimaux (demi-octets).
+- Modèles : x = runes de la section, ou différences c_i − c_{i−1} (chaîne) ; clair = x − k, k − x ou x + k (mod 29).
+- Statistique : log-vraisemblance unigramme anglaise des 400 premières runes déchiffrées, calculée pour **tous** les
+  décalages du fichier à la fois par FFT (une corrélation par valeur de clé).
+- Témoins : un clair résolu chiffré avec un flux d'image à un décalage au hasard ressort à **z = 13,1**, au bon décalage,
+  en additif comme en chaîne. Des octets mélangés donnent au plus 4,8.
+- **Résultat : 8 640 maxima, z max 5,87** (moyenne 4,5) : du bruit. Aucun fichier ne donne la clé de cette façon.
+- Limites : les images de la transcription ne sont peut-être pas les fichiers d'origine octet pour octet ; le MP3 « 761 »
+  n'est pas disponible ici ; une substitution inconnue entre octet et rune ne serait pas vue par ce test unigramme direct.
+
 ## Bilan (état au 24/12/2026, après 55 expériences)
 
 **En une phrase.** Aucune page n'a été déchiffrée. Le travail a surtout établi, avec des contrôles, comment le

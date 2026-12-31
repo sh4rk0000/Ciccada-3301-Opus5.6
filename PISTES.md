@@ -137,3 +137,7 @@ cette session : on enchaîne UNE tâche à la fois, chacune lancée à la fin de
     développées (þ → TH, æ → AE). `E62_CATALOGUE=langues E62_OUT=resultats/e67_langues.tsv`.
     Pistes « hors livres » déjà exclues : suites et constantes (E4, E16, E18, E23), Liber AL et messages de Cicada
     2012-2014 (E18), sections qui se chiffrent mutuellement (E18), autoclé sur le clair ou le chiffré (E7, E16, E54).
+15. [FAIT, négatif : 80 fichiers, z max 5,87 pour ≈ 13 attendu] E68 : octets des fichiers du Liber Primus (images JPG des
+    pages de la transcription) comme flux de clé, en octets mod 29 et en chiffres hexadécimaux ; modèles additif et en
+    chaîne, clair = x − k, k − x ou x + k ; tous les décalages par FFT. Limite : fichiers peut-être pas identiques aux
+    originaux ; MP3 « 761 » non disponible.
