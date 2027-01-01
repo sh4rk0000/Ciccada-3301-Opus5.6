@@ -533,7 +533,18 @@ et pour chacune deux flux de clé : les octets réduits mod 29, et les chiffres 
 - Limites : les images de la transcription ne sont peut-être pas les fichiers d'origine octet pour octet ; le MP3 « 761 »
   n'est pas disponible ici ; une substitution inconnue entre octet et rune ne serait pas vue par ce test unigramme direct.
 
-## Bilan (état au 31/12/2026, après 68 expériences)
+## 39. Clé courte répétée en boucle, période 2 000 < P ≤ 12 000 — E70 (négatif)
+
+E12 s'arrêtait à P = 2 000. Un poème ou un texte court lu en boucle (les 1 453 textes « trop courts » d'E63 en sont)
+donne une période de quelques milliers de runes. À distance P, la lettre de clé est la même, donc en chaîne
+u_i = u_{i+P} exactement quand les deux lettres du clair sont égales, quels que soient σ, τ et le texte.
+- Témoins (faux LP en chaîne, clé bouclée) : z = 15,5 (P = 3 000), 9,0 (6 000), 10,4 (9 000), 5,8 (11 000), chaque
+  fois au vrai P. Bruit : z max 3,8 à 4,2 en chaîne.
+- **Liber Primus : z max 3,82 (P = 7 550)**, comme le bruit. Aucune clé bouclée jusqu'à P ≈ 11 000, clé continue d'une
+  section à l'autre.
+- En additif, z max 4,18 (P = 6 002), également du niveau du bruit ; ce modèle est de toute façon exclu par les doublets.
+
+## Bilan (état au 31/12/2026, après 70 expériences)
 
 **En une phrase.** Aucune page n'a été déchiffrée. Le travail a établi, avec des contrôles, comment le chiffre se
 comporte, et il a exclu une très grande partie des clés-textes accessibles en ligne.
@@ -553,7 +564,7 @@ comporte, et il a exclu une très grande partie des clés-textes accessibles en 
 **Ce qui est exclu** (chaque fois avec un témoin positif, puis une vérification des dépassements) :
 - les chiffres historiques de Cicada (206 variantes, flux « page 56 » avec interruptions), en anglais, latin et français ;
 - 27 familles de clés mathématiques, ≈ 8 700 flux pseudo-aléatoires et hachages (MT, PCG, MD5/SHA, graines Cicada) ;
-- les clés périodiques ≤ 2 000, l'auto-synchronisation m ≤ 3, la rétroaction à distance L ≤ 3 000 ;
+- les clés périodiques ≤ 2 000 (E12), et les clés courtes bouclées jusqu'à P ≈ 11 000 (E70) ; l'auto-synchronisation m ≤ 3, la rétroaction à distance L ≤ 3 000 ;
 - le saut de clé, la « lettre fantôme », une clé qui redémarre (mot, phrase, ligne, page, chapitre) ;
 - une transposition **après** chiffrement ; l'autoclé sur le clair à un seul lag L ≲ 1 000 (E54) ;
 - les artefacts numériques du livre (hachage de p56, tableau, mise en page : E38) et les **octets des 80 images** de la

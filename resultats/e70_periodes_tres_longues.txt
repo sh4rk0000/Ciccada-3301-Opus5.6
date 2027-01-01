@@ -1,0 +1,18 @@
+[    1s] témoin P=3000 M1 : z max (P > 2000) 3.73 à P = 10393 ; z au vrai P 0.61 ; z max (P ≤ 2000) 3.84 à P = 1755
+[    1s] témoin P=3000 M2 : z max (P > 2000) 15.49 à P = 3000 ; z au vrai P 15.49 ; z max (P ≤ 2000) 3.78 à P = 1023
+[    2s] témoin P=6000 M1 : z max (P > 2000) 3.81 à P = 4971 ; z au vrai P -0.02 ; z max (P ≤ 2000) 3.18 à P = 1822
+[    2s] témoin P=6000 M2 : z max (P > 2000) 8.97 à P = 6000 ; z au vrai P 8.97 ; z max (P ≤ 2000) 4.16 à P = 887
+[    2s] témoin P=9000 M1 : z max (P > 2000) 4.14 à P = 4388 ; z au vrai P -1.19 ; z max (P ≤ 2000) 3.86 à P = 605
+[    2s] témoin P=9000 M2 : z max (P > 2000) 10.36 à P = 9000 ; z au vrai P 10.36 ; z max (P ≤ 2000) 3.02 à P = 749
+[    2s] témoin P=11000 M1 : z max (P > 2000) 4.17 à P = 8868 ; z au vrai P -0.44 ; z max (P ≤ 2000) 3.25 à P = 785
+[    2s] témoin P=11000 M2 : z max (P > 2000) 5.77 à P = 11000 ; z au vrai P 5.77 ; z max (P ≤ 2000) 3.73 à P = 1103
+[    2s] bruit 0 M1 : z max (P > 2000) 4.73 à P = 9266 ; z max (P ≤ 2000) 3.43 à P = 727
+[    2s] bruit 0 M2 : z max (P > 2000) 3.77 à P = 5351 ; z max (P ≤ 2000) 3.59 à P = 256
+[    3s] bruit 1 M1 : z max (P > 2000) 4.25 à P = 8965 ; z max (P ≤ 2000) 2.98 à P = 213
+[    3s] bruit 1 M2 : z max (P > 2000) 4.08 à P = 11614 ; z max (P ≤ 2000) 3.26 à P = 778
+[    3s] bruit 2 M1 : z max (P > 2000) 4.32 à P = 11283 ; z max (P ≤ 2000) 3.22 à P = 226
+[    3s] bruit 2 M2 : z max (P > 2000) 4.21 à P = 4179 ; z max (P ≤ 2000) 3.05 à P = 476
+[    3s] LIBER PRIMUS M1 : z max (P > 2000) 4.18 à P = 6002 ; z max (P ≤ 2000) 3.27 à P = 99
+[    3s] LIBER PRIMUS M2 : z max (P > 2000) 3.82 à P = 7550 ; z max (P ≤ 2000) 3.10 à P = 931
+  M1 meilleurs P : 6002 (4.18), 9428 (3.70), 8686 (3.56), 2039 (3.50), 4908 (3.47), 5850 (3.41), 99 (3.27), 11380 (3.25)
+  M2 meilleurs P : 7550 (3.82), 8172 (3.67), 2148 (3.59), 4358 (3.51), 7532 (3.40), 11640 (3.36), 8060 (3.32), 11095 (3.29)
