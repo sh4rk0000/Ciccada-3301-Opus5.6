@@ -22,7 +22,7 @@ import experiences.e52_cle_continue_sections as E52
 from experiences.e17_cle_livre_regroupee import CACHE, HERE
 from experiences.e43_cle_livre_tolerante import translits, Cle
 from experiences.e49_balayage_tolerant import corpus_files, clean
-from experiences.e62_pipeline_unifie import regle_rapide, e52_resume
+from experiences.e62_pipeline_unifie import regle_rapide, e52_resume, MORCEAU
 from experiences.e69_variantes_edition import transforme
 
 OUT = os.path.join(HERE, 'resultats', 'e71_variantes_structurelles.tsv')
@@ -65,7 +65,11 @@ def teste(args):
         k = tr[x]
         if k.size < E52.NTOT + 200:
             continue
-        res = E52.analyse(LP, Cle(k), saut=False)
+        res, pas = [], MORCEAU - E52.NTOT - 5000   # clés énormes découpées comme en E62 (mémoire J × L)
+        for a0 in range(0, max(1, k.size - E52.NTOT - 5000), pas):
+            for dd in E52.analyse(LP, Cle(k[a0:a0 + MORCEAU]), saut=False):
+                dd['start'] += a0
+                res.append(dd)
         if res:
             s, se, cl = e52_resume(res)
             line.append(f'{x}: {s}')
@@ -78,11 +82,18 @@ def teste(args):
 
 def main():
     nproc = int(sys.argv[1]) if len(sys.argv) > 1 else 4
-    taches = [(p, n) for n in ('nombres', 'sansromains') for p in corpus_files()]
+    fait = set()
+    if os.path.exists(OUT):   # reprise : (variante, fichier) déjà écrits
+        for l in open(OUT, encoding='utf-8'):
+            c = l.split('\t')
+            if len(c) > 2 and not l.startswith('#'):
+                fait.add((c[0], c[2]))
+    taches = [(p, n) for n in ('nombres', 'sansromains') for p in corpus_files()
+              if (n, os.path.relpath(p, CACHE)) not in fait]
     t0 = time.time()
     n = ncand = 0
-    with open(OUT, 'w', encoding='utf-8') as fh, Pool(nproc, initializer=init) as pool:
-        fh.write(f'# E71 : {len(taches)} (texte, variante) ; seuil de changement {100 * SEUIL:.0f} %\n')
+    with open(OUT, 'a', encoding='utf-8') as fh, Pool(nproc, initializer=init) as pool:
+        fh.write(f'# E71 : {len(taches)} (texte, variante) restants ; seuil de changement {100 * SEUIL:.0f} %\n')
         for r in pool.imap_unordered(teste, taches, chunksize=2):
             if r is None:
                 continue

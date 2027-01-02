@@ -1,0 +1,34 @@
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/home/user/Ciccada-3301-Opus5.6/experiences/e71_variantes_structurelles.py", line 68, in teste
+    res = E52.analyse(LP, Cle(k), saut=False)
+  File "/home/user/Ciccada-3301-Opus5.6/experiences/e52_cle_continue_sections.py", line 187, in analyse
+    S = E.window_scores(u, valid, cle, wins, L, p)
+  File "/home/user/Ciccada-3301-Opus5.6/experiences/e43_cle_livre_tolerante.py", line 137, in window_scores
+    S = np.empty((len(wins), L), dtype=np.float32)
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 18.6 GiB for an array with shape (97, 51475754) and data type float32
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/Ciccada-3301-Opus5.6/experiences/e71_variantes_structurelles.py", line 98, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/Ciccada-3301-Opus5.6/experiences/e71_variantes_structurelles.py", line 86, in main
+    for r in pool.imap_unordered(teste, taches, chunksize=2):
+             ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 451, in <genexpr>
+    return (item for chunk in result for item in chunk)
+                              ^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 873, in next
+    raise value
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 18.6 GiB for an array with shape (97, 51475754) and data type float32
