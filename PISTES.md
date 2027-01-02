@@ -149,3 +149,6 @@ cette session : on enchaîne UNE tâche à la fois, chacune lancée à la fin de
     quand le texte en est plein (KJV, 11,7 %). → E71.
 18. [FAIT, négatif : 277 textes, 0 candidat] E71 : corpus local prioritaire rebalayé avec les nombres écrits en lettres
     (z_S max 5,94). Chiffres romains : aucun texte changé de plus de 1,4 %, écart déjà toléré.
+19. [FAIT sur le corpus local, EN COURS sur Gutenberg] E72 : clé-texte additive avec retirage (E59) en supposant la
+    combinaison de Cicada (±, Atbash). Témoins +850 à +1 830, bruit ≤ −3 300. Corpus local : 560 textes, max −3 888.
+    Catalogue Gutenberg prioritaire : `python3 -m experiences.e72_additif_retirage gutenberg DEBUT FIN 4`.

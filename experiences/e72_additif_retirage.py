@@ -14,7 +14,7 @@ Combinaisons (clair p en fonction de c et de la lettre de clé k) :
 Détecteur : fenêtres de W = 48 runes dans l'ordre du livre ; pour chaque fenêtre et chaque décalage o de la clé,
 score S_w(o) = Σ log P_anglais(p_i) + log 29 ; programmation dynamique sur les fenêtres, o avançant de 0 à D = 6 par
 fenêtre (les retirages ; reculs de 1-2 permis pour les différences d'édition), saut libre permis à chaque frontière de section (pénalité log L). Score = meilleur chemin.
-Usage : python3 -m experiences.e72_additif_retirage temoins | corpus [NPROC]
+Usage : python3 -m experiences.e72_additif_retirage temoins | corpus [NPROC] | gutenberg DEBUT FIN [NPROC]
 """
 import os
 import re
@@ -148,8 +148,7 @@ def temoins():
 MORCEAU = 1_500_000
 
 
-def teste(path):
-    t = clean(open(path, encoding='utf-8', errors='ignore').read())
+def scores(t):
     if len(re.findall('[A-Za-z]', t)) < NTOT + 5000:
         return None
     tr = translits(t)
@@ -162,7 +161,58 @@ def teste(path):
             if r is not None:
                 best = np.maximum(best, r[0])
         parts.append(f'{x}: ' + ' '.join(f'{s:.0f}' for s in best))
-    return f'{os.path.relpath(path, CACHE)}\t{" | ".join(parts)}\n'
+    return ' | '.join(parts)
+
+
+def teste(path):
+    r = scores(clean(open(path, encoding='utf-8', errors='ignore').read()))
+    return f'{os.path.relpath(path, CACHE)}\t{r}\n' if r else None
+
+
+OUT_G = os.path.join(HERE, 'resultats', 'e72_gutenberg.tsv')
+
+
+def teste_g(args):
+    rang, gid, title, txt = args
+    r = scores(txt)
+    return f'{rang}\t{gid}\t{title}\t{r or "clé trop courte"}\n'
+
+
+def gutenberg(debut, fin, nproc):
+    """Catalogue Gutenberg prioritaire d'E56/E62 (même ordre), rangs [debut, fin), reprise par numéro."""
+    import threading
+    from experiences.e62_pipeline_unifie import catalogue, telecharge
+    fait = set()
+    if os.path.exists(OUT_G):
+        fait = {l.split('\t')[1] for l in open(OUT_G, encoding='utf-8') if l.count('\t') > 2}
+    todo = [(debut + i, g, ti.replace('\t', ' ').replace('\n', ' ')) for i, (_, g, ti) in enumerate(catalogue()[debut:fin])
+            if str(g) not in fait]
+    print(f'E72 Gutenberg [{debut}, {fin}) : {len(todo)} livres', flush=True)
+    sem = threading.BoundedSemaphore(2 * nproc)
+    fh = open(OUT_G, 'a', encoding='utf-8')
+    t0 = time.time()
+
+    def gen():
+        for rang, g, ti in todo:
+            sem.acquire()
+            txt = telecharge(g)
+            if not txt:
+                fh.write(f'{rang}\t{g}\t{ti}\téchec téléchargement\n')
+                fh.flush()
+                sem.release()
+                continue
+            yield rang, g, ti, clean(txt)
+
+    n = 0
+    with Pool(nproc) as pool:
+        for ligne in pool.imap_unordered(teste_g, gen()):
+            sem.release()
+            fh.write(ligne)
+            fh.flush()
+            n += 1
+            if n % 25 == 0:
+                print(f'{n} livres, {time.time() - t0:.0f} s', flush=True)
+    print(f'fini : {n} livres, {time.time() - t0:.0f} s', flush=True)
 
 
 def corpus(nproc):
@@ -183,5 +233,7 @@ def corpus(nproc):
 if __name__ == '__main__':
     if sys.argv[1] == 'temoins':
         temoins()
+    elif sys.argv[1] == 'gutenberg':
+        gutenberg(int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 4)
     else:
         corpus(int(sys.argv[2]) if len(sys.argv) > 2 else 4)

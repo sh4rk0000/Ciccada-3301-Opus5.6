@@ -585,7 +585,24 @@ Détecteur et critère identiques à E62/E63, translittérations LP et LATIN26 ;
   balayages de masse, mais il ne concerne que les textes pleins de nombres, surtout des ouvrages religieux à versets,
   déjà presque tous dans le corpus prioritaire.
 
-## Bilan (état au 02/01/2027, après 71 expériences)
+## 42. Clé-texte additive avec retirage, combinaison de Cicada — E72 (négatif sur le corpus prioritaire)
+
+E59 jugeait ce modèle hors de portée (c = p + k, la clé est retirée quand c_i = c_{i−1}, ce qui reproduit le déficit de
+doublets), mais seulement parce que la combinaison (σ, τ) était supposée inconnue. Si Cicada combine comme dans les
+pages résolues (Gematria Primus, addition ou soustraction mod 29, avec ou sans Atbash), le clair se calcule directement
+pour un alignement donné, et chaque lettre bien alignée rapporte ≈ 0,3 nat de vraisemblance anglaise.
+- Détecteur : fenêtres de 48 runes dans l'ordre du livre, score unigramme pour chaque décalage de la clé, programmation
+  dynamique sur les fenêtres (avance de 0 à 6 lettres par fenêtre pour les retirages, recul de 1-2 pour les différences
+  d'édition, saut libre aux frontières de section). 6 combinaisons : c−k, k−c, c+k et leurs versions Atbash.
+- Témoins (faux LP avec retirage à 81 %, 81 à 93 doublets comme le LP) : vraie clé **+1 764** et **+1 832** ; même faux
+  avec une mauvaise clé −3 339 à −4 700 ; édition de Cicada différente : 2 % de mots remplacés **+849**, 2 % omis
+  **+914**, archaïsmes modernisés **+1 819**. Liber Primus avec pg2944 ou pg10 : −4 170 à −4 270.
+- **Corpus local prioritaire : 560 textes × 2 translittérations × 6 combinaisons, meilleur score −3 888**, du niveau du
+  bruit, à plus de 4 700 nats de la vraie clé la plus faible. (`resultats/e72_additif_retirage.tsv`)
+- La piste 4 du Bilan est donc fermée pour ces textes **avec la combinaison de Cicada** ; avec une combinaison
+  arbitraire (σ, τ), elle reste hors de portée (E59). Extension en cours au catalogue Gutenberg prioritaire.
+
+## Bilan (état au 02/01/2027, après 72 expériences)
 
 **En une phrase.** Aucune page n'a été déchiffrée. Le travail a établi, avec des contrôles, comment le chiffre se
 comporte, et il a exclu une très grande partie des clés-textes accessibles en ligne.
@@ -636,7 +653,8 @@ le corpus prioritaire, sans candidat (E71).
    écrit par Cicada). C'est l'hypothèse naturelle restante ; on ne peut pas casser la clé sans le texte (E35, E46).
 2. Une clé pseudo-aléatoire inconnue. Elle est indéchiffrable sans la graine.
 3. Les autoclés à lag ≳ 1 500, diluées, ou à plusieurs lags : indétectables par des statistiques de paires (E66).
-4. Une clé-texte **additive avec retirage sur collision** (E59) : indétectable par les balayages de textes.
+4. Une clé-texte **additive avec retirage sur collision** (E59) : indétectable avec une combinaison arbitraire. Avec la
+   combinaison de Cicada, E72 la détecte très nettement, et l'exclut pour le corpus prioritaire (560 textes).
 5. Deux curiosités sans explication :
    - la paire de mots **ᛞᛄᚢ•ᛒᛖᛁ** répétée (p < 0,0005), la meilleure piste de crib ;
    - l'**écho intra-mot à distance 5** (z = 3,76, p_adj = 0,011 pour un seuil de 0,01), identique dans les cinq
