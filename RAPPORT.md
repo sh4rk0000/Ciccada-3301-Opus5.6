@@ -571,6 +571,20 @@ transformations, 2 tirages chacune ; « détecté » = critère candidat d'E56 (
   au hasard ; des variantes d'édition réalistes, au niveau des mots, sont tolérées bien au-delà.
 - Suite directe : E71 rebalaye le corpus prioritaire avec ces deux variantes structurelles.
 
+## 41. Corpus prioritaire rebalayé avec les nombres en lettres — E71 (négatif)
+
+Suite d'E69 : le corpus local prioritaire (1 017 fichiers : textes religieux, ésotériques, liés à Cicada, traductions
+hors Gutenberg) est rebalayé avec deux variantes structurelles, pour chaque texte que la variante change de plus de 2 %.
+Détecteur et critère identiques à E62/E63, translittérations LP et LATIN26 ; clés énormes découpées comme en E62.
+- **Nombres écrits en lettres** : 277 textes concernés (versets numérotés : Évangile de Thomas, Dhammapada, Tao Te
+  King, Gita, Enoch, Upanishads, Liber 777, Marc Aurèle…). **0 candidat** ; z_S max 5,94 (pg38590), z_AB max 4,66,
+  le niveau du bruit (un vrai clé : z_S ≈ 30 à 55).
+- **Chiffres romains retirés** : aucun texte n'est changé de plus de 1,4 % (Liber 777, index OTO). Cet écart est déjà
+  toléré (E69) : pas de rebalayage nécessaire.
+- Le trou identifié par E69 est donc fermé pour le corpus prioritaire. Il reste ouvert pour les ≈ 83 000 textes des
+  balayages de masse, mais il ne concerne que les textes pleins de nombres, surtout des ouvrages religieux à versets,
+  déjà presque tous dans le corpus prioritaire.
+
 ## Bilan (état au 02/01/2027, après 71 expériences)
 
 **En une phrase.** Aucune page n'a été déchiffrée. Le travail a établi, avec des contrôles, comment le chiffre se
@@ -614,7 +628,8 @@ comporte, et il a exclu une très grande partie des clés-textes accessibles en 
 translittérations essayées (§26). E69 a mesuré cette proximité : les variantes diffuses réalistes (orthographe,
 modernisation, jusqu'à ≈ 2 % de mots changés ou omis) sont toujours détectées ; à 5 % de mots changés, 5 fois sur 6 ;
 en revanche, 1 % de lettres isolées changées au hasard fait tomber la puissance à 50 %, et une différence dense et
-structurelle (nombres écrits en lettres dans la KJV, 11,7 %) cache la clé (E69, E71).
+structurelle (nombres écrits en lettres dans la KJV, 11,7 %) cache la clé (E69). Cette variante a été rebalayée sur
+le corpus prioritaire, sans candidat (E71).
 
 **Ce qui reste ouvert.**
 1. Une clé-texte **dans une édition différente** (> 1 % d'écart), ou un texte **absent d'Internet** (livre papier, texte

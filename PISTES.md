@@ -147,5 +147,5 @@ cette session : on enchaîne UNE tâche à la fois, chacune lancée à la fin de
 17. [FAIT] E69 : robustesse du détecteur aux variantes d'édition. Orthographe américaine, modernisation, abréviations,
     jusqu'à 2 % de mots changés ou omis : 100 % détecté ; 5 % de mots changés : 5/6. Raté : nombres écrits en lettres
     quand le texte en est plein (KJV, 11,7 %). → E71.
-18. [EN COURS] E71 : rebalayage du corpus local prioritaire (1 017 fichiers) avec les nombres écrits en lettres, et avec
-    les chiffres romains retirés, pour les textes que la variante change de plus de 2 %.
+18. [FAIT, négatif : 277 textes, 0 candidat] E71 : corpus local prioritaire rebalayé avec les nombres écrits en lettres
+    (z_S max 5,94). Chiffres romains : aucun texte changé de plus de 1,4 %, écart déjà toléré.

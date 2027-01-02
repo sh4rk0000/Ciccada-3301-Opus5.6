@@ -32,3 +32,4 @@ Traceback (most recent call last):
   File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 873, in next
     raise value
 numpy._core._exceptions._ArrayMemoryError: Unable to allocate 18.6 GiB for an array with shape (97, 51475754) and data type float32
+E71 : 203 rebalayés, 0 CANDIDAT, 1520 s
