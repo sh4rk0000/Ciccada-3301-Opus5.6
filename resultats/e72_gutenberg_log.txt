@@ -5,3 +5,20 @@ E72 Gutenberg [0, 3000) : 3000 livres
 100 livres, 4586 s
 125 livres, 5999 s
 E72 Gutenberg [0, 3000) : 2865 livres
+25 livres, 699 s
+50 livres, 933 s
+75 livres, 1393 s
+100 livres, 1648 s
+125 livres, 2061 s
+150 livres, 3039 s
+175 livres, 3410 s
+200 livres, 3841 s
+225 livres, 4289 s
+250 livres, 4974 s
+275 livres, 5368 s
+300 livres, 5667 s
+325 livres, 5838 s
+350 livres, 6158 s
+375 livres, 6440 s
+400 livres, 6672 s
+425 livres, 7066 s
