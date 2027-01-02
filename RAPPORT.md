@@ -544,7 +544,34 @@ u_i = u_{i+P} exactement quand les deux lettres du clair sont égales, quels que
   section à l'autre.
 - En additif, z max 4,18 (P = 6 002), également du niveau du bruit ; ce modèle est de toute façon exclu par les doublets.
 
-## Bilan (état au 31/12/2026, après 70 expériences)
+## 40. Le détecteur voit-il la clé dans une autre édition du même texte ? — E69 (témoins)
+
+Les exclusions de clés-textes supposent que Cicada a utilisé une édition proche de la nôtre. E69 le mesure : faux LP
+en chaîne dont la clé est le texte **transformé** (l'édition supposée de Cicada), détecteur E52 rapide (celui des
+balayages E62/E63/E67) appliqué au texte **d'origine**. Trois textes (pg10 Bible KJV, pg131, pg2944), 11
+transformations, 2 tirages chacune ; « détecté » = critère candidat d'E56 (un vrai clé donne z_S ≈ 30 à 55).
+
+| Transformation | Écart (lettres) | Détectés | z_S typique |
+|---|---|---|---|
+| aucune (témoin) | 0 % | 6/6 | 38 – 48 |
+| orthographe américaine | 0,1 % | 6/6 | 38 – 51 |
+| archaïsmes modernisés (thou → you, -eth → -s…) | 0,3 – 1,7 % | 6/6 | 36 – 51 |
+| abréviations développées (Mr. → Mister, & → and…) | 0 – 0,1 % | 6/6 | 36 – 57 |
+| 0,5 / 1 / 2 % des mots remplacés | 0,4 – 1,9 % | 18/18 | 28 – 50 |
+| 1 / 2 % des mots omis | 1,0 – 2,2 % | 12/12 | 11 – 44 |
+| 5 % des mots remplacés | 3,9 – 4,4 % | 5/6 | 5 – 33 |
+| nombres écrits en lettres | 0 % (pg2944), 4,6 % (pg131), **11,7 % (KJV)** | 4/6 | **3,4 – 4,0 pour la KJV** |
+
+- Les différences **diffuses** d'édition (orthographe, modernisation, mots changés ou omis jusqu'à ≈ 2 %) ne cachent
+  pas la clé : la puissance reste de 100 %. Elle commence à baisser vers 4 – 5 % de mots changés (5/6).
+- Ce que le détecteur **rate** : une différence **dense et structurelle**, ici les numéros de versets de la KJV écrits
+  en lettres (11,7 % de lettres en plus, réparties partout). Nos balayages retirent les chiffres ; une édition de Cicada
+  qui aurait ses nombres en toutes lettres (ou l'inverse : nos chiffres romains, ses chiffres arabes) échapperait.
+- Cela nuance la limite du Bilan : la « puissance 50 % à 1 % » concernait des lettres isolées insérées ou supprimées
+  au hasard ; des variantes d'édition réalistes, au niveau des mots, sont tolérées bien au-delà.
+- Suite directe : E71 rebalaye le corpus prioritaire avec ces deux variantes structurelles.
+
+## Bilan (état au 02/01/2027, après 71 expériences)
 
 **En une phrase.** Aucune page n'a été déchiffrée. Le travail a établi, avec des contrôles, comment le chiffre se
 comporte, et il a exclu une très grande partie des clés-textes accessibles en ligne.
@@ -583,8 +610,11 @@ comporte, et il a exclu une très grande partie des clés-textes accessibles en 
   Au total, **environ 84 000 textes**, dont le Liber AL, Crowley, Blake, Emerson, le Mabinogion, Gibson, l'Évangile de
   Thomas, le Kalevala, le Tao Te King et la plupart des textes religieux et ésotériques du domaine public.
 
-**Limite à garder en tête.** Ces exclusions ne valent que pour une édition proche de celle testée (≲ 1 % d'écart ; à 1 %,
-la puissance du détecteur tombe à 50 %) et pour les translittérations essayées (§26).
+**Limite à garder en tête.** Ces exclusions ne valent que pour une édition proche de celle testée et pour les
+translittérations essayées (§26). E69 a mesuré cette proximité : les variantes diffuses réalistes (orthographe,
+modernisation, jusqu'à ≈ 2 % de mots changés ou omis) sont toujours détectées ; à 5 % de mots changés, 5 fois sur 6 ;
+en revanche, 1 % de lettres isolées changées au hasard fait tomber la puissance à 50 %, et une différence dense et
+structurelle (nombres écrits en lettres dans la KJV, 11,7 %) cache la clé (E69, E71).
 
 **Ce qui reste ouvert.**
 1. Une clé-texte **dans une édition différente** (> 1 % d'écart), ou un texte **absent d'Internet** (livre papier, texte

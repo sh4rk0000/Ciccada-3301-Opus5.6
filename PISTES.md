@@ -144,3 +144,8 @@ cette session : on enchaîne UNE tâche à la fois, chacune lancée à la fin de
 16. [ABANDONNÉ] Éditions sacred-texts.com : le site répond désormais par un défi anti-robot Cloudflare (HTTP 403).
     Ces protections sont respectées : pas de contournement. Une partie de ces textes a déjà été testée en E37 (méthode
     E17), et leurs traductions du domaine public sont en général aussi sur Gutenberg (E25/E63).
+17. [FAIT] E69 : robustesse du détecteur aux variantes d'édition. Orthographe américaine, modernisation, abréviations,
+    jusqu'à 2 % de mots changés ou omis : 100 % détecté ; 5 % de mots changés : 5/6. Raté : nombres écrits en lettres
+    quand le texte en est plein (KJV, 11,7 %). → E71.
+18. [EN COURS] E71 : rebalayage du corpus local prioritaire (1 017 fichiers) avec les nombres écrits en lettres, et avec
+    les chiffres romains retirés, pour les textes que la variante change de plus de 2 %.
