@@ -9,3 +9,4 @@ LIBER PRIMUS, clé pg10   | -4259.2 -4208.7 -4228.3 -4212.1 -4220.5 -4188.7
   mots-0.02  c-k  848.5 | autres -4555.2 à -3907.4
   omis-0.02  c-k  913.9 | autres -4593.3 à -3890.3
   moderne    c-k 1818.9 | autres -4533.6 à -3867.0
+(scores entiers, quart de nat) témoins d'édition : mots-0.02 785.5 ; omis-0.02 825.2 ; moderne 1726.2 ; autres combinaisons ≤ -3948

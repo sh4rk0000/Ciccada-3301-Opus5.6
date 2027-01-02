@@ -67,31 +67,40 @@ def fenetres(c_len=NTOT):
 FEN = fenetres()
 
 
+R8 = np.ascontiguousarray(np.round(R * 4).transpose(0, 2, 1)).astype(np.int8)   # [c, combo, k], quart de nat
+
+
 def detecte(c, key):
-    """Meilleur chemin (par combinaison) pour le chiffré c (ordre du livre) et la clé `key` (entiers < 29)."""
-    key = np.asarray(key, dtype=np.int64)
+    """Meilleur chemin (par combinaison) pour le chiffré c (ordre du livre) et la clé `key` (entiers < 29).
+    Scores entiers au quart de nat (int8 → int16 par fenêtre) : ≈ 3× plus rapide qu'en float32, erreur ≤ 0,125 nat/lettre."""
+    key = np.asarray(key, dtype=np.intp)
     Lr = key.size - NTOT - 8 * D * len(FEN) // 10 - 50
     if Lr < 100:
         return None
     pen = np.float32(np.log(Lr))
+    nc = len(COMBOS)
     V = None
+    S = np.empty((nc, Lr), np.int16)
     for a, b, debut in FEN:
-        S = np.zeros((Lr, len(COMBOS)), np.float32)
+        S.fill(0)
         for i in range(a, b):
-            S += R[c[i]][key[i:i + Lr]]
+            r = R8[c[i]]
+            kk = key[i:i + Lr]
+            for j in range(nc):
+                S[j] += r[j].take(kk)
+        Sf = S.astype(np.float32) / 4
         if V is None:
-            V = S
+            V = Sf
             continue
         best = V.copy()
         for d in range(1, D + 1):
-            np.maximum(best[d:], V[:-d], out=best[d:])
+            np.maximum(best[:, d:], V[:, :-d], out=best[:, d:])
         for d in (1, 2):   # petits reculs : lettres absentes de NOTRE édition (pénalité 3 nats)
-            np.maximum(best[:-d], V[d:] - 3, out=best[:-d])
+            np.maximum(best[:, :-d], V[:, d:] - 3, out=best[:, :-d])
         if debut:
-            np.maximum(best, V.max(axis=0) - pen, out=best)
-        V = S + best
-        # les décalages de la fenêtre suivante sont relatifs à la même origine : o = j − i, rien à décaler
-    return V.max(axis=0), V.argmax(axis=0)
+            np.maximum(best, V.max(axis=1, keepdims=True) - pen, out=best)
+        V = Sf + best
+    return V.max(axis=1), V.argmax(axis=1)
 
 
 def faux(key_stream, combo, retirage=0.81):
