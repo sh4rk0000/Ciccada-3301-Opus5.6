@@ -1,0 +1,11 @@
+E72 témoins (clé pg2944 LP tronquée à 306 927 lettres ; 270 fenêtres ; score = meilleur chemin, nats vs uniforme)
+témoin c-k     départ 267688 doublets 81 | c-k 1763.8 | autres combinaisons -4684.9 à -3979.4
+  même faux, mauvaise clé (pg10)        | c-k -3338.9 | autres -4581.6 à -3789.8
+témoin A(k-c)  départ 235606 doublets 93 | A(k-c) 1831.7 | autres -4519.6 à -3850.2
+  même faux, mauvaise clé (pg10)        | A(k-c) -3373.0 | autres -4601.2 à -3919.2
+LIBER PRIMUS, clé pg2944 | -4267.3 -4238.2 -4179.3 -4231.3 -4183.3 -4215.5
+LIBER PRIMUS, clé pg10   | -4259.2 -4208.7 -4228.3 -4212.1 -4220.5 -4188.7
+(avec reculs de 1-2 permis) témoins d'édition, faux en c-k, clé de Cicada = texte transformé, détection avec le texte d'origine :
+  mots-0.02  c-k  848.5 | autres -4555.2 à -3907.4
+  omis-0.02  c-k  913.9 | autres -4593.3 à -3890.3
+  moderne    c-k 1818.9 | autres -4533.6 à -3867.0
